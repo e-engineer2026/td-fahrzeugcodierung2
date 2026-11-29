@@ -4,11 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import ArrivalGuide from "./ArrivalGuide";
 
-function track(event: string, params: Record<string, string | number | boolean> = {}) {
-  if (typeof window === "undefined") return;
-  const gtag = (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag;
-  gtag?.("event", event, params);
-}
+import { trackAnalytics as track } from "../lib/analytics";
 
 export default function ContactBox() {
   const [mode, setMode] = useState<"onsite" | "remote">("onsite");
@@ -100,7 +96,7 @@ export default function ContactBox() {
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error("Formularversand fehlgeschlagen");
 
-      track("inquiry_sent", { channel: "form", vehicle, year, coding });
+      track("inquiry_sent", { channel: "form" });
       setName("");
       setCustomerEmail("");
       setCustomerPhone("");

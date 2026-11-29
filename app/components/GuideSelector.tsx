@@ -20,6 +20,7 @@ import { guideDifficultyLevel, guideDifficultyStep, guidePrice } from "../lib/gu
 import { hasDisplayPrice, uniqueByCodingName } from "../lib/codingListCleanup";
 import { displayPdfGuideCoding, isPdfGuideCoding, pdfGuideFunctionKey, uniquePdfGuideCodings } from "../lib/pdfGuideCoding";
 import { matchesCodingSearch } from "../lib/codingSearch";
+import { trackAnalytics } from "../lib/analytics";
 import GuideTable, { type GuideTableRow, type RenderDocumentActions } from "./GuideTable";
 import { guideDetails } from "../lib/guideDetails";
 import { guideInterface } from "../lib/guideInterface";
@@ -443,16 +444,17 @@ export default function GuideSelector({ renderDocumentActions, publishedCatalogS
     setSelectedYear(undefined);
     setModel("");
     setShowModels(true);
-    setCodingSearch("");
+    if (!publicOnly) setCodingSearch("");
     setActiveCategory("Codierungen");
   }
 
   function chooseModel(next: Vehicle) {
     setModel(next.model);
     setShowModels(false);
-    setCodingSearch("");
+    if (!publicOnly) setCodingSearch("");
     setSelectedYear(undefined);
     setActiveCategory(initialCategoryForVehicle(next, publicOnly, publishedCatalogSlugs));
+    if (publicOnly) trackAnalytics("guide_vehicle_selected");
   }
 
   return (
@@ -461,6 +463,18 @@ export default function GuideSelector({ renderDocumentActions, publishedCatalogS
         <span className="rounded-full bg-blue-600 px-3 py-1.5 text-white">1. Fahrzeug</span>
         <span className={vehicle ? "rounded-full bg-blue-100 px-3 py-1.5 text-blue-800" : "rounded-full bg-slate-200 px-3 py-1.5"}>2. Anleitung &amp; Preis</span>
       </div>
+
+      {publicOnly && <div className="mb-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
+        <label className="block text-sm font-bold text-slate-900" htmlFor="guide-function-search">Welche Funktion suchst du?</label>
+        <div className="relative mt-2">
+          <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+          <input id="guide-function-search" type="search" value={codingSearch} onChange={(event) => setCodingSearch(event.target.value)}
+            onBlur={() => { if (searching) trackAnalytics("guide_search_used", { vehicle_selected: !!vehicle }); }}
+            placeholder="z. B. Lane Assist oder Rückfahrkamera"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+        </div>
+        <p className="mt-2 text-xs leading-5 text-slate-600">{vehicle ? "Die Suche umfasst alle Kategorien für dein ausgewähltes Fahrzeug." : "Wähle anschließend Hersteller und Fahrzeug. Dann zeigen wir passende veröffentlichte Anleitungen mit Interface und Preis."}</p>
+      </div>}
 
       <section aria-labelledby="guide-manufacturer-title">
         <h2 id="guide-manufacturer-title" className="text-lg font-black sm:text-xl">Hersteller wählen</h2>
@@ -520,7 +534,7 @@ export default function GuideSelector({ renderDocumentActions, publishedCatalogS
       {vehicle && (
         <section className="mt-6" aria-label="Fahrzeuganleitungen" aria-live="polite">
           <div className="flex justify-end">
-            {hasGuides && (
+            {!publicOnly && hasGuides && (
               <label className="relative block w-full sm:w-60">
                 <span className="sr-only">Anleitungen suchen</span>
                 <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true" />
