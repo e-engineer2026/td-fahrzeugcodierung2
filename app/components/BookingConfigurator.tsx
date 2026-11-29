@@ -10,6 +10,7 @@ import { sideProfiles } from "../lib/sideProfiles";
 import { vehicleHeroImage } from "../lib/vehicleHero";
 import { ChevronDown, Laptop, MapPin, FileDown, Sparkles } from "lucide-react";
 import ConfiguratorLiveActions from "./ConfiguratorLiveActions";
+import { trackAnalytics as track } from "../lib/analytics";
 import SaveVehicleCard from "./SaveVehicleCard";
 import FunctionExample, { hasFunctionExample } from "./FunctionExample";
 import { brands, vehicles } from "../data/catalog";
@@ -31,7 +32,6 @@ function popularLabel(name: string) { if (/tagfahrlicht.*rückleuchten zusätzli
 function discountRate(value: number) { return value >= 200 ? 0.25 : value >= 150 ? 0.2 : value >= 100 ? 0.15 : value >= 50 ? 0.1 : 0; }
 function euro(value: number) { return value.toFixed(2).replace(".", ","); }
 function nextTier(value: number) { return value < 50 ? 50 : value < 100 ? 100 : value < 150 ? 150 : value < 200 ? 200 : null; }
-function track(event: string, params: Record<string, string | number | boolean> = {}) { if (typeof window === "undefined") return; const gtag = (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag; gtag?.("event", event, params); }
 function SfdBadge({ value }: { value?: "Ja" | "Nein" | "Unklar" }) { return value === "Ja" ? <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-bold text-slate-600">SFD (1)</span> : null; }
 
 // Bei Assistenzsystemen gehören Bilder zu neuen Freischaltungen/Nachrüstungen,

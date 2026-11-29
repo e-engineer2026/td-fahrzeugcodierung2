@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { trackAnalytics } from "../lib/analytics";
 
 const CONSENT_KEY = "td_ga_consent";
 
@@ -20,7 +21,7 @@ function getGtag() {
 }
 
 function gtagEvent(name: string, params?: Record<string, string | number | boolean>) {
-  getGtag()("event", name, params || {});
+  trackAnalytics(name, params || {});
 }
 
 function updateConsent(value: "granted" | "denied") {
@@ -91,6 +92,14 @@ export default function GoogleAnalytics() {
         const host = url.hostname.toLowerCase();
         const path = url.pathname;
 
+        if (path.startsWith("/api/guide-shop/download/") || path.startsWith("/codieranleitungen/dokument/")) {
+          gtagEvent("guide_pdf_opened");
+          return;
+        }
+        if (path === "/codieranleitungen") {
+          gtagEvent("guide_catalog_opened");
+          return;
+        }
         if (host === "cal.com") {
           gtagEvent("booking_start", {
             booking_mode: path.includes("remote-codierung") ? "remote" : "onsite",
@@ -127,13 +136,9 @@ export default function GoogleAnalytics() {
       }
     };
 
-    const onSubmit = () => gtagEvent("contact_form_submit");
-
     document.addEventListener("click", onClick, true);
-    document.addEventListener("submit", onSubmit, true);
     return () => {
       document.removeEventListener("click", onClick, true);
-      document.removeEventListener("submit", onSubmit, true);
     };
   }, [choice]);
 

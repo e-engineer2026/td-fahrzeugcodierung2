@@ -3,11 +3,9 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 
-function track(channel: string) {
-  if (typeof window === "undefined") return;
-  const gtag = (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag;
-  gtag?.("event", "contact_clicked", { channel });
-}
+import { trackAnalytics } from "../lib/analytics";
+
+function track(channel: string) { trackAnalytics("contact_clicked", { channel }); }
 
 export default function MobileContactBar() {
   const [hasSelection, setHasSelection] = useState(false);
