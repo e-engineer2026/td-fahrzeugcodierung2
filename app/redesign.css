@@ -984,3 +984,43 @@
 .td-home .td-retrofit-request .td-button:disabled{opacity:.5;cursor:not-allowed}
 .td-home .td-retrofit-request svg{width:16px;height:16px}
 @media(max-width:600px){.td-home .td-retrofit-card{padding:10px 11px}.td-home .td-retrofit-price{font-size:11px!important}.td-home .td-retrofit-open{scroll-margin-top:105px}}
+
+
+/* Compact header rating, adjacent to the wordmark rather than in booking strip. */
+.td-home .td-header .td-brand-title-row{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;line-height:1.15}
+.td-home .td-header .td-top-google-rating{border:0;padding:0;gap:3px;color:#142a43;letter-spacing:0;font-size:13px;font-weight:800;line-height:1;align-self:center}
+.td-home .td-header .td-top-google-rating svg{width:15px;height:15px;flex-shrink:0}
+.td-home .td-header .td-top-google-rating strong{font-size:13px}
+.td-home .td-booking-strip-inner{justify-content:center}
+@media(max-width:600px){
+ .td-home .td-header-inner{gap:4px}
+ .td-home .td-header-brand{min-width:0;gap:5px}
+ .td-home .td-header .td-brand-title-row{gap:4px;font-size:clamp(11px,3.55vw,16px)}
+ .td-home .td-header .td-top-google-rating{gap:2px}
+ .td-home .td-header .td-top-google-rating svg{width:12px;height:12px}
+ .td-home .td-header .td-top-google-rating strong{font-size:11px}
+ .td-home .td-header-actions .td-header-icon{width:34px;flex-basis:34px}
+ .td-home .td-mobile-navigation>button{width:34px}
+ .td-home .td-header .td-brand-location{font-size:clamp(7px,2.1vw,9px)}
+}
+@media(max-width:360px){.td-home .td-header-brand .td-logo-shine img{width:42px}.td-home .td-header .td-brand-title-row{font-size:11px;gap:3px}}
+/* Compact FAQ on its own soft contrasting surface. */
+.td-home .td-faq-section{background:#f3f6fa;border-block:1px solid #e0e7ef;margin-top:24px;padding:24px 0;scroll-margin-top:110px}
+.td-home .td-faq-section .td-faq{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:24px;padding:0}
+.td-home .td-faq-heading .td-eyebrow{font-size:11px;letter-spacing:.13em;line-height:1.35}
+.td-home .td-faq-heading h2{font-size:26px;line-height:1.25;margin:5px 0 0;letter-spacing:-.03em}
+.td-home .td-faq-list{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:0 12px}
+.td-home .td-faq details{border-bottom:1px solid #e6ebf1}
+.td-home .td-faq details:last-child{border-bottom:0}
+.td-home .td-faq summary{font-size:14px;line-height:1.4;padding:9px 0;min-height:44px;gap:8px;color:#18324f}
+.td-home .td-faq summary svg{width:15px;height:15px;color:#526b89}
+.td-home .td-faq details[open] summary{color:#1758cc}
+.td-home .td-faq details p{font-size:13px;line-height:1.55;padding:0 0 11px;margin:0;color:#52647a}
+@media(max-width:900px){
+ .td-home .td-faq-section{padding:16px 0;margin-top:16px}
+ .td-home .td-faq-section .td-faq{grid-template-columns:minmax(0,1fr);gap:10px}
+ .td-home .td-faq-heading h2{font-size:21px}
+ .td-home .td-faq-list{padding:0 10px}
+ .td-home .td-faq summary{font-size:13px;padding:7px 0}
+ .td-home .td-faq details p{font-size:12px}
+}
