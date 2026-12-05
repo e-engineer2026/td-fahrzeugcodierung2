@@ -65,6 +65,6 @@ export function homeRetrofitsFor(vehicle:Vehicle,year:number):HomeRetrofit[]{
   const steps=matches.map(e=>codingEffortStep(offer.title+" nachrüsten",e.note,e.id)).filter((s):s is number=>s!==null);
   if(!steps.length)return [];
   const step=Math.min(...steps);
-  return [{...offer,price:retrofitServiceTiers[step]??retrofitServiceTiers[0],notes:Array.from(new Set(matches.map(e=>e.note).filter(Boolean))).slice(0,4)}];
+  return [{...offer,price:offer.id==="general-ahk"?69:(retrofitServiceTiers[step]??retrofitServiceTiers[0]),notes:Array.from(new Set(matches.map(e=>e.note).filter(Boolean))).slice(0,4)}];
  });
 }
