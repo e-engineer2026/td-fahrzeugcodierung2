@@ -16,6 +16,7 @@ export default function HomeMenu() {
     {open && <nav id="home-mobile-menu" aria-label="Mobile Navigation" onClick={() => setOpen(false)}>
       <Link href="/">Startseite</Link>
       <Link href="/codieranleitungen">PDF-Anleitungen</Link>
+      <Link href="/fahrzeug-kompatibilitaetscheck">Fahrzeug-Kompatibilitätscheck</Link>
       <a href="#fahrzeugauswahl">Fahrzeug auswählen</a>
       <a href="#ablauf">So funktioniert’s</a>
       <Link href="/fahrzeuge">Fahrzeuge &amp; Preise</Link>
