@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, LockKeyhole, MapPin, MessageCircle, Phone, Tag } from "lucide-react";
+import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle, Phone } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import ArrivalGuide from "./components/ArrivalGuide";
 import BookingConfigurator from "./components/BookingConfigurator";
@@ -11,6 +11,7 @@ import SelectedVehicleHeader from "./components/SelectedVehicleHeader";
 import HomeMenu from "./components/HomeMenu";
 import HomeVehicleFinder from "./components/HomeVehicleFinder";
 import HeroVehicleCarousel from "./components/HeroVehicleCarousel";
+import HeroDiscountTag from "./components/HeroDiscountTag";
 import VehicleSelectionBridge from "./components/VehicleSelectionBridge";
 import "./redesign.css";
 
@@ -33,15 +34,10 @@ export default function Home() {
       <SelectedVehicleHeader />
     </header>
 
-    <aside className="td-offer" aria-label="Aktionsrabatt für alle ohne Anmeldung">
-      <details className="td-container">
-        <summary><span className="td-offer-title"><Tag aria-hidden="true" /><strong>Aktionsrabatt für alle: 10–25 %</strong></span><span className="td-offer-condition">Ohne Anmeldung · bis 31.01.2027</span><ChevronDown className="td-offer-chevron" aria-hidden="true" /></summary>
-        <div className="td-offer-details"><div className="td-offer-tiers">{[[10, 50], [15, 100], [20, 150], [25, 200]].map(([rate, amount]) => <span key={rate}><b>{rate} %</b> ab {amount} €</span>)}</div><p>Für alle Kunden ohne Anmeldung vom 04.10.2026 bis einschließlich 31.01.2027 – auch bei weiteren Buchungen. Der Rabatt wird im Konfigurator automatisch berücksichtigt. Eine erforderliche SFD1-Freischaltung zählt zum Auftragswert und wird mitrabattiert.</p><a href="#fahrzeugauswahl">Jetzt Codierungen auswählen <ArrowRight aria-hidden="true" /></a></div>
-      </details>
-    </aside>
 
     <section className="td-hero" aria-labelledby="home-title">
       <HeroVehicleCarousel />
+      <HeroDiscountTag />
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" preload /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
         <h1 id="home-title" className="sr-only">TD Fahrzeugcodierung</h1>
@@ -50,6 +46,10 @@ export default function Home() {
         </div>
       </div></div>
     </section>
+
+    <div className="td-container td-online-booking-banner">
+      <a href="#fahrzeugauswahl" className="td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Online-Buchungssystem <span className="td-booking-new">NEU</span></strong><small>Leistungen auswählen und Termin direkt online buchen</small></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a>
+    </div>
 
     <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
 
