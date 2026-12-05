@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { trackAnalytics } from "../lib/analytics";
@@ -12,7 +12,7 @@ export default function MobileContactBar() {
   const [hasSelection, setHasSelection] = useState(false);
   const [selectionCount, setSelectionCount] = useState(0);
   const [summaryPrice, setSummaryPrice] = useState("");
-  const [calendarUrl, setCalendarUrl] = useState("/#kontakt");
+  const [calendarUrl, setCalendarUrl] = useState("/#fahrzeugauswahl");
   const [whatsappUrl, setWhatsappUrl] = useState("https://wa.me/4915563047044");
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function MobileContactBar() {
       setSelectionCount(count);
 
       setSummaryPrice(selected ? `Rabatt: −${configurator?.dataset.discount || "0,00"} € · Gesamt: ${configurator?.dataset.total || "0,00"} €` : "");
-      setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#kontakt");
+      setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#fahrzeugauswahl");
 
       if (selected && configurator) {
         const codings = JSON.parse(configurator.dataset.codings || "[]") as string[];
@@ -112,7 +112,7 @@ export default function MobileContactBar() {
             onClick={() => track(hasSelection ? "mobile_appointment_inquiry" : "mobile_direct_inquiry")}
             className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[10px] leading-tight font-bold text-center text-white"
           >
-            {hasSelection ? "Termin anfragen" : "Direktanfrage"}
+            <CalendarCheck className="h-4 w-4" aria-hidden="true" />Termin buchen
           </a>
           <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[10px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
         </div>
