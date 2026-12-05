@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { ArrowRight, BookOpen, MapPin, Settings2, Wifi, Wrench } from "lucide-react";
 import Link from "next/link";
 import { brands, vehicles } from "../data/catalog";
 import { homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
 
+const HomeRetrofitList = dynamic(() => import("./HomeRetrofitList"), { loading: () => <p className="td-retrofit-loading">Nachrüstungen werden geladen …</p> });
+
 export default function HomeVehicleFinder() {
+  const [retrofitOpen, setRetrofitOpen] = useState(false);
+  const [retrofitQuery, setRetrofitQuery] = useState("");
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState(0);
@@ -38,6 +43,32 @@ export default function HomeVehicleFinder() {
     return () => window.removeEventListener(homeVehicleUpdatedEvent, synchronize);
   }, []);
 
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === "#nachruestungen") {
+        setRetrofitOpen(true);
+        setRetrofitQuery(new URLSearchParams(window.location.search).get("q") || "");
+      } else if (["#buchen", "#termin-zahlung", "#konfigurator"].includes(window.location.hash)) {
+        setRetrofitOpen(false);
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  useEffect(() => {
+    if (!retrofitOpen || !ready) return;
+    if (window.location.hash === "#nachruestungen") {
+      document.getElementById("nachruestungen")?.scrollIntoView({ block: "start" });
+    }
+  }, [retrofitOpen, ready]);
+
+  function openRetrofits() {
+    setRetrofitOpen(true);
+    window.history.replaceState(window.history.state, "", "#nachruestungen");
+  }
+
   function selectYear(nextYear: number) {
     setYear(nextYear);
     preview(brand, model, nextYear);
@@ -53,7 +84,7 @@ export default function HomeVehicleFinder() {
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
 
-  return <div className="td-finder" role="group" aria-labelledby="finder-title">
+  return <><div className="td-finder" role="group" aria-labelledby="finder-title">
     <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Angebot &amp; Buchung</li></ol>
     <div className="td-finder-top">
       <div><h2 id="finder-title">Dein Fahrzeug.</h2><p>Fahrzeug auswählen.</p></div>
@@ -71,11 +102,13 @@ export default function HomeVehicleFinder() {
     <section className="td-service-chooser" aria-labelledby="finder-service-title">
       <h3 id="finder-service-title">Was möchtest du?</h3>
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} className="td-service-choice td-service-choice-primary" onClick={() => { if (!ready) return; window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        {ready ? <Link className="td-service-choice" href={{pathname:"/nachruestungs-kompatibilitaetscheck",query}}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Machbarkeit prüfen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Machbarkeit prüfen</small></span></button>}
+        <button type="button" disabled={!ready} className="td-service-choice td-service-choice-primary" onClick={() => { if (!ready) return; setRetrofitOpen(false); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Funktionen auswählen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span></button>}
       </div>
     </section>
     {mode === "remote" && <p className="td-remote-note">Mit eigenem Diagnoseinterface, Windows-PC/Laptop, stabiler Internetverbindung und vereinbarter Remote-Software. Interface und Spannungsversorgung stimmen wir vorher ab.</p>}
-  </div>;
+  </div>
+    {retrofitOpen && ready && <section id="nachruestungen" className="td-retrofit-open booking-flow" aria-label="Nachrüstungen auswählen"><HomeRetrofitList key={JSON.stringify([brand,model,year])} brand={brand} model={model} year={year} mode={mode} initialQuery={retrofitQuery} /></section>}
+  </>;
 }

@@ -17,7 +17,7 @@ export default function HomeMenu() {
       <Link href="/"><House aria-hidden="true"/>Startseite</Link>
       <Link href="/codieranleitungen"><BookOpen aria-hidden="true"/>PDF-Anleitungen</Link>
       <Link href="/fahrzeug-kompatibilitaetscheck"><ShieldCheck aria-hidden="true"/>Fahrzeug-Kompatibilitätscheck</Link>
-      <Link href="/nachruestungs-kompatibilitaetscheck"><Wrench aria-hidden="true"/>Nachrüstungs-Kompatibilitätscheck</Link>
+      <a href="#nachruestungen"><Wrench aria-hidden="true"/>Nachrüstungen</a>
 
       <Link href="/fahrzeuge"><SlidersHorizontal aria-hidden="true"/>Fahrzeuge &amp; Preise</Link>
       <a href="#kontakt"><Mail aria-hidden="true"/>Kontakt</a>

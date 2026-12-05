@@ -50,7 +50,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/steuergeraete-flash`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/fahrzeuge`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/fahrzeug-kompatibilitaetscheck`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/nachruestungs-kompatibilitaetscheck`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/codieranleitungen`, changeFrequency: "weekly", priority: 0.8 },
     {url:base+"/ratgeber"},
     ...seoTopics.map(topic=>({url:base+topicHref(topic.slug)})),
