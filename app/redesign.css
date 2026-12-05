@@ -660,10 +660,11 @@
 }
 
 
-/* Ribbon extends to the car; only the tag body tilts, keeping the loop aligned. */
-.td-home .td-hero-picture .td-hero-discount{left:max(12px,calc(28% - 88px));bottom:8%}
-.td-home .td-hero-picture .td-hero-discount-tag{transform:none}
-.td-home .td-hero-picture .td-tag-hanging-body{transform:rotate(15deg);transform-origin:56px 49px}
+/* Small pinned tag at the lower left edge of the vehicle. */
+.td-home .td-hero-picture .td-hero-discount{left:35%;bottom:15%}
+.td-home .td-hero-picture .td-hero-discount-tag{width:48px;transform:none;filter:drop-shadow(1px 2px 2px #11182765)}
+.td-home .td-hero-picture .td-tag-hanging-body{transform:rotate(15deg);transform-origin:56px 49px;animation:none}
 @media(max-width:600px){
- .td-home .td-hero-picture .td-hero-discount{left:max(10px,calc(27% - 55px));bottom:6%}
+ .td-home .td-hero-picture .td-hero-discount{left:24%;bottom:13%}
+ .td-home .td-hero-picture .td-hero-discount-tag{width:35px}
 }
