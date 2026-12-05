@@ -9,6 +9,7 @@ import HeaderBookingSummary from "./components/HeaderBookingSummary";
 import SelectedVehicleHeader from "./components/SelectedVehicleHeader";
 import HomeMenu from "./components/HomeMenu";
 import HomeVehicleFinder from "./components/HomeVehicleFinder";
+import UpcomingAppointments from "./components/UpcomingAppointments";
 import HeroVehicleCarousel from "./components/HeroVehicleCarousel";
 import VehicleSelectionBridge from "./components/VehicleSelectionBridge";
 import "./redesign.css";
@@ -51,6 +52,7 @@ export default function Home() {
     </section>
 
 
+    <UpcomingAppointments />
     <ContactBox homeReviewUrl={googleReview} homeProfileUrl={googleBusiness} />
 
     <section id="faq" className="td-faq-section" aria-labelledby="faq-title"><div className="td-container td-faq"><div className="td-faq-heading"><p className="td-eyebrow">Gut zu wissen</p><h2 id="faq-title">Häufige Fragen</h2></div><div className="td-faq-list">

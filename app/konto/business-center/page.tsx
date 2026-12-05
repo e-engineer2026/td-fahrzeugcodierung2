@@ -5,6 +5,8 @@ import { CalendarDays, CarFront, ChartNoAxesCombined, CreditCard, FileText, Mail
 import { isGuideAdmin } from "../../lib/guideAdmin";
 import { shopDatabase } from "../../lib/guideShopDb";
 import { searchConsoleConfigured } from "../../lib/searchConsoleSeo";
+import { calendarOverview } from "../../lib/calAvailability";
+import { retrofitOffers } from "../../lib/retrofitOffer";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -46,12 +48,16 @@ export default async function BusinessCenter() {
   if (!(await isGuideAdmin())) notFound();
   // Do not display production financial figures in preview deployments.
   const production = process.env.VERCEL_ENV === "production";
-  const summary = production ? await shopSummary() : null;
+  const [summary,calendar] = production ? await Promise.all([shopSummary(),calendarOverview()]) : [null,null];
   const money = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
   const metrics = [
     ["Offene PDF-Bestellungen", summary ? String(summary.pending) : "Nicht verfügbar"],
     ["Bezahlte PDF-Bestellungen gesamt", summary ? String(summary.paid) : "Nicht verfügbar"],
     ["PDF-Zahlungen im laufenden Monat", summary ? money.format(summary.monthlyCents / 100) : "Nicht verfügbar"],
+    ["Anstehende Cal.com-Termine",calendar?String(calendar.upcoming.count)+(calendar.upcoming.more?"+":""):"Nicht verfügbar"],
+    ["Offene Terminbestätigungen",calendar?String(calendar.pending.count)+(calendar.pending.more?"+":""):"Nicht verfügbar"],
+    ["Nachrüstleistungen im Katalog",String(retrofitOffers.length)],
+    ["PayPal-Konfiguration",process.env.PAYPAL_CLIENT_ID&&process.env.PAYPAL_CLIENT_SECRET?"Konfiguriert":"Nicht verbunden"],
     ["Search Console", searchConsoleConfigured() ? "Konfiguriert" : "Nicht verbunden"],
   ];
   return <main className="container-x min-h-screen max-w-6xl py-8 sm:py-12">
@@ -66,6 +72,8 @@ export default async function BusinessCenter() {
       </div>)}
     </section>
     <p className="mt-3 text-xs text-slate-600">{production ? (summary ? "Quelle: Shop-Datenbank. Nur als bezahlt markierte EUR-PDF-Bestellungen; kein vollständiger Unternehmensumsatz oder PayPal-Kontostand. Manuelle Gastfreigaben ohne Bestellung sind nicht enthalten." : "Shop-Datenbank derzeit nicht abrufbar.") : "Vorschau: Finanzdaten werden nur in der Produktionsumgebung geladen."} Search-Console-Konfiguration ist keine Bestätigung der API-Verbindung.</p>
+    <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 text-slate-950"><h2 className="font-black">Nächste Termine &amp; offene Bestätigungen</h2>{calendar?<div className="mt-3 grid gap-3 sm:grid-cols-2">{([["Anstehend",calendar.upcoming],["Unbestätigt",calendar.pending]] as const).map(([label,data])=><div key={label}><h3 className="text-sm font-bold">{label}</h3>{!data.rows.length?<p className="text-sm text-slate-600">Keine Einträge.</p>:data.rows.map((row,i)=><div key={i} className="border-b border-slate-100 py-2 text-sm"><b>{new Intl.DateTimeFormat("de-DE",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Berlin"}).format(new Date(row.start))}</b> · {row.title}</div>)}</div>)}</div>:<p className="mt-2 text-sm text-slate-600">{production?"Cal.com-Daten nicht abrufbar. CALCOM_API_KEY serverseitig konfigurieren bzw. Verbindung prüfen.":"Vorschau: keine privaten Termindaten."}</p>}<a href="https://app.cal.com/bookings/upcoming" className="mt-3 inline-block text-sm font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">Alle Termine verwalten</a></section>
+    <section className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-slate-950"><h2 className="font-black">Kunden, Zahlungen und Nachfrage</h2><p className="mt-2 text-sm text-slate-600">PDF-Zahlungen stammen aus der Shop-Datenbank. Vollständige Serviceumsätze, PayPal-Kontobewegungen, Gmail-Kundenanfragen und Nachfrage-Ranglisten sind noch nicht als Datenquelle verbunden. Auswahlereignisse werden nur mit Analytics-Einwilligung erfasst.</p><div className="mt-3 flex flex-wrap gap-2"><a className="rounded-lg border px-3 py-2 text-sm font-bold" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Kundenanfragen</a><a className="rounded-lg border px-3 py-2 text-sm font-bold" href="https://www.paypal.com/activity" target="_blank" rel="noopener noreferrer">PayPal-Aktivität</a><a className="rounded-lg border px-3 py-2 text-sm font-bold" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Funktionsnachfrage</a><Link className="rounded-lg border px-3 py-2 text-sm font-bold" href="/konto/pdf-verwaltung?bereich=zahlungen">PDF-Zahlungen</Link></div></section>
     <section aria-label="Verwaltungsbereiche" className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {areas.map(({title, icon: Icon, description, href, action, status}) => <article key={title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 text-slate-950">
         <Icon size={24} className="text-blue-700" aria-hidden="true" />

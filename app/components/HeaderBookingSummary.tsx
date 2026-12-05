@@ -41,7 +41,7 @@ export default function HeaderBookingSummary() {
     <a
       href={count ? "#termin-zahlung" : "#konfigurator"}
       className="td-header-icon td-cart-icon"
-      aria-label={`${count} Codierungen gewählt, Auswahl öffnen`}
+      aria-label={`${count} Leistungen gewählt, Auswahl öffnen`}
     >
       <ShoppingCart aria-hidden="true" />
       <span key={`${count}-${pulse}`} className="td-cart-count td-cart-animate" aria-hidden="true">{count}</span>

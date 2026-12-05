@@ -52,7 +52,7 @@ export default function MobileContactBar() {
           `Normalpreis: ${subtotal} €`,
           `Rabatt: -${discount} €`,
           ...(Number((configurator.dataset.sfdFee || "0").replace(",", ".")) > 0 ? [`Im Normalpreis enthalten: SFD1-Freischaltung ${configurator.dataset.sfdFee} € (Aktionsrabatt berücksichtigt).`] : []),
-          `Mein Preis: ${total} €`,
+          `${configurator.dataset.retrofitReview==="true"?"Richtpreis ab":"Mein Preis:"} ${total} €`,
           "",
           "Bitte kurz Machbarkeit und Termin bestätigen.",
         ];
@@ -71,6 +71,7 @@ export default function MobileContactBar() {
       attributes: true,
       attributeFilter: [
         "data-selection-count",
+        "data-retrofit-review",
         "data-codings",
         "data-cal-url",
         "data-vehicle",
