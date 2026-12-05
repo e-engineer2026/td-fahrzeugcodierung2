@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, LockKeyhole, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle, Phone } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import ArrivalGuide from "./components/ArrivalGuide";
 import BookingConfigurator from "./components/BookingConfigurator";
@@ -26,12 +26,13 @@ export default function Home() {
     <a href="#fahrzeugauswahl" className="td-skip">Direkt zur Fahrzeugauswahl</a>
     <header className="td-header">
       <div className="td-container td-header-inner">
-        <div className="td-brand td-header-brand"><Link href="/" className="td-logo-shine" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></Link><span className="td-brand-text"><Link href="/">Fahrzeugcodierung</Link><a href="#fahrzeugauswahl" className="td-header-booking">Online-Buchung <span className="td-booking-new">NEU</span></a><span className="td-brand-location">Leipzig-Süd - Remote deutschlandweit</span></span></div>
+        <div className="td-brand td-header-brand"><Link href="/" className="td-logo-shine" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></Link><span className="td-brand-text"><Link href="/">Fahrzeugcodierung</Link><span className="td-brand-location">Leipzig-Süd - Remote deutschlandweit</span></span></div>
         <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><a href="#ablauf">So funktioniert’s</a><a href="#kontakt">Kontakt</a></nav>
         <div className="td-header-actions"><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
       <SelectedVehicleHeader />
     </header>
+    <div className="td-booking-strip"><a href="#fahrzeugauswahl" className="td-container td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Online-Buchungssystem <span className="td-booking-new">NEU</span></strong><small>Leistungen auswählen und Termin direkt online buchen</small></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a></div>
 
 
     <section className="td-hero" aria-labelledby="home-title">
