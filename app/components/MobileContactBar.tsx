@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
 
 import { trackAnalytics } from "../lib/analytics";
 
@@ -89,30 +90,31 @@ export default function MobileContactBar() {
     <>
       <div className="fixed inset-x-0 bottom-0 z-[70] border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
         {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 truncate"><b>{selectionCount} {selectionCount === 1 ? "Codierung" : "Codierungen"}</b> · {summaryPrice.replace(/^.*Gesamt: /, "")}</span><span className="shrink-0 font-bold text-blue-700">Auswahl ansehen →</span></a>}
-        <div className="mx-auto grid max-w-lg grid-cols-3 gap-2">
+        <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
             onClick={() => track(hasSelection ? "mobile_whatsapp_selection" : "mobile_whatsapp")}
-            className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-2 text-xs font-bold text-white"
+            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-700 px-1 text-[10px] leading-tight font-bold text-center text-white"
           >
             <MessageCircle className="h-4 w-4" /> {hasSelection ? "Auswahl senden" : "WhatsApp"}
           </a>
           <a
             href="tel:+4915563047044"
             onClick={() => track("mobile_phone")}
-            className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-2 text-xs font-bold text-white"
+            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-900 px-1 text-[10px] leading-tight font-bold text-center text-white"
           >
             <Phone className="h-4 w-4" /> Anrufen
           </a>
           <a
             href={calendarUrl}
             onClick={() => track(hasSelection ? "mobile_appointment_inquiry" : "mobile_direct_inquiry")}
-            className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-2 text-xs font-bold text-white"
+            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[10px] leading-tight font-bold text-center text-white"
           >
             {hasSelection ? "Termin anfragen" : "Direktanfrage"}
           </a>
+          <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[10px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
         </div>
       </div>
       <div className={hasSelection ? "h-32 md:hidden" : "h-20 md:hidden"} aria-hidden="true" />
