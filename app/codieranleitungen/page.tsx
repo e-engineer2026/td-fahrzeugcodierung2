@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import GuideCatalogPage from "../components/GuideCatalogPage";
 import GuideSelector from "../components/GuideSelector";
 import Link from "next/link";
@@ -23,6 +24,10 @@ export default async function CodieranleitungenPage({ searchParams }: { searchPa
   const initialBrand = typeof params.brand === "string" ? params.brand : undefined;
   const initialModel = typeof params.model === "string" ? params.model : undefined;
   const initialYear = typeof params.year === "string" && /^\d{4}$/.test(params.year) ? Number(params.year) : undefined;
+  return <GuideCatalogPage><Suspense fallback={<section className="container-x py-5 sm:py-7" aria-live="polite" aria-busy="true"><div className="rounded-xl border border-blue-100 bg-white p-5"><p className="font-semibold text-blue-700">Passende PDF-Anleitungen werden geladen …</p><div aria-hidden="true" className="mt-4 space-y-3 animate-pulse"><div className="h-10 rounded-lg bg-slate-100"/><div className="h-10 rounded-lg bg-slate-100"/><div className="h-10 rounded-lg bg-slate-100"/></div></div></section>}><PublishedGuideList initialBrand={initialBrand} initialModel={initialModel} initialYear={initialYear}/></Suspense></GuideCatalogPage>;
+}
+
+async function PublishedGuideList({initialBrand, initialModel, initialYear}: {initialBrand?:string;initialModel?:string;initialYear?:number}) {
   let publishedPdfSlugs: string[] = [];
   let links: PublishedGuideLink[] = [];
   try {
@@ -33,7 +38,7 @@ export default async function CodieranleitungenPage({ searchParams }: { searchPa
     console.error("Published PDF catalog unavailable", error);
   }
 
-  return <GuideCatalogPage>
+  return <>
     <section className="container-x py-5 sm:py-7" aria-label="Anleitung und Fahrzeug auswählen">
       <GuideSelector key={JSON.stringify([initialBrand, initialModel, initialYear])} publishedCatalogSlugs={publishedPdfSlugs} initialBrand={initialBrand} initialModel={initialModel} initialYear={initialYear} />
     </section>
@@ -42,9 +47,9 @@ export default async function CodieranleitungenPage({ searchParams }: { searchPa
       <details className="rounded-xl border border-slate-400/30 p-4">
         <summary className="cursor-pointer font-semibold">Alle verfügbaren PDF-Anleitungen ({links.length})</summary>
         <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-          {links.map(link => <li key={link.href}><Link className="hover:underline" href={link.href}>{link.title}</Link></li>)}
+          {links.map(link => <li key={link.href}><Link prefetch={false} className="hover:underline" href={link.href}>{link.title}</Link></li>)}
         </ul>
       </details>
     </section>}
-  </GuideCatalogPage>;
+  </>;
 }
