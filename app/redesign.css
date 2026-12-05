@@ -600,3 +600,23 @@
  .td-home .td-hero-discount:hover .td-tag-hanging-body,.td-home .td-hero-discount-tag:focus-visible .td-tag-hanging-body{animation-play-state:paused}
 }
 @keyframes td-tag-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}}
+
+
+/* Compact booking link integrated into the brand header. */
+.td-home .td-header-brand .td-brand-text{gap:2px}
+.td-home .td-header-brand .td-header-booking{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:750;line-height:1.2;color:#0755cb;letter-spacing:0;text-decoration:none}
+.td-home .td-header-brand .td-header-booking:hover{text-decoration:underline}
+.td-home .td-header-brand .td-booking-new{font-size:8px;padding:2px 4px;line-height:1}
+.td-home .td-header-brand .td-logo-shine{flex-shrink:0;display:block}
+/* The discount tag sits on the car, not in the empty sky. */
+.td-home .td-hero-picture .td-hero-discount{top:48%;left:58%;width:max-content;max-width:none;z-index:12}
+.td-home .td-hero-picture .td-hero-discount-tag{width:53px;transform:rotate(-13deg);transform-origin:50% 4%;filter:drop-shadow(2px 4px 3px #11182765)}
+.td-home .td-hero-picture .td-tag-hanging-body{transform:rotate(-2deg);animation:none}
+.td-home .td-hero-picture .td-hero-discount-panel{top:auto;bottom:100%;left:auto;right:0;width:min(330px,44vw);max-height:min(230px,40vh)}
+@media(max-width:600px){
+ .td-home .td-header-brand .td-header-booking{font-size:9px}
+ .td-home .td-hero-picture .td-hero-discount{top:50%;left:48%}
+ .td-home .td-hero-picture .td-hero-discount-tag{width:40px}
+ .td-home .td-hero-picture .td-hero-discount-panel{width:min(270px,49vw);max-height:130px;padding:8px;right:auto;left:0;transform:translateX(-42%)}
+}
+@media(max-width:360px){.td-home .td-header-brand .td-header-booking{font-size:8px}}
