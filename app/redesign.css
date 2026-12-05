@@ -560,7 +560,34 @@
 @media(max-width:360px){.td-home .td-header .td-brand-location{font-size:clamp(7px,2.2vw,8px);letter-spacing:-.02em}}
 
 
-/* Online booking notice integrated into the vehicle selection. */
-.td-home .td-finder-booking-label{display:flex;align-items:center;gap:7px;color:#0755cb;font-size:13px;font-weight:750;line-height:1.35;margin-bottom:8px}
-.td-finder-booking-label svg{width:18px;height:18px;flex-shrink:0}
-@media(max-width:600px){.td-home .td-finder-booking-label{font-size:12px;margin-bottom:6px}.td-finder-booking-label svg{width:16px;height:16px}}
+
+/* Compact discount label within the hero image; details open on hover or activation. */
+.td-home .td-hero-discount{position:absolute;z-index:12;top:24px;left:max(18px,calc((100% - 1280px)/2));width:max-content;max-width:calc(100% - 36px)}
+.td-home .td-hero-discount-tag{display:block;width:94px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 4px #0f172a35)}
+.td-home .td-hero-discount-tag svg{display:block;width:100%;height:auto}
+.td-home .td-hero-discount-panel{position:absolute;left:0;top:100%;width:min(350px,calc(100vw - 36px));max-height:300px;overflow:auto;border:1px solid #e1e7ef;background:#fff;color:#091427;border-radius:12px;padding:14px;box-shadow:0 12px 30px #132e4d35;font-size:13px;line-height:1.45}
+.td-home .td-hero-discount-panel[hidden]{display:none}
+.td-home .td-hero-discount-panel>strong{display:block;color:#b91c1c;font-size:14px}
+.td-home .td-hero-discount-panel p{margin-top:5px;font-size:12px}
+.td-hero-discount-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:9px 0}
+.td-hero-discount-tiers>span{padding:5px;border:1px solid #fee2e2;border-radius:6px;background:#fff7f7;font-size:12px}
+.td-hero-discount-tiers b{color:#b91c1c}
+.td-home .td-hero-discount-panel>a{display:flex;align-items:center;gap:6px;color:#075bff;font-weight:700;margin-top:8px}
+.td-hero-discount-panel>a svg{width:15px;height:15px}
+@media(max-width:600px){
+  .td-home .td-hero-discount{top:46px;left:12px}
+  .td-home .td-hero-discount-tag{width:72px}
+  .td-home .td-hero-discount-panel{max-height:174px;width:min(330px,calc(100vw - 24px));padding:10px}
+}
+/* New online booking system directly below the main banner. */
+.td-home .td-online-booking-banner{position:relative;z-index:3;margin-top:12px;margin-bottom:12px}
+.td-home .td-online-booking-link{display:flex;align-items:center;gap:12px;padding:12px 15px;border:1px solid #cfe0f8;border-radius:10px;background:#edf5ff;color:#0755cb;text-decoration:none}
+.td-online-booking-link>svg{width:24px;height:24px;flex-shrink:0}
+.td-online-booking-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.td-online-booking-copy strong{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px;line-height:1.25}
+.td-booking-new{display:inline-block;background:#0755cb;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;line-height:1;letter-spacing:.04em}
+.td-online-booking-copy small{color:#40536e;font-size:12px;line-height:1.35}
+.td-online-booking-link .td-online-booking-arrow{width:17px;height:17px}
+.td-home .td-online-booking-link:hover strong{text-decoration:underline}
+.td-home .td-online-booking-banner+.td-finder-wrap{margin-top:0}
+@media(max-width:600px){.td-home .td-online-booking-banner{margin-top:4px;margin-bottom:8px}.td-home .td-online-booking-link{gap:9px;padding:8px 10px}.td-online-booking-link>svg{width:20px;height:20px}.td-online-booking-copy strong{font-size:13px;gap:6px}.td-online-booking-copy small{font-size:10px}}
