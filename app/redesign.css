@@ -702,3 +702,33 @@
  .td-home .td-hero-brands{top:auto;bottom:0;left:0;right:0;padding:6px 12px;min-height:27px}
  .td-home .td-hero-picture .td-hero-discount{bottom:calc(13% + 12px)}
 }
+
+
+/* Compact coding list: PDF action shares the step heading row. */
+.booking-flow .coding-list-section .td-coding-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;order:0}
+.booking-flow .td-coding-step{letter-spacing:.1em;line-height:1.2}
+.booking-flow .td-coding-pdf{justify-content:flex-end;min-width:0}
+.booking-flow .td-coding-pdf-button{min-height:36px;padding:7px 10px;gap:5px;font-size:12px;line-height:1.2;border-radius:8px;white-space:normal;text-align:center}
+.booking-flow .td-coding-pdf-button svg{width:16px;height:16px;flex-shrink:0}
+.booking-flow .td-coding-model{grid-column:1/-1;margin:0;font-size:18px;line-height:1.3}
+.booking-flow .td-coding-group-heading{min-height:40px;padding:7px 10px;font-size:14px}
+.booking-flow .td-coding-group-body{padding:6px}
+.booking-flow .td-coding-item{padding:8px 10px}
+.booking-flow .td-coding-item>label{min-height:28px;gap:6px;align-items:flex-start}
+.booking-flow .td-coding-item>label input[type=checkbox]{flex-shrink:0;width:17px;height:17px;margin-right:8px}
+.booking-flow .td-coding-item>.td-function-example{margin-top:3px}
+.booking-flow .td-coding-item>.td-function-example>summary{min-height:30px;padding:4px 0;font-size:13px;gap:6px}
+.booking-flow .td-coding-item>.td-coding-detail{margin-top:4px;padding:4px 7px;border-radius:6px;font-size:12px}
+.booking-flow .td-coding-detail>summary{padding:3px 0;min-height:24px;line-height:1.4}
+@media(max-width:600px){
+ .td-home .booking-flow[data-integrated="true"]>section.coding-list-section{padding:10px 11px}
+ .booking-flow .td-coding-step{font-size:clamp(10px,3vw,12px);letter-spacing:.08em}
+ .booking-flow .td-coding-pdf-button{max-width:155px;font-size:11px;min-height:34px;padding:6px 8px}
+ .booking-flow .td-coding-model{font-size:16px}
+ .booking-flow .td-coding-filters{margin-top:7px;gap:5px;padding-bottom:2px}
+ .booking-flow .td-coding-filters>button{padding:5px 9px;font-size:11px}
+ .booking-flow .td-coding-group-heading{font-size:14px;min-height:36px;padding:6px 9px}
+ .booking-flow .td-coding-group-body{padding:5px}
+ .booking-flow .td-coding-item{padding:7px 8px}
+ .booking-flow .td-coding-item>label>span,.booking-flow .td-coding-item>label>b{font-size:13px;line-height:1.35}
+}
