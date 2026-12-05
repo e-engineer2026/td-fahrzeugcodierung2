@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CalendarDays, CarFront, ChartNoAxesCombined, CreditCard, FileText, Mail, Settings, Users } from "lucide-react";
+import { isGuideAdmin } from "../../lib/guideAdmin";
+import { shopDatabase } from "../../lib/guideShopDb";
+import { searchConsoleConfigured } from "../../lib/searchConsoleSeo";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "TD Business Center",
+  robots: { index: false, follow: false, noarchive: true },
+};
+
+async function shopSummary() {
+  try {
+    const sql = shopDatabase();
+    const [row] = await sql`
+      SELECT count(*) FILTER (WHERE status='pending') AS pending,
+        count(*) FILTER (WHERE status='paid') AS paid,
+        coalesce(sum(amount_cents) FILTER (WHERE status='paid' AND currency='EUR'
+          AND paid_at >= date_trunc('month', now() AT TIME ZONE 'Europe/Berlin') AT TIME ZONE 'Europe/Berlin'), 0) AS monthly_cents
+      FROM (
+        SELECT status, amount_cents, currency, paid_at FROM td_guide_orders
+        UNION ALL
+        SELECT status, amount_cents, currency, paid_at FROM td_guide_guest_orders
+      ) AS orders`;
+    return { pending: Number(row.pending), paid: Number(row.paid), monthlyCents: Number(row.monthly_cents) };
+  } catch { return null; }
+}
+
+const areas = [
+  { title: "Kundenverwaltung", icon: Users, description: "Anfragen und Kundenhistorie. Noch keine zentrale CRM-Datenquelle verbunden.", href: "https://mail.google.com/", action: "Gmail öffnen", status: "Externer Zugriff" },
+  { title: "Terminverwaltung", icon: CalendarDays, description: "Termine über das bestehende Buchungssystem verwalten.", href: "https://app.cal.com/bookings/upcoming", action: "Cal.com öffnen", status: "Externer Zugriff" },
+  { title: "Finanzen", icon: CreditCard, description: "Offene PDF-Bestellungen prüfen und bestehende Zahlungsfreigaben verwalten.", href: "/konto/pdf-verwaltung?bereich=zahlungen", action: "Zahlungen verwalten", status: "Vorhandene Verwaltung" },
+  { title: "PDF-Shop", icon: FileText, description: "Anleitungen, Entwürfe, Uploads und Freigaben.", href: "/konto/pdf-verwaltung", action: "PDF-Verwaltung öffnen", status: "Vorhandene Verwaltung" },
+  { title: "SEO-Zentrale", icon: ChartNoAxesCombined, description: "Sitemap, IndexNow, Google Search Console und URL-Prüfung.", href: "/konto/seo", action: "SEO-Verwaltung öffnen", status: "Vorhandene Verwaltung" },
+  { title: "E-Mail-Zentrale", icon: Mail, description: "Kundenanfragen und Antworten im bestehenden Postfach. Kein direkter Mailimport eingerichtet.", href: "https://mail.google.com/", action: "Postfach öffnen", status: "Externer Zugriff" },
+  { title: "Fahrzeugdatenbank", icon: CarFront, description: "Bestehender Fahrzeug- und Codierungskatalog; eine interne Bearbeitung ist noch nicht angebunden.", href: "/fahrzeuge", action: "Fahrzeugkatalog öffnen", status: "Vorhandener Katalog" },
+  { title: "Automatisierungen", icon: Settings, description: "IndexNow-Status und bestehende technische Prüfungen. Weitere Jobs sind noch nicht angebunden.", href: "/konto/seo", action: "IndexNow-Status öffnen", status: "Teilweise angebunden" },
+];
+
+export default async function BusinessCenter() {
+  if (!(await isGuideAdmin())) notFound();
+  // Do not display production financial figures in preview deployments.
+  const production = process.env.VERCEL_ENV === "production";
+  const summary = production ? await shopSummary() : null;
+  const money = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+  const metrics = [
+    ["Offene PDF-Bestellungen", summary ? String(summary.pending) : "Nicht verfügbar"],
+    ["Bezahlte PDF-Bestellungen gesamt", summary ? String(summary.paid) : "Nicht verfügbar"],
+    ["PDF-Zahlungen im laufenden Monat", summary ? money.format(summary.monthlyCents / 100) : "Nicht verfügbar"],
+    ["Search Console", searchConsoleConfigured() ? "Konfiguriert" : "Nicht verbunden"],
+  ];
+  return <main className="container-x min-h-screen max-w-6xl py-8 sm:py-12">
+    <Link href="/konto" className="text-sm font-bold text-blue-700 hover:underline">← Mein Konto</Link>
+    <p className="mt-5 text-xs font-bold uppercase tracking-widest text-blue-700">Interne Verwaltung</p>
+    <h1 className="mt-2 text-3xl font-black sm:text-4xl">TD Business Center</h1>
+    <p className="mt-2 text-sm text-slate-600">Die zentrale Übersicht für TD Fahrzeugcodierung.</p>
+    <section aria-label="Geschäftsübersicht" className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {metrics.map(([label, value]) => <div key={label} className="rounded-xl border border-slate-200 bg-white p-4 text-slate-950">
+        <p className="text-xs text-slate-600">{label}</p>
+        <p className="mt-2 break-words text-lg font-black sm:text-2xl">{value}</p>
+      </div>)}
+    </section>
+    <p className="mt-3 text-xs text-slate-600">{production ? (summary ? "Quelle: Shop-Datenbank. Nur als bezahlt markierte EUR-PDF-Bestellungen; kein vollständiger Unternehmensumsatz oder PayPal-Kontostand. Manuelle Gastfreigaben ohne Bestellung sind nicht enthalten." : "Shop-Datenbank derzeit nicht abrufbar.") : "Vorschau: Finanzdaten werden nur in der Produktionsumgebung geladen."} Search-Console-Konfiguration ist keine Bestätigung der API-Verbindung.</p>
+    <section aria-label="Verwaltungsbereiche" className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {areas.map(({title, icon: Icon, description, href, action, status}) => <article key={title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 text-slate-950">
+        <Icon size={24} className="text-blue-700" aria-hidden="true" />
+        <h2 className="mt-3 text-lg font-black">{title}</h2>
+        <p className="mt-1 text-xs font-medium text-slate-500">{status}</p>
+        <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{description}</p>
+        {href.startsWith("https://") ? <a href={href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-bold text-blue-800 hover:bg-blue-100">{action}</a> : <Link href={href} className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-bold text-blue-800 hover:bg-blue-100">{action}</Link>}
+      </article>)}
+    </section>
+  </main>;
+}
