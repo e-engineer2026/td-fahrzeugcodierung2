@@ -46,7 +46,6 @@ export default function Home() {
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
         <h1 id="home-title" className="sr-only">TD Fahrzeugcodierung</h1>
         <div className="td-hero-actions">
-          <a className="td-button td-hero-primary" href="#fahrzeugauswahl">Fahrzeug auswählen<ArrowRight aria-hidden="true" /></a>
           <a className="td-quiet-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />Frage per WhatsApp stellen</a>
         </div>
       </div></div>
