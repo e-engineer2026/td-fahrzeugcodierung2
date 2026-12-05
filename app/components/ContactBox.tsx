@@ -169,11 +169,6 @@ export default function ContactBox({ homeReviewUrl }: { homeReviewUrl?: string }
 
       <form id={homeReviewUrl ? "kontakt" : undefined} onSubmit={submit} className={homeReviewUrl ? "card td-home-inquiry td-container p-4 sm:p-8" : "card p-4 sm:p-8"} aria-busy={status === "sending"}>
         <h3 className="text-xl font-black sm:text-2xl">Codierung prüfen lassen</h3>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
-          Formular ausfüllen und absenden. Wir melden uns per E-Mail oder telefonisch.
-        </p>
-
-        <p className="mt-3 text-xs text-slate-500">Name, Fahrzeug und Wunschfunktion sind erforderlich. Für die Rückmeldung genügt E-Mail oder Telefon.</p>
         <fieldset disabled={status === "sending"} className="td-inquiry-fields mt-5 grid min-w-0 gap-3 sm:mt-6 sm:gap-4">
           <label className="td-inquiry-full"><span className="mb-1.5 block text-sm font-semibold">Name</span><input name="name" value={name} onChange={e => setName(e.target.value)} placeholder="Vor- und Nachname" autoComplete="name" required /></label>
           <label><span className="mb-1.5 block text-sm font-semibold">E-Mail</span><input name="email" type="email" value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} placeholder="E-Mail für Rückmeldung" autoComplete="email" required={!customerPhone.trim()} /></label>
