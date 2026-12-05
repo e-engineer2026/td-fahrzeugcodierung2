@@ -1024,3 +1024,19 @@
  .td-home .td-faq summary{font-size:13px;padding:7px 0}
  .td-home .td-faq details p{font-size:12px}
 }
+
+
+/* Larger full-bleed vehicle hero with a clean lower edge. */
+.td-home .td-hero::after,.td-home .td-hero-picture::after{display:none}
+.td-home .td-hero{min-height:clamp(490px,46vw,760px)}
+.td-home .td-hero-picture{overflow:hidden}
+.td-home .td-finder-wrap{margin-top:0}
+@media(min-width:601px){
+ .td-home .td-hero-slide:not(.td-hero-model-photo) img{transform:scale(1.12);transform-origin:center 65%;object-position:center 65%}
+}
+@media(max-width:600px){
+ .td-home .td-hero{min-height:0}
+ .td-home .td-hero-picture,.td-home .td-hero-picture:has(.td-hero-vehicle-caption){height:clamp(290px,84vw,440px);width:100%;margin-bottom:0}
+ .td-home .td-hero-slide:not(.td-hero-model-photo) img{object-position:right 82%}
+ .td-home .td-hero-inner{padding:0;margin:0;height:0;min-height:0;overflow:hidden}
+}
