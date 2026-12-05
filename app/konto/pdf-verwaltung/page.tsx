@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, noarchive: true },
 };
 
-export default async function GuideAdminPage() {
+export default async function GuideAdminPage({ searchParams }: { searchParams: Promise<{ bereich?: string }> }) {
   const admin = await isGuideAdmin();
   const preview = process.env.VERCEL_ENV === "preview";
   const production = process.env.VERCEL_ENV === "production";
@@ -36,7 +36,7 @@ export default async function GuideAdminPage() {
   ];
   if (admin) return <GuideCatalogPage admin>
     <GuideAdminWorkspace production={production} preview={preview}
-      liveMode={liveMode} liveChecks={liveChecks} paypalChecks={paypalChecks} />
+      liveMode={liveMode} liveChecks={liveChecks} paypalChecks={paypalChecks} initialTab={(await searchParams).bereich === "zahlungen" ? "payments" : "documents"} />
   </GuideCatalogPage>;
 
   return <main className="container-x min-h-[70vh] max-w-4xl py-8 sm:py-10">

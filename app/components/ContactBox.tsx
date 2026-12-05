@@ -1,12 +1,12 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import ArrivalGuide from "./ArrivalGuide";
 
 import { trackAnalytics as track } from "../lib/analytics";
 
-export default function ContactBox() {
+export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeReviewUrl?: string; homeProfileUrl?: string } = {}) {
   const [mode, setMode] = useState<"onsite" | "remote">("onsite");
   const [name, setName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
@@ -114,8 +114,17 @@ export default function ContactBox() {
   }
 
   return (
-    <div className="grid gap-4 sm:gap-6 lg:grid-cols-[.9fr_1.1fr]">
-      <div className="card p-4 sm:p-8">
+    <div className={homeReviewUrl ? "td-home-contact" : "grid gap-4 sm:gap-6 lg:grid-cols-[.9fr_1.1fr]"}>
+      {homeReviewUrl ? <section className="td-contact-intro td-contact-compact" aria-label="Beratung, Kontakt und Bewertung"><div className="td-container">
+        <div className="td-contact-compact-row"><div className="td-contact-compact-copy"><h2>Nicht sicher, was möglich ist?</h2><p>Ich helfe dir persönlich weiter.</p></div><div className="td-contact-compact-actions"><a href="#kontakt" className="td-button">Beraten lassen<ArrowRight aria-hidden="true" /></a></div></div>
+        <div className="td-direct-contact"><h3>Direkt Kontakt aufnehmen</h3><div className="td-direct-contact-links">
+          <a className="td-direct-whatsapp" href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`} target="_blank" rel="noreferrer" onClick={() => { track("contact_clicked", { channel: "whatsapp" }); if (mode === "onsite") setShowArrival(true); }}><MessageCircle aria-hidden="true"/>WhatsApp</a>
+          <a href={`tel:+${whatsappNumber}`} onClick={() => track("contact_clicked", { channel: "phone" })}><Phone aria-hidden="true"/>{phoneDisplay}</a>
+          <a className="td-direct-email" href={`mailto:${email}`} onClick={() => track("contact_clicked", { channel: "email" })}><Mail aria-hidden="true"/>{email}</a>
+        </div></div>
+        <div className="td-contact-compact-row td-contact-review-row"><div className="td-contact-compact-copy"><h2>Deine Erfahrung zählt.</h2><p>{homeProfileUrl ? <a className="td-review-profile" href={homeProfileUrl} target="_blank" rel="noopener noreferrer">Google-Bewertungen ansehen</a> : "Bewerte uns auf Google."}</p></div><div className="td-contact-compact-actions"><a href={homeReviewUrl} className="td-button" target="_blank" rel="noopener noreferrer">Google-Bewertung<ArrowRight aria-hidden="true" /></a></div></div>
+        {showArrival && mode === "onsite" && <div className="td-direct-arrival" aria-live="polite"><ArrivalGuide compact /></div>}
+      </div></section> : <div className="card p-4 sm:p-8">
         <div className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-700 text-white">
           <MessageCircle className="h-7 w-7" />
         </div>
@@ -156,23 +165,18 @@ export default function ContactBox() {
           </a>
         </div>
         {showArrival && mode === "onsite" && <div className="mt-4" aria-live="polite"><ArrivalGuide compact /></div>}
-      </div>
+      </div>}
 
-      <form onSubmit={submit} className="card p-4 sm:p-8" aria-busy={status === "sending"}>
+      <form id={homeReviewUrl ? "kontakt" : undefined} onSubmit={submit} className={homeReviewUrl ? "card td-home-inquiry td-container p-4 sm:p-8" : "card p-4 sm:p-8"} aria-busy={status === "sending"}>
         <h3 className="text-xl font-black sm:text-2xl">Codierung prüfen lassen</h3>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
-          Formular ausfüllen und direkt absenden. Wir melden uns per E-Mail oder telefonisch zurück.
-        </p>
-
-        <p className="mt-3 text-xs text-slate-500">Name, Fahrzeug und Wunschfunktion sind erforderlich. Für die Rückmeldung genügt E-Mail oder Telefon.</p>
-        <fieldset disabled={status === "sending"} className="mt-5 grid min-w-0 gap-3 sm:mt-6 sm:gap-4">
-          <label><span className="mb-1.5 block text-sm font-semibold">Name</span><input name="name" value={name} onChange={e => setName(e.target.value)} placeholder="Vor- und Nachname" autoComplete="name" required /></label>
+        <fieldset disabled={status === "sending"} className="td-inquiry-fields mt-5 grid min-w-0 gap-3 sm:mt-6 sm:gap-4">
+          <label className="td-inquiry-full"><span className="mb-1.5 block text-sm font-semibold">Name</span><input name="name" value={name} onChange={e => setName(e.target.value)} placeholder="Vor- und Nachname" autoComplete="name" required /></label>
           <label><span className="mb-1.5 block text-sm font-semibold">E-Mail</span><input name="email" type="email" value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} placeholder="E-Mail für Rückmeldung" autoComplete="email" required={!customerPhone.trim()} /></label>
           <label><span className="mb-1.5 block text-sm font-semibold">Telefonnummer</span><input name="tel" type="tel" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} placeholder="Telefonnummer für Rückfragen" autoComplete="tel" inputMode="tel" required={!customerEmail.trim()} /></label>
-          {hasConfiguratorDetails && !editVehicleDetails ? <div className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-slate-700"><b>Aus deiner Auswahl übernommen</b><p className="mt-1">{vehicle} · {year}</p><p className="mt-1">{coding}</p><button type="button" onClick={() => setEditVehicleDetails(true)} className="mt-2 font-semibold text-blue-700 underline">Angaben bearbeiten</button></div> : <>
+          {hasConfiguratorDetails && !editVehicleDetails ? <div className="td-inquiry-full rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-slate-700"><b>Aus deiner Auswahl übernommen</b><p className="mt-1">{vehicle} · {year}</p><p className="mt-1">{coding}</p><button type="button" onClick={() => setEditVehicleDetails(true)} className="mt-2 font-semibold text-blue-700 underline">Angaben bearbeiten</button></div> : <>
           <label><span className="mb-1.5 block text-sm font-semibold">Fahrzeug</span><input name="vehicle" value={vehicle} onChange={e => setVehicle(e.target.value)} placeholder="z. B. Audi A4 B9" required /></label>
           <label><span className="mb-1.5 block text-sm font-semibold">Baujahr</span><input name="year" value={year} onChange={e => setYear(e.target.value)} placeholder="z. B. 2017" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} required /></label>
-          <label><span className="mb-1.5 block text-sm font-semibold">Gewünschte Codierung oder Fehlerbeschreibung</span><textarea name="coding" value={coding} onChange={e => setCoding(e.target.value)} placeholder="Welche Funktion möchtest du anpassen oder welchen Fehler prüfen lassen?" rows={3} required /></label>
+          <label className="td-inquiry-full"><span className="mb-1.5 block text-sm font-semibold">Gewünschte Codierung oder Fehlerbeschreibung</span><textarea name="coding" value={coding} onChange={e => setCoding(e.target.value)} placeholder="Welche Funktion möchtest du anpassen oder welchen Fehler prüfen lassen?" rows={3} required /></label>
           </>}
         </fieldset>
 
@@ -180,17 +184,17 @@ export default function ContactBox() {
           <label>Website<input value={website} onChange={e => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" /></label>
         </div>
 
-        <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-slate-600">
+        <label className="td-inquiry-privacy mt-4 flex items-start gap-3 text-sm leading-6 text-slate-600">
           <input type="checkbox" checked={privacyAccepted} onChange={e => setPrivacyAccepted(e.target.checked)} className="mt-1 h-4 w-4 shrink-0" required />
           <span>Ich habe die <a href="/datenschutz" className="font-semibold text-blue-700 hover:underline">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu.</span>
         </label>
 
-        <div className="mt-4" aria-live="polite">
+        <div className="td-inquiry-status mt-4" aria-live="polite">
           {status === "success" && <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">Anfrage erfolgreich gesendet. Wir melden uns schnellstmöglich per E-Mail oder telefonisch.</p>}
           {status === "error" && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">Die Anfrage konnte nicht gesendet werden. Deine Angaben bleiben erhalten. Bitte versuche es erneut, nutze WhatsApp oder schreibe an <a href={`mailto:${email}`} className="font-semibold underline">{email}</a>.</p>}
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <div className="td-inquiry-actions mt-5 flex flex-col gap-3 sm:flex-row">
           <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
             <Mail className="mr-2 h-4 w-4" />
             {status === "sending" ? "Wird gesendet …" : "Anfrage direkt senden"}

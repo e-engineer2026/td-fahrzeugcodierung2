@@ -31,7 +31,7 @@
 .td-offer summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:22px;min-height:45px;cursor:pointer;font-size:13px}
 .td-offer summary::-webkit-details-marker{display:none}
 .td-offer-title{display:inline-flex;align-items:center;gap:10px}
-.td-offer-title svg{width:17px;height:17px;flex-shrink:0;color:#526b92}
+.td-offer-title svg{width:17px;height:17px;flex-shrink:0;color:#dc2626;fill:#fee2e2;stroke:#dc2626;stroke-width:2}
 .td-offer-condition{color:#52627b;padding-left:22px;border-left:1px solid #d6dee9;font-size:12px}
 .td-offer-chevron{width:15px;height:15px;transition:transform .2s}
 .td-offer details[open] .td-offer-chevron{transform:rotate(180deg)}
@@ -407,7 +407,7 @@
 .td-home .td-snowfall-near{opacity:.67;background-image:radial-gradient(circle,#fff 2px,transparent 2.8px),radial-gradient(circle,#e8f3fa 1.4px,transparent 2.3px);background-size:177px 193px,227px 211px;background-position:40px 30px,12px 110px;filter:drop-shadow(0 0 1px #7d9bb4);animation:td-snowfall 13s linear infinite}
 @keyframes td-snowfall{from{transform:translate3d(0,-110px,0)}to{transform:translate3d(35px,110px,0)}}
 .td-home .td-hero{background-color:#edf5fa}
-.td-home .td-finder{box-shadow:0 -5px 0 -2px #f5fbff,0 12px 32px #5b76951c}
+.td-home .td-finder{box-shadow:0 12px 32px #5b76951c}
 .td-home .td-process{background-color:#f2f8fc}
 @media (prefers-reduced-motion:reduce){.td-home .td-snowfall{display:none}}
 
@@ -501,3 +501,542 @@
   .td-home .td-santa-frame.td-santa-pose-3{animation-delay:-.6s}
 }
 @keyframes td-reindeer-legs{0%,15%{opacity:1}25%,90%{opacity:0}100%{opacity:1}}
+
+
+/* Compact brand claim under the wordmark; service heading replaces the old hero claim. */
+.td-home .td-header .td-brand-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.td-home .td-header .td-brand-slogan{display:block;color:#526078;font-size:10px;font-weight:600;line-height:1.25;letter-spacing:0;white-space:normal;max-width:100%}
+.td-home .td-hero h1.td-hero-service-title{font-size:18px;font-weight:500;line-height:1.65;letter-spacing:0;margin-top:12px}
+@media(min-width:901px) and (max-width:1250px){.td-home .td-header .td-desktop-nav{gap:12px;font-size:13px}.td-home .td-header-inner{gap:12px}}
+@media(max-width:600px){.td-home .td-header .td-brand-text{gap:3px}.td-home .td-header .td-brand-slogan{font-size:9px;max-width:170px}.td-home .td-hero h1.td-hero-service-title{font-size:14px;line-height:1.35;margin-top:8px}}
+@media(max-width:360px){.td-home .td-header .td-brand-slogan{font-size:8px;max-width:132px}}
+
+
+/* One vehicle selection, three clearly separated service routes. */
+.td-home .td-service-chooser{margin-top:18px;padding-top:14px;border-top:1px solid #e1e7ef}
+.td-home .td-service-chooser h3{font-size:15px;margin-bottom:10px}
+.td-service-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.td-home .td-service-choice{display:flex;align-items:center;gap:10px;min-width:0;min-height:66px;padding:12px;border:1px solid #c9d9ee;border-radius:10px;background:#fff;color:#194b9e;text-align:left;text-decoration:none}
+.td-home .td-service-choice-primary{background:#075bff;color:white;border-color:#075bff}
+.td-home .td-service-choice>svg{width:21px;height:21px;flex-shrink:0}
+.td-home .td-service-choice>span{display:flex;flex-direction:column;min-width:0;flex:1;gap:3px;overflow-wrap:anywhere}
+.td-home .td-service-choice strong{font-size:14px;line-height:1.2}
+.td-home .td-service-choice small{font-size:11px;line-height:1.35;opacity:.85}
+.td-home .td-service-choice .td-choice-arrow{width:15px;height:15px}
+.td-home .td-service-choice:not(:disabled):hover{border-color:#075bff;box-shadow:0 2px 8px #075bff15}
+.td-home .td-service-choice:disabled{background:#f4f6f9;color:#526078;border-color:#e1e7ef;cursor:not-allowed;opacity:.75}
+.td-home .td-service-choice-hint{margin-top:8px;font-size:12px;color:#526078}
+@media(min-width:601px){.td-home .td-finder-fields{grid-template-columns:1fr 1.2fr .8fr}}
+@media(max-width:600px){.td-service-choices{grid-template-columns:1fr;gap:6px}.td-home .td-service-choice{min-height:49px;padding:8px 11px}.td-home .td-service-choice>span{gap:2px}.td-home .td-service-chooser{margin-top:12px;padding-top:10px}.td-home .td-service-choice strong{font-size:13px}}
+
+
+/* Image-first hero: no text block above the vehicle, one primary action. */
+.td-home .td-hero-actions{grid-template-columns:minmax(0,1fr);max-width:320px;margin-top:12px}
+.td-home .td-hero-actions>.td-hero-primary{width:100%}
+@media(min-width:601px){
+  .td-home .td-hero{display:flex;align-items:flex-end}
+  .td-home .td-hero-inner{padding-top:0;padding-bottom:120px}
+  .td-home .td-hero-picture::after{background:linear-gradient(90deg,rgba(244,248,252,.82),rgba(244,248,252,.5) 23%,transparent 52%)}
+}
+@media(max-width:600px){
+  .td-home .td-hero{display:flex;flex-direction:column;min-height:0}
+  .td-home .td-hero-picture,.td-home .td-hero-picture:has(.td-hero-vehicle-caption){order:0;margin-top:0;flex:none;height:270px}
+  .td-home .td-hero-picture::after{background:linear-gradient(180deg,transparent 72%,#edf5fa 100%)}
+  .td-home .td-hero-inner{order:1;padding-top:5px;padding-bottom:14px}
+  .td-home .td-hero-copy{max-width:none}
+  .td-home .td-hero-actions{max-width:none;margin-top:6px;grid-template-columns:minmax(0,1fr)}
+  .td-home .td-hero-actions>.td-hero-primary{font-size:14px}
+  .td-home .td-finder-wrap{margin-top:0}
+}
+
+
+/* Original location line below the header wordmark, not in the vehicle image. */
+.td-home .td-header .td-brand-location{display:block;color:#000000;font-size:10px;font-weight:750;line-height:1.3;letter-spacing:0;text-transform:none;white-space:nowrap}
+@media(max-width:600px){
+  .td-home .td-header .td-brand-location{font-size:9px;letter-spacing:0}
+  .td-home .td-hero-inner{padding-top:0;padding-bottom:10px}
+  .td-home .td-hero-actions{margin-top:0}
+}
+@media(max-width:360px){.td-home .td-header .td-brand-location{font-size:clamp(7px,2.2vw,8px);letter-spacing:-.02em}}
+
+
+
+/* Compact discount label within the hero image; details open on hover or activation. */
+.td-home .td-hero-discount{position:absolute;z-index:12;top:24px;left:max(18px,calc((100% - 1280px)/2));width:max-content;max-width:calc(100% - 36px)}
+.td-home .td-hero-discount-tag{display:block;width:78px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 4px #0f172a35)}
+.td-home .td-hero-discount-tag svg{display:block;width:100%;height:auto}
+.td-home .td-hero-discount-panel{position:absolute;left:0;top:100%;width:min(350px,calc(100vw - 36px));max-height:300px;overflow:auto;border:1px solid #e1e7ef;background:#fff;color:#091427;border-radius:12px;padding:14px;box-shadow:0 12px 30px #132e4d35;font-size:13px;line-height:1.45}
+.td-home .td-hero-discount-panel[hidden]{display:none}
+.td-home .td-hero-discount-panel>strong{display:block;color:#b91c1c;font-size:14px}
+.td-home .td-hero-discount-panel p{margin-top:5px;font-size:12px}
+.td-hero-discount-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:9px 0}
+.td-hero-discount-tiers>span{padding:5px;border:1px solid #fee2e2;border-radius:6px;background:#fff7f7;font-size:12px}
+.td-hero-discount-tiers b{color:#b91c1c}
+.td-home .td-hero-discount-panel>a{display:flex;align-items:center;gap:6px;color:#075bff;font-weight:700;margin-top:8px}
+.td-hero-discount-panel>a svg{width:15px;height:15px}
+@media(max-width:600px){
+  .td-home .td-hero-discount{top:38px;left:12px}
+  .td-home .td-hero-discount-tag{width:60px}
+  .td-home .td-hero-discount-panel{top:8px;left:100%;max-height:208px;width:min(310px,calc(100vw - 86px));padding:10px}
+}
+/* New online booking system directly below the main banner. */
+.td-home .td-online-booking-banner{position:relative;z-index:3;margin-top:12px;margin-bottom:12px}
+.td-home .td-online-booking-link{display:flex;align-items:center;gap:12px;padding:12px 15px;border:1px solid #cfe0f8;border-radius:10px;background:#edf5ff;color:#0755cb;text-decoration:none}
+.td-online-booking-link>svg{width:24px;height:24px;flex-shrink:0}
+.td-online-booking-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.td-online-booking-copy strong{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px;line-height:1.25}
+.td-booking-new{display:inline-block;background:#0755cb;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;line-height:1;letter-spacing:.04em}
+.td-online-booking-copy small{color:#40536e;font-size:12px;line-height:1.35}
+.td-online-booking-link .td-online-booking-arrow{width:17px;height:17px}
+.td-home .td-online-booking-link:hover strong{text-decoration:underline}
+.td-home .td-online-booking-banner+.td-finder-wrap{margin-top:0}
+@media(max-width:600px){.td-home .td-online-booking-banner{margin-top:4px;margin-bottom:8px}.td-home .td-online-booking-link{gap:9px;padding:8px 10px}.td-online-booking-link>svg{width:20px;height:20px}.td-online-booking-copy strong{font-size:13px;gap:6px}.td-online-booking-copy small{font-size:10px}}
+
+/* Subtle suspended movement; keep the eyelet near the ribbon pivot. */
+.td-home .td-hero-discount-tag svg{overflow:visible}
+.td-home .td-tag-hanging-body{transform-origin:56px 49px;transform-box:view-box;transform:rotate(-5deg)}
+@media(prefers-reduced-motion:no-preference){
+ .td-home .td-tag-hanging-body{animation:td-tag-sway 4.8s ease-in-out infinite}
+ .td-home .td-hero-discount:hover .td-tag-hanging-body,.td-home .td-hero-discount-tag:focus-visible .td-tag-hanging-body{animation-play-state:paused}
+}
+@keyframes td-tag-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}}
+
+
+/* Compact booking link integrated into the brand header. */
+.td-home .td-header-brand .td-brand-text{gap:2px}
+.td-home .td-header-brand .td-header-booking{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:750;line-height:1.2;color:#0755cb;letter-spacing:0;text-decoration:none}
+.td-home .td-header-brand .td-header-booking:hover{text-decoration:underline}
+.td-home .td-header-brand .td-booking-new{font-size:8px;padding:2px 4px;line-height:1}
+.td-home .td-header-brand .td-logo-shine{flex-shrink:0;display:block}
+/* The discount tag sits on the car, not in the empty sky. */
+.td-home .td-hero-picture .td-hero-discount{top:auto;bottom:15%;left:35%;width:max-content;max-width:none;z-index:12}
+.td-home .td-hero-picture .td-hero-discount-tag{width:53px;transform:rotate(13deg);transform-origin:50% 4%;filter:drop-shadow(2px 4px 3px #11182765)}
+.td-home .td-hero-picture .td-tag-hanging-body{transform:rotate(2deg);animation:none}
+.td-home .td-hero-picture .td-hero-discount-panel{top:auto;bottom:100%;left:auto;right:auto;left:0;width:min(330px,44vw);max-height:min(230px,40vh)}
+@media(max-width:600px){
+ .td-home .td-header-brand .td-header-booking{font-size:9px}
+ .td-home .td-hero-picture .td-hero-discount{top:auto;bottom:13%;left:23%}
+ .td-home .td-hero-picture .td-hero-discount-tag{width:40px}
+ .td-home .td-hero-picture .td-hero-discount-panel{width:min(270px,49vw);max-height:130px;padding:8px;right:auto;left:0;transform:translateX(-20%)}
+}
+@media(max-width:360px){.td-home .td-header-brand .td-header-booking{font-size:8px}}
+
+
+/* Booking notice in its own full-width row, like the former discount strip. */
+.td-home .td-booking-strip{background:#f7f9fc;border-bottom:1px solid #e6ebf2}
+.td-home .td-booking-strip .td-online-booking-link{border:0;border-radius:0;background:transparent;padding:7px 0;justify-content:center;gap:12px}
+.td-home .td-booking-strip .td-online-booking-copy{flex:0 1 auto}
+.td-home .td-booking-strip .td-online-booking-copy strong{color:#091427;font-size:13px}
+.td-home .td-booking-strip .td-online-booking-copy small{color:#52627b;font-size:11px}
+.td-home .td-booking-strip .td-online-booking-link>svg{width:20px;height:20px}
+.td-home .td-booking-strip .td-online-booking-arrow{width:15px;height:15px}
+@media(max-width:600px){
+ .td-home .td-booking-strip .td-online-booking-link{justify-content:flex-start;gap:9px;padding-block:6px}
+ .td-home .td-booking-strip .td-online-booking-copy{flex:1}
+ .td-home .td-booking-strip .td-online-booking-copy strong{font-size:12px}
+ .td-home .td-booking-strip .td-online-booking-copy small{font-size:10px}
+}
+
+
+/* Keep the discount heading readable on a single line, also on small screens. */
+.td-home .td-hero-discount-panel>strong{white-space:nowrap;font-size:13px;letter-spacing:-.02em}
+@media(max-width:600px){
+ .td-home .td-hero-picture .td-hero-discount-panel{width:min(270px,calc(100vw - 32px));transform:translateX(-20%)}
+ .td-home .td-hero-discount-panel>strong{font-size:clamp(11px,3.3vw,13px)}
+}
+
+
+/* Keep the discount tag in the left margin, away from the vehicle body. */
+.td-home .td-hero-picture .td-hero-discount{left:clamp(12px,4vw,60px);bottom:8%}
+.td-home .td-hero-picture .td-hero-discount-panel{left:0;right:auto;transform:none;width:min(330px,calc(100vw - 48px))}
+.td-home .td-config-steps li{white-space:nowrap}
+@media(max-width:600px){
+ .td-home .td-hero-picture .td-hero-discount{left:12px;bottom:6%}
+ .td-home .td-hero-picture .td-hero-discount-tag{width:37px}
+ .td-home .td-hero-picture .td-hero-discount-panel{left:0;transform:none;width:min(270px,calc(100vw - 32px))}
+ .td-home .td-config-steps{font-size:clamp(9px,2.7vw,12px);gap:4px}
+ .td-home .td-config-steps li{gap:3px}
+ .td-home .td-config-steps li span{width:20px;height:20px;font-size:10px}
+}
+
+
+/* Small pinned tag at the lower left edge of the vehicle. */
+.td-home .td-hero-picture .td-hero-discount{left:35%;bottom:15%}
+.td-home .td-hero-picture .td-hero-discount-tag{width:48px;transform:none;filter:drop-shadow(1px 2px 2px #11182765)}
+.td-home .td-hero-picture .td-tag-hanging-body{transform:rotate(15deg);transform-origin:56px 49px;animation:none}
+@media(max-width:600px){
+ .td-home .td-hero-picture .td-hero-discount{left:24%;bottom:13%}
+ .td-home .td-hero-picture .td-hero-discount-tag{width:35px}
+}
+
+
+/* Compact vehicle finder with three service choices on one row, including phones. */
+@media(max-width:600px){
+ .td-home .td-finder{padding:11px 12px 12px}
+ .td-home .td-finder .td-config-steps{margin-bottom:7px}
+ .td-home .td-finder h2{font-size:23px}
+ .td-home .td-finder-top p{font-size:12px;margin-top:3px}
+ .td-home .td-finder .td-mode{margin-top:7px;padding:2px}
+ .td-home .td-finder .td-mode button{min-height:36px;padding:6px 5px;font-size:12px;gap:5px}
+ .td-home .td-finder .td-mode svg{width:16px;height:16px}
+ .td-home .td-finder-fields{margin-top:8px;gap:6px 8px}
+ .td-home .td-finder-fields label>span{font-size:12px;margin-bottom:3px}
+ .td-home .td-finder-fields select{height:42px;min-height:42px;font-size:13px;padding:7px 22px 7px 8px}
+ .td-home .td-finder-next{margin-top:3px;font-size:11px;line-height:1.35}
+ .td-home .td-service-chooser{margin-top:8px;padding-top:8px}
+ .td-home .td-service-chooser h3{margin-bottom:6px;font-size:13px}
+ .td-home .td-service-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .td-home .td-service-choice{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;padding:7px 3px;min-height:76px;border-radius:8px}
+ .td-home .td-service-choice>svg{width:19px;height:19px}
+ .td-home .td-service-choice>span{flex:0 1 auto;gap:3px;align-items:center;overflow-wrap:normal;width:100%}
+ .td-home .td-service-choice strong{font-size:clamp(9px,2.7vw,12px);line-height:1.15;white-space:nowrap;letter-spacing:-.025em}
+ .td-home .td-service-choice small{font-size:clamp(8px,2.25vw,10px);line-height:1.2}
+ .td-home .td-service-choice .td-choice-arrow{display:none}
+}
+
+
+/* Brand names overlaid on the bottom of the vehicle image. */
+.td-home .td-hero-brands{top:auto;bottom:0;left:0;right:0;max-width:none;min-height:30px;padding:7px 10px;background:transparent}
+.td-home .td-hero-picture .td-hero-discount{bottom:calc(15% + 15px)}
+@media(max-width:600px){
+ .td-home .td-hero-brands{top:auto;bottom:3px;left:0;right:0;padding:6px 12px;min-height:27px;background:transparent}
+ .td-home .td-hero-picture .td-hero-discount{bottom:calc(13% + 12px)}
+}
+
+
+/* Compact coding list: PDF action shares the step heading row. */
+.booking-flow .coding-list-section .td-coding-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;order:0}
+.booking-flow .td-coding-step{letter-spacing:.1em;line-height:1.2}
+.booking-flow .td-coding-pdf{justify-content:flex-end;min-width:0}
+.booking-flow .td-coding-pdf-button{min-height:36px;padding:7px 10px;gap:5px;font-size:12px;line-height:1.2;border-radius:8px;white-space:normal;text-align:center}
+.booking-flow .td-coding-pdf-button svg{width:16px;height:16px;flex-shrink:0}
+.booking-flow .td-coding-model{grid-column:1/-1;margin:0;font-size:18px;line-height:1.3}
+.booking-flow .td-coding-group-heading{min-height:40px;padding:7px 10px;font-size:14px}
+.booking-flow .td-coding-group-body{padding:6px}
+.booking-flow .td-coding-item{padding:8px 10px}
+.booking-flow .td-coding-item>label{min-height:28px;gap:6px;align-items:flex-start}
+.booking-flow .td-coding-item>label input[type=checkbox]{flex-shrink:0;width:17px;height:17px;margin-right:8px}
+.booking-flow .td-coding-item>.td-function-example{margin-top:3px}
+.booking-flow .td-coding-item>.td-function-example>summary{min-height:30px;padding:4px 0;font-size:13px;gap:6px}
+.booking-flow .td-coding-item>.td-coding-detail{margin-top:4px;padding:4px 7px;border-radius:6px;font-size:12px}
+.booking-flow .td-coding-detail>summary{padding:3px 0;min-height:24px;line-height:1.4}
+@media(max-width:600px){
+ .td-home .booking-flow[data-integrated="true"]>section.coding-list-section{padding:10px 11px}
+ .booking-flow .td-coding-step{font-size:clamp(10px,3vw,12px);letter-spacing:.08em}
+ .booking-flow .td-coding-pdf-button{max-width:155px;font-size:11px;min-height:34px;padding:6px 8px}
+ .booking-flow .td-coding-model{font-size:16px}
+ .booking-flow .td-coding-filters{margin-top:7px;gap:5px;padding-bottom:2px}
+ .booking-flow .td-coding-filters>button{padding:5px 9px;font-size:11px}
+ .booking-flow .td-coding-group-heading{font-size:14px;min-height:36px;padding:6px 9px}
+ .booking-flow .td-coding-group-body{padding:5px}
+ .booking-flow .td-coding-item{padding:7px 8px}
+ .booking-flow .td-coding-item>label>span,.booking-flow .td-coding-item>label>b{font-size:13px;line-height:1.35}
+}
+
+
+/* Single clean card edge and higher Santa flight; keep brand lettering in the image. */
+.td-home .td-finder{border:1px solid #d9e2ee;box-shadow:none}
+.td-home .td-airplane-flight{top:22px}
+.td-home .td-hero-brands{bottom:4px;text-shadow:0 1px 3px #ffffff,0 0 5px #ffffff;color:#243b56;background:transparent}
+.td-home .td-hero-brands span+span{border-left-color:#64748b55}
+@media(min-width:601px){.td-home .td-finder-wrap{margin-top:0}}
+@media(max-width:600px){
+ .td-home .td-airplane-flight{top:8px}
+ .td-home .td-finder-wrap{margin-top:0}
+ .td-home .td-hero-brands{bottom:3px}
+}
+
+/* Single outline, higher Santa flight and integrated brand lettering. */
+.td-home .td-finder{border:1px solid #d9e2ee;box-shadow:0 6px 18px #5b76950d}
+.td-home .td-airplane-flight{top:26px}
+.td-home .td-hero-brands{background:transparent;bottom:5px;text-shadow:0 1px 3px #fff,0 0 6px #ffffffc9}
+.td-home .td-hero-brands span+span{border-left-color:#64748b50}
+@media(max-width:600px){.td-home .td-airplane-flight{top:10px}.td-home .td-hero-brands{bottom:4px;background:transparent;padding-block:4px}}
+
+/* Seasonal promotion on Santa's existing banner instead of the vehicle tag. */
+.td-home .td-airplane-banner-text .td-santa-discount-copy{color:#b91c1c;font-weight:900;white-space:nowrap}
+
+
+/* Compact dark-blue consultation and review area, especially on smartphones. */
+.td-home .td-contact-intro{padding:18px 0}
+.td-home .td-contact-intro>.td-container{gap:16px}
+.td-home .td-contact-intro h2{font-size:19px;line-height:1.25}
+.td-home .td-contact-intro p{font-size:13px;line-height:1.4;margin-top:4px}
+.td-home .td-contact-intro .td-button{font-size:13px;min-height:38px;padding:8px 13px;gap:8px}
+.td-home .td-contact-intro .td-button svg{width:16px;height:16px}
+.td-home .td-contact-intro .td-contact-phone{font-size:13px;gap:7px;line-height:1.4}
+.td-home .td-contact-intro .td-contact-phone svg{width:17px;height:17px}
+.td-home .td-contact-intro+.td-contact-intro{padding-top:10px}
+@media(max-width:600px){
+ .td-home .td-contact-intro{padding:13px 0}
+ .td-home .td-contact-intro>.td-container{display:grid;grid-template-columns:1fr;gap:8px}
+ .td-home .td-contact-intro h2{font-size:17px;line-height:1.25}
+ .td-home .td-contact-intro p{font-size:12px;line-height:1.4;margin-top:3px}
+ .td-home .td-contact-intro .td-button{font-size:12px;min-height:36px;padding:7px 12px}
+ .td-home .td-contact-intro .td-contact-phone{font-size:12px}
+ .td-home .td-contact-intro+.td-contact-intro{padding-top:8px}
+}
+
+
+/* Slightly larger, readable typography in the compact vehicle selection. */
+@media(max-width:600px){
+ .td-home .td-finder h2{font-size:25px}
+ .td-home .td-finder-top p{font-size:14px}
+ .td-home .td-finder .td-config-steps{font-size:clamp(10px,2.85vw,13px)}
+ .td-home .td-finder .td-config-steps li span{font-size:11px}
+ .td-home .td-finder .td-mode button{font-size:13px;min-height:38px}
+ .td-home .td-finder-fields label>span{font-size:14px}
+ .td-home .td-finder-fields select{font-size:15px;height:44px;min-height:44px}
+ .td-home .td-finder-next{font-size:13px}
+ .td-home .td-service-chooser h3{font-size:15px}
+ .td-home .td-service-choice strong{font-size:clamp(10px,3vw,13px)}
+ .td-home .td-service-choice small{font-size:clamp(9px,2.5vw,11px)}
+}
+
+
+/* Compact two-row consultation and review strip. */
+.td-home .td-contact-compact{padding:10px 0}
+.td-home .td-contact-compact>.td-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.td-home .td-contact-compact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.td-home .td-contact-compact-copy{min-width:0;flex:1}
+.td-home .td-contact-compact h2{font-size:15px;line-height:1.25}
+.td-home .td-contact-compact p{font-size:12px;line-height:1.3;margin-top:3px}
+.td-home .td-contact-compact-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.td-home .td-contact-compact .td-button{font-size:12px;min-height:34px;padding:6px 9px;gap:5px;white-space:nowrap;line-height:1.25}
+.td-home .td-contact-compact .td-button svg{width:13px;height:13px}
+.td-home .td-contact-compact .td-contact-phone{font-size:11px;gap:4px;min-height:24px}
+.td-home .td-contact-compact .td-contact-phone svg{width:13px;height:13px}
+@media(max-width:900px){
+ .td-home .td-contact-compact>.td-container{grid-template-columns:minmax(0,1fr);gap:7px}
+ .td-home .td-contact-compact-row+.td-contact-compact-row{border-top:1px solid #ffffff20;padding-top:7px}
+ .td-home .td-contact-compact h2{font-size:14px}
+ .td-home .td-contact-compact p{font-size:11px}
+}
+@media(max-width:360px){.td-home .td-contact-compact .td-button{font-size:11px;padding-inline:7px}.td-home .td-contact-compact h2{font-size:13px}}
+
+
+/* Direct contact channels integrated in the dark-blue compact section. */
+.td-home .td-contact-compact>.td-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.td-home .td-direct-contact{grid-column:1/-1;min-width:0;border-top:1px solid #ffffff20;padding-top:8px;grid-row:2}
+.td-home .td-direct-contact h3{font-size:13px;font-weight:700;line-height:1.3;margin:0 0 6px}
+.td-home .td-direct-contact-links{display:grid;grid-template-columns:1fr 1fr 2fr;gap:6px}
+.td-home .td-direct-contact-links a{display:flex;align-items:center;justify-content:center;min-width:0;gap:6px;padding:7px 8px;min-height:36px;border:1px solid #ffffff35;border-radius:7px;background:#ffffff0b;color:#fff;text-decoration:none;font-size:12px;font-weight:600;line-height:1.2}
+.td-home .td-direct-contact-links a:hover{background:#ffffff20}
+.td-home .td-direct-contact-links a.td-direct-whatsapp{background:#08775c;border-color:#0b8d6d}
+.td-home .td-direct-contact-links svg{width:15px;height:15px;flex-shrink:0}
+.td-home .td-direct-email{overflow-wrap:anywhere}
+.td-home .td-direct-arrival{grid-column:1/-1;background:#fff;color:#152a42;border-radius:8px;padding:10px}
+.td-home .td-home-inquiry{margin:18px auto 0;max-width:760px;background:#fff;border-radius:12px;scroll-margin-top:120px}
+@media(max-width:900px){
+ .td-home .td-contact-compact>.td-container{grid-template-columns:minmax(0,1fr);gap:8px}
+ .td-home .td-direct-contact{grid-row:auto}
+ .td-home .td-direct-contact-links{grid-template-columns:1fr 1fr}
+ .td-home .td-direct-email{grid-column:1/-1}
+ .td-home .td-contact-review-row{border-top:1px solid #ffffff20;padding-top:8px}
+ .td-home .td-home-inquiry{margin-top:12px}
+}
+
+
+/* More breathing room in contact strip; compact inquiry form below. */
+.td-home .td-contact-compact{padding:16px 0}
+.td-home .td-contact-compact>.td-container{gap:12px 24px}
+.td-home .td-contact-compact h2{font-size:16px}
+.td-home .td-contact-compact p{font-size:13px;margin-top:4px}
+.td-home .td-contact-compact .td-button{min-height:40px;font-size:13px;padding:8px 11px}
+.td-home .td-direct-contact{padding-top:11px}
+.td-home .td-direct-contact h3{font-size:15px;margin-bottom:8px}
+.td-home .td-direct-contact-links{gap:8px}
+.td-home .td-direct-contact-links a{min-height:42px;font-size:13px}
+.td-home .td-contact-review-row{padding-top:10px}
+.td-home .td-home-inquiry{padding:16px 18px;margin-top:12px}
+.td-home .td-home-inquiry h3{font-size:20px;line-height:1.25}
+.td-home .td-home-inquiry>p{font-size:12px;line-height:1.4;margin-top:5px}
+.td-home .td-home-inquiry .td-inquiry-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:12px}
+.td-home .td-home-inquiry .td-inquiry-fields>label{min-width:0}
+.td-home .td-home-inquiry .td-inquiry-full{grid-column:1/-1}
+.td-home .td-home-inquiry .td-inquiry-fields>label>span{font-size:13px;margin-bottom:3px;line-height:1.35}
+.td-home .td-home-inquiry .td-inquiry-fields :is(input,textarea){width:100%;min-width:0;font-size:14px;min-height:40px;padding:8px 10px;border-radius:8px;line-height:1.35}
+.td-home .td-home-inquiry .td-inquiry-fields textarea{min-height:70px;resize:vertical}
+.td-home .td-home-inquiry .td-inquiry-privacy{margin-top:10px;gap:7px;font-size:12px;line-height:1.4}
+.td-home .td-home-inquiry .td-inquiry-status:empty{display:none}
+.td-home .td-home-inquiry .td-inquiry-actions{margin-top:12px;gap:7px}
+.td-home .td-home-inquiry .td-inquiry-actions :is(button,a){font-size:13px;min-height:42px;padding:8px 10px}
+@media(max-width:600px){
+ .td-home .td-contact-compact h2{font-size:15px}
+ .td-home .td-contact-compact p{font-size:12px}
+ .td-home .td-home-inquiry{padding:12px}
+ .td-home .td-home-inquiry h3{font-size:18px}
+ .td-home .td-home-inquiry .td-inquiry-fields :is(input,textarea){font-size:16px;padding:7px 8px;min-height:42px}
+ .td-home .td-home-inquiry .td-inquiry-actions{display:grid;grid-template-columns:1fr 1fr}
+ .td-home .td-home-inquiry .td-inquiry-actions :is(button,a){font-size:12px;min-width:0;text-align:center;padding:8px 5px}
+ .td-home .td-home-inquiry .td-inquiry-actions svg{flex-shrink:0;margin-right:4px}
+}
+
+
+/* Premium finish: neutral surfaces, subtle dividers, clear controls. */
+.td-home .td-trust-strip{background:#f7f9fc;border-block:1px solid #e6ecf3;margin-bottom:10px}
+.td-home .td-trust-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:50px;align-items:stretch}
+.td-home .td-trust-inner>a{display:flex;justify-content:center;align-items:center;gap:8px;color:#203b5a;font-size:13px;font-weight:650;line-height:1.25;text-decoration:none;padding:8px 5px}
+.td-home .td-trust-inner>a+a{border-left:1px solid #e2e8f0}
+.td-home .td-trust-inner svg{width:21px;height:21px;flex-shrink:0;color:#245bd4;stroke-width:1.65}
+.td-home .td-trust-inner>a:hover{background:#edf3fb;color:#075bff}
+.td-trust-break{display:none}
+.td-home .td-finder{border:1px solid #e4e9f0;border-radius:12px;box-shadow:0 6px 24px #12284409}
+.td-home .td-finder h2{color:#10263e;letter-spacing:-.04em}
+.td-home .td-config-steps li span{border-color:#dbe3ec;background:#f6f8fb;color:#53657b}
+.td-home .td-config-steps li[aria-current="step"] span{background:#1758cc;border-color:#1758cc;color:#fff}
+.td-home .td-finder-fields select{background-color:#f4f6f9;border-color:#e4e9ef;color:#162c45;border-radius:8px}
+.td-home .td-finder-fields select:disabled{background:#f8fafc;color:#7a8798}
+.td-home .td-finder-fields label[data-current-step="true"] select{border-color:#6391da;box-shadow:0 0 0 2px #e6effc;background-color:#fff}
+.td-home .td-mode{background:#f3f5f8;border-color:#e4e9ef}
+.td-home .td-mode button[aria-pressed="true"]{background:#174fb5;box-shadow:0 2px 6px #143b7720}
+.td-home .td-service-choice{border-color:#e1e7ef;background:#f3f6fa;color:#173c6b;box-shadow:none}
+.td-home .td-service-choice-primary:not(:disabled){background:#174fb5;border-color:#174fb5;color:#fff}
+.td-home .td-service-choice:disabled{background:#f5f7fa;border-color:#e8ecf1;color:#586b82;opacity:1}
+.td-home .td-service-choice:not(:disabled){transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.td-home .td-service-choice:not(:disabled):hover{border-color:#6292dd;box-shadow:0 4px 12px #163c6d12}
+.td-home .td-service-choice>svg{stroke-width:1.7}
+.td-home .booking-flow[data-integrated="true"]>section.coding-list-section{border-color:#e4e9ef;box-shadow:0 4px 20px #132a4708}
+.td-home .td-coding-group-heading{color:#203b5a;background:#f7f9fc}
+.td-home .td-coding-group-heading>span:first-child{color:#244365}
+.td-home .td-coding-group-body{background:#fff;padding:0 8px}
+.td-home .td-coding-group-body>div{gap:0}
+.td-home .td-coding-item{border:0;border-bottom:1px solid #e6ebf0;border-radius:0;padding:10px 6px}
+.td-home .td-coding-item:has(input:checked){background:#edf4ff;border-bottom-color:#b9d1f6}
+.td-home .td-coding-item>label>b{color:#15385e;font-variant-numeric:tabular-nums;text-align:right;min-width:52px;font-weight:750}
+.td-home .td-coding-item .td-coding-detail{border:0;background:#f4f6f9}
+.td-home .td-coding-item>.td-function-example>summary{color:#285f9d}
+.td-home .td-home-inquiry{border:1px solid #e4e9ef;box-shadow:0 4px 20px #132a4708}
+.td-home .td-home-inquiry .td-inquiry-fields :is(input,textarea){background:#f5f7fa;border-color:#e1e6ee;color:#142c46}
+.td-home .td-home-inquiry .td-inquiry-fields :is(input,textarea):focus{background:#fff;border-color:#6292dd}
+.td-home .td-selected-vehicle{gap:12px;min-height:54px;background:#fff}
+.td-home .td-selected-vehicle-image{width:102px;height:48px}
+.td-home .td-selected-vehicle strong{font-size:14px;color:#162f4b}
+.td-home .td-review-profile{color:#dbeafe;text-decoration:underline;text-underline-offset:3px}
+.td-home .td-mobile-navigation nav{border-radius:0 0 14px 14px;box-shadow:0 14px 30px #152b4620}
+.td-home .td-mobile-navigation nav a{display:flex;align-items:center;gap:11px;font-size:14px}
+.td-home .td-mobile-navigation nav a svg{width:18px;height:18px;flex-shrink:0;color:#42618a;stroke-width:1.7}
+.td-home .td-hero-picture .td-snowfall{position:absolute;inset:0;z-index:2;opacity:.7;overflow:hidden}
+.td-home .td-cart-flight{width:10px;height:10px;box-shadow:0 0 6px 2px #38bdf8}
+@media(prefers-reduced-motion:no-preference){
+ .td-home .td-hero-slide{transition:opacity 1.65s cubic-bezier(.25,.55,.3,1)}
+ .td-home .td-hero-slide img{transition:filter 1.65s ease}
+ .td-home .td-hero-slide:not(.is-active) img{filter:brightness(.93)}
+ .td-home .td-cart-animate{animation:td-premium-cart .38s cubic-bezier(.2,.8,.3,1)}
+ .td-home .td-mobile-navigation nav{animation:td-premium-menu .2s ease-out}
+}
+@keyframes td-premium-cart{50%{transform:scale(1.18)}}
+@keyframes td-premium-menu{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .td-home .td-trust-strip{margin-bottom:6px}
+ .td-home .td-trust-inner{width:100%;min-height:42px}
+ .td-home .td-trust-inner>a{font-size:10px;gap:5px;padding:6px 3px;text-align:left}
+ .td-home .td-trust-inner svg{width:17px;height:17px}
+ .td-trust-break{display:inline}
+ .td-home .td-selected-vehicle{min-height:46px;gap:8px}
+ .td-home .td-selected-vehicle-image{width:86px;height:40px}
+ .td-home .td-selected-vehicle strong{font-size:13px}
+ .td-home .td-coding-item{padding:8px 3px}
+ .td-home .td-coding-item>label>b{min-width:44px}
+}
+
+
+/* Restore the brand line to the top of the image and keep Santa below it. */
+.td-home .td-hero-brands{top:5px;bottom:auto;padding:5px 10px;min-height:26px}
+.td-home .td-airplane-flight{top:42px}
+.td-home .td-booking-strip-inner{display:flex;align-items:center;justify-content:center;gap:14px}
+.td-home .td-booking-strip .td-online-booking-link{flex:0 1 auto;min-width:0}
+.td-home .td-top-google-rating{display:flex;align-items:center;gap:5px;flex-shrink:0;padding:4px 0 4px 12px;border-left:1px solid #dce5ef;color:#142a43;text-decoration:none}
+.td-home .td-top-google-rating svg{width:20px;height:20px;fill:#f6bf26;stroke:#d69b08;stroke-width:1.4}
+.td-home .td-top-google-rating span{display:flex;flex-direction:column;line-height:1.1}
+.td-home .td-top-google-rating strong{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.td-home .td-top-google-rating small{font-size:10px;color:#52627b}
+.td-home .td-top-google-rating:hover strong{text-decoration:underline}
+@media(max-width:600px){
+ .td-home .td-hero-brands{top:3px;bottom:auto;min-height:24px;padding:4px 8px}
+ .td-home .td-airplane-flight{top:34px}
+ .td-home .td-booking-strip-inner{gap:7px}
+ .td-home .td-booking-strip .td-online-booking-link{flex:1;gap:6px}
+ .td-home .td-booking-strip .td-online-booking-arrow{display:none}
+ .td-home .td-top-google-rating{padding-left:7px;gap:4px}
+ .td-home .td-top-google-rating svg{width:17px;height:17px}
+ .td-home .td-top-google-rating strong{font-size:14px}
+ .td-home .td-top-google-rating small{font-size:9px}
+}
+
+
+/* Homepage retrofit list shares the coding list visual language. */
+.td-home .td-retrofit-open{margin-top:12px;margin-bottom:16px;scroll-margin-top:125px}
+.td-home:has(.td-retrofit-open) .td-booking-area:not(:has(#konfigurator[data-selection-count]:not([data-selection-count="0"]))){display:none}
+.td-home .td-service-choice[aria-pressed="true"]{border-color:#1758cc;background:#edf4ff;color:#1758cc}
+.td-home .td-retrofit-card{padding:14px;border:1px solid #e4e9ef;border-radius:12px;box-shadow:0 4px 20px #132a4708}
+.td-home .td-retrofit-card .td-coding-model{margin-top:4px}
+.td-home .td-retrofit-note,.td-home .td-retrofit-warning{font-size:12px;line-height:1.45;margin:8px 0;color:#52647a}
+.td-home .td-retrofit-warning{padding:8px;border-radius:7px;background:#fff7e6;color:#805212}
+.td-home .td-retrofit-search{display:flex;align-items:center;gap:8px;margin:10px 0;padding:0 10px;border:1px solid #e1e6ee;border-radius:8px;background:#f5f7fa}
+.td-home .td-retrofit-search svg{width:17px;height:17px;flex-shrink:0;color:#637890}
+.td-home .td-retrofit-search input{border:0;background:transparent;padding:9px 0;min-height:42px;width:100%;font-size:16px}
+.td-home .td-retrofit-group{margin-top:7px}
+.td-home .td-retrofit-price{white-space:nowrap;font-size:12px!important;font-weight:600!important}
+.td-home .td-retrofit-request{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px;background:#edf4ff;border-radius:8px;font-size:13px}
+.td-home .td-retrofit-request small{display:block;color:#52647a;font-size:11px}
+.td-home .td-retrofit-request .td-button{padding:8px 12px;min-height:40px;font-size:13px;gap:6px;white-space:nowrap}
+.td-home .td-retrofit-request .td-button:disabled{opacity:.5;cursor:not-allowed}
+.td-home .td-retrofit-request svg{width:16px;height:16px}
+@media(max-width:600px){.td-home .td-retrofit-card{padding:10px 11px}.td-home .td-retrofit-price{font-size:11px!important}.td-home .td-retrofit-open{scroll-margin-top:105px}}
+
+
+/* Compact header rating, adjacent to the wordmark rather than in booking strip. */
+.td-home .td-header .td-brand-title-row{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;line-height:1.15}
+.td-home .td-header .td-top-google-rating{border:0;padding:0;gap:3px;color:#142a43;letter-spacing:0;font-size:13px;font-weight:800;line-height:1;align-self:center}
+.td-home .td-header .td-top-google-rating svg{width:15px;height:15px;flex-shrink:0}
+.td-home .td-header .td-top-google-rating strong{font-size:13px}
+.td-home .td-booking-strip-inner{justify-content:center}
+@media(max-width:600px){
+ .td-home .td-header-inner{gap:4px}
+ .td-home .td-header-brand{min-width:0;gap:5px}
+ .td-home .td-header .td-brand-title-row{gap:4px;font-size:clamp(11px,3.55vw,16px)}
+ .td-home .td-header .td-top-google-rating{gap:2px}
+ .td-home .td-header .td-top-google-rating svg{width:12px;height:12px}
+ .td-home .td-header .td-top-google-rating strong{font-size:11px}
+ .td-home .td-header-actions .td-header-icon{width:34px;flex-basis:34px}
+ .td-home .td-mobile-navigation>button{width:34px}
+ .td-home .td-header .td-brand-location{font-size:clamp(7px,2.1vw,9px)}
+}
+@media(max-width:360px){.td-home .td-header-brand .td-logo-shine img{width:42px}.td-home .td-header .td-brand-title-row{font-size:11px;gap:3px}}
+/* Compact FAQ on its own soft contrasting surface. */
+.td-home .td-faq-section{background:#f3f6fa;border-block:1px solid #e0e7ef;margin-top:24px;padding:24px 0;scroll-margin-top:110px}
+.td-home .td-faq-section .td-faq{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:24px;padding:0}
+.td-home .td-faq-heading .td-eyebrow{font-size:11px;letter-spacing:.13em;line-height:1.35}
+.td-home .td-faq-heading h2{font-size:26px;line-height:1.25;margin:5px 0 0;letter-spacing:-.03em}
+.td-home .td-faq-list{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:0 12px}
+.td-home .td-faq details{border-bottom:1px solid #e6ebf1}
+.td-home .td-faq details:last-child{border-bottom:0}
+.td-home .td-faq summary{font-size:14px;line-height:1.4;padding:9px 0;min-height:44px;gap:8px;color:#18324f}
+.td-home .td-faq summary svg{width:15px;height:15px;color:#526b89}
+.td-home .td-faq details[open] summary{color:#1758cc}
+.td-home .td-faq details p{font-size:13px;line-height:1.55;padding:0 0 11px;margin:0;color:#52647a}
+@media(max-width:900px){
+ .td-home .td-faq-section{padding:16px 0;margin-top:16px}
+ .td-home .td-faq-section .td-faq{grid-template-columns:minmax(0,1fr);gap:10px}
+ .td-home .td-faq-heading h2{font-size:21px}
+ .td-home .td-faq-list{padding:0 10px}
+ .td-home .td-faq summary{font-size:13px;padding:7px 0}
+ .td-home .td-faq details p{font-size:12px}
+}
+
+
+/* Larger full-bleed vehicle hero with a clean lower edge. */
+.td-home .td-hero::after,.td-home .td-hero-picture::after{display:none}
+.td-home .td-hero{min-height:clamp(490px,46vw,760px)}
+.td-home .td-hero-picture{overflow:hidden}
+.td-home .td-finder-wrap{margin-top:0}
+@media(min-width:601px){
+ .td-home .td-hero-slide:not(.td-hero-model-photo) img{transform:scale(1.12);transform-origin:center 65%;object-position:center 65%}
+}
+@media(max-width:600px){
+ .td-home .td-hero{min-height:0}
+ .td-home .td-hero-picture,.td-home .td-hero-picture:has(.td-hero-vehicle-caption){height:clamp(290px,84vw,440px);width:100%;margin-bottom:0}
+ .td-home .td-hero-slide:not(.td-hero-model-photo) img{object-position:right 82%}
+ .td-home .td-hero-inner{padding:0;margin:0;height:0;min-height:0;overflow:hidden}
+}

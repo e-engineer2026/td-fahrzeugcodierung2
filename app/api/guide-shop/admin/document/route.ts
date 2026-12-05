@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { GOLF7_VZE } from "../../../../lib/guideShopShared";
 import { ensureGuideShopSchema } from "../../../../lib/guideShopDb";
 export const runtime = "nodejs";
@@ -37,6 +38,7 @@ export async function PUT(request: Request) {
       WHERE td_guide_documents.assigned_filename IS NULL AND NOT td_guide_documents.withdrawn RETURNING product_id`;
     if (!stored) return NextResponse.json({ error: "Dieser Download wird in der PDF-Verwaltung gepflegt." },
       { status: 409, headers: headers });
+    revalidateTag("td-published-guide-catalog", { expire: 0 });
     return NextResponse.json({ stored: true, sha256, bytes: pdf.length }, { headers });
   } catch {
     return NextResponse.json({ error: "Dokument konnte nicht gespeichert werden." }, { status: 500, headers });
