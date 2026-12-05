@@ -31,6 +31,7 @@ export default function HomeRetrofitList({brand,model,year,mode,initialQuery=""}
  return <section className="card td-retrofit-card">
   <div className="td-coding-step text-xs font-bold uppercase tracking-widest text-blue-600">2 · Nachrüstungen codieren</div>
   <h3 className="td-coding-model font-black">{brand} {model} · {year}</h3>
+  <p className="td-retrofit-note">Keine Hardware-Nachrüstung, nur softwareseitige Inbetriebnahme.</p>
   {review&&<p className="td-retrofit-warning">Technische Vorprüfung erforderlich. SFD2-geschützte Funktionen sind ausgeschlossen.</p>}
   <label className="td-retrofit-search"><Search aria-hidden="true"/><input type="search" aria-label="Nachrüstung suchen" placeholder="Nachrüstung suchen …" value={query} onChange={e=>setQuery(e.target.value)}/></label>
   <div className="td-retrofit-group overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -39,7 +40,6 @@ export default function HomeRetrofitList({brand,model,year,mode,initialQuery=""}
     {!shown.length&&<p className="p-3 text-xs text-slate-600">{entries.length?"Keine passende Nachrüstung gefunden.":"Keine belegte Nachrüst-Codierung für dieses Modell und Baujahr hinterlegt."}</p>}
     {shown.map(entry=><div key={entry.id} className="td-coding-item">
      <label className="flex items-start justify-between gap-2 cursor-pointer"><span className="flex min-w-0 flex-1 items-start"><input type="checkbox" checked={chosen.includes(entry.id)} onChange={()=>setChosen(old=>old.includes(entry.id)?old.filter(id=>id!==entry.id):[...old,entry.id])}/><span className="font-bold">{entry.title}</span></span><b className="td-retrofit-price">ab {entry.price} €</b></label>
-     <details className="td-coding-detail"><summary>Voraussetzungen &amp; Hinweise</summary><div className="mt-2 text-slate-600 leading-5">{entry.notes.map((note,i)=><p key={i}>{note}</p>)}<p>Kompatibilität und endgültigen Codierpreis vorab prüfen. Hardware, Einbau und zusätzliche Arbeiten nicht enthalten. SFD1 bei Bedarf +10 €; SFD2 ausgeschlossen.</p></div></details>
     </div>)}
    </div>
   </div>
