@@ -563,7 +563,7 @@
 
 /* Compact discount label within the hero image; details open on hover or activation. */
 .td-home .td-hero-discount{position:absolute;z-index:12;top:24px;left:max(18px,calc((100% - 1280px)/2));width:max-content;max-width:calc(100% - 36px)}
-.td-home .td-hero-discount-tag{display:block;width:94px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 4px #0f172a35)}
+.td-home .td-hero-discount-tag{display:block;width:78px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 4px #0f172a35)}
 .td-home .td-hero-discount-tag svg{display:block;width:100%;height:auto}
 .td-home .td-hero-discount-panel{position:absolute;left:0;top:100%;width:min(350px,calc(100vw - 36px));max-height:300px;overflow:auto;border:1px solid #e1e7ef;background:#fff;color:#091427;border-radius:12px;padding:14px;box-shadow:0 12px 30px #132e4d35;font-size:13px;line-height:1.45}
 .td-home .td-hero-discount-panel[hidden]{display:none}
@@ -575,9 +575,9 @@
 .td-home .td-hero-discount-panel>a{display:flex;align-items:center;gap:6px;color:#075bff;font-weight:700;margin-top:8px}
 .td-hero-discount-panel>a svg{width:15px;height:15px}
 @media(max-width:600px){
-  .td-home .td-hero-discount{top:46px;left:12px}
-  .td-home .td-hero-discount-tag{width:72px}
-  .td-home .td-hero-discount-panel{max-height:174px;width:min(330px,calc(100vw - 24px));padding:10px}
+  .td-home .td-hero-discount{top:38px;left:12px}
+  .td-home .td-hero-discount-tag{width:60px}
+  .td-home .td-hero-discount-panel{top:8px;left:100%;max-height:208px;width:min(310px,calc(100vw - 86px));padding:10px}
 }
 /* New online booking system directly below the main banner. */
 .td-home .td-online-booking-banner{position:relative;z-index:3;margin-top:12px;margin-bottom:12px}
@@ -591,3 +591,12 @@
 .td-home .td-online-booking-link:hover strong{text-decoration:underline}
 .td-home .td-online-booking-banner+.td-finder-wrap{margin-top:0}
 @media(max-width:600px){.td-home .td-online-booking-banner{margin-top:4px;margin-bottom:8px}.td-home .td-online-booking-link{gap:9px;padding:8px 10px}.td-online-booking-link>svg{width:20px;height:20px}.td-online-booking-copy strong{font-size:13px;gap:6px}.td-online-booking-copy small{font-size:10px}}
+
+/* Subtle suspended movement; keep the eyelet near the ribbon pivot. */
+.td-home .td-hero-discount-tag svg{overflow:visible}
+.td-home .td-tag-hanging-body{transform-origin:56px 49px;transform-box:view-box;transform:rotate(-5deg)}
+@media(prefers-reduced-motion:no-preference){
+ .td-home .td-tag-hanging-body{animation:td-tag-sway 4.8s ease-in-out infinite}
+ .td-home .td-hero-discount:hover .td-tag-hanging-body,.td-home .td-hero-discount-tag:focus-visible .td-tag-hanging-body{animation-play-state:paused}
+}
+@keyframes td-tag-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}}
