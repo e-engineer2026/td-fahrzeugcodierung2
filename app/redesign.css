@@ -755,3 +755,24 @@
 
 /* Seasonal promotion on Santa's existing banner instead of the vehicle tag. */
 .td-home .td-airplane-banner-text .td-santa-discount-copy{color:#b91c1c;font-weight:900;white-space:nowrap}
+
+
+/* Compact dark-blue consultation and review area, especially on smartphones. */
+.td-home .td-contact-intro{padding:18px 0}
+.td-home .td-contact-intro>.td-container{gap:16px}
+.td-home .td-contact-intro h2{font-size:19px;line-height:1.25}
+.td-home .td-contact-intro p{font-size:13px;line-height:1.4;margin-top:4px}
+.td-home .td-contact-intro .td-button{font-size:13px;min-height:38px;padding:8px 13px;gap:8px}
+.td-home .td-contact-intro .td-button svg{width:16px;height:16px}
+.td-home .td-contact-intro .td-contact-phone{font-size:13px;gap:7px;line-height:1.4}
+.td-home .td-contact-intro .td-contact-phone svg{width:17px;height:17px}
+.td-home .td-contact-intro+.td-contact-intro{padding-top:10px}
+@media(max-width:600px){
+ .td-home .td-contact-intro{padding:13px 0}
+ .td-home .td-contact-intro>.td-container{display:grid;grid-template-columns:1fr;gap:8px}
+ .td-home .td-contact-intro h2{font-size:17px;line-height:1.25}
+ .td-home .td-contact-intro p{font-size:12px;line-height:1.4;margin-top:3px}
+ .td-home .td-contact-intro .td-button{font-size:12px;min-height:36px;padding:7px 12px}
+ .td-home .td-contact-intro .td-contact-phone{font-size:12px}
+ .td-home .td-contact-intro+.td-contact-intro{padding-top:8px}
+}
