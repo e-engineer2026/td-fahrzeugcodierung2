@@ -56,7 +56,7 @@ export default function HomeVehicleFinder() {
   return <div className="td-finder" role="group" aria-labelledby="finder-title">
     <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Angebot &amp; Buchung</li></ol>
     <div className="td-finder-top">
-      <div><h2 id="finder-title">Was fährst du?</h2><p>Fahrzeug auswählen und Leistungen entdecken.</p></div>
+      <div><h2 id="finder-title">Was fährst du?</h2><p>Fahrzeug auswählen.</p></div>
       <div className="td-mode" role="group" aria-label="Terminart">
         <button type="button" aria-pressed={mode === "onsite"} onClick={() => selectMode("onsite")}><MapPin aria-hidden="true" />Vor Ort in Leipzig</button>
         <button type="button" aria-pressed={mode === "remote"} onClick={() => selectMode("remote")}><Wifi aria-hidden="true" />Per Remote</button>
@@ -65,15 +65,15 @@ export default function HomeVehicleFinder() {
     <div className="td-finder-fields">
       <label className="td-brand-field" data-current-step={!brand}><span>Marke</span><select required value={brand} onChange={(e) => { setBrand(e.target.value); setModel(""); setYear(0); preview(e.target.value, ""); }}><option value="">Marke wählen</option>{brands.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
       <label data-current-step={Boolean(brand && !model)}><span>Modell / Generation</span><select required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
-      <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Baujahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+      <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Jahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
     </div>
     {!ready && <p className="td-finder-next" aria-live="polite">{!brand ? "1. Wähle deine Fahrzeugmarke." : !model ? "2. Wähle Modell und Generation." : "3. Wähle das Baujahr."}</p>}
     <section className="td-service-chooser" aria-labelledby="finder-service-title">
-      <h3 id="finder-service-title">Was möchtest du für dein Fahrzeug?</h3>
+      <h3 id="finder-service-title">Was möchtest du?</h3>
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} className="td-service-choice td-service-choice-primary" onClick={() => { if (!ready) return; window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierungen</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        {ready ? <Link className="td-service-choice" href={{pathname:"/nachruestungs-kompatibilitaetscheck",query}}><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong><small>Machbarkeit prüfen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong><small>Machbarkeit prüfen</small></span></button>}
-        {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF-Anleitungen</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF-Anleitungen</strong><small>Selbst codieren</small></span></button>}
+        <button type="button" disabled={!ready} className="td-service-choice td-service-choice-primary" onClick={() => { if (!ready) return; window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        {ready ? <Link className="td-service-choice" href={{pathname:"/nachruestungs-kompatibilitaetscheck",query}}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Machbarkeit prüfen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Machbarkeit prüfen</small></span></button>}
+        {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span></button>}
       </div>
     </section>
     {mode === "remote" && <p className="td-remote-note">Mit eigenem Diagnoseinterface, Windows-PC/Laptop, stabiler Internetverbindung und vereinbarter Remote-Software. Interface und Spannungsversorgung stimmen wir vorher ab.</p>}
