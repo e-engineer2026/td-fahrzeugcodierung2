@@ -9,6 +9,7 @@ import { ahkGuidesForVehicle } from "../lib/ahkGuideProducts";
 import { mqbRfkGuideForVehicle } from "../lib/mqbRfkProducts";
 import { sfdDatesForVehicle } from "../lib/sfdProtection";
 import { needsProtectionReview } from "../lib/vehicleCodings";
+import { retrofitOffers, RETROFIT_SFD1_CENTS } from "../lib/retrofitOffer";
 
 export const metadata: Metadata = {
   title: "Nachrüstungs-Kompatibilitätscheck | TD Fahrzeugcodierung",
@@ -54,12 +55,14 @@ export default async function RetrofitCompatibilityPage({searchParams}:{searchPa
     });
   }
   const results=candidates.filter(v=>matches(query,[v.title,v.note,v.hardware,v.search].filter(Boolean).join(" ")));
+  const generalOffers=retrofitOffers.filter(v=>matches(query,v.title+' '+v.search));
   const message="Hallo, ich möchte eine Nachrüstung prüfen lassen: "+brand+" "+model+", Baujahr "+year+(query?", Wunsch: "+query:"")+".";
   const contact="https://wa.me/4915563047044?text="+encodeURIComponent(message);
   return <main className="container-x min-h-screen max-w-5xl py-8 sm:py-12">
     <Link href="/" className="text-sm font-bold text-blue-700 hover:underline">← Zur Startseite</Link>
     <h1 className="mt-4 text-3xl font-black sm:text-4xl">Nachrüstungs-Kompatibilitätscheck</h1>
-    <p className="mt-3 text-slate-600">Welche Nachrüstungen kommen für dein Fahrzeug infrage? Prüfe die vorhandenen fahrzeugspezifischen Referenzen, Voraussetzungen und den Codierbedarf.</p>
+    <p className="mt-3 text-slate-600">Nachrüstungen grundsätzlich für alle Fahrzeuge anfragen. Die Codierung und Freischaltung wird zum vereinbarten Pauschalpreis angeboten, sofern die Funktion am konkreten Fahrzeug getestet und technisch freigegeben werden kann.</p>
+    <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-slate-950"><strong>Pauschalangebot für Codierung und Freischaltung.</strong><p className="mt-1">Einziger Zuschlag für diese Leistung: {RETROFIT_SFD1_CENTS/100} € bei tatsächlich erforderlicher SFD1-Freischaltung. SFD2 wird nicht angeboten. Hardware und mechanischer Einbau sind nicht Bestandteil dieser Codierpauschale. Den Grundpreis bestätigen wir vor der Durchführung.</p></div>
     <Link href="/fahrzeug-kompatibilitaetscheck" className="mt-3 inline-block text-sm font-bold text-blue-700 underline">Stattdessen Codierungen prüfen</Link>
     <CompatibilityForm retrofit key={JSON.stringify([brand,model,year,query])} choices={vehicles.map(v=>({brand:v.brand,model:v.model,startYear:v.startYear,endYear:v.endYear}))} initial={{brand:vehicles.some(v=>v.brand===brand)?brand:"",model:vehicle?model:"",year:valid?year:0,query}} />
     {!selected&&(brand||model||params.year)&&<p role="status" className="mt-4 text-sm text-amber-700">Bitte eine gültige Kombination aus Marke, Modell und Baujahr auswählen.</p>}
@@ -80,9 +83,10 @@ export default async function RetrofitCompatibilityPage({searchParams}:{searchPa
         <p className="mt-2 text-sm"><strong>Voraussetzungen und Einschränkungen:</strong> {entry.note}</p>
         {entry.activation&&<p className="mt-2 text-sm"><strong>Inbetriebnahme:</strong> {entry.activation}</p>}
         {entry.source&&<p className="mt-2 text-sm"><a className="font-semibold text-blue-700 underline" href={entry.source.url} target="_blank" rel="noopener noreferrer">Quelle: {entry.source.name}</a>{entry.access?" · "+entry.access:""}</p>}
-        <p className="mt-2 text-xs text-slate-600">Preis und Teilebedarf nach individueller Prüfung.</p>
+        <p className="mt-2 text-xs text-slate-600">Codierung zum vereinbarten Pauschalpreis; nur bei notwendiger SFD1-Freischaltung zusätzlich 10 €.</p>
         <a href={"https://wa.me/4915563047044?text="+encodeURIComponent(message+" Konkret: "+entry.title)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex rounded-lg border border-blue-200 px-3 py-2 text-sm font-bold text-blue-700">Diese Nachrüstung anfragen</a>
       </article>)}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-950"><h3 className="text-lg font-black">Weitere Nachrüstungen pauschal anfragen</h3><p className="mt-2 text-sm text-slate-600">Auch ohne hinterlegte Baureihenreferenz ist eine Anfrage möglich. Keine automatische Freigabe: Die tatsächliche Ausstattung, Software, Schutzmechanismen und Zulässigkeit werden am konkreten Fahrzeug geprüft.</p><div className="mt-4 grid gap-2 sm:grid-cols-2">{generalOffers.map(offer=><a key={offer.id} href={"https://wa.me/4915563047044?text="+encodeURIComponent(message+" Konkret: "+offer.title+". Bitte Pauschalpreis und Machbarkeit prüfen.")} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-slate-200 p-3 text-sm font-bold text-blue-700">{offer.title}<span className="mt-1 block text-xs font-normal text-slate-600">Vorprüfung anfragen</span></a>)}</div>{!generalOffers.length&&<p className="mt-2 text-sm">Auch individuelle Wünsche können angefragt werden.</p>}</section>
       <a href={contact} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">Persönliche Vorprüfung anfragen</a>
     </section>}
   </main>;
