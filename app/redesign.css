@@ -644,3 +644,17 @@
  .td-home .td-hero-picture .td-hero-discount-panel{width:min(270px,calc(100vw - 32px));transform:translateX(-20%)}
  .td-home .td-hero-discount-panel>strong{font-size:clamp(11px,3.3vw,13px)}
 }
+
+
+/* Keep the discount tag in the left margin, away from the vehicle body. */
+.td-home .td-hero-picture .td-hero-discount{left:clamp(12px,4vw,60px);bottom:8%}
+.td-home .td-hero-picture .td-hero-discount-panel{left:0;right:auto;transform:none;width:min(330px,calc(100vw - 48px))}
+.td-home .td-config-steps li{white-space:nowrap}
+@media(max-width:600px){
+ .td-home .td-hero-picture .td-hero-discount{left:12px;bottom:6%}
+ .td-home .td-hero-picture .td-hero-discount-tag{width:37px}
+ .td-home .td-hero-picture .td-hero-discount-panel{left:0;transform:none;width:min(270px,calc(100vw - 32px))}
+ .td-home .td-config-steps{font-size:clamp(9px,2.7vw,12px);gap:4px}
+ .td-home .td-config-steps li{gap:3px}
+ .td-home .td-config-steps li span{width:20px;height:20px;font-size:10px}
+}
