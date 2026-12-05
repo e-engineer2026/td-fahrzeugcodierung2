@@ -501,3 +501,12 @@
   .td-home .td-santa-frame.td-santa-pose-3{animation-delay:-.6s}
 }
 @keyframes td-reindeer-legs{0%,15%{opacity:1}25%,90%{opacity:0}100%{opacity:1}}
+
+
+/* Compact brand claim under the wordmark; service heading replaces the old hero claim. */
+.td-home .td-header .td-brand-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.td-home .td-header .td-brand-slogan{display:block;color:#526078;font-size:10px;font-weight:600;line-height:1.25;letter-spacing:0;white-space:normal;max-width:100%}
+.td-home .td-hero h1.td-hero-service-title{font-size:18px;font-weight:500;line-height:1.65;letter-spacing:0;margin-top:12px}
+@media(min-width:901px) and (max-width:1250px){.td-home .td-header .td-desktop-nav{gap:12px;font-size:13px}.td-home .td-header-inner{gap:12px}}
+@media(max-width:600px){.td-home .td-header .td-brand-text{gap:3px}.td-home .td-header .td-brand-slogan{font-size:9px;max-width:170px}.td-home .td-hero h1.td-hero-service-title{font-size:14px;line-height:1.35;margin-top:8px}}
+@media(max-width:360px){.td-home .td-header .td-brand-slogan{font-size:8px;max-width:132px}}
