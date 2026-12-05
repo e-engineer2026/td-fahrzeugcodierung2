@@ -407,7 +407,7 @@
 .td-home .td-snowfall-near{opacity:.67;background-image:radial-gradient(circle,#fff 2px,transparent 2.8px),radial-gradient(circle,#e8f3fa 1.4px,transparent 2.3px);background-size:177px 193px,227px 211px;background-position:40px 30px,12px 110px;filter:drop-shadow(0 0 1px #7d9bb4);animation:td-snowfall 13s linear infinite}
 @keyframes td-snowfall{from{transform:translate3d(0,-110px,0)}to{transform:translate3d(35px,110px,0)}}
 .td-home .td-hero{background-color:#edf5fa}
-.td-home .td-finder{box-shadow:0 -5px 0 -2px #f5fbff,0 12px 32px #5b76951c}
+.td-home .td-finder{box-shadow:0 12px 32px #5b76951c}
 .td-home .td-process{background-color:#f2f8fc}
 @media (prefers-reduced-motion:reduce){.td-home .td-snowfall{display:none}}
 
@@ -695,11 +695,11 @@
 }
 
 
-/* Brand names beneath the car, with a compact dedicated row. */
-.td-home .td-hero-brands{top:auto;bottom:0;left:0;right:0;max-width:none;min-height:30px;padding:7px 10px;background:rgba(255,255,255,.92)}
+/* Brand names overlaid on the bottom of the vehicle image. */
+.td-home .td-hero-brands{top:auto;bottom:0;left:0;right:0;max-width:none;min-height:30px;padding:7px 10px;background:transparent}
 .td-home .td-hero-picture .td-hero-discount{bottom:calc(15% + 15px)}
 @media(max-width:600px){
- .td-home .td-hero-brands{top:auto;bottom:0;left:0;right:0;padding:6px 12px;min-height:27px}
+ .td-home .td-hero-brands{top:auto;bottom:3px;left:0;right:0;padding:6px 12px;min-height:27px;background:transparent}
  .td-home .td-hero-picture .td-hero-discount{bottom:calc(13% + 12px)}
 }
 
@@ -731,4 +731,17 @@
  .booking-flow .td-coding-group-body{padding:5px}
  .booking-flow .td-coding-item{padding:7px 8px}
  .booking-flow .td-coding-item>label>span,.booking-flow .td-coding-item>label>b{font-size:13px;line-height:1.35}
+}
+
+
+/* Single clean card edge and higher Santa flight; keep brand lettering in the image. */
+.td-home .td-finder{border:1px solid #d9e2ee;box-shadow:none}
+.td-home .td-airplane-flight{top:22px}
+.td-home .td-hero-brands{bottom:4px;text-shadow:0 1px 3px #ffffff,0 0 5px #ffffff;color:#243b56;background:transparent}
+.td-home .td-hero-brands span+span{border-left-color:#64748b55}
+@media(min-width:601px){.td-home .td-finder-wrap{margin-top:0}}
+@media(max-width:600px){
+ .td-home .td-airplane-flight{top:8px}
+ .td-home .td-finder-wrap{margin-top:0}
+ .td-home .td-hero-brands{bottom:3px}
 }
