@@ -35,6 +35,7 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
     <h1 className="mt-4 text-3xl font-black sm:text-4xl">Fahrzeug-Kompatibilitätscheck</h1>
     <p className="mt-3 text-slate-600">Prüfe, welche Codierungen für dein Fahrzeug im Katalog angeboten werden und welche Voraussetzungen vorliegen müssen.</p>
     <Link href="/nachruestungs-kompatibilitaetscheck" className="mt-3 inline-block text-sm font-bold text-blue-700 underline">Nachrüstungen prüfen</Link>
+    <div className="mt-3"><Link href="/ratgeber" className="text-sm font-bold text-blue-700 underline">TD-Wissen: Technische Informationen zu Codierungen</Link></div>
     <CompatibilityForm key={JSON.stringify([brand,model,year,query])} choices={vehicles.map(v=>({brand:v.brand,model:v.model,startYear:v.startYear,endYear:v.endYear}))} initial={{brand:vehicles.some(v=>v.brand===brand)?brand:"",model:vehicle?model:"",year:valid?year:0,query}} />
     {!selected&&(brand||model||params.year)&&<p role="status" className="mt-4 text-sm text-amber-700">Bitte eine gültige Kombination aus Marke, Modell und Baujahr auswählen.</p>}
     {selected&&<section aria-label="Prüfergebnis" className="mt-6 space-y-4">
