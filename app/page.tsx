@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle, Phone, Tag } from "lucide-react";
+import { ArrowRight, ChevronDown, LockKeyhole, MapPin, MessageCircle, Phone, Tag } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import ArrivalGuide from "./components/ArrivalGuide";
 import BookingConfigurator from "./components/BookingConfigurator";
@@ -39,9 +39,6 @@ export default function Home() {
         <div className="td-offer-details"><div className="td-offer-tiers">{[[10, 50], [15, 100], [20, 150], [25, 200]].map(([rate, amount]) => <span key={rate}><b>{rate} %</b> ab {amount} €</span>)}</div><p>Für alle Kunden ohne Anmeldung vom 04.10.2026 bis einschließlich 31.01.2027 – auch bei weiteren Buchungen. Der Rabatt wird im Konfigurator automatisch berücksichtigt. Eine erforderliche SFD1-Freischaltung zählt zum Auftragswert und wird mitrabattiert.</p><a href="#fahrzeugauswahl">Jetzt Codierungen auswählen <ArrowRight aria-hidden="true" /></a></div>
       </details>
     </aside>
-    <div className="td-online-booking-strip">
-      <a className="td-container td-online-booking-link" href="#fahrzeugauswahl"><CalendarCheck aria-hidden="true"/><span><strong>Leistungen online buchen</strong><small>Fahrzeug wählen · Leistung auswählen · Termin buchen</small></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a>
-    </div>
 
     <section className="td-hero" aria-labelledby="home-title">
       <HeroVehicleCarousel />
