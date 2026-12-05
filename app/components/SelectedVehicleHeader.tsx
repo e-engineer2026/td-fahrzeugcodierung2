@@ -7,8 +7,8 @@ import { homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEv
 import { vehicleHeroImage } from "../lib/vehicleHero";
 import { sideProfiles } from "../lib/sideProfiles";
 
-export default function SelectedVehicleHeader() {
-  const [selection, setSelection] = useState<HomeVehicleSelection | null>(null);
+export default function SelectedVehicleHeader({initialSelection = null, changeHref = "#fahrzeugauswahl"}: {initialSelection?: HomeVehicleSelection | null; changeHref?: string} = {}) {
+  const [selection, setSelection] = useState<HomeVehicleSelection | null>(initialSelection);
   useEffect(() => {
     const update = (event: Event) => setSelection(resolveHomeVehicleSelection((event as CustomEvent<unknown>).detail, vehicles));
     window.addEventListener(homeVehiclePreviewEvent, update);
@@ -26,7 +26,7 @@ export default function SelectedVehicleHeader() {
   const side = ["Audi", "Volkswagen", "Škoda", "SEAT / CUPRA"].includes(selection.brand) ? sideProfiles[selection.model] : undefined;
   const image = side ? { src: side, label: selection.model, alt: `${selection.brand} ${selection.model} als Modellillustration im Seitenprofil` } : originalImage;
   const brand = selection.brand === "SEAT / CUPRA" ? "" : selection.brand + " ";
-  return <a href="#fahrzeugauswahl" className="td-selected-vehicle" aria-label={`Gewähltes Fahrzeug: ${brand}${selection.model}${selection.year ? ` Baujahr ${selection.year}` : ""}. Fahrzeug ändern.`}>
+  return <a href={changeHref} className="td-selected-vehicle" aria-label={`Gewähltes Fahrzeug: ${brand}${selection.model}${selection.year ? ` Baujahr ${selection.year}` : ""}. Fahrzeug ändern.`}>
     {image && <Image src={image.src} alt="" width={86} height={48} className="td-selected-vehicle-image" />}
     <span><small>{image?.label.endsWith("· Modellabbildung") ? "Modellabbildung · Ausführung kann abweichen" : "Dein Fahrzeug"}</small><strong>{brand}{selection.model}{selection.year ? ` · ${selection.year}` : ""}</strong></span>
   </a>;
