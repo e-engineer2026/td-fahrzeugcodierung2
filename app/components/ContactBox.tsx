@@ -1,12 +1,12 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import ArrivalGuide from "./ArrivalGuide";
 
 import { trackAnalytics as track } from "../lib/analytics";
 
-export default function ContactBox() {
+export default function ContactBox({ homeReviewUrl }: { homeReviewUrl?: string } = {}) {
   const [mode, setMode] = useState<"onsite" | "remote">("onsite");
   const [name, setName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
@@ -114,8 +114,17 @@ export default function ContactBox() {
   }
 
   return (
-    <div className="grid gap-4 sm:gap-6 lg:grid-cols-[.9fr_1.1fr]">
-      <div className="card p-4 sm:p-8">
+    <div className={homeReviewUrl ? "td-home-contact" : "grid gap-4 sm:gap-6 lg:grid-cols-[.9fr_1.1fr]"}>
+      {homeReviewUrl ? <section className="td-contact-intro td-contact-compact" aria-label="Beratung, Kontakt und Bewertung"><div className="td-container">
+        <div className="td-contact-compact-row"><div className="td-contact-compact-copy"><h2>Nicht sicher, was möglich ist?</h2><p>Ich helfe dir persönlich weiter.</p></div><div className="td-contact-compact-actions"><a href="#kontakt" className="td-button">Beraten lassen<ArrowRight aria-hidden="true" /></a></div></div>
+        <div className="td-direct-contact"><h3>Direkt Kontakt aufnehmen</h3><div className="td-direct-contact-links">
+          <a className="td-direct-whatsapp" href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`} target="_blank" rel="noreferrer" onClick={() => { track("contact_clicked", { channel: "whatsapp" }); if (mode === "onsite") setShowArrival(true); }}><MessageCircle aria-hidden="true"/>WhatsApp</a>
+          <a href={`tel:+${whatsappNumber}`} onClick={() => track("contact_clicked", { channel: "phone" })}><Phone aria-hidden="true"/>{phoneDisplay}</a>
+          <a className="td-direct-email" href={`mailto:${email}`} onClick={() => track("contact_clicked", { channel: "email" })}><Mail aria-hidden="true"/>{email}</a>
+        </div></div>
+        <div className="td-contact-compact-row td-contact-review-row"><div className="td-contact-compact-copy"><h2>Deine Erfahrung zählt.</h2><p>Bewerte uns auf Google.</p></div><div className="td-contact-compact-actions"><a href={homeReviewUrl} className="td-button" target="_blank" rel="noopener noreferrer">Google-Bewertung<ArrowRight aria-hidden="true" /></a></div></div>
+        {showArrival && mode === "onsite" && <div className="td-direct-arrival" aria-live="polite"><ArrivalGuide compact /></div>}
+      </div></section> : <div className="card p-4 sm:p-8">
         <div className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-700 text-white">
           <MessageCircle className="h-7 w-7" />
         </div>
@@ -156,9 +165,9 @@ export default function ContactBox() {
           </a>
         </div>
         {showArrival && mode === "onsite" && <div className="mt-4" aria-live="polite"><ArrivalGuide compact /></div>}
-      </div>
+      </div>}
 
-      <form onSubmit={submit} className="card p-4 sm:p-8" aria-busy={status === "sending"}>
+      <form id={homeReviewUrl ? "kontakt" : undefined} onSubmit={submit} className={homeReviewUrl ? "card td-home-inquiry td-container p-4 sm:p-8" : "card p-4 sm:p-8"} aria-busy={status === "sending"}>
         <h3 className="text-xl font-black sm:text-2xl">Codierung prüfen lassen</h3>
         <p className="mt-3 text-sm leading-6 text-slate-600">
           Formular ausfüllen und direkt absenden. Wir melden uns per E-Mail oder telefonisch zurück.
