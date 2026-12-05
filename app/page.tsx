@@ -45,7 +45,7 @@ export default function Home() {
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" preload /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
         <p className="td-eyebrow">Leipzig-Süd · deutschlandweit per Remote</p>
-        <h1 id="home-title" className="td-hero-subtitle td-hero-service-title">Codierung, Nachrüstung, Diagnose und DIY-PDF-Anleitungen für Volkswagen, Audi, Škoda, SEAT und CUPRA.</h1>
+        <h1 id="home-title" className="sr-only">TD Fahrzeugcodierung</h1>
         <div className="td-hero-actions">
           <a className="td-button td-hero-primary" href="#fahrzeugauswahl">Fahrzeug auswählen<ArrowRight aria-hidden="true" /></a>
           <a className="td-quiet-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />Frage per WhatsApp stellen</a>
