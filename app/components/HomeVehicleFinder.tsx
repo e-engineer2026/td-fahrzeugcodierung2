@@ -75,7 +75,6 @@ export default function HomeVehicleFinder() {
         {ready ? <Link className="td-service-choice" href={{pathname:"/nachruestungs-kompatibilitaetscheck",query}}><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong><small>Machbarkeit prüfen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong><small>Machbarkeit prüfen</small></span></button>}
         {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF-Anleitungen</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF-Anleitungen</strong><small>Selbst codieren</small></span></button>}
       </div>
-      {!ready&&<p className="td-service-choice-hint">Nach der Fahrzeugauswahl stehen alle drei Bereiche zur Verfügung.</p>}
     </section>
     {mode === "remote" && <p className="td-remote-note">Mit eigenem Diagnoseinterface, Windows-PC/Laptop, stabiler Internetverbindung und vereinbarter Remote-Software. Interface und Spannungsversorgung stimmen wir vorher ab.</p>}
   </div>;
