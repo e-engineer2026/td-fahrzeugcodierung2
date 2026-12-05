@@ -792,3 +792,24 @@
  .td-home .td-service-choice strong{font-size:clamp(10px,3vw,13px)}
  .td-home .td-service-choice small{font-size:clamp(9px,2.5vw,11px)}
 }
+
+
+/* Compact two-row consultation and review strip. */
+.td-home .td-contact-compact{padding:10px 0}
+.td-home .td-contact-compact>.td-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.td-home .td-contact-compact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.td-home .td-contact-compact-copy{min-width:0;flex:1}
+.td-home .td-contact-compact h2{font-size:15px;line-height:1.25}
+.td-home .td-contact-compact p{font-size:12px;line-height:1.3;margin-top:3px}
+.td-home .td-contact-compact-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.td-home .td-contact-compact .td-button{font-size:12px;min-height:34px;padding:6px 9px;gap:5px;white-space:nowrap;line-height:1.25}
+.td-home .td-contact-compact .td-button svg{width:13px;height:13px}
+.td-home .td-contact-compact .td-contact-phone{font-size:11px;gap:4px;min-height:24px}
+.td-home .td-contact-compact .td-contact-phone svg{width:13px;height:13px}
+@media(max-width:900px){
+ .td-home .td-contact-compact>.td-container{grid-template-columns:minmax(0,1fr);gap:7px}
+ .td-home .td-contact-compact-row+.td-contact-compact-row{border-top:1px solid #ffffff20;padding-top:7px}
+ .td-home .td-contact-compact h2{font-size:14px}
+ .td-home .td-contact-compact p{font-size:11px}
+}
+@media(max-width:360px){.td-home .td-contact-compact .td-button{font-size:11px;padding-inline:7px}.td-home .td-contact-compact h2{font-size:13px}}
