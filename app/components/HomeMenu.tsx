@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, CarFront, House, Mail, Menu, ShieldCheck, SlidersHorizontal, UserRound, Wrench, X } from "lucide-react";
+import { BookOpen, House, Mail, Menu, ShieldCheck, SlidersHorizontal, UserRound, Wrench, X } from "lucide-react";
 import Link from "next/link";
 
 export default function HomeMenu() {
@@ -18,8 +18,7 @@ export default function HomeMenu() {
       <Link href="/codieranleitungen"><BookOpen aria-hidden="true"/>PDF-Anleitungen</Link>
       <Link href="/fahrzeug-kompatibilitaetscheck"><ShieldCheck aria-hidden="true"/>Fahrzeug-Kompatibilitätscheck</Link>
       <Link href="/nachruestungs-kompatibilitaetscheck"><Wrench aria-hidden="true"/>Nachrüstungs-Kompatibilitätscheck</Link>
-      <a href="#fahrzeugauswahl"><CarFront aria-hidden="true"/>Fahrzeug auswählen</a>
-      
+
       <Link href="/fahrzeuge"><SlidersHorizontal aria-hidden="true"/>Fahrzeuge &amp; Preise</Link>
       <a href="#kontakt"><Mail aria-hidden="true"/>Kontakt</a>
       <Link href="/sign-in?redirect_url=%2Fkonto"><UserRound aria-hidden="true"/>Mein Konto / Anmelden</Link>
