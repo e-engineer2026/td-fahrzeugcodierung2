@@ -528,3 +528,23 @@
 .td-home .td-service-choice-hint{margin-top:8px;font-size:12px;color:#526078}
 @media(min-width:601px){.td-home .td-finder-fields{grid-template-columns:1fr 1.2fr .8fr}}
 @media(max-width:600px){.td-service-choices{grid-template-columns:1fr;gap:6px}.td-home .td-service-choice{min-height:49px;padding:8px 11px}.td-home .td-service-choice>span{gap:2px}.td-home .td-service-chooser{margin-top:12px;padding-top:10px}.td-home .td-service-choice strong{font-size:13px}}
+
+
+/* Image-first hero: no text block above the vehicle, one primary action. */
+.td-home .td-hero-actions{grid-template-columns:minmax(0,1fr);max-width:320px;margin-top:12px}
+.td-home .td-hero-actions>.td-hero-primary{width:100%}
+@media(min-width:601px){
+  .td-home .td-hero{display:flex;align-items:flex-end}
+  .td-home .td-hero-inner{padding-top:0;padding-bottom:120px}
+  .td-home .td-hero-picture::after{background:linear-gradient(90deg,rgba(244,248,252,.82),rgba(244,248,252,.5) 23%,transparent 52%)}
+}
+@media(max-width:600px){
+  .td-home .td-hero{display:flex;flex-direction:column;min-height:0}
+  .td-home .td-hero-picture,.td-home .td-hero-picture:has(.td-hero-vehicle-caption){order:0;margin-top:0;flex:none;height:270px}
+  .td-home .td-hero-picture::after{background:linear-gradient(180deg,transparent 72%,#edf5fa 100%)}
+  .td-home .td-hero-inner{order:1;padding-top:5px;padding-bottom:14px}
+  .td-home .td-hero-copy{max-width:none}
+  .td-home .td-hero-actions{max-width:none;margin-top:6px;grid-template-columns:minmax(0,1fr)}
+  .td-home .td-hero-actions>.td-hero-primary{font-size:14px}
+  .td-home .td-finder-wrap{margin-top:0}
+}
