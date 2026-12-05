@@ -5,7 +5,6 @@ import AccountMenu from "./components/AccountMenu";
 import ArrivalGuide from "./components/ArrivalGuide";
 import BookingConfigurator from "./components/BookingConfigurator";
 import ContactBox from "./components/ContactBox";
-import ProcessAnimation from "./components/ProcessAnimation";
 import HeaderBookingSummary from "./components/HeaderBookingSummary";
 import SelectedVehicleHeader from "./components/SelectedVehicleHeader";
 import HomeMenu from "./components/HomeMenu";
@@ -21,13 +20,12 @@ const googleReview = "https://search.google.com/local/writereview?placeid=ChIJbx
 export default function Home() {
   return <main className="td-home">
     <div className="td-snowfall" aria-hidden="true"><span className="td-snowfall-near" /><span className="td-snowfall-far" /></div>
-    <ProcessAnimation />
     <VehicleSelectionBridge />
     <a href="#fahrzeugauswahl" className="td-skip">Direkt zur Fahrzeugauswahl</a>
     <header className="td-header">
       <div className="td-container td-header-inner">
         <div className="td-brand td-header-brand"><Link href="/" className="td-logo-shine" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></Link><span className="td-brand-text"><Link href="/">Fahrzeugcodierung</Link><span className="td-brand-location">Leipzig-Süd - Remote deutschlandweit</span></span></div>
-        <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><a href="#ablauf">So funktioniert’s</a><a href="#kontakt">Kontakt</a></nav>
+        <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><a href="#kontakt">Kontakt</a></nav>
         <div className="td-header-actions"><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
       <SelectedVehicleHeader />
@@ -53,11 +51,6 @@ export default function Home() {
       <BookingConfigurator integrated />
     </section>
 
-    <section id="ablauf" className="td-process" aria-labelledby="process-title"><div className="td-container"><h2 id="process-title">So einfach geht’s.</h2><ol>{[
-      ["Fahrzeug wählen", "Marke, Modell und Baujahr auswählen."],
-      ["Leistung auswählen", "Codierungen, Nachrüstungen oder passende DIY-PDF-Anleitungen entdecken."],
-      ["Weiter zum Angebot", "Termin vor Ort oder per Remote anfragen oder passende PDF-Anleitung auswählen."],
-    ].map(([title, copy], index) => <li key={title}><span className="td-step-number">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol></div></section>
 
     <section className="td-contact-intro"><div className="td-container"><div><h2>Nicht sicher, was möglich ist?</h2><p>Ich helfe dir persönlich weiter und prüfe, was zu deinem Fahrzeug passt.</p></div><a href="#kontakt" className="td-button">Persönlich beraten lassen<ArrowRight aria-hidden="true" /></a><a href="tel:+4915563047044" className="td-contact-phone"><Phone aria-hidden="true" />01556 3047044</a></div></section>
 
