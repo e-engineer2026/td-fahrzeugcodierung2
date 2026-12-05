@@ -1050,3 +1050,8 @@
 .td-home .td-retrofit-card .td-coding-step{font-size:clamp(11px,3vw,13px)}
 
 .td-appointments{margin-top:16px;margin-bottom:16px}.td-appointments h2{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;margin:0 0 8px}.td-appointments h2 svg{width:20px;height:20px;color:#1758cc}.td-appointment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.td-appointment-grid>div{display:flex;flex-direction:column;gap:7px;padding:12px;background:#f3f6fa;border:1px solid #e1e7ef;border-radius:10px;color:#173c6b;font-size:13px}.td-appointments small{display:block;color:#52647a;font-size:11px;margin-top:5px}.td-appointment-slots{display:flex;flex-wrap:wrap;gap:5px}.td-appointment-slots a{padding:7px;background:white;border:1px solid #d5e0ee;border-radius:6px;font-size:11px;color:#174fb5;font-weight:700}.td-appointment-all{font-weight:700;text-decoration:underline;color:#174fb5;font-size:12px}
+
+/* Compact adjacent hardware and requirements details, also on phones. */
+.booking-flow .td-coding-item .td-coding-details-row{margin-top:4px;gap:6px;align-items:start}
+.booking-flow .td-coding-details-row>.td-coding-detail{margin:0;min-width:0;padding:4px 7px;border-radius:6px;font-size:12px;overflow-wrap:anywhere}
+.booking-flow .td-coding-details-row>.td-coding-detail>summary{min-height:24px;line-height:1.4;padding:3px 0}
