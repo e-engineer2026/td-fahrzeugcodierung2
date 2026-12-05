@@ -54,7 +54,7 @@ export default function HomeVehicleFinder() {
   }
 
   return <div className="td-finder" role="group" aria-labelledby="finder-title">
-    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Codierungen</li><li><span>3</span> Angebot &amp; Buchung</li></ol>
+    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Angebot &amp; Buchung</li></ol>
     <div className="td-finder-top">
       <div><h2 id="finder-title">Was fährst du?</h2><p>Fahrzeug auswählen und Leistungen entdecken.</p></div>
       <div className="td-mode" role="group" aria-label="Terminart">
