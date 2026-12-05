@@ -26,7 +26,7 @@ export default function Home() {
     <a href="#fahrzeugauswahl" className="td-skip">Direkt zur Fahrzeugauswahl</a>
     <header className="td-header">
       <div className="td-container td-header-inner">
-        <Link href="/" className="td-brand" aria-label="TD Fahrzeugcodierung – Startseite"><span className="td-logo-shine"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></span><span className="td-brand-text">Fahrzeugcodierung<span className="td-brand-slogan">Fahrzeugpotenzial nutzen</span></span></Link>
+        <Link href="/" className="td-brand" aria-label="TD Fahrzeugcodierung – Startseite"><span className="td-logo-shine"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></span><span className="td-brand-text">Fahrzeugcodierung<span className="td-eyebrow td-brand-location">Leipzig-Süd · deutschlandweit per Remote</span></span></Link>
         <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><a href="#ablauf">So funktioniert’s</a><a href="#kontakt">Kontakt</a></nav>
         <div className="td-header-actions"><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
@@ -44,7 +44,6 @@ export default function Home() {
       <HeroVehicleCarousel />
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" preload /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
-        <p className="td-eyebrow">Leipzig-Süd · deutschlandweit per Remote</p>
         <h1 id="home-title" className="sr-only">TD Fahrzeugcodierung</h1>
         <div className="td-hero-actions">
           <a className="td-button td-hero-primary" href="#fahrzeugauswahl">Fahrzeug auswählen<ArrowRight aria-hidden="true" /></a>
