@@ -776,3 +776,19 @@
  .td-home .td-contact-intro .td-contact-phone{font-size:12px}
  .td-home .td-contact-intro+.td-contact-intro{padding-top:8px}
 }
+
+
+/* Slightly larger, readable typography in the compact vehicle selection. */
+@media(max-width:600px){
+ .td-home .td-finder h2{font-size:25px}
+ .td-home .td-finder-top p{font-size:14px}
+ .td-home .td-finder .td-config-steps{font-size:clamp(10px,2.85vw,13px)}
+ .td-home .td-finder .td-config-steps li span{font-size:11px}
+ .td-home .td-finder .td-mode button{font-size:13px;min-height:38px}
+ .td-home .td-finder-fields label>span{font-size:14px}
+ .td-home .td-finder-fields select{font-size:15px;height:44px;min-height:44px}
+ .td-home .td-finder-next{font-size:13px}
+ .td-home .td-service-chooser h3{font-size:15px}
+ .td-home .td-service-choice strong{font-size:clamp(10px,3vw,13px)}
+ .td-home .td-service-choice small{font-size:clamp(9px,2.5vw,11px)}
+}
