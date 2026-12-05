@@ -22,3 +22,10 @@ test("generic offers are request candidates, not model-specific approvals",()=>{
   assert.equal(new Set(retrofitOffers.map(x=>x.id)).size,retrofitOffers.length);
   assert.ok(retrofitOffers.every(x=>!("approved" in x)));
 });
+
+test("approved catalogue prices and exclusions",()=>{
+ assert.equal(retrofitOffers.find(x=>x.id==="general-ahk").price,69);
+ assert.equal(retrofitOffers.length,47);
+ assert.ok(retrofitOffers.every(x=>Number.isSafeInteger(x.price)&&x.price>0));
+ assert.ok(retrofitOffers.every(x=>!/(CarPlay|Android Auto|MIB|Navigationssystem|Verkehrszeichenerkennung|Lane Assist|Fernlichtassistent|LED-Scheinwerfer|Kombiinstrument)/i.test(x.title)));
+});
