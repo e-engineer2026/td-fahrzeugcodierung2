@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle, ShieldCheck, Laptop } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import ArrivalGuide from "./components/ArrivalGuide";
 import BookingConfigurator from "./components/BookingConfigurator";
@@ -19,7 +19,6 @@ const googleBusiness = "https://www.google.com/maps/search/?api=1&query=TD-Fahrz
 const googleReview = "https://search.google.com/local/writereview?placeid=ChIJbx46otT5pkcRX9IqdbeMmdU";
 export default function Home() {
   return <main className="td-home">
-    <div className="td-snowfall" aria-hidden="true"><span className="td-snowfall-near" /><span className="td-snowfall-far" /></div>
     <VehicleSelectionBridge />
     <a href="#fahrzeugauswahl" className="td-skip">Direkt zur Fahrzeugauswahl</a>
     <header className="td-header">
@@ -45,6 +44,11 @@ export default function Home() {
     </section>
 
 
+    <div className="td-trust-strip" aria-label="Unser Service"><div className="td-container td-trust-inner">
+      <Link href="/steuergeraete-diagnose-leipzig"><ShieldCheck aria-hidden="true"/><span>Professionelle<br className="td-trust-break"/> Diagnose</span></Link>
+      <a href="#fahrzeugauswahl"><CalendarCheck aria-hidden="true"/><span>Online<br className="td-trust-break"/> buchbar</span></a>
+      <Link href="/remote-fahrzeugcodierung"><Laptop aria-hidden="true"/><span>Remote<br className="td-trust-break"/> deutschlandweit</span></Link>
+    </div></div>
     <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
 
     <section id="buchen" className="td-container td-booking-area" aria-label="Fahrzeugcodierungen auswählen" tabIndex={-1}>
@@ -52,7 +56,7 @@ export default function Home() {
     </section>
 
 
-    <ContactBox homeReviewUrl={googleReview} />
+    <ContactBox homeReviewUrl={googleReview} homeProfileUrl={googleBusiness} />
 
     <section id="faq" className="td-faq td-container" aria-labelledby="faq-title"><div><p className="td-eyebrow">Gut zu wissen</p><h2 id="faq-title">Häufige Fragen.</h2></div><div className="td-faq-list">
       <details><summary>Wo parke ich bei einem Vor-Ort-Termin?<ChevronDown aria-hidden="true" /></summary><ArrivalGuide /></details>

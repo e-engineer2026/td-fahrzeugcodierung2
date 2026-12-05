@@ -102,6 +102,7 @@ export default function HeroVehicleCarousel() {
   }, [requested?.src, sport?.src]);
 
   return <div className="td-hero-picture" data-wall-scene={hasSelectedPhoto ? "selected" : String(active)} data-selected-model={selection?.model || ""} data-image-src={hasSelectedPhoto ? shownSrc : showDefault ? vehicles[active].src : ""}>
+    <div className="td-snowfall" aria-hidden="true"><span className="td-snowfall-near" /><span className="td-snowfall-far" /></div>
     <div className="td-airplane-sky" aria-hidden="true"><div className="td-airplane-flight">
       <span className="td-airplane-banner"><Image className="td-airplane-banner-logo" src="/td-logo-status.webp" alt="" width={225} height={80} /><span className="td-airplane-banner-text"><span>Fahrzeugcodierung</span><strong className="td-santa-discount-copy">Aktionsrabatt bis 25%</strong></span></span><span className="td-airplane-rope"></span>
       <span className="td-santa-sleigh"><Image className="td-santa-frame td-santa-static" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-0" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-1" src="/santa-sleigh-mid1.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-2" src="/santa-sleigh-run.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-3" src="/santa-sleigh-mid2.webp" alt="" width={1200} height={400} /></span>

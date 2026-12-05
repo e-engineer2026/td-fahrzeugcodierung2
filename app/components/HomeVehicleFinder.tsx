@@ -56,7 +56,7 @@ export default function HomeVehicleFinder() {
   return <div className="td-finder" role="group" aria-labelledby="finder-title">
     <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Angebot &amp; Buchung</li></ol>
     <div className="td-finder-top">
-      <div><h2 id="finder-title">Was fährst du?</h2><p>Fahrzeug auswählen.</p></div>
+      <div><h2 id="finder-title">Dein Fahrzeug.</h2><p>Fahrzeug auswählen.</p></div>
       <div className="td-mode" role="group" aria-label="Terminart">
         <button type="button" aria-pressed={mode === "onsite"} onClick={() => selectMode("onsite")}><MapPin aria-hidden="true" />Vor Ort in Leipzig</button>
         <button type="button" aria-pressed={mode === "remote"} onClick={() => selectMode("remote")}><Wifi aria-hidden="true" />Per Remote</button>
