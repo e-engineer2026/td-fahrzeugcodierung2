@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapPin, Wifi } from "lucide-react";
+import { ArrowRight, BookOpen, MapPin, Settings2, Wifi, Wrench } from "lucide-react";
+import Link from "next/link";
 import { brands, vehicles } from "../data/catalog";
 import { homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
 
@@ -14,6 +15,7 @@ export default function HomeVehicleFinder() {
   const vehicle = models.find((item) => item.model === model);
   const years = vehicle ? Array.from({ length: vehicle.endYear - vehicle.startYear + 1 }, (_, i) => vehicle.endYear - i) : [];
   const ready = Boolean(vehicle && years.includes(year));
+  const query = { brand, model, year: String(year), mode };
 
   function preview(nextBrand: string, nextModel: string, nextYear = 0) {
     window.dispatchEvent(new CustomEvent(homeVehiclePreviewEvent, { detail: { brand: nextBrand, model: nextModel, year: nextYear, mode } }));
@@ -40,21 +42,21 @@ export default function HomeVehicleFinder() {
     setYear(nextYear);
     preview(brand, model, nextYear);
     if (!vehicle || !years.includes(nextYear)) return;
-    const detail: HomeVehicleSelection = { brand, model, year: nextYear, mode };
+    const detail: HomeVehicleSelection = { brand, model, year: nextYear, mode, scrollToBooking: false };
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
 
   function selectMode(nextMode: "onsite" | "remote") {
     setMode(nextMode);
     if (!ready) return;
-    const detail: HomeVehicleSelection = { brand, model, year, mode: nextMode };
+    const detail: HomeVehicleSelection = { brand, model, year, mode: nextMode, scrollToBooking: false };
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
 
   return <div className="td-finder" role="group" aria-labelledby="finder-title">
-    <ol className="td-config-steps" aria-label="Schritte zur Terminbuchung"><li aria-current="step"><span>1</span> Fahrzeug</li><li><span>2</span> Codierungen</li><li><span>3</span> Preis &amp; Termin</li></ol>
+    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Angebot</li></ol>
     <div className="td-finder-top">
-      <div><h2 id="finder-title">Was fährst du?</h2><p>Fahrzeug wählen und Codierungen entdecken.</p></div>
+      <div><h2 id="finder-title">Was fährst du?</h2><p>Fahrzeug einmal auswählen und die passenden Leistungen entdecken.</p></div>
       <div className="td-mode" role="group" aria-label="Terminart">
         <button type="button" aria-pressed={mode === "onsite"} onClick={() => selectMode("onsite")}><MapPin aria-hidden="true" />Vor Ort in Leipzig</button>
         <button type="button" aria-pressed={mode === "remote"} onClick={() => selectMode("remote")}><Wifi aria-hidden="true" />Per Remote</button>
@@ -66,6 +68,15 @@ export default function HomeVehicleFinder() {
       <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Baujahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
     </div>
     {!ready && <p className="td-finder-next" aria-live="polite">{!brand ? "1. Wähle deine Fahrzeugmarke." : !model ? "2. Wähle Modell und Generation." : "3. Wähle das Baujahr."}</p>}
+    <section className="td-service-chooser" aria-labelledby="finder-service-title">
+      <h3 id="finder-service-title">Was möchtest du für dein Fahrzeug?</h3>
+      <div className="td-service-choices">
+        <button type="button" disabled={!ready} className="td-service-choice td-service-choice-primary" onClick={() => { if (!ready) return; window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierungen</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        {ready ? <Link className="td-service-choice" href={{pathname:"/nachruestungs-kompatibilitaetscheck",query}}><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong><small>Machbarkeit prüfen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong><small>Machbarkeit prüfen</small></span></button>}
+        {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF-Anleitungen</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF-Anleitungen</strong><small>Selbst codieren</small></span></button>}
+      </div>
+      {!ready&&<p className="td-service-choice-hint">Nach der Fahrzeugauswahl stehen alle drei Bereiche zur Verfügung.</p>}
+    </section>
     {mode === "remote" && <p className="td-remote-note">Mit eigenem Diagnoseinterface, Windows-PC/Laptop, stabiler Internetverbindung und vereinbarter Remote-Software. Interface und Spannungsversorgung stimmen wir vorher ab.</p>}
   </div>;
 }
