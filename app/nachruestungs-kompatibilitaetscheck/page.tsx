@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CompatibilityForm from "../components/CompatibilityForm";
+import SelectedVehicleHeader from "../components/SelectedVehicleHeader";
+import "./selected-vehicle.css";
 import { vehicles } from "../data/catalog";
 import { researchedGuidesForModel } from "../data/guideResearch";
 import { guideHardware } from "../lib/guideHardware";
@@ -9,14 +11,14 @@ import { ahkGuidesForVehicle } from "../lib/ahkGuideProducts";
 import { mqbRfkGuideForVehicle } from "../lib/mqbRfkProducts";
 import { sfdDatesForVehicle } from "../lib/sfdProtection";
 import { needsProtectionReview } from "../lib/vehicleCodings";
-import { retrofitOffers, RETROFIT_SFD1_CENTS } from "../lib/retrofitOffer";
+import { retrofitOffers } from "../lib/retrofitOffer";
 
 export const metadata: Metadata = {
   title: "Nachrüstungs-Kompatibilitätscheck | TD Fahrzeugcodierung",
   description: "Fahrzeugbezogene Nachrüstungen, Hardware, PR-Nummern und Codierbedarf vorab prüfen.",
   alternates: { canonical: "/nachruestungs-kompatibilitaetscheck" },
 };
-type Params = { brand?: string; model?: string; year?: string; q?: string };
+type Params = { brand?: string; model?: string; year?: string; q?: string; mode?: string };
 const clean = (s: unknown) => typeof s === "string" ? s.trim().slice(0,100) : "";
 const normalize = (s: string) => s.toLocaleLowerCase("de").normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/[^a-z0-9]+/g," ").trim();
 const aliases: Record<string,string> = { ahk:"anhangerkupplung", rfk:"ruckfahrkamera", gra:"tempomat", pdc:"einparkhilfe", rdk:"reifendruck" };
@@ -59,22 +61,12 @@ export default async function RetrofitCompatibilityPage({searchParams}:{searchPa
   const message="Hallo, ich möchte eine Nachrüstung prüfen lassen: "+brand+" "+model+", Baujahr "+year+(query?", Wunsch: "+query:"")+".";
   const contact="https://wa.me/4915563047044?text="+encodeURIComponent(message);
   return <main className="container-x min-h-screen max-w-5xl py-8 sm:py-12">
-    <Link href="/" className="text-sm font-bold text-blue-700 hover:underline">← Zur Startseite</Link>
+    {selected ? <div className="td-retrofit-vehicle"><SelectedVehicleHeader key={JSON.stringify([brand,model,year,params.mode])} initialSelection={{brand:selected.brand,model:selected.model,year,mode:params.mode==="remote"?"remote":"onsite"}} changeHref="/#fahrzeugauswahl" /></div> : <Link href="/" className="text-sm font-bold text-blue-700 hover:underline">← Zur Startseite</Link>}
     <h1 className="mt-4 text-3xl font-black sm:text-4xl">Nachrüstungs-Kompatibilitätscheck</h1>
-    <p className="mt-3 text-slate-600">Nachrüstungen grundsätzlich für alle Fahrzeuge anfragen. Die Codierung und Freischaltung wird zum vereinbarten Pauschalpreis angeboten, sofern die Funktion am konkreten Fahrzeug getestet und technisch freigegeben werden kann.</p>
-    <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-slate-950"><strong>Pauschalangebot für Codierung und Freischaltung.</strong><p className="mt-1">Einziger Zuschlag für diese Leistung: {RETROFIT_SFD1_CENTS/100} € bei tatsächlich erforderlicher SFD1-Freischaltung. SFD2 wird nicht angeboten. Hardware und mechanischer Einbau sind nicht Bestandteil dieser Codierpauschale. Den Grundpreis bestätigen wir vor der Durchführung.</p></div>
-    <Link href="/fahrzeug-kompatibilitaetscheck" className="mt-3 inline-block text-sm font-bold text-blue-700 underline">Stattdessen Codierungen prüfen</Link>
-    <div className="mt-3"><Link href="/ratgeber" className="text-sm font-bold text-blue-700 underline">TD-Wissen: Technische Informationen zu Nachrüstungen</Link></div>
-    <CompatibilityForm retrofit key={JSON.stringify([brand,model,year,query])} choices={vehicles.map(v=>({brand:v.brand,model:v.model,startYear:v.startYear,endYear:v.endYear}))} initial={{brand:vehicles.some(v=>v.brand===brand)?brand:"",model:vehicle?model:"",year:valid?year:0,query}} />
+    {!selected&&<CompatibilityForm retrofit key={JSON.stringify([brand,model,year,query])} choices={vehicles.map(v=>({brand:v.brand,model:v.model,startYear:v.startYear,endYear:v.endYear}))} initial={{brand:vehicles.some(v=>v.brand===brand)?brand:"",model:vehicle?model:"",year:valid?year:0,query}} />}
     {!selected&&(brand||model||params.year)&&<p role="status" className="mt-4 text-sm text-amber-700">Bitte eine gültige Kombination aus Marke, Modell und Baujahr auswählen.</p>}
     {selected&&<section aria-label="Prüfergebnis" className="mt-6 space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-950">
-        <h2 className="text-xl font-black">{selected.brand} {selected.model} · {year}</h2>
-        <p className="mt-2 text-sm">Plattform: <strong>{selected.platform}</strong></p>
-        <p className="mt-2 text-sm">SFD-Hinweis: {dates.sfd1?"SFD1 ab "+dates.sfd1+". ":""}{dates.sfd2?"SFD2 ab "+dates.sfd2+". ":""}{!dates.sfd1&&!dates.sfd2?"Keine Angabe hinterlegt.":""} Tatsächlicher Schutz am Steuergerät zu prüfen.</p>
-        {review&&<p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Technische Vorprüfung erforderlich. SFD2-geschützte Codierungen bietet TD nicht an. Hardware-Einbau und Inbetriebnahme sind getrennt zu bewerten.</p>}
-        <p className="mt-3 text-sm text-slate-600">Die Treffer sind baureihenbezogene Prüfkandidaten, keine bestätigte Kompatibilität für dein Baujahr, keine Teileliste und keine Einbauzusage. PR-Nummern, Modelljahr, Karosserie, Steuergeräte und Software müssen individuell geprüft werden. Die hinterlegten Referenzdaten wurden bei dieser Abfrage nicht erneut verifiziert.</p>
-      </div>
+      {review&&<p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Technische Vorprüfung erforderlich. SFD2-geschützte Codierungen bietet TD nicht an.</p>}
       <h3 className="text-lg font-black">{query?"Ergebnis für „"+query+"“":"Nachrüstungsreferenzen"} ({results.length})</h3>
       {!results.length&&<p className="rounded-xl border p-4 text-sm">Keine passende Referenz hinterlegt. Das bedeutet nicht, dass die Nachrüstung unmöglich ist. Bitte individuell prüfen lassen.</p>}
       {results.map(entry=><article key={entry.id} className="rounded-xl border border-slate-200 bg-white p-4 text-slate-950">
