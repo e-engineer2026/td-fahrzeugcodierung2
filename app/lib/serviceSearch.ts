@@ -21,5 +21,6 @@ export const normalizeService = (text:string) => text.toLocaleLowerCase("de").re
 export function serviceMatches(query:string,text:string){
  const q=normalizeService(query), hay=normalizeService(text);
  if(!q||hay.includes(q))return true;
+ if(groups.some(group=>group.includes(q)&&group.some(alias=>hay.includes(alias))))return true;
  return q.split(" ").every(term=>hay.includes(term)||groups.some(group=>group.includes(term)&&group.some(alias=>hay.includes(alias))));
 }

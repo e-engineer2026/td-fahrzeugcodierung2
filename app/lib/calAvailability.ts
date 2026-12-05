@@ -17,16 +17,18 @@ export async function upcomingSlots(mode:CalMode):Promise<string[]|null>{
   return [...new Set<string>(values.map(value=>typeof value==="string"?value:value?.start).filter((value):value is string=>typeof value==="string"&&Date.parse(value)>now.getTime()))].sort((a,b)=>Date.parse(a)-Date.parse(b)).slice(0,3);
  }catch{return null}
 }
-export async function calendarOverview(){
+type CalendarRow={start:string;title:string;status:string};
+type CalendarGroup={count:number;more:boolean;rows:CalendarRow[]};
+export async function calendarOverview():Promise<{upcoming:CalendarGroup;pending:CalendarGroup}|null>{
  const key=process.env.CALCOM_API_KEY;
  if(!key)return null;
  try{
-  const load=async(status:string)=>{
+  const load=async(status:string):Promise<CalendarGroup>=>{
    const response=await fetch("https://api.cal.com/v2/bookings?"+new URLSearchParams({status,take:"25"}),{headers:{Authorization:"Bearer "+key,"cal-api-version":"2026-05-01"},cache:"no-store",signal:AbortSignal.timeout(6000)});
    if(!response.ok)throw Error("Calendar unavailable");
    const result=await response.json();
    if(result.status!=="success"||!Array.isArray(result.data))throw Error("Invalid response");
-   const rows=result.data.filter((b:{start?:string})=>typeof b.start==="string"&&Number.isFinite(Date.parse(b.start)));
+   const rows=(result.data as unknown[]).filter((b):b is {start:string;title?:string;status?:string}=>!!b&&typeof b==="object"&&"start" in b&&typeof b.start==="string"&&Number.isFinite(Date.parse(b.start)));
    return {count:rows.length,more:!!result.pagination?.hasMore,rows:rows.slice(0,5).map((b:{start:string;title?:string;status?:string})=>({start:b.start,title:String(b.title??"Termin").slice(0,100),status:String(b.status??"")}))};
   };
   const [upcoming,pending]=await Promise.all([load("upcoming"),load("unconfirmed")]);return {upcoming,pending};
