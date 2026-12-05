@@ -745,3 +745,10 @@
  .td-home .td-finder-wrap{margin-top:0}
  .td-home .td-hero-brands{bottom:3px}
 }
+
+/* Single outline, higher Santa flight and integrated brand lettering. */
+.td-home .td-finder{border:1px solid #d9e2ee;box-shadow:0 6px 18px #5b76950d}
+.td-home .td-airplane-flight{top:26px}
+.td-home .td-hero-brands{background:transparent;bottom:5px;text-shadow:0 1px 3px #fff,0 0 6px #ffffffc9}
+.td-home .td-hero-brands span+span{border-left-color:#64748b50}
+@media(max-width:600px){.td-home .td-airplane-flight{top:10px}.td-home .td-hero-brands{bottom:4px;background:transparent;padding-block:4px}}
