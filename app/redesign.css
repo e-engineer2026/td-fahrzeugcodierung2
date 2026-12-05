@@ -693,3 +693,12 @@
  .td-home .td-service-choice small{font-size:clamp(8px,2.25vw,10px);line-height:1.2}
  .td-home .td-service-choice .td-choice-arrow{display:none}
 }
+
+
+/* Brand names beneath the car, with a compact dedicated row. */
+.td-home .td-hero-brands{top:auto;bottom:0;left:0;right:0;max-width:none;min-height:30px;padding:7px 10px;background:rgba(255,255,255,.92)}
+.td-home .td-hero-picture .td-hero-discount{bottom:calc(15% + 15px)}
+@media(max-width:600px){
+ .td-home .td-hero-brands{top:auto;bottom:0;left:0;right:0;padding:6px 12px;min-height:27px}
+ .td-home .td-hero-picture .td-hero-discount{bottom:calc(13% + 12px)}
+}
