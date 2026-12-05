@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import ArrivalGuide from "./components/ArrivalGuide";
 import BookingConfigurator from "./components/BookingConfigurator";
@@ -52,11 +52,7 @@ export default function Home() {
     </section>
 
 
-    <section className="td-contact-intro td-contact-compact" aria-label="Beratung und Bewertung"><div className="td-container">
-      <div className="td-contact-compact-row"><div className="td-contact-compact-copy"><h2>Nicht sicher, was möglich ist?</h2><p>Ich helfe dir persönlich weiter.</p></div><div className="td-contact-compact-actions"><a href="#kontakt" className="td-button">Beraten lassen<ArrowRight aria-hidden="true" /></a><a href="tel:+4915563047044" className="td-contact-phone"><Phone aria-hidden="true" />01556 3047044</a></div></div>
-      <div className="td-contact-compact-row"><div className="td-contact-compact-copy"><h2>Deine Erfahrung zählt.</h2><p>Bewerte uns auf Google.</p></div><div className="td-contact-compact-actions"><a href={googleReview} className="td-button" target="_blank" rel="noopener noreferrer">Google-Bewertung<ArrowRight aria-hidden="true" /></a></div></div>
-    </div></section>
-    <section id="kontakt" className="td-contact td-container" aria-label="Kontakt"><ContactBox /></section>
+    <ContactBox homeReviewUrl={googleReview} />
 
     <section id="faq" className="td-faq td-container" aria-labelledby="faq-title"><div><p className="td-eyebrow">Gut zu wissen</p><h2 id="faq-title">Häufige Fragen.</h2></div><div className="td-faq-list">
       <details><summary>Wo parke ich bei einem Vor-Ort-Termin?<ChevronDown aria-hidden="true" /></summary><ArrivalGuide /></details>
