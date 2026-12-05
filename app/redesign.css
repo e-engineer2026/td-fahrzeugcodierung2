@@ -835,3 +835,39 @@
  .td-home .td-contact-review-row{border-top:1px solid #ffffff20;padding-top:8px}
  .td-home .td-home-inquiry{margin-top:12px}
 }
+
+
+/* More breathing room in contact strip; compact inquiry form below. */
+.td-home .td-contact-compact{padding:16px 0}
+.td-home .td-contact-compact>.td-container{gap:12px 24px}
+.td-home .td-contact-compact h2{font-size:16px}
+.td-home .td-contact-compact p{font-size:13px;margin-top:4px}
+.td-home .td-contact-compact .td-button{min-height:40px;font-size:13px;padding:8px 11px}
+.td-home .td-direct-contact{padding-top:11px}
+.td-home .td-direct-contact h3{font-size:15px;margin-bottom:8px}
+.td-home .td-direct-contact-links{gap:8px}
+.td-home .td-direct-contact-links a{min-height:42px;font-size:13px}
+.td-home .td-contact-review-row{padding-top:10px}
+.td-home .td-home-inquiry{padding:16px 18px;margin-top:12px}
+.td-home .td-home-inquiry h3{font-size:20px;line-height:1.25}
+.td-home .td-home-inquiry>p{font-size:12px;line-height:1.4;margin-top:5px}
+.td-home .td-home-inquiry .td-inquiry-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:12px}
+.td-home .td-home-inquiry .td-inquiry-fields>label{min-width:0}
+.td-home .td-home-inquiry .td-inquiry-full{grid-column:1/-1}
+.td-home .td-home-inquiry .td-inquiry-fields>label>span{font-size:13px;margin-bottom:3px;line-height:1.35}
+.td-home .td-home-inquiry .td-inquiry-fields :is(input,textarea){width:100%;min-width:0;font-size:14px;min-height:40px;padding:8px 10px;border-radius:8px;line-height:1.35}
+.td-home .td-home-inquiry .td-inquiry-fields textarea{min-height:70px;resize:vertical}
+.td-home .td-home-inquiry .td-inquiry-privacy{margin-top:10px;gap:7px;font-size:12px;line-height:1.4}
+.td-home .td-home-inquiry .td-inquiry-status:empty{display:none}
+.td-home .td-home-inquiry .td-inquiry-actions{margin-top:12px;gap:7px}
+.td-home .td-home-inquiry .td-inquiry-actions :is(button,a){font-size:13px;min-height:42px;padding:8px 10px}
+@media(max-width:600px){
+ .td-home .td-contact-compact h2{font-size:15px}
+ .td-home .td-contact-compact p{font-size:12px}
+ .td-home .td-home-inquiry{padding:12px}
+ .td-home .td-home-inquiry h3{font-size:18px}
+ .td-home .td-home-inquiry .td-inquiry-fields :is(input,textarea){font-size:16px;padding:7px 8px;min-height:42px}
+ .td-home .td-home-inquiry .td-inquiry-actions{display:grid;grid-template-columns:1fr 1fr}
+ .td-home .td-home-inquiry .td-inquiry-actions :is(button,a){font-size:12px;min-width:0;text-align:center;padding:8px 5px}
+ .td-home .td-home-inquiry .td-inquiry-actions svg{flex-shrink:0;margin-right:4px}
+}
