@@ -620,3 +620,19 @@
  .td-home .td-hero-picture .td-hero-discount-panel{width:min(270px,49vw);max-height:130px;padding:8px;right:auto;left:0;transform:translateX(-42%)}
 }
 @media(max-width:360px){.td-home .td-header-brand .td-header-booking{font-size:8px}}
+
+
+/* Booking notice in its own full-width row, like the former discount strip. */
+.td-home .td-booking-strip{background:#f7f9fc;border-bottom:1px solid #e6ebf2}
+.td-home .td-booking-strip .td-online-booking-link{border:0;border-radius:0;background:transparent;padding:7px 0;justify-content:center;gap:12px}
+.td-home .td-booking-strip .td-online-booking-copy{flex:0 1 auto}
+.td-home .td-booking-strip .td-online-booking-copy strong{color:#091427;font-size:13px}
+.td-home .td-booking-strip .td-online-booking-copy small{color:#52627b;font-size:11px}
+.td-home .td-booking-strip .td-online-booking-link>svg{width:20px;height:20px}
+.td-home .td-booking-strip .td-online-booking-arrow{width:15px;height:15px}
+@media(max-width:600px){
+ .td-home .td-booking-strip .td-online-booking-link{justify-content:flex-start;gap:9px;padding-block:6px}
+ .td-home .td-booking-strip .td-online-booking-copy{flex:1}
+ .td-home .td-booking-strip .td-online-booking-copy strong{font-size:12px}
+ .td-home .td-booking-strip .td-online-booking-copy small{font-size:10px}
+}
