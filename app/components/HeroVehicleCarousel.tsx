@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import HeroDiscountTag from "./HeroDiscountTag";
 import { useEffect, useRef, useState } from "react";
 import { vehicles as catalog } from "../data/catalog";
 import { homeVehiclePreviewEvent, homeVehicleUpdatedEvent, resolveHomeVehicleSelection, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
@@ -102,13 +101,9 @@ export default function HeroVehicleCarousel() {
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", schedule); preference.removeEventListener("change", schedule); };
   }, [requested?.src, sport?.src]);
 
-  const currentPhotoMatches = shownSrc === requested?.src || shownSrc === sport?.src;
-  const displayLabel = selection
-    ? (currentPhotoMatches ? photos.find((photo) => photo.src === shownSrc)?.label : requested?.label) || `${selection.brand} ${selection.model}`
-    : vehicles[active].label;
   return <div className="td-hero-picture" data-wall-scene={hasSelectedPhoto ? "selected" : String(active)} data-selected-model={selection?.model || ""} data-image-src={hasSelectedPhoto ? shownSrc : showDefault ? vehicles[active].src : ""}>
     <div className="td-airplane-sky" aria-hidden="true"><div className="td-airplane-flight">
-      <span className="td-airplane-banner"><Image className="td-airplane-banner-logo" src="/td-logo-status.webp" alt="" width={225} height={80} /><span className="td-airplane-banner-text"><span>Fahrzeugcodierung</span><strong>{displayLabel || "Fahrzeugcodierung"}</strong></span></span><span className="td-airplane-rope"></span>
+      <span className="td-airplane-banner"><Image className="td-airplane-banner-logo" src="/td-logo-status.webp" alt="" width={225} height={80} /><span className="td-airplane-banner-text"><span>Fahrzeugcodierung</span><strong className="td-santa-discount-copy">Aktionsrabatt bis 25%</strong></span></span><span className="td-airplane-rope"></span>
       <span className="td-santa-sleigh"><Image className="td-santa-frame td-santa-static" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-0" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-1" src="/santa-sleigh-mid1.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-2" src="/santa-sleigh-run.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-3" src="/santa-sleigh-mid2.webp" alt="" width={1200} height={400} /></span>
     </div></div>
     <div className="td-hero-brands" aria-label="Unterstützte Marken">{["Audi", "Volkswagen", "Škoda", "SEAT", "CUPRA"].map((brand) => { const visibleBrand = selection ? (selection.brand === "SEAT / CUPRA" ? (/cupra|formentor|born|tavascan|terramar/i.test(selection.model) ? "CUPRA" : "SEAT") : selection.brand) : vehicles[active].brand; return <span key={brand} className={brand === visibleBrand ? "is-active" : undefined}>{brand}</span>; })}</div>
@@ -122,6 +117,5 @@ export default function HeroVehicleCarousel() {
       }} onError={() => { failedSources.current.add(photo.src); if (wantedSrc.current === photo.src) { setFailedSrc(photo.src); setShownSrc(null); } }} />
     </div>)}
 
-    <HeroDiscountTag />
   </div>;
 }
