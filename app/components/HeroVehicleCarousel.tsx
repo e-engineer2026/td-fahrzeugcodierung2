@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import HeroDiscountTag from "./HeroDiscountTag";
 import { useEffect, useRef, useState } from "react";
 import { vehicles as catalog } from "../data/catalog";
 import { homeVehiclePreviewEvent, homeVehicleUpdatedEvent, resolveHomeVehicleSelection, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
@@ -121,5 +122,6 @@ export default function HeroVehicleCarousel() {
       }} onError={() => { failedSources.current.add(photo.src); if (wantedSrc.current === photo.src) { setFailedSrc(photo.src); setShownSrc(null); } }} />
     </div>)}
 
+    <HeroDiscountTag />
   </div>;
 }
