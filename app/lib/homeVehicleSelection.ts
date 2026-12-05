@@ -9,6 +9,7 @@ export type HomeVehicleSelection = {
   model: string;
   year: number;
   mode: "onsite" | "remote";
+  scrollToBooking?: boolean;
 };
 
 type VehicleChoice = { brand: string; model: string; startYear: number; endYear: number };
