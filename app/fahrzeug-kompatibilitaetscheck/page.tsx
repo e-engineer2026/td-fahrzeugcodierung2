@@ -22,7 +22,7 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
   const vehicle=vehicles.find(v=>v.brand===brand&&v.model===model);
   const valid=!!vehicle&&Number.isInteger(year)&&year>=vehicle.startYear&&year<=vehicle.endYear;
   const selected=valid?vehicle:undefined;
-  const dates=selected?sfdDatesForVehicle({vehicleBrand:selected.brand,vehicleModel:selected.model,sfd1From:selected.sfd1From}):{};
+  const dates: { sfd1?: string; sfd2?: string }=selected?sfdDatesForVehicle({vehicleBrand:selected.brand,vehicleModel:selected.model,sfd1From:selected.sfd1From}):{};
   const possibleSfd2=!!dates.sfd2&&year>=yearOf(dates.sfd2);
   const review=!!selected&&(needsProtectionReview(year)||possibleSfd2);
   const sfd1=!!dates.sfd1&&year>=yearOf(dates.sfd1);
