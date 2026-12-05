@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { isGuideAdmin } from "../../../../lib/guideAdmin";
 import { ensureGuideShopSchema } from "../../../../lib/guideShopDb";
 import { GUIDE_ADMIN_DOCUMENTS, findGuideAdminDocument } from "../../../../lib/vzeAdminDocuments";
@@ -95,6 +96,7 @@ export async function PATCH(request: Request) {
       ON CONFLICT (product_id) DO UPDATE SET version=EXCLUDED.version, sha256=EXCLUDED.sha256,
         file_data=EXCLUDED.file_data, assigned_filename=EXCLUDED.assigned_filename, withdrawn=false, uploaded_at=now()
       RETURNING product_id`;
+    if (published) revalidateTag("td-published-guide-catalog", { expire: 0 });
     return published ? NextResponse.json({ published: true }, { headers }) :
       NextResponse.json({ error: "Entwurf wurde geändert oder ist nicht mehr vorhanden. Bitte Liste aktualisieren." }, { status: 409, headers });
   } catch { return NextResponse.json({ error: "Veröffentlichung fehlgeschlagen." }, { status: 500, headers }); }
@@ -130,6 +132,7 @@ export async function DELETE(request: Request) {
         (${bundled}::boolean AND td_guide_documents.assigned_filename IS NULL)
       )
       RETURNING product_id`;
+    if (deleted) revalidateTag("td-published-guide-catalog", { expire: 0 });
     return deleted ? NextResponse.json({ deleted: true }, { headers }) :
       NextResponse.json({ error: "Die veröffentlichte PDF wurde geändert oder bereits gelöscht. Bitte Liste aktualisieren." },
         { status: 409, headers });
