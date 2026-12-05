@@ -50,7 +50,6 @@ export default function Home() {
         <div className="td-hero-actions">
           <a className="td-button td-hero-primary" href="#fahrzeugauswahl">Fahrzeug auswählen<ArrowRight aria-hidden="true" /></a>
           <Link className="td-button td-button-secondary td-vehicles-button" href="/fahrzeuge" aria-label="Alle Fahrzeuge und Preise"><span>Fahrzeuge<br className="td-hero-mobile-break" /> &amp; Preise</span></Link>
-          <Link className="td-button td-vehicles-button" href="/codieranleitungen" aria-label="PDF-Codieranleitungen"><span>PDF-<br className="td-hero-mobile-break" />Anleitungen</span></Link>
           <a className="td-quiet-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />Frage per WhatsApp stellen</a>
         </div>
       </div></div>
