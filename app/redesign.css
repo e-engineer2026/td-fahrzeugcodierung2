@@ -636,3 +636,11 @@
  .td-home .td-booking-strip .td-online-booking-copy strong{font-size:12px}
  .td-home .td-booking-strip .td-online-booking-copy small{font-size:10px}
 }
+
+
+/* Keep the discount heading readable on a single line, also on small screens. */
+.td-home .td-hero-discount-panel>strong{white-space:nowrap;font-size:13px;letter-spacing:-.02em}
+@media(max-width:600px){
+ .td-home .td-hero-picture .td-hero-discount-panel{width:min(270px,calc(100vw - 32px));transform:translateX(-20%)}
+ .td-home .td-hero-discount-panel>strong{font-size:clamp(11px,3.3vw,13px)}
+}
