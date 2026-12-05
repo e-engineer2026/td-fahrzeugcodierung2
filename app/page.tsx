@@ -29,7 +29,7 @@ export default function Home() {
       </div>
       <SelectedVehicleHeader />
     </header>
-    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><a href="#fahrzeugauswahl" className="td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Online-Buchungssystem <span className="td-booking-new">NEU</span></strong><small>Leistungen auswählen und Termin direkt online buchen</small></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a></div></div>
+    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><a href="#fahrzeugauswahl" className="td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Online-Buchungssystem <span className="td-booking-new">NEU</span></strong></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a></div></div>
 
 
     <section className="td-hero" aria-labelledby="home-title">

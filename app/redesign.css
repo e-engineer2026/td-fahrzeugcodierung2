@@ -1040,3 +1040,9 @@
  .td-home .td-hero-slide:not(.td-hero-model-photo) img{object-position:right 82%}
  .td-home .td-hero-inner{padding:0;margin:0;height:0;min-height:0;overflow:hidden}
 }
+
+/* Minimal header / inquiry and unified retrofit list. */
+.td-home .td-booking-strip .td-online-booking-link{justify-content:center;flex:0 1 auto}
+.td-home .td-booking-strip .td-online-booking-copy{flex:0 1 auto}
+.td-home .td-retrofit-price{font-variant-numeric:tabular-nums}
+.td-home .td-retrofit-card .td-coding-step{font-size:clamp(11px,3vw,13px)}
