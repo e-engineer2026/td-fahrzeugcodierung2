@@ -24,7 +24,7 @@ function matches(query:string, text:string) {
   const haystack=normalize(text);
   return normalize(query).split(" ").filter(Boolean).every(term=>haystack.includes(term)||haystack.includes(aliases[term]??term));
 }
-type Candidate = { id:string; title:string; note:string; hardware?:string|null; activation?:string; source?:{name:string;url:string}; access?:string; search?:string };
+type Candidate = { id:string; title:string; note:string; hardware?:string|null; activation?:string; search?:string };
 
 export default async function RetrofitCompatibilityPage({searchParams}:{searchParams:Promise<Params>}) {
   const params=await searchParams;
@@ -39,7 +39,7 @@ export default async function RetrofitCompatibilityPage({searchParams}:{searchPa
   if(selected) {
     for(const entry of researchedGuidesForModel(selected.model,"Nachrüstungen")){
       const focus=retrofitFocusFor(entry);
-      candidates.push({id:entry.id,title:entry.title,note:entry.note,hardware:guideHardware(entry.note),activation:focus?.activation,source:{name:entry.sourceName,url:entry.sourceUrl},access:entry.access});
+      candidates.push({id:entry.id,title:entry.title,note:entry.note,hardware:guideHardware(entry.note),activation:focus?.activation});
     }
     if(ahkGuidesForVehicle(selected.model,year).length) candidates.push({
       id:"td-ahk",title:"Anhängerkupplung (AHK) nachrüsten und codieren",
@@ -64,6 +64,7 @@ export default async function RetrofitCompatibilityPage({searchParams}:{searchPa
     <p className="mt-3 text-slate-600">Nachrüstungen grundsätzlich für alle Fahrzeuge anfragen. Die Codierung und Freischaltung wird zum vereinbarten Pauschalpreis angeboten, sofern die Funktion am konkreten Fahrzeug getestet und technisch freigegeben werden kann.</p>
     <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-slate-950"><strong>Pauschalangebot für Codierung und Freischaltung.</strong><p className="mt-1">Einziger Zuschlag für diese Leistung: {RETROFIT_SFD1_CENTS/100} € bei tatsächlich erforderlicher SFD1-Freischaltung. SFD2 wird nicht angeboten. Hardware und mechanischer Einbau sind nicht Bestandteil dieser Codierpauschale. Den Grundpreis bestätigen wir vor der Durchführung.</p></div>
     <Link href="/fahrzeug-kompatibilitaetscheck" className="mt-3 inline-block text-sm font-bold text-blue-700 underline">Stattdessen Codierungen prüfen</Link>
+    <div className="mt-3"><Link href="/ratgeber" className="text-sm font-bold text-blue-700 underline">TD-Wissen: Technische Informationen zu Nachrüstungen</Link></div>
     <CompatibilityForm retrofit key={JSON.stringify([brand,model,year,query])} choices={vehicles.map(v=>({brand:v.brand,model:v.model,startYear:v.startYear,endYear:v.endYear}))} initial={{brand:vehicles.some(v=>v.brand===brand)?brand:"",model:vehicle?model:"",year:valid?year:0,query}} />
     {!selected&&(brand||model||params.year)&&<p role="status" className="mt-4 text-sm text-amber-700">Bitte eine gültige Kombination aus Marke, Modell und Baujahr auswählen.</p>}
     {selected&&<section aria-label="Prüfergebnis" className="mt-6 space-y-4">
@@ -72,7 +73,7 @@ export default async function RetrofitCompatibilityPage({searchParams}:{searchPa
         <p className="mt-2 text-sm">Plattform: <strong>{selected.platform}</strong></p>
         <p className="mt-2 text-sm">SFD-Hinweis: {dates.sfd1?"SFD1 ab "+dates.sfd1+". ":""}{dates.sfd2?"SFD2 ab "+dates.sfd2+". ":""}{!dates.sfd1&&!dates.sfd2?"Keine Angabe hinterlegt.":""} Tatsächlicher Schutz am Steuergerät zu prüfen.</p>
         {review&&<p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Technische Vorprüfung erforderlich. SFD2-geschützte Codierungen bietet TD nicht an. Hardware-Einbau und Inbetriebnahme sind getrennt zu bewerten.</p>}
-        <p className="mt-3 text-sm text-slate-600">Die Treffer sind baureihenbezogene Prüfkandidaten, keine bestätigte Kompatibilität für dein Baujahr, keine Teileliste und keine Einbauzusage. PR-Nummern, Modelljahr, Karosserie, Steuergeräte und Software müssen individuell geprüft werden. Externe Quellen wurden bei dieser Abfrage nicht erneut geprüft.</p>
+        <p className="mt-3 text-sm text-slate-600">Die Treffer sind baureihenbezogene Prüfkandidaten, keine bestätigte Kompatibilität für dein Baujahr, keine Teileliste und keine Einbauzusage. PR-Nummern, Modelljahr, Karosserie, Steuergeräte und Software müssen individuell geprüft werden. Die hinterlegten Referenzdaten wurden bei dieser Abfrage nicht erneut verifiziert.</p>
       </div>
       <h3 className="text-lg font-black">{query?"Ergebnis für „"+query+"“":"Nachrüstungsreferenzen"} ({results.length})</h3>
       {!results.length&&<p className="rounded-xl border p-4 text-sm">Keine passende Referenz hinterlegt. Das bedeutet nicht, dass die Nachrüstung unmöglich ist. Bitte individuell prüfen lassen.</p>}
@@ -82,7 +83,6 @@ export default async function RetrofitCompatibilityPage({searchParams}:{searchPa
         {entry.hardware&&<p className="mt-2 text-sm"><strong>Hardware:</strong> {entry.hardware}</p>}
         <p className="mt-2 text-sm"><strong>Voraussetzungen und Einschränkungen:</strong> {entry.note}</p>
         {entry.activation&&<p className="mt-2 text-sm"><strong>Inbetriebnahme:</strong> {entry.activation}</p>}
-        {entry.source&&<p className="mt-2 text-sm"><a className="font-semibold text-blue-700 underline" href={entry.source.url} target="_blank" rel="noopener noreferrer">Quelle: {entry.source.name}</a>{entry.access?" · "+entry.access:""}</p>}
         <p className="mt-2 text-xs text-slate-600">Codierung zum vereinbarten Pauschalpreis; nur bei notwendiger SFD1-Freischaltung zusätzlich 10 €.</p>
         <a href={"https://wa.me/4915563047044?text="+encodeURIComponent(message+" Konkret: "+entry.title)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex rounded-lg border border-blue-200 px-3 py-2 text-sm font-bold text-blue-700">Diese Nachrüstung anfragen</a>
       </article>)}
