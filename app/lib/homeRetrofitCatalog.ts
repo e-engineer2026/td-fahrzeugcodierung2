@@ -56,7 +56,7 @@ export function homeRetrofitsFor(vehicle:Vehicle,year:number):HomeRetrofit[]{
  }
  if(ahkGuidesForVehicle(vehicle.model,year).length)evidence.push({id:"ahk-reference",title:"Anhängerkupplung nachrüsten",note:"Passendes Anhängersteuergerät, Elektrosatz und Zulässigkeit prüfen."});
  if(mqbRfkGuideForVehicle(vehicle.model))evidence.push({id:"rfk-reference",title:"Rückfahrkamera nachrüsten",note:"Kameravariante, Infotainment, Verkabelung, Parametrierung und gegebenenfalls Kalibrierung prüfen."});
- return retrofitOffers.flatMap(offer=>{
+ return retrofitOffers.filter(offer=>!["general-vze","general-lane","general-fla"].includes(offer.id)).flatMap(offer=>{
   const pattern=patterns[offer.id];
   const matches=evidence.filter(e=>pattern.test(e.title)&&!(offer.id==="general-gra"&&patterns["general-acc"].test(e.title)));
   if(!matches.length)return [];
