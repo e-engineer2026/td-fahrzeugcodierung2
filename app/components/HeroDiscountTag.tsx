@@ -48,7 +48,7 @@ export default function HeroDiscountTag() {
     </button>
     <div className="td-hero-discount-panel" id="td-hero-discount-details" hidden={!open}>
       <strong>Aktionsrabatt für alle: 10–25 %</strong>
-      <p>Ohne Anmeldung · bis 31.01.2027</p>
+      <p>Bis 31.01.2027</p>
       <div className="td-hero-discount-tiers">{tiers.map(([rate,amount])=><span key={rate}><b>{rate} %</b> ab {amount} €</span>)}</div>
       <p>Für alle Kunden vom 04.10.2026 bis einschließlich 31.01.2027, auch bei weiteren Buchungen. Der Rabatt wird automatisch im Konfigurator berücksichtigt. Eine erforderliche SFD1-Freischaltung zählt zum Auftragswert und wird mitrabattiert.</p>
       <a href="#fahrzeugauswahl" onClick={()=>{setPinned(false);setHovered(false);}}>Leistungen auswählen <ArrowRight aria-hidden="true"/></a>
