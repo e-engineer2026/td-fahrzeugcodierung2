@@ -658,3 +658,12 @@
  .td-home .td-config-steps li{gap:3px}
  .td-home .td-config-steps li span{width:20px;height:20px;font-size:10px}
 }
+
+
+/* Ribbon extends to the car; only the tag body tilts, keeping the loop aligned. */
+.td-home .td-hero-picture .td-hero-discount{left:max(12px,calc(28% - 130px));bottom:8%}
+.td-home .td-hero-picture .td-hero-discount-tag{transform:none}
+.td-home .td-hero-picture .td-tag-hanging-body{transform:rotate(15deg);transform-origin:56px 49px}
+@media(max-width:600px){
+ .td-home .td-hero-picture .td-hero-discount{left:max(10px,calc(27% - 90px));bottom:6%}
+}
