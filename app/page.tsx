@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle, ShieldCheck, Laptop } from "lucide-react";
+import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import ArrivalGuide from "./components/ArrivalGuide";
 import BookingConfigurator from "./components/BookingConfigurator";
@@ -29,7 +29,7 @@ export default function Home() {
       </div>
       <SelectedVehicleHeader />
     </header>
-    <div className="td-booking-strip"><a href="#fahrzeugauswahl" className="td-container td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Online-Buchungssystem <span className="td-booking-new">NEU</span></strong><small>Leistungen auswählen und Termin direkt online buchen</small></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a></div>
+    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><a href="#fahrzeugauswahl" className="td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Online-Buchungssystem <span className="td-booking-new">NEU</span></strong><small>Leistungen auswählen und Termin direkt online buchen</small></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a><a href={googleBusiness} className="td-top-google-rating" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertung: 5 von 5 Sternen bei 10 Rezensionen, Stand 5. Dezember 2026" title="Google: 5,0 von 5 bei 10 Rezensionen · Stand 05.12.2026"><Star aria-hidden="true"/><span><strong>5.0</strong><small>Google</small></span></a></div></div>
 
 
     <section className="td-hero" aria-labelledby="home-title">
@@ -44,11 +44,6 @@ export default function Home() {
     </section>
 
 
-    <div className="td-trust-strip" aria-label="Unser Service"><div className="td-container td-trust-inner">
-      <Link href="/steuergeraete-diagnose-leipzig"><ShieldCheck aria-hidden="true"/><span>Professionelle<br className="td-trust-break"/> Diagnose</span></Link>
-      <a href="#fahrzeugauswahl"><CalendarCheck aria-hidden="true"/><span>Online<br className="td-trust-break"/> buchbar</span></a>
-      <Link href="/remote-fahrzeugcodierung"><Laptop aria-hidden="true"/><span>Remote<br className="td-trust-break"/> deutschlandweit</span></Link>
-    </div></div>
     <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
 
     <section id="buchen" className="td-container td-booking-area" aria-label="Fahrzeugcodierungen auswählen" tabIndex={-1}>

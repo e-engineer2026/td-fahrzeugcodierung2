@@ -939,3 +939,27 @@
  .td-home .td-coding-item{padding:8px 3px}
  .td-home .td-coding-item>label>b{min-width:44px}
 }
+
+
+/* Restore the brand line to the top of the image and keep Santa below it. */
+.td-home .td-hero-brands{top:5px;bottom:auto;padding:5px 10px;min-height:26px}
+.td-home .td-airplane-flight{top:42px}
+.td-home .td-booking-strip-inner{display:flex;align-items:center;justify-content:center;gap:14px}
+.td-home .td-booking-strip .td-online-booking-link{flex:0 1 auto;min-width:0}
+.td-home .td-top-google-rating{display:flex;align-items:center;gap:5px;flex-shrink:0;padding:4px 0 4px 12px;border-left:1px solid #dce5ef;color:#142a43;text-decoration:none}
+.td-home .td-top-google-rating svg{width:20px;height:20px;fill:#f6bf26;stroke:#d69b08;stroke-width:1.4}
+.td-home .td-top-google-rating span{display:flex;flex-direction:column;line-height:1.1}
+.td-home .td-top-google-rating strong{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.td-home .td-top-google-rating small{font-size:10px;color:#52627b}
+.td-home .td-top-google-rating:hover strong{text-decoration:underline}
+@media(max-width:600px){
+ .td-home .td-hero-brands{top:3px;bottom:auto;min-height:24px;padding:4px 8px}
+ .td-home .td-airplane-flight{top:34px}
+ .td-home .td-booking-strip-inner{gap:7px}
+ .td-home .td-booking-strip .td-online-booking-link{flex:1;gap:6px}
+ .td-home .td-booking-strip .td-online-booking-arrow{display:none}
+ .td-home .td-top-google-rating{padding-left:7px;gap:4px}
+ .td-home .td-top-google-rating svg{width:17px;height:17px}
+ .td-home .td-top-google-rating strong{font-size:14px}
+ .td-home .td-top-google-rating small{font-size:9px}
+}
