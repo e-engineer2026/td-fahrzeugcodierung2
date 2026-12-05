@@ -30,6 +30,7 @@ async function shopSummary() {
 }
 
 const areas = [
+  { title: "TD-Wissenszentrale", icon: FileText, description: "Private technische Wissensseite zu Codierungen, Steuergeräten, Infotainment und Flash/Software. Separater Zugang; keine automatische Datensynchronisation.", href: "https://td-codierwissen.technik-lpz.chatgpt.site/", action: "TD-Wissenszentrale öffnen", status: "Externer interner Zugang" },
   { title: "Nachrüstungsfreigaben", icon: CarFront, description: "Fahrzeugbezogene Tests dokumentieren, Pauschalpreis und SFD1-Zuschlag festlegen und einzelne Aufträge freigeben.", href: "/konto/nachruestungsfreigaben", action: "Prüfaufträge öffnen", status: "Interne Verwaltung" },
   { title: "Kundenverwaltung", icon: Users, description: "Anfragen und Kundenhistorie. Noch keine zentrale CRM-Datenquelle verbunden.", href: "https://mail.google.com/", action: "Gmail öffnen", status: "Externer Zugriff" },
   { title: "Terminverwaltung", icon: CalendarDays, description: "Termine über das bestehende Buchungssystem verwalten.", href: "https://app.cal.com/bookings/upcoming", action: "Cal.com öffnen", status: "Externer Zugriff" },
