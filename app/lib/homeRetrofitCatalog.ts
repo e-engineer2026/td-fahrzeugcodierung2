@@ -9,7 +9,7 @@ import { yearAllowed } from "./vehicleCodings";
 /** Provisional service prices for electronic coding only (not DIY PDF prices).
  * Actual scope and price must be approved after a vehicle-specific scan.
  */
-export const retrofitServiceTiers = [29,39,49,59,69,79,95,109] as const;
+export const retrofitServiceTiers = [19,29,39,49,59,69,85,99] as const;
 const patterns: Record<string,RegExp> = {
  "general-ahk":/anhängerkupplung|anhängervorrichtung|\bahk\b|anhängersteuergerät/i,
  "general-rfk":/rückfahrkamera|rear view|\brfk\b/i,
