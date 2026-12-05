@@ -17,6 +17,7 @@ export default function HomeMenu() {
       <Link href="/">Startseite</Link>
       <Link href="/codieranleitungen">PDF-Anleitungen</Link>
       <Link href="/fahrzeug-kompatibilitaetscheck">Fahrzeug-Kompatibilitätscheck</Link>
+      <Link href="/nachruestungs-kompatibilitaetscheck">Nachrüstungs-Kompatibilitätscheck</Link>
       <a href="#fahrzeugauswahl">Fahrzeug auswählen</a>
       <a href="#ablauf">So funktioniert’s</a>
       <Link href="/fahrzeuge">Fahrzeuge &amp; Preise</Link>
