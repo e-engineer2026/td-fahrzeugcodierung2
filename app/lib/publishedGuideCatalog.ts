@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { shopDatabase } from "./guideShopDb";
 import { GUIDE_ADMIN_DOCUMENTS, VZE_ADMIN_DOCUMENTS } from "./vzeAdminDocuments";
 import { GOLF7_VZE } from "./guideShopShared";
@@ -11,7 +12,7 @@ import { catalogDocumentHref } from "./guideCatalogLinks";
 export type PublishedGuideLink = { href: string; title: string; searchText?: string; lastModified?: Date };
 
 /** Read-only publication discovery. Never inspect drafts or expose PDF contents. */
-export async function publishedGuideCatalog(): Promise<{ slugs: string[]; links: PublishedGuideLink[] }> {
+async function loadPublishedGuideCatalog(): Promise<{ slugs: string[]; links: PublishedGuideLink[] }> {
   const sql = shopDatabase();
   const rows = await sql`SELECT product_id, sha256, assigned_filename, withdrawn, uploaded_at,
     (octet_length(file_data) >= 16
@@ -57,4 +58,20 @@ export async function publishedGuideCatalog(): Promise<{ slugs: string[]; links:
     links.set(href, { href, title, searchText, ...(lastModified ? { lastModified } : {}) });
   }
   return { slugs: [...published.keys()], links: [...links.values()].sort((a, b) => a.title.localeCompare(b.title, "de")) };
+}
+
+
+// Cache only validated public catalogue metadata, never PDF bytes or customer data.
+const cachedPublishedGuideCatalog = unstable_cache(async () => {
+  const result = await loadPublishedGuideCatalog();
+  return { slugs: result.slugs, links: result.links.map(({lastModified,...link}) => ({
+    ...link, lastModified: lastModified?.toISOString()
+  })) };
+}, ["td-published-guide-catalog-v1"], { revalidate: 60, tags: ["td-published-guide-catalog"] });
+
+export async function publishedGuideCatalog(): Promise<{slugs: string[]; links: PublishedGuideLink[]}> {
+  const result = await cachedPublishedGuideCatalog();
+  return {slugs: result.slugs, links: result.links.map(({lastModified,...link}) => ({
+    ...link, ...(lastModified ? {lastModified: new Date(lastModified)} : {})
+  }))};
 }

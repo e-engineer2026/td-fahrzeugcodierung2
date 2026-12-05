@@ -10,6 +10,7 @@ import GuideSelector from "./GuideSelector";
 type Check = { name: string; ready: boolean };
 type Tab = "payments" | "documents" | "more";
 type Props = {
+  initialTab?: Tab;
   production: boolean;
   preview: boolean;
   liveMode: boolean;
@@ -24,8 +25,8 @@ const tabs: { id: Tab; label: string; Icon: typeof CreditCard }[] = [
 ];
 
 /** Nur die Oberfläche wird vereinfacht. Alle Berechtigungen bleiben serverseitig geprüft. */
-export default function GuideAdminWorkspace({ production, preview, liveMode, liveChecks, paypalChecks }: Props) {
-  const [active, setActive] = useState<Tab>("documents");
+export default function GuideAdminWorkspace({ production, preview, liveMode, liveChecks, paypalChecks, initialTab = "documents" }: Props) {
+  const [active, setActive] = useState<Tab>(initialTab);
   return <div className="container-x py-5 sm:py-7">
     <nav className="mx-auto mb-4 grid max-w-5xl grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1.5" aria-label="PDF-Verwaltung">
       {tabs.map(({ id, label, Icon }) => <button key={id} type="button"

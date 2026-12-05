@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { BookOpen, House, Mail, Menu, ShieldCheck, SlidersHorizontal, UserRound, Wrench, X } from "lucide-react";
 import Link from "next/link";
 
 export default function HomeMenu() {
@@ -14,13 +14,14 @@ export default function HomeMenu() {
   return <div className="td-mobile-navigation">
     <button type="button" aria-label={open ? "Menü schließen" : "Menü öffnen"} aria-expanded={open} aria-controls="home-mobile-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
     {open && <nav id="home-mobile-menu" aria-label="Mobile Navigation" onClick={() => setOpen(false)}>
-      <Link href="/">Startseite</Link>
-      <Link href="/codieranleitungen">PDF-Anleitungen</Link>
-      <a href="#fahrzeugauswahl">Fahrzeug auswählen</a>
-      <a href="#ablauf">So funktioniert’s</a>
-      <Link href="/fahrzeuge">Fahrzeuge &amp; Preise</Link>
-      <a href="#kontakt">Kontakt</a>
-      <Link href="/sign-in?redirect_url=%2Fkonto">Mein Konto / Anmelden</Link>
+      <Link href="/"><House aria-hidden="true"/>Startseite</Link>
+      <Link href="/codieranleitungen"><BookOpen aria-hidden="true"/>PDF-Anleitungen</Link>
+      <Link href="/fahrzeug-kompatibilitaetscheck"><ShieldCheck aria-hidden="true"/>Fahrzeug-Kompatibilitätscheck</Link>
+      <a href="#nachruestungen"><Wrench aria-hidden="true"/>Nachrüstungen</a>
+
+      <Link href="/fahrzeuge"><SlidersHorizontal aria-hidden="true"/>Fahrzeuge &amp; Preise</Link>
+      <a href="#kontakt"><Mail aria-hidden="true"/>Kontakt</a>
+      <Link href="/sign-in?redirect_url=%2Fkonto"><UserRound aria-hidden="true"/>Mein Konto / Anmelden</Link>
     </nav>}
   </div>;
 }

@@ -37,3 +37,6 @@ Cal.com kann Name, E-Mail und eingerichtete benutzerdefinierte Felder über URL-
 ## Wichtig
 
 Wenn ein Identifier in Cal.com anders heißt, wird das entsprechende Feld nicht zuverlässig vorausgefüllt. Deshalb die oben genannten Identifier in beiden Events identisch verwenden.
+
+## Live-Termine und Business Center
+Die Startseite fragt die nächsten drei Slots pro bestehendem Event über Cal API v2 ab. Wenn die öffentliche Abfrage nicht funktioniert, bleibt der direkte Cal.com-Buchungslink verfügbar. Für private Terminübersichten im Business Center wird eine serverseitige Umgebungsvariable `CALCOM_API_KEY` benötigt (nicht NEXT_PUBLIC, nicht im Repository speichern). Nur Produktion und berechtigte Admins können private Termindaten sehen. Der Warenkorb übergibt Nachrüstungen im bestehenden Feld codierungen und kennzeichnet ihren Richtpreis. Zahlungen für gemischte Warenkörbe erst nach technischer Freigabe. Die Zeitwahl wird von Cal.com abschließend bestätigt.
