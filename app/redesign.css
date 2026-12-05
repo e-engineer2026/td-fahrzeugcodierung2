@@ -752,3 +752,6 @@
 .td-home .td-hero-brands{background:transparent;bottom:5px;text-shadow:0 1px 3px #fff,0 0 6px #ffffffc9}
 .td-home .td-hero-brands span+span{border-left-color:#64748b50}
 @media(max-width:600px){.td-home .td-airplane-flight{top:10px}.td-home .td-hero-brands{bottom:4px;background:transparent;padding-block:4px}}
+
+/* Seasonal promotion on Santa's existing banner instead of the vehicle tag. */
+.td-home .td-airplane-banner-text .td-santa-discount-copy{color:#b91c1c;font-weight:900;white-space:nowrap}
