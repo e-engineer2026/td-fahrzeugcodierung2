@@ -45,10 +45,9 @@ export default function Home() {
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" preload /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
         <p className="td-eyebrow">Leipzig-Süd · deutschlandweit per Remote</p>
-        <h1 id="home-title" className="td-hero-subtitle td-hero-service-title">Fahrzeugcodierung, Diagnose und Software für Volkswagen, Audi, Škoda, SEAT und CUPRA.</h1>
+        <h1 id="home-title" className="td-hero-subtitle td-hero-service-title">Codierung, Nachrüstung, Diagnose und DIY-PDF-Anleitungen für Volkswagen, Audi, Škoda, SEAT und CUPRA.</h1>
         <div className="td-hero-actions">
           <a className="td-button td-hero-primary" href="#fahrzeugauswahl">Fahrzeug auswählen<ArrowRight aria-hidden="true" /></a>
-          <Link className="td-button td-button-secondary td-vehicles-button" href="/fahrzeuge" aria-label="Alle Fahrzeuge und Preise"><span>Fahrzeuge<br className="td-hero-mobile-break" /> &amp; Preise</span></Link>
           <a className="td-quiet-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />Frage per WhatsApp stellen</a>
         </div>
       </div></div>
@@ -62,8 +61,8 @@ export default function Home() {
 
     <section id="ablauf" className="td-process" aria-labelledby="process-title"><div className="td-container"><h2 id="process-title">So einfach geht’s.</h2><ol>{[
       ["Fahrzeug wählen", "Marke, Modell und Baujahr auswählen."],
-      ["Codierungen zusammenstellen", "Passende Funktionen entdecken und den Preis direkt sehen."],
-      ["Termin vereinbaren", "Vor Ort in Leipzig oder bequem per Remote."],
+      ["Leistung auswählen", "Codierungen, Nachrüstungen oder passende DIY-PDF-Anleitungen entdecken."],
+      ["Weiter zum Angebot", "Termin vor Ort oder per Remote anfragen oder passende PDF-Anleitung auswählen."],
     ].map(([title, copy], index) => <li key={title}><span className="td-step-number">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol></div></section>
 
     <section className="td-contact-intro"><div className="td-container"><div><h2>Nicht sicher, was möglich ist?</h2><p>Ich helfe dir persönlich weiter und prüfe, was zu deinem Fahrzeug passt.</p></div><a href="#kontakt" className="td-button">Persönlich beraten lassen<ArrowRight aria-hidden="true" /></a><a href="tel:+4915563047044" className="td-contact-phone"><Phone aria-hidden="true" />01556 3047044</a></div></section>
