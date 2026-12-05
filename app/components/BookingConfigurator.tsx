@@ -110,7 +110,8 @@ export default function BookingConfigurator({ integrated = false }: { integrated
         setExpandedGroups([]);
         setShowSelectedOnly(false);
       }
-      setSelectionRequest((request) => request + 1);
+      if ((event as CustomEvent<HomeVehicleSelection>).detail?.scrollToBooking === false) setSelectionRequest(0);
+      else setSelectionRequest((request) => request + 1);
       track("vehicle_selected", { brand: vehicle.brand, model: vehicle.model, platform: vehicle.platform });
       if (selection.year) track("vehicle_year_selected", { model: vehicle.model, year: selection.year });
     };
