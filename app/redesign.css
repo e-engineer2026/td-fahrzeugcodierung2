@@ -1067,3 +1067,11 @@
 .td-home .td-contact-compact-actions .td-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .td-home .td-appointment-grid>div a{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:360px){.td-home .td-header .td-brand-title-row{white-space:normal;flex-wrap:wrap;row-gap:2px}.td-home .td-coding-header{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.td-home .td-contact-compact-row{flex-wrap:wrap}.td-home .td-contact-compact-actions{flex-shrink:1}}
+
+/* Only the chosen service is highlighted; keep the shared search in step 2. */
+.td-home .td-service-choice[aria-pressed="true"]:not(:disabled),.td-home .td-service-choice:not(:disabled):active{background:#174fb5;border-color:#174fb5;color:#fff}
+.td-home .td-service-choice[aria-pressed="false"]:not(:disabled){background:#f3f6fa;color:#173c6b}
+.td-home .td-coding-search{grid-column:1/-1;min-width:0}
+.td-home .td-coding-search .td-retrofit-search,.td-home .td-retrofit-card .td-retrofit-search{margin:6px 0 4px;min-width:0}
+.td-home:has(.td-retrofit-open) .td-coding-search,.td-home:has(.td-retrofit-open) .td-cross-retrofit-results{display:none}
+.td-home .td-cross-retrofit-results{min-width:0;max-width:100%}
