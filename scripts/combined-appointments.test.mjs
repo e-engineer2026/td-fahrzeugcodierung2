@@ -16,6 +16,7 @@ test("public appointments list does not expose direct Cal.com booking links with
  const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
  const ui=read("app/components/UpcomingAppointments.tsx"),booking=read("app/components/BookingConfigurator.tsx");
  assert.doesNotMatch(ui,/https:\/\/cal\.com/);
- assert.ok(ui.includes('canBook?"#termin-zahlung":"#fahrzeugauswahl"'));
+ assert.ok(ui.includes('canBook&&<a href="#termin-zahlung"')); 
+ assert.doesNotMatch(ui,/Zuerst Leistung auswählen/);
  assert.ok(booking.includes('const calUrl = bookingDisabled ? ""'));
 });

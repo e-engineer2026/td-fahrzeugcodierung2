@@ -23,7 +23,7 @@ export default function UpcomingAppointments(){
    <b>Vor Ort in Leipzig &amp; Remote</b>
    {slots===null?<small>Termine werden geladen …</small>:rows.length?<ul className="td-appointment-slots">{rows.map(row=><li key={row.time}><strong>{formatter.format(new Date(row.time))} Uhr</strong>{row.modes.length===1&&<span>{row.modes[0]==="onsite"?"Vor Ort":"Remote"}</span>}</li>)}</ul>:<small>{incomplete?"Live-Termine derzeit nicht vollständig abrufbar.":"Keine freien Termine in den nächsten 14 Tagen."}</small>}
    {rows.length>0&&incomplete&&<small>{slots?.onsite===null?"Vor-Ort-Termine":"Remote-Termine"} derzeit nicht abrufbar.</small>}
-   <a href={canBook?"#termin-zahlung":"#fahrzeugauswahl"} className="td-appointment-all">{canBook?"Zur Terminauswahl":"Zuerst Leistung auswählen"}</a>
+   {canBook&&<a href="#termin-zahlung" className="td-appointment-all">Zur Terminauswahl</a>}
    {!canBook&&<small>Eine Terminbuchung ist erst nach Auswahl einer Leistung möglich.</small>}
   </div>
   <small>Zeitzone Deutschland. Verfügbarkeit wird bei der Buchung erneut geprüft.</small>
