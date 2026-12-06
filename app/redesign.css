@@ -1075,3 +1075,11 @@
 .td-home .td-coding-search .td-retrofit-search,.td-home .td-retrofit-card .td-retrofit-search{margin:6px 0 4px;min-width:0}
 .td-home:has(.td-retrofit-open) .td-coding-search,.td-home:has(.td-retrofit-open) .td-cross-retrofit-results{display:none}
 .td-home .td-cross-retrofit-results{min-width:0;max-width:100%}
+
+/* Header review link directly before the account control. */
+.td-home .td-header .td-header-actions .td-top-google-rating{gap:4px;padding:4px 2px;white-space:nowrap;flex-shrink:0}
+.td-home .td-header .td-header-actions .td-top-google-rating svg{width:21px;height:21px;flex-shrink:0}
+.td-home .td-header .td-header-actions .td-top-google-rating strong{font-size:18px}
+.td-home .td-header .td-header-actions .td-top-google-rating:focus-visible{outline:2px solid #1758cc;outline-offset:3px;border-radius:4px}
+@media(max-width:600px){.td-home .td-header .td-header-actions .td-top-google-rating svg{width:17px;height:17px}.td-home .td-header .td-header-actions .td-top-google-rating strong{font-size:15px}.td-home .td-header .td-header-actions .td-top-google-rating{gap:2px;padding:3px 1px}.td-home .td-header-brand{flex-shrink:1}.td-home .td-header .td-brand-title-row{font-size:clamp(10px,3.35vw,15px)}.td-home .td-header .td-brand-location{white-space:normal;overflow-wrap:normal}.td-home .td-header-brand .td-logo-shine img{width:clamp(35px,12vw,54px)}}
+@media(max-width:360px){.td-home .td-header .td-header-actions .td-top-google-rating svg{width:15px;height:15px}.td-home .td-header .td-header-actions .td-top-google-rating strong{font-size:14px}.td-home .td-header .td-header-actions .td-header-icon{width:30px;flex-basis:30px}.td-home .td-mobile-navigation>button{width:30px}}
