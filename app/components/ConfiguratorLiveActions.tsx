@@ -89,8 +89,9 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
                 <p><b>Direkt beim Termin:</b> Bar · PayPal · Sofortüberweisung</p>
               </div> : <p>PayPal – 70 % vorab, 30 % nach Durchführung.</p>}
             </div>
+            <p className="mt-3 text-sm text-slate-700">Deine Terminanfrage wird persönlich geprüft und bestätigt. Erst danach ist der Termin verbindlich.</p>
             <a href={snapshot.calUrl} onClick={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} target="_blank" rel="noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700">
-              <CalendarDays className="h-5 w-5" /> {snapshot.review?"Wunschtermin wählen":"Termin online buchen"}
+              <CalendarDays className="h-5 w-5" /> {snapshot.review?"Wunschtermin wählen":"Termin anfragen"}
             </a>
             <a href={whatsappUrl} onClick={() => { if (snapshot.mode === "onsite") setShowArrival(true); }} target="_blank" rel="noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white transition hover:brightness-95 sm:w-auto">
               <MessageCircle className="h-5 w-5" /> Auswahl per WhatsApp anfragen
@@ -99,7 +100,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
               <span>Gesamtbetrag im Voraus per PayPal zahlen</span><strong>{snapshot.total} €</strong>
             </a> : null}
             {!snapshot.review && snapshot.mode === "remote" && <div className="mt-4 space-y-3">
-              <p className="text-sm leading-6 text-slate-700">Erst Machbarkeit abstimmen und Termin buchen, dann 70 % vorauszahlen. Der Termin wird nach Zahlungseingang verbindlich bestätigt. Die restlichen 30 % sind nach Durchführung fällig.</p>
+              <p className="text-sm leading-6 text-slate-700">Erst die persönliche Bestätigung und die Abstimmung der Machbarkeit abwarten, dann 70 % vorauszahlen. Die restlichen 30 % sind nach Durchführung fällig.</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <a href={`https://paypal.me/TiDrechsler/${snapshot.prepay.toFixed(2)}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" className="btn-primary flex-col gap-1 text-center">
                   <span>70 % per PayPal vorauszahlen</span><strong>{snapshot.prepay.toFixed(2).replace(".", ",")} €</strong>

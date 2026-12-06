@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, House, Mail, Menu, ShieldCheck, SlidersHorizontal, UserRound, Wrench, X } from "lucide-react";
+import { BookOpen, House, LockKeyhole, Mail, Menu, ShieldCheck, SlidersHorizontal, UserRound, Wrench, X } from "lucide-react";
 import Link from "next/link";
 
 export default function HomeMenu() {
@@ -16,6 +16,7 @@ export default function HomeMenu() {
     {open && <nav id="home-mobile-menu" aria-label="Mobile Navigation" onClick={() => setOpen(false)}>
       <Link href="/"><House aria-hidden="true"/>Startseite</Link>
       <Link href="/codieranleitungen"><BookOpen aria-hidden="true"/>PDF-Anleitungen</Link>
+      <Link href="/konto/wissenswertes" prefetch={false}><LockKeyhole aria-hidden="true"/>Wissenswertes</Link>
       <Link href="/fahrzeug-kompatibilitaetscheck"><ShieldCheck aria-hidden="true"/>Fahrzeug-Kompatibilitätscheck</Link>
       <a href="#nachruestungen"><Wrench aria-hidden="true"/>Nachrüstungen</a>
 
