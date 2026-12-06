@@ -152,7 +152,7 @@ export default function GoogleAnalytics() {
   return (
     <>
       {showBanner && (
-        <div className="fixed inset-x-3 bottom-20 z-[100] mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl md:bottom-4 sm:p-5">
+        <div role="region" aria-label="Analyse-Einstellungen" className="td-analytics-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-5">
           <div className="text-base font-black text-slate-900">Analyse-Einstellungen</div>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Google Consent Mode startet mit verweigerter Analyse- und Werbespeicherung. Mit deiner Zustimmung erlaubst du Google Analytics, Seitenaufrufe und wichtige Aktionen wie Termin-, WhatsApp- und Kontaktklicks auszuwerten.
@@ -172,13 +172,13 @@ export default function GoogleAnalytics() {
       )}
 
       {!showBanner && (
-        <button
+        <div className="td-analytics-footer"><button
           type="button"
           onClick={() => setShowBanner(true)}
-          className="fixed bottom-20 left-3 z-40 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur md:bottom-3"
+          className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 underline underline-offset-2 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
         >
           Analyse-Einstellungen
-        </button>
+        </button></div>
       )}
     </>
   );

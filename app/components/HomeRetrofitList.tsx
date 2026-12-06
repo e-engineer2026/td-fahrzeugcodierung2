@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { ShoppingCart } from "lucide-react";
+import ServiceSearchField from "./ServiceSearchField";
 import { serviceVehicleKey, useServiceCart, toggleRetrofit, setServiceQuery } from "../lib/homeServiceCart";
 import { serviceMatches } from "../lib/serviceSearch";
 import { trackAnalytics } from "../lib/analytics";
@@ -9,8 +10,8 @@ import { homeRetrofitsFor } from "../lib/homeRetrofitCatalog";
 import { sfdDatesForVehicle } from "../lib/sfdProtection";
 import { needsProtectionReview } from "../lib/vehicleCodings";
 
-type Props = {brand:string;model:string;year:number;mode:"onsite"|"remote";initialQuery?:string};
-export default function HomeRetrofitList({brand,model,year,initialQuery=""}:Props){
+type Props = {brand:string;model:string;year:number;mode:"onsite"|"remote";initialQuery?:string;showSearch?:boolean};
+export default function HomeRetrofitList({brand,model,year,initialQuery="",showSearch=true}:Props){
  const key=serviceVehicleKey(brand,model,year);
  const cart=useServiceCart(key);
  const chosen=cart.retrofits;
@@ -28,6 +29,7 @@ export default function HomeRetrofitList({brand,model,year,initialQuery=""}:Prop
  return <section className="card td-retrofit-card">
   <div className="td-coding-step text-xs font-bold uppercase tracking-widest text-blue-600">2 · Nachrüstungen codieren</div>
   <h3 className="td-coding-model font-black">{brand} {model} · {year}</h3>
+  {showSearch&&<ServiceSearchField value={query} onChange={value=>setServiceQuery(key,value)}/> }
   <p className="td-retrofit-note">Keine Hardware-Nachrüstung, nur softwareseitige Inbetriebnahme.</p>
   {review&&<p className="td-retrofit-warning">Technische Vorprüfung erforderlich. SFD2-geschützte Funktionen sind ausgeschlossen.</p>}
   <div className="td-retrofit-group overflow-hidden rounded-xl border border-slate-200 bg-white">
