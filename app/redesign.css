@@ -1055,3 +1055,15 @@
 .booking-flow .td-coding-item .td-coding-details-row{margin-top:4px;gap:6px;align-items:start}
 .booking-flow .td-coding-details-row>.td-coding-detail{margin:0;min-width:0;padding:4px 7px;border-radius:6px;font-size:12px;overflow-wrap:anywhere}
 .booking-flow .td-coding-details-row>.td-coding-detail>summary{min-height:24px;line-height:1.4;padding:3px 0}
+
+/* Keep page and configurator columns within the available viewport. Local
+   category strips still scroll horizontally; the document itself does not. */
+.td-home,.td-home .td-container,.td-home .td-finder,.td-home .td-booking-area,.td-home .booking-flow,.td-home .coding-list-section,.td-home .td-retrofit-card{min-width:0;max-width:100%}
+.td-home .td-finder-fields>label,.td-home .td-appointment-grid>div,.td-home .td-appointment-slots,.td-home .td-coding-group-body,.td-home .td-coding-item,.td-home .td-contact-compact-copy,.td-home .td-contact-compact-actions{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.td-home .td-coding-filters{min-width:0;max-width:100%;margin-inline:0;overflow-x:auto;overscroll-behavior-x:contain}
+.td-home .td-coding-pdf{min-width:0;max-width:100%}
+.td-home .td-coding-pdf-button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.td-home .td-coding-pdf-button svg{flex-shrink:0}
+.td-home .td-contact-compact-actions .td-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.td-home .td-appointment-grid>div a{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:360px){.td-home .td-header .td-brand-title-row{white-space:normal;flex-wrap:wrap;row-gap:2px}.td-home .td-coding-header{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.td-home .td-contact-compact-row{flex-wrap:wrap}.td-home .td-contact-compact-actions{flex-shrink:1}}
