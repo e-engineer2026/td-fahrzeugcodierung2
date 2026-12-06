@@ -190,7 +190,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   if (chosen) calParams.set("codierungen", chosen);
   calParams.set("gesamtpreis", `${needsRetrofitReview?"Richtpreis ab ":""}${total.toFixed(2)} EUR${sfdFee ? " inkl. SFD (1) (Aktionsrabatt berücksichtigt)" : ""}`);
   calParams.set("zahlung", needsRetrofitReview ? "Nach technischer Freigabe; keine Vorauszahlung vor Preisbestätigung" : mode === "remote" ? `PayPal 70% vorab (${prepay.toFixed(2)} EUR) / 30% danach (${finalpay.toFixed(2)} EUR)` : "Im Voraus: PayPal; direkt beim Termin: Bar, PayPal oder Sofortüberweisung");
-  const calUrl = `${calBase}?${calParams.toString()}`;
+  const calUrl = bookingDisabled ? "" : `${calBase}?${calParams.toString()}`;
   const resetSelection = () => { setQuoteFile(null); setQuoteShareMessage(""); setSelected([]); setActiveGroup("Alle"); setExpandedGroups([]); setShowSelectedOnly(false); };
   const changeMode = (value: "remote" | "onsite") => { setMode(value); track("booking_mode_selected", { mode: value }); };
   const changeBrand = (value: string) => { setBrand(value); setVehicleModel(""); setYear(0); resetSelection(); };
