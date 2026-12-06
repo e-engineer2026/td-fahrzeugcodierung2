@@ -190,7 +190,7 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
         </label>
 
         <div className="td-inquiry-status mt-4" aria-live="polite">
-          {status === "success" && <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">Anfrage erfolgreich gesendet. Wir melden uns schnellstmöglich per E-Mail oder telefonisch.</p>}
+          {status === "success" && <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">Anfrage erfolgreich gesendet. Wir prüfen deine Anfrage persönlich und bestätigen sie per E-Mail oder telefonisch.</p>}
           {status === "error" && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">Die Anfrage konnte nicht gesendet werden. Deine Angaben bleiben erhalten. Bitte versuche es erneut, nutze WhatsApp oder schreibe an <a href={`mailto:${email}`} className="font-semibold underline">{email}</a>.</p>}
         </div>
 

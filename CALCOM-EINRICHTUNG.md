@@ -40,3 +40,8 @@ Wenn ein Identifier in Cal.com anders heißt, wird das entsprechende Feld nicht 
 
 ## Live-Termine und Business Center
 Die Startseite fragt die nächsten drei Slots pro bestehendem Event über Cal API v2 ab. Wenn die öffentliche Abfrage nicht funktioniert, bleibt der direkte Cal.com-Buchungslink verfügbar. Für private Terminübersichten im Business Center wird eine serverseitige Umgebungsvariable `CALCOM_API_KEY` benötigt (nicht NEXT_PUBLIC, nicht im Repository speichern). Nur Produktion und berechtigte Admins können private Termindaten sehen. Der Warenkorb übergibt Nachrüstungen im bestehenden Feld codierungen und kennzeichnet ihren Richtpreis. Zahlungen für gemischte Warenkörbe erst nach technischer Freigabe. Die Zeitwahl wird von Cal.com abschließend bestätigt.
+
+
+## Persönliche Bestätigung von Terminanfragen
+
+Für beide Cal.com-Ereignistypen (vor Ort und Remote) muss in den erweiterten Ereigniseinstellungen die manuelle Bestätigung durch den Gastgeber aktiviert sein (Requires confirmation). Die Website kennzeichnet Terminwünsche als Anfragen und erklärt die persönliche Bestätigung; die externe Kalender-Einstellung ist gesondert zu prüfen. Die Website kann externe Buchungen nicht allein über einen Link in den Bestätigungsmodus versetzen.
