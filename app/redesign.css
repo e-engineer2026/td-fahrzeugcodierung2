@@ -1090,3 +1090,14 @@
 .td-home .td-appointments-combined .td-appointment-slots li{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:100%;padding:8px 10px;background:white;border:1px solid #d5e0ee;border-radius:6px;font-size:12px;line-height:1.35;color:#173c6b}
 .td-home .td-appointments-combined .td-appointment-slots li span{font-size:10px;color:#52647a}
 .td-home .td-appointments-combined .td-appointment-all{align-self:flex-start;padding:5px 0;font-size:13px}
+
+/* Santa's cloth pennant: woven canvas, hem, moving folds and a two-line bridle. */
+.td-home .td-santa-fabric-banner{isolation:isolate;display:flex;align-items:center;justify-content:center;flex:none;min-height:34px;padding:9px 16px 10px;border:0;border-radius:1px;background:linear-gradient(180deg,#7f261b22,transparent 25%,#fff5d536 54%,#69421e39),repeating-linear-gradient(90deg,#f8ebd3 0%,#d1b993 12%,#fff7e4 27%,#e0cba5 39%,#f8ebd3 50%);background-size:100% 100%,100px 100%;box-shadow:none;filter:drop-shadow(0 2px 2px #25394c55);transform-origin:right center;animation:td-santa-cloth-wave 4.5s ease-in-out infinite;white-space:nowrap;overflow:hidden}
+.td-home .td-santa-fabric-banner::before{content:"";position:absolute;inset:3px 4px;pointer-events:none;border-block:1.5px solid #943a24;box-shadow:inset 0 1px #e4b45c,inset 0 -1px #e4b45c;background:repeating-linear-gradient(0deg,#633a1610 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#633a1609 0 1px,transparent 1px 3px);z-index:-1}
+.td-home .td-santa-fabric-banner::after{content:"";position:absolute;right:4px;top:6px;bottom:6px;width:4px;background:radial-gradient(circle at 50% 2px,#e6bf67 0 1px,#69421e 1.3px 2px,transparent 2.2px),radial-gradient(circle at 50% calc(100% - 2px),#e6bf67 0 1px,#69421e 1.3px 2px,transparent 2.2px);pointer-events:none}
+.td-home .td-santa-fabric-banner .td-santa-discount-copy{font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:15px;line-height:1.2;color:#8e251d;text-shadow:0 1px #fff3d4;letter-spacing:-.02em}
+.td-home .td-santa-tow-rope{position:relative;width:24px;height:20px;transform:none;background:none;flex:none}
+.td-home .td-santa-tow-rope::before,.td-home .td-santa-tow-rope::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.2px;background:#80633d;box-shadow:0 1px #e3c88a;transform-origin:right center}
+.td-home .td-santa-tow-rope::before{transform:rotate(24deg)}.td-home .td-santa-tow-rope::after{transform:rotate(-24deg)}
+@keyframes td-santa-cloth-wave{0%,100%{clip-path:polygon(0 7%,20% 12%,45% 13%,70% 7%,100% 0,100% 100%,70% 93%,45% 96%,20% 96%,0 87%);background-position:0 0,0 0}50%{clip-path:polygon(0 2%,20% 6%,45% 10%,70% 11%,100% 0,100% 100%,70% 91%,45% 92%,20% 94%,0 97%);background-position:0 0,-50px 0}}
+@media(max-width:600px){.td-home .td-santa-fabric-banner{min-height:27px;padding:7px 10px 8px}.td-home .td-santa-fabric-banner .td-santa-discount-copy{font-size:12px}.td-home .td-santa-tow-rope{width:16px;height:16px}}
