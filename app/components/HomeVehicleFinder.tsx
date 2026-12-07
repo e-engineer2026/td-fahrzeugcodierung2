@@ -62,9 +62,9 @@ export default function HomeVehicleFinder() {
   }, []);
 
   useEffect(() => {
-    if (!retrofitOpen || !ready) return;
+    if (!retrofitOpen) return;
     if (window.location.hash === "#nachruestungen") {
-      document.getElementById("nachruestungen")?.scrollIntoView({ block: "start" });
+      document.getElementById(ready ? "nachruestungen" : "fahrzeugauswahl")?.scrollIntoView({ block: "start" });
     }
   }, [retrofitOpen, ready]);
 

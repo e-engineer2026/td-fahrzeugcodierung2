@@ -20,3 +20,13 @@ test("public appointments list does not expose direct Cal.com booking links with
  assert.doesNotMatch(ui,/Zuerst Leistung auswählen/);
  assert.ok(booking.includes('const calUrl = bookingDisabled ? ""'));
 });
+
+test("mobile booking menu includes retrofit selection and hides timezone note",()=>{
+ const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
+ const mobile=read("app/components/MobileContactBar.tsx");
+ assert.match(mobile,/Termin für Nachrüstungen/);
+ assert.ok(mobile.includes('hasRetrofitSelection ? "#termin-zahlung" : "/#nachruestungen"'));
+ assert.ok(mobile.includes('Boolean(calUrl) && codings.some(name => name.startsWith("Nachrüstung: "))'));
+ assert.match(read("app/components/HomeVehicleFinder.tsx"),/ready \? "nachruestungen" : "fahrzeugauswahl"/);
+ assert.doesNotMatch(read("app/components/UpcomingAppointments.tsx"),/Zeitzone Deutschland/);
+});
