@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarCheck, ChevronRight, MapPin, MessageCircle, Phone, Stethoscope, X } from "lucide-react";
+import { CalendarCheck, ChevronRight, MapPin, MessageCircle, Phone, Stethoscope, Wrench, X } from "lucide-react";
 import Link from "next/link";
 
 import { trackAnalytics } from "../lib/analytics";
@@ -12,6 +12,7 @@ export default function MobileContactBar() {
   const bookingDialog = useRef<HTMLDialogElement>(null);
   const [diagnosisUrl, setDiagnosisUrl] = useState("https://cal.com/timo-drechsler-lej6jm/vag-codierung-vor-ort?codierungen=Fahrzeugdiagnose&gesamtpreis=39.00+EUR");
   const [hasSelection, setHasSelection] = useState(false);
+  const [hasRetrofitSelection, setHasRetrofitSelection] = useState(false);
   const [selectionCount, setSelectionCount] = useState(0);
   const [summaryPrice, setSummaryPrice] = useState("");
   const [calendarUrl, setCalendarUrl] = useState("/#fahrzeugauswahl");
@@ -37,6 +38,7 @@ export default function MobileContactBar() {
 
       if (selected && configurator) {
         const codings = JSON.parse(configurator.dataset.codings || "[]") as string[];
+        setHasRetrofitSelection(Boolean(calUrl) && codings.some(name => name.startsWith("Nachrüstung: ")));
         const vehicle = configurator.dataset.vehicle || "Fahrzeug";
         const subtotal = configurator.dataset.subtotal ?? "0,00";
         const discount = configurator.dataset.discount ?? "0,00";
@@ -58,6 +60,7 @@ export default function MobileContactBar() {
         ];
         setWhatsappUrl(`https://wa.me/4915563047044?text=${encodeURIComponent(lines.join("\n"))}`);
       } else {
+        setHasRetrofitSelection(false);
         setWhatsappUrl("https://wa.me/4915563047044");
       }
     };
@@ -127,11 +130,23 @@ export default function MobileContactBar() {
           <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[10px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
         </div>
       </div>
-      <dialog ref={bookingDialog} aria-labelledby="td-mobile-booking-title" onClick={event => { if (event.target === event.currentTarget) bookingDialog.current?.close(); }} className="fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none rounded-t-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/45">
+      <dialog ref={bookingDialog} aria-labelledby="td-mobile-booking-title" onClick={event => { if (event.target === event.currentTarget) bookingDialog.current?.close(); }} className="fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none max-h-[85dvh] overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/45">
         <div className="mx-auto max-w-lg space-y-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="flex items-center justify-between gap-3"><h2 id="td-mobile-booking-title" className="text-lg font-bold">Termin buchen</h2><button type="button" aria-label="Schließen" onClick={() => bookingDialog.current?.close()} className="rounded-full p-2 text-slate-600"><X className="h-5 w-5" /></button></div>
           <a href={calendarUrl} onClick={() => { track(hasSelection ? "mobile_appointment_inquiry" : "mobile_direct_inquiry"); bookingDialog.current?.close(); }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800">
             <CalendarCheck className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Codierungen</strong><small className="block text-xs text-slate-600">{hasSelection ? "Ausgewählte Leistungen buchen" : "Fahrzeug und Leistungen auswählen"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+          </a>
+          <a href={hasRetrofitSelection ? "#termin-zahlung" : "/#nachruestungen"} onClick={event => {
+            track("mobile_retrofit_booking");
+            bookingDialog.current?.close();
+            if (!hasRetrofitSelection && window.location.pathname === "/") {
+              event.preventDefault();
+              if (window.location.hash !== "#nachruestungen") window.location.hash = "nachruestungen";
+              const target = document.getElementById("nachruestungen") ?? document.getElementById("fahrzeugauswahl");
+              target?.scrollIntoView({ block: "start" });
+            }
+          }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800">
+            <Wrench className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Nachrüstungen</strong><small className="block text-xs text-slate-600">{hasRetrofitSelection ? "Ausgewählte Nachrüstungen anfragen" : "Fahrzeug und Nachrüstung auswählen"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </a>
           <a href={diagnosisUrl} target="_blank" rel="noopener noreferrer" onClick={() => { track("mobile_diagnosis_booking"); bookingDialog.current?.close(); }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800">
             <Stethoscope className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Diagnose</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">39 €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />

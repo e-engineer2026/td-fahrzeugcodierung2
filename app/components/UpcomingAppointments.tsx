@@ -26,6 +26,5 @@ export default function UpcomingAppointments(){
    {canBook&&<a href="#termin-zahlung" className="td-appointment-all">Zur Terminauswahl</a>}
    {!canBook&&<small>Eine Terminbuchung ist erst nach Auswahl einer Leistung möglich.</small>}
   </div>
-  <small>Zeitzone Deutschland. Verfügbarkeit wird bei der Buchung erneut geprüft.</small>
  </section>
 }
