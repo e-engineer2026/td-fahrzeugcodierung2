@@ -1,11 +1,14 @@
 import "server-only";
 import { createSign } from "node:crypto";
 import { SEO_ORIGIN } from "./indexNowConfig";
+import { gscOAuthAccessToken, gscOAuthConnected, gscProperty } from "./searchConsoleOAuth";
 
-const property = process.env.GSC_SITE_URL ?? "sc-domain:td-fahrzeugcodierung.de";
-export function searchConsoleConfigured() { return Boolean(process.env.GSC_SERVICE_ACCOUNT_EMAIL && process.env.GSC_SERVICE_ACCOUNT_PRIVATE_KEY); }
+const property = gscProperty();
+export async function searchConsoleConfigured() { return Boolean(process.env.GSC_SERVICE_ACCOUNT_EMAIL && process.env.GSC_SERVICE_ACCOUNT_PRIVATE_KEY) || await gscOAuthConnected(); }
 
 async function accessToken(): Promise<string> {
+  const oauthToken = await gscOAuthAccessToken();
+  if (oauthToken) return oauthToken;
   const email=process.env.GSC_SERVICE_ACCOUNT_EMAIL;
   const key=process.env.GSC_SERVICE_ACCOUNT_PRIVATE_KEY;
   if(!email||!key) throw new Error("Search Console not configured");

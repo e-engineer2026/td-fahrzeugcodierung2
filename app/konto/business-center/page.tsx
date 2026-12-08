@@ -58,7 +58,7 @@ export default async function BusinessCenter() {
     ["Offene Terminbestätigungen",calendar?String(calendar.pending.count)+(calendar.pending.more?"+":""):"Nicht verfügbar"],
     ["Nachrüstleistungen im Katalog",String(retrofitOffers.length)],
     ["PayPal-Konfiguration",process.env.PAYPAL_CLIENT_ID&&process.env.PAYPAL_CLIENT_SECRET?"Konfiguriert":"Nicht verbunden"],
-    ["Search Console", searchConsoleConfigured() ? "Konfiguriert" : "Nicht verbunden"],
+    ["Search Console", await searchConsoleConfigured().then(ready => ready ? "Konfiguriert" : "Nicht verbunden").catch(() => "Nicht abrufbar")],
   ];
   return <main className="container-x min-h-screen max-w-6xl py-8 sm:py-12">
     <Link href="/konto" className="text-sm font-bold text-blue-700 hover:underline">← Mein Konto</Link>
