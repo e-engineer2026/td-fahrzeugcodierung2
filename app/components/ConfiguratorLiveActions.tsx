@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, MessageCircle } from "lucide-react";
 import ArrivalGuide from "./ArrivalGuide";
+import RequestComposer from "./RequestComposer";
 
 type Snapshot = {
   count: number;
@@ -21,6 +22,8 @@ type Snapshot = {
   calUrl: string;
   vehicle: string;
   codings: string[];
+  requestVehicle?:string;
+  requestYear?:string;
 };
 
 export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }: {
@@ -91,6 +94,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
               </div> : <p>PayPal – 70 % vorab, 30 % nach Durchführung.</p>}
             </div>
             <p className="mt-3 text-sm text-slate-700">Deine Terminanfrage wird persönlich geprüft und bestätigt. Erst danach ist der Termin verbindlich.</p>
+            <details className="mt-4 rounded-xl border border-blue-200 bg-white p-4"><summary className="cursor-pointer font-bold text-blue-700">Auswahl speichern & persönliches Angebot anfragen</summary><RequestComposer key={snapshot.vehicle+snapshot.mode+snapshot.codings.join("|")} selection={{vehicle:snapshot.requestVehicle??snapshot.vehicle,year:snapshot.requestYear??"",mode:snapshot.mode,services:snapshot.codings,estimateCents:Math.round(Number(snapshot.total.replace(/\./g,"").replace(",","."))*100)}}/></details>
             <a href={snapshot.calUrl} onClick={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} target="_blank" rel="noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700">
               <CalendarDays className="h-5 w-5" /> {snapshot.review?"Wunschtermin wählen":"Termin anfragen"}
             </a>
