@@ -7,6 +7,7 @@ import ArrivalGuide from "./ArrivalGuide";
 type Snapshot = {
   count: number;
   review?: boolean;
+  hasRetrofits?: boolean;
   sfdFee: number;
   prepay: number;
   finalpay: number;
@@ -53,7 +54,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
       `Aktionsrabatt (${snapshot.rate} %): -${snapshot.discount} €`,
       "Für alle Kunden ohne Anmeldung, gültig bis einschließlich 31.01.2027.",
       ...(snapshot.sfdFee ? [`Im Normalpreis enthalten: SFD1-Freischaltung ${snapshot.sfdFee.toFixed(2).replace(".", ",")} € (Aktionsrabatt berücksichtigt).`] : []),
-      `${snapshot.review?"Richtpreis ab":"Mein Preis:"} ${snapshot.total} €`,
+      `${snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot:":"Mein Preis:"} ${snapshot.total} €`,
       "",
       "Bitte kurz Machbarkeit und Termin bestätigen.",
     ];
@@ -76,7 +77,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
             <div className="mt-4 grid gap-2 text-center min-[380px]:grid-cols-3">
               <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Normalpreis</div><div className="mt-1 font-black">{snapshot.subtotal} €</div></div>
               <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Aktionsrabatt</div><div className="mt-1 font-black text-blue-700">−{snapshot.discount} €</div><div className="mt-1 text-xs text-slate-500">({snapshot.rate} %)</div></div>
-              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.review?"Richtpreis ab":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change mt-1 font-black">{snapshot.total} €</div></div>
+              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change mt-1 font-black">{snapshot.total} €</div></div>
             </div>
             <div className="mt-3 rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm leading-6 text-slate-600">
               <div className="mt-1 font-semibold text-blue-700">{snapshot.nextTier ? `Noch ${snapshot.nextDifference} € bis ${snapshot.nextTier} € (${snapshot.nextTier === "50" ? 10 : snapshot.nextTier === "100" ? 15 : snapshot.nextTier === "150" ? 20 : 25} % Rabatt).` : "25 % Maximalrabatt erreicht."}</div>
