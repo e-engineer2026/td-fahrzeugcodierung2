@@ -17,6 +17,9 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
   const [website, setWebsite] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [requestReference,setRequestReference]=useState("");
+  const [notificationFailed,setNotificationFailed]=useState(false);
+  const requestKey=useRef("");
   const [showArrival, setShowArrival] = useState(false);
   const [hasConfiguratorDetails, setHasConfiguratorDetails] = useState(false);
   const [editVehicleDetails, setEditVehicleDetails] = useState(false);
@@ -65,10 +68,19 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
     if (!customerEmail.trim() && !customerPhone.trim()) return;
 
     setStatus("sending");
+    setNotificationFailed(false);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15000);
 
     try {
+      if(!requestKey.current)requestKey.current=crypto.randomUUID();
+      const savedResponse=await fetch("/api/customer-requests",{method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email:customerEmail,phone:customerPhone,vehicle,year,mode,services:[],message:coding,consent:privacyAccepted,website,idempotencyKey:requestKey.current})});
+      const saved=await savedResponse.json();
+      if(!savedResponse.ok)throw new Error(saved.error??"Anfrage konnte nicht gespeichert werden.");
+      setRequestReference(saved.reference);
+      // The database is the source of truth. A failed notification must not lose
+      // the request or tell the customer to send it again.
+      try {
       const response = await fetch(`https://formsubmit.co/ajax/${formRecipientEmail}`, {
         method: "POST",
         signal: controller.signal,
@@ -90,13 +102,17 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
           Fahrzeug: vehicle,
           Baujahr: year,
           Codierung: coding,
+          Vorgangsnummer: saved.reference,
         }),
       });
 
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error("Formularversand fehlgeschlagen");
+      } catch {setNotificationFailed(true);}
 
       track("inquiry_sent", { channel: "form" });
+      window.dispatchEvent(new Event("td-request-created"));
+      requestKey.current="";
       setName("");
       setCustomerEmail("");
       setCustomerPhone("");
@@ -190,7 +206,7 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
         </label>
 
         <div className="td-inquiry-status mt-4" aria-live="polite">
-          {status === "success" && <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">Anfrage erfolgreich gesendet. Wir prüfen deine Anfrage persönlich und bestätigen sie per E-Mail oder telefonisch.</p>}
+          {status === "success" && <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800"><p>Anfrage gespeichert · {requestReference}. Wir prüfen deine Anfrage persönlich und bestätigen sie per E-Mail oder telefonisch.</p>{notificationFailed&&<p className="mt-2">Die zusätzliche E-Mail-Benachrichtigung war nicht möglich. Deine Anfrage ist in unserer Verwaltung vorhanden; bitte nicht erneut senden.</p>}<a href="/konto/anfragen" className="mt-2 inline-block underline">Angemeldet erstellte Anfragen im Kundenkonto ansehen</a></div>}
           {status === "error" && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">Die Anfrage konnte nicht gesendet werden. Deine Angaben bleiben erhalten. Bitte versuche es erneut, nutze WhatsApp oder schreibe an <a href={`mailto:${email}`} className="font-semibold underline">{email}</a>.</p>}
         </div>
 

@@ -14,6 +14,7 @@ export const config = {
     "/sign-up/:path*",
     "/api/account/:path*",
     "/api/saved-vehicles/:path*",
+    "/api/customer-requests/:path*",
     "/api/guide-shop/:path*",
     "/codieranleitungen/golf7-vze/:path*",
     "/codieranleitungen/vze-modelle/:path*",
