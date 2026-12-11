@@ -6,6 +6,8 @@ import { isGuideAdmin } from "../../lib/guideAdmin";
 import { shopDatabase } from "../../lib/guideShopDb";
 import { searchConsoleConfigured } from "../../lib/searchConsoleSeo";
 import { calendarOverview } from "../../lib/calAvailability";
+import { requestDatabase } from "../../lib/customerRequests";
+import { businessRating } from "../../lib/businessRating";
 import { retrofitOffers } from "../../lib/retrofitOffer";
 
 export const dynamic = "force-dynamic";
@@ -35,6 +37,7 @@ const areas = [
   { title: "TD-Wissenszentrale", icon: FileText, description: "Private technische Wissensseite zu Codierungen, Steuergeräten, Infotainment und Flash/Software. Separater Zugang; keine automatische Datensynchronisation.", href: "https://td-codierwissen.technik-lpz.chatgpt.site/", action: "TD-Wissenszentrale öffnen", status: "Externer interner Zugang" },
   { title: "Nachrüstungsfreigaben", icon: CarFront, description: "Fahrzeugbezogene Tests dokumentieren, Pauschalpreis und SFD1-Zuschlag festlegen und einzelne Aufträge freigeben.", href: "/konto/nachruestungsfreigaben", action: "Prüfaufträge öffnen", status: "Interne Verwaltung" },
   { title: "Anfragen & Angebote", icon: Users, description: "Fahrzeug, Machbarkeit, Angebot, persönlicher Termin und Zahlungsstatus in einem Vorgang. Sichere Angebotslinks und Kundenkonto-Anzeige.", href: "/konto/anfragen-verwaltung", action: "Anfragenverwaltung öffnen", status: "Interne Verwaltung" },
+  { title: "Google-Bewertung", icon: Settings, description: "Im Google-Profil überprüfte Bewertung und Rezensionszahl ohne neuen Website-Build aktualisieren.", href: "/konto/bewertung", action: "Bewertung aktualisieren", status: "Manuell verifizierte Daten" },
   { title: "Terminverwaltung", icon: CalendarDays, description: "Termine über das bestehende Buchungssystem verwalten.", href: "https://app.cal.com/bookings/upcoming", action: "Cal.com öffnen", status: "Externer Zugriff" },
   { title: "Finanzen", icon: CreditCard, description: "Offene PDF-Bestellungen prüfen und bestehende Zahlungsfreigaben verwalten.", href: "/konto/pdf-verwaltung?bereich=zahlungen", action: "Zahlungen verwalten", status: "Vorhandene Verwaltung" },
   { title: "PDF-Shop", icon: FileText, description: "Anleitungen, Entwürfe, Uploads und Freigaben.", href: "/konto/pdf-verwaltung", action: "PDF-Verwaltung öffnen", status: "Vorhandene Verwaltung" },
@@ -48,7 +51,7 @@ export default async function BusinessCenter() {
   if (!(await isGuideAdmin())) notFound();
   // Do not display production financial figures in preview deployments.
   const production = process.env.VERCEL_ENV === "production";
-  const [summary,calendar] = production ? await Promise.all([shopSummary(),calendarOverview()]) : [null,null];
+  const [summary,calendar,notificationIssues,rating] = await Promise.all([production?shopSummary():null,production?calendarOverview():null,production?requestDatabase().then(async sql=>{const [r]=await sql`SELECT count(*) AS count FROM td_customer_requests WHERE notification_status IN ('pending','failed')`;return Number(r.count)}).catch(()=>null):null,businessRating()]);
   const money = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
   const metrics = [
     ["Offene PDF-Bestellungen", summary ? String(summary.pending) : "Nicht verfügbar"],
@@ -56,6 +59,8 @@ export default async function BusinessCenter() {
     ["PDF-Zahlungen im laufenden Monat", summary ? money.format(summary.monthlyCents / 100) : "Nicht verfügbar"],
     ["Anstehende Cal.com-Termine",calendar?String(calendar.upcoming.count)+(calendar.upcoming.more?"+":""):"Nicht verfügbar"],
     ["Offene Terminbestätigungen",calendar?String(calendar.pending.count)+(calendar.pending.more?"+":""):"Nicht verfügbar"],
+    ["Anfragen: Mailversand offen/fehlgeschlagen",notificationIssues===null?"Nicht verfügbar":String(notificationIssues)],
+    ["Google-Bewertung (Stand "+rating.checkedAt+")",rating.rating.toFixed(1)+" · "+rating.count],
     ["Nachrüstleistungen im Katalog",String(retrofitOffers.length)],
     ["PayPal-Konfiguration",process.env.PAYPAL_CLIENT_ID&&process.env.PAYPAL_CLIENT_SECRET?"Konfiguriert":"Nicht verbunden"],
     ["Search Console", await searchConsoleConfigured().then(ready => ready ? "Konfiguriert" : "Nicht verbunden").catch(() => "Nicht abrufbar")],

@@ -27,6 +27,7 @@ export async function requestDatabase() {
     appointment_at timestamptz,customer_reply text NOT NULL DEFAULT '',version integer NOT NULL DEFAULT 1,
     created_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now()
   )`;
+  await sql`ALTER TABLE td_customer_requests ADD COLUMN IF NOT EXISTS notification_status text NOT NULL DEFAULT 'not_requested'`;
   await sql`CREATE INDEX IF NOT EXISTS td_customer_requests_owner ON td_customer_requests(clerk_user_id,created_at DESC)`;
   await sql`CREATE TABLE IF NOT EXISTS td_customer_offer_links (
     token_hash text PRIMARY KEY,request_id uuid NOT NULL REFERENCES td_customer_requests(id) ON DELETE CASCADE,

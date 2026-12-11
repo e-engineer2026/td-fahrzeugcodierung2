@@ -7,13 +7,20 @@ export default function UpcomingAppointments(){
  const [slots,setSlots]=useState<AppointmentSlots|null>(null);
  const [canBook,setCanBook]=useState(false);
  useEffect(()=>{
-  const controller=new AbortController();
-  fetch("/api/availability",{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(setSlots).catch(()=>{if(!controller.signal.aborted)setSlots({onsite:null,remote:null})});
+  let active:AbortController|null=null;
+  const refresh=()=>{
+    if(document.hidden||active)return;
+    const controller=new AbortController();active=controller;
+    fetch("/api/availability",{signal:controller.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!controller.signal.aborted)setSlots(data)}).catch(()=>{if(!controller.signal.aborted)setSlots({onsite:null,remote:null})}).finally(()=>{if(active===controller)active=null});
+  };
+  refresh();
+  const interval=window.setInterval(refresh,60000);
+  document.addEventListener("visibilitychange",refresh);
   const update=()=>{const root=document.getElementById("konfigurator");setCanBook(Boolean(root?.dataset.calUrl&&Number(root.dataset.selectionCount)>0));};
   update();
   const observer=new MutationObserver(update);
   observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["data-selection-count","data-cal-url"]});
-  return()=>{controller.abort();observer.disconnect()};
+  return()=>{active?.abort();window.clearInterval(interval);document.removeEventListener("visibilitychange",refresh);observer.disconnect()};
  },[]);
  const rows=slots?combineAppointmentSlots(slots):[];
  const incomplete=slots&&(slots.onsite===null||slots.remote===null);
