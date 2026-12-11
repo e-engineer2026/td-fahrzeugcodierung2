@@ -13,6 +13,24 @@ test("knowledge content is server-gated and excluded from indexing",()=>{
  assert.match(read("app/components/HomeMenu.tsx"),/\/konto\/wissenswertes/);
 });
 test("request copy requires personal confirmation",()=>{
- assert.match(read("app/components/ConfiguratorLiveActions.tsx"),/persönlich geprüft und bestätigt/);
+ const actions=read("app/components/ConfiguratorLiveActions.tsx");
+ assert.doesNotMatch(actions,/Deine Terminanfrage wird persönlich geprüft und bestätigt/);
+ assert.match(actions,/persönliche Bestätigung und die Abstimmung der Machbarkeit abwarten/);
+ assert.match(actions,/Termin anfragen/);
  assert.match(read("app/components/ContactBox.tsx"),/Anfrage persönlich/);
+});
+
+test("onsite PayPal prepayment is placed inside payment section only, preserving remote split and review guard",()=>{
+ const actions=read("app/components/ConfiguratorLiveActions.tsx");
+ const payment=actions.slice(actions.indexOf("<b>Zahlung</b>"),actions.indexOf("<details className="));
+ assert.match(payment,/snapshot\.review \? /);
+ assert.match(payment,/snapshot\.mode === "onsite"/);
+ assert.match(payment,/Im Voraus:/);
+ assert.match(payment,/paypal\.me\/TiDrechsler/);
+ assert.match(payment,/PayPal · \{snapshot.total\}/);
+ assert.match(payment,/bg-blue-700/);
+ assert.doesNotMatch(actions,/Gesamtbetrag im Voraus per PayPal zahlen/);
+ assert.match(actions,/!snapshot\.review && snapshot\.mode === "remote"/);
+ assert.match(actions,/70 % per PayPal vorauszahlen/);
+ assert.match(actions,/30 % nach Durchführung zahlen/);
 });
