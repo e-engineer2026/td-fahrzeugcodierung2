@@ -22,3 +22,11 @@
     line-height: 1.75rem;
   }
 }
+
+/* Clear price hierarchy across booking pages, without horizontal overflow. */
+.td-checkout-prices > div { min-width: 0; }
+.td-checkout-prices .td-checkout-amount { font-size: clamp(1.125rem, 3.8vw, 1.65rem); line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.td-checkout-prices .td-checkout-total { font-size: clamp(1.75rem, 5vw, 2.25rem); }
+.td-paypal-amount { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.booking-flow .td-service-amount { font-size: 1rem; line-height: 1.3; font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) { .td-checkout-prices .td-checkout-total { font-size: clamp(1.5rem, 2.5vw, 2rem); } }

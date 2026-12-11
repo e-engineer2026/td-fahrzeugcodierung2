@@ -77,10 +77,10 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
               <a href="#konfigurator" className="text-sm font-bold text-blue-700 hover:underline">Auswahl ändern</a>
             </div>
             <div aria-live="polite" aria-atomic="true">{reachedRate > 0 && reachedRate === snapshot.rate && <div key={reachedRate} className="td-discount-celebration">{reachedRate} % Rabatt erreicht</div>}</div>
-            <div className="mt-4 grid gap-2 text-center min-[380px]:grid-cols-3">
-              <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Normalpreis</div><div className="mt-1 font-black">{snapshot.subtotal} €</div></div>
-              <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Aktionsrabatt</div><div className="mt-1 font-black text-blue-700">−{snapshot.discount} €</div><div className="mt-1 text-xs text-slate-500">({snapshot.rate} %)</div></div>
-              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change mt-1 font-black">{snapshot.total} €</div></div>
+            <div className="td-checkout-prices mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-3">
+              <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Normalpreis</div><div className="td-checkout-amount mt-1 font-black">{snapshot.subtotal} €</div></div>
+              <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Aktionsrabatt</div><div className="td-checkout-amount mt-1 font-black text-blue-700">−{snapshot.discount} €</div><div className="mt-1 text-xs text-slate-500">({snapshot.rate} %)</div></div>
+              <div className="col-span-2 rounded-xl bg-blue-600 p-3 text-white sm:col-span-1"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change td-checkout-amount td-checkout-total mt-1 font-black">{snapshot.total} €</div></div>
             </div>
             <div className="mt-3 rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm leading-6 text-slate-600">
               <div className="mt-1 font-semibold text-blue-700">{snapshot.nextTier ? `Noch ${snapshot.nextDifference} € bis ${snapshot.nextTier} € (${snapshot.nextTier === "50" ? 10 : snapshot.nextTier === "100" ? 15 : snapshot.nextTier === "150" ? 20 : 25} % Rabatt).` : "25 % Maximalrabatt erreicht."}</div>
@@ -89,11 +89,10 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
             <div className="mt-3 rounded-xl border border-blue-100 bg-white p-3 text-sm leading-6 text-slate-700">
               <b>Zahlung</b>
               {snapshot.review ? <p>Technische Freigabe und verbindliche Preisbestätigung vor Zahlung. SFD1 bei Bedarf +10 €, sofern nicht bereits berücksichtigt.</p> : snapshot.mode === "onsite" ? <div className="mt-1">
-                <p><b>Im Voraus:</b> PayPal</p>
+                <div className="flex flex-wrap items-center gap-2"><b>Im Voraus:</b><a href={`https://paypal.me/TiDrechsler/${snapshot.total.replace(/\./g, "").replace(",", ".")}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" aria-label={`Gesamtbetrag ${snapshot.total} Euro im Voraus per PayPal zahlen`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 font-bold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:outline-offset-2">PayPal <strong className="td-paypal-amount">{snapshot.total} €</strong></a></div>
                 <p><b>Direkt beim Termin:</b> Bar · PayPal · Sofortüberweisung</p>
               </div> : <p>PayPal – 70 % vorab, 30 % nach Durchführung.</p>}
             </div>
-            <p className="mt-3 text-sm text-slate-700">Deine Terminanfrage wird persönlich geprüft und bestätigt. Erst danach ist der Termin verbindlich.</p>
             <details className="mt-4 rounded-xl border border-blue-200 bg-white p-4"><summary className="cursor-pointer font-bold text-blue-700">Auswahl speichern & persönliches Angebot anfragen</summary><RequestComposer key={snapshot.vehicle+snapshot.mode+snapshot.codings.join("|")} selection={{vehicle:snapshot.requestVehicle??snapshot.vehicle,year:snapshot.requestYear??"",mode:snapshot.mode,services:snapshot.codings,estimateCents:Math.round(Number(snapshot.total.replace(/\./g,"").replace(",","."))*100)}}/></details>
             <a href={snapshot.calUrl} onClick={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} target="_blank" rel="noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700">
               <CalendarDays className="h-5 w-5" /> {snapshot.review?"Wunschtermin wählen":"Termin anfragen"}
@@ -101,17 +100,14 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
             <a href={whatsappUrl} onClick={() => { if (snapshot.mode === "onsite") setShowArrival(true); }} target="_blank" rel="noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white transition hover:brightness-95 sm:w-auto">
               <MessageCircle className="h-5 w-5" /> Auswahl per WhatsApp anfragen
             </a>
-            {!snapshot.review && snapshot.mode === "onsite" ? <a href={`https://paypal.me/TiDrechsler/${snapshot.total.replace(/\./g, "").replace(",", ".")}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" className="btn-secondary mt-3 w-full flex-col gap-1 text-center">
-              <span>Gesamtbetrag im Voraus per PayPal zahlen</span><strong>{snapshot.total} €</strong>
-            </a> : null}
             {!snapshot.review && snapshot.mode === "remote" && <div className="mt-4 space-y-3">
               <p className="text-sm leading-6 text-slate-700">Erst die persönliche Bestätigung und die Abstimmung der Machbarkeit abwarten, dann 70 % vorauszahlen. Die restlichen 30 % sind nach Durchführung fällig.</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <a href={`https://paypal.me/TiDrechsler/${snapshot.prepay.toFixed(2)}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" className="btn-primary flex-col gap-1 text-center">
-                  <span>70 % per PayPal vorauszahlen</span><strong>{snapshot.prepay.toFixed(2).replace(".", ",")} €</strong>
+                  <span>70 % per PayPal vorauszahlen</span><strong className="td-paypal-amount">{snapshot.prepay.toFixed(2).replace(".", ",")} €</strong>
                 </a>
                 <a href={`https://paypal.me/TiDrechsler/${snapshot.finalpay.toFixed(2)}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" className="btn-secondary flex-col gap-1 text-center">
-                  <span>30 % nach Durchführung zahlen</span><strong>{snapshot.finalpay.toFixed(2).replace(".", ",")} €</strong>
+                  <span>30 % nach Durchführung zahlen</span><strong className="td-paypal-amount">{snapshot.finalpay.toFixed(2).replace(".", ",")} €</strong>
                 </a>
               </div>
               <a href="/zahlung" onClick={onPayment} className="inline-block text-sm font-semibold text-blue-700 underline">Zahlungsübersicht öffnen</a>
