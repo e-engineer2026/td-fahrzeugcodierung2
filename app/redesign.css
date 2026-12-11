@@ -1101,3 +1101,7 @@
 .td-home .td-santa-tow-rope::before{transform:rotate(24deg)}.td-home .td-santa-tow-rope::after{transform:rotate(-24deg)}
 @keyframes td-santa-cloth-wave{0%,100%{clip-path:polygon(0 7%,20% 12%,45% 13%,70% 7%,100% 0,100% 100%,70% 93%,45% 96%,20% 96%,0 87%);background-position:0 0,0 0}50%{clip-path:polygon(0 2%,20% 6%,45% 10%,70% 11%,100% 0,100% 100%,70% 91%,45% 92%,20% 94%,0 97%);background-position:0 0,-50px 0}}
 @media(max-width:600px){.td-home .td-santa-fabric-banner{min-height:27px;padding:7px 10px 8px}.td-home .td-santa-fabric-banner .td-santa-discount-copy{font-size:12px}.td-home .td-santa-tow-rope{width:16px;height:16px}}
+
+/* Larger individual prices in the compact coding and retrofit lists. */
+.td-home .booking-flow .td-coding-item>label>b.td-service-amount{font-size:16px;line-height:1.35;white-space:nowrap;font-weight:800}
+.td-home .td-retrofit-card .td-coding-item>label>b.td-retrofit-price{font-size:16px!important;font-weight:800!important}
