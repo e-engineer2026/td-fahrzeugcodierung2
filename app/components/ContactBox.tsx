@@ -56,7 +56,6 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
   const whatsappNumber = "4915563047044";
   const phoneDisplay = "01556 3047044";
   const email = "info@td-fahrzeugcodierung.de";
-  const formRecipientEmail = "info@td-fahrzeugcodierung.de";
 
   const whatsappText = encodeURIComponent(
     `Hallo, ich möchte eine Codierung prüfen lassen.\n\nTerminart: ${mode === "remote" ? "Remote-Codierung" : "Vor Ort in Leipzig-Süd"}\nName: ${name || "-"}\nTelefonnummer: ${customerPhone || "-"}\nFahrzeug: ${vehicle || "-"}\nBaujahr: ${year || "-"}\nCodierung: ${coding || "-"}`
@@ -78,37 +77,7 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
       const saved=await savedResponse.json();
       if(!savedResponse.ok)throw new Error(saved.error??"Anfrage konnte nicht gespeichert werden.");
       setRequestReference(saved.reference);
-      // The database is the source of truth. A failed notification must not lose
-      // the request or tell the customer to send it again.
-      try {
-      const response = await fetch(`https://formsubmit.co/ajax/${formRecipientEmail}`, {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `Neue Codierungsanfrage: ${vehicle}`,
-          _template: "table",
-          _captcha: "false",
-          _honey: website,
-          _replyto: customerEmail,
-          _url: "https://td-fahrzeugcodierung.de/#kontakt",
-          Name: name,
-          "E-Mail": customerEmail,
-          Telefonnummer: customerPhone,
-          Terminart: mode === "remote" ? "Remote-Codierung" : "Vor Ort in Leipzig-Süd",
-          Fahrzeug: vehicle,
-          Baujahr: year,
-          Codierung: coding,
-          Vorgangsnummer: saved.reference,
-        }),
-      });
-
-      const result = await response.json();
-      if (!response.ok || String(result.success) !== "true") throw new Error("Formularversand fehlgeschlagen");
-      } catch {setNotificationFailed(true);}
+      setNotificationFailed(["failed","pending"].includes(saved.notificationStatus));
 
       track("inquiry_sent", { channel: "form" });
       window.dispatchEvent(new Event("td-request-created"));

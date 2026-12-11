@@ -3,8 +3,7 @@
 - Verwaltung: `/konto/anfragen-verwaltung` (bestehende verifizierte Admin-Allowlist).
 - Kunden: `/konto/anfragen` (nur eigene Clerk-Konto-ID, keine automatische E-Mail-Zuordnung).
 - Konfigurator: Auswahl als Anfrage speichern; aktuelle Kalkulation ist unbestätigt.
-- Kontaktformular: zuerst dauerhaft speichern, danach bestehende FormSubmit-Benachrichtigung.
-  Schlägt nur die Benachrichtigung fehl, bleibt die Anfrage in der Verwaltung erhalten.
+- Kontaktformular und Konfigurator: zuerst dauerhaft speichern, danach serverseitig eine FormSubmit-Benachrichtigung mit Vorgangsnummer und Verwaltungslink versenden. Manuelle Admin-Erfassungen und idempotente Wiederholungen lösen keine neue Mail aus. Versandstatus wird gespeichert; offene oder fehlgeschlagene Benachrichtigungen erscheinen im Business Center. Der Versanddienst kann eine Aktivierung benötigen; Annahme der Anfrage durch den Dienst ist kein Nachweis der Zustellung. Vorschau versendet keine Nachrichten.
 - Gastanfragen bleiben Gastanfragen; Administratoren können Telefon-/Mail-/WhatsApp-Anfragen
   manuell ergänzen. Kein automatischer Mail-, WhatsApp-, Kalender- oder Zahlungsimport.
 - Kunden sehen Status, freigegebenes Angebot, manuell eingetragenen Termin und manuell

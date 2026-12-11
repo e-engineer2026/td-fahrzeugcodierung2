@@ -5,7 +5,7 @@ import Link from "next/link";
 export type RequestSelection={vehicle:string;year:string;mode:"onsite"|"remote";services:string[];estimateCents:number|null};
 export default function RequestComposer({selection,manual=false}:{selection?:RequestSelection;manual?:boolean}) {
   const [busy,setBusy]=useState(false),[error,setError]=useState("");
-  const [saved,setSaved]=useState<{reference:string;accountLinked:boolean}|null>(null);
+  const [saved,setSaved]=useState<{reference:string;accountLinked:boolean;notificationStatus?:string}|null>(null);
   const key=useRef("");
   async function submit(event:React.FormEvent<HTMLFormElement>) {
     event.preventDefault();if(busy)return;setBusy(true);setError("");
@@ -22,7 +22,7 @@ export default function RequestComposer({selection,manual=false}:{selection?:Req
       setSaved(result);key.current="";window.dispatchEvent(new Event("td-request-created"));
     }catch(e){setError(e instanceof Error?e.message:"Speichern fehlgeschlagen.");}finally{setBusy(false);}
   }
-  if(saved)return <div role="status" className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-slate-950"><p className="font-bold">Anfrage gespeichert · {saved.reference}</p><p className="mt-2">Noch kein verbindlicher Auftrag oder Termin. Wir prüfen deine Anfrage persönlich. Es wurde keine Nachricht automatisch versendet.</p>{saved.accountLinked?<Link href="/konto/anfragen" className="mt-3 inline-block font-bold text-blue-700 underline">Meine Vorgänge ansehen</Link>:<p className="mt-2">Die Rückmeldung erfolgt über die angegebenen Kontaktdaten. Gastanfragen werden nicht nachträglich automatisch einem Konto zugeordnet.</p>}<button type="button" className="mt-3 block font-bold text-blue-700 underline" onClick={()=>setSaved(null)}>Weitere Anfrage erfassen</button></div>;
+  if(saved)return <div role="status" className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-slate-950"><p className="font-bold">Anfrage gespeichert · {saved.reference}</p><p className="mt-2">Noch kein verbindlicher Auftrag oder Termin. Wir prüfen deine Anfrage persönlich.</p>{["failed","pending"].includes(saved.notificationStatus??"")&&<p className="mt-2 text-sm">Die zusätzliche E-Mail-Benachrichtigung war nicht möglich. Deine Anfrage ist gespeichert; bitte nicht erneut senden.</p>}{saved.accountLinked?<Link href="/konto/anfragen" className="mt-3 inline-block font-bold text-blue-700 underline">Meine Vorgänge ansehen</Link>:<p className="mt-2">Die Rückmeldung erfolgt über die angegebenen Kontaktdaten. Gastanfragen werden nicht nachträglich automatisch einem Konto zugeordnet.</p>}<button type="button" className="mt-3 block font-bold text-blue-700 underline" onClick={()=>setSaved(null)}>Weitere Anfrage erfassen</button></div>;
   const field="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-950";
   return <form onSubmit={submit} className="mt-4 rounded-xl border border-blue-200 bg-white p-4 text-slate-950">
     <h3 className="text-lg font-bold">{manual?"Anfrage manuell erfassen":"Auswahl als Anfrage speichern"}</h3>

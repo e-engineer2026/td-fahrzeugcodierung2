@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, CalendarCheck, LockKeyhole, MapPin, MessageCircle } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
+import GoogleRating from "./components/GoogleRating";
 import BookingConfigurator from "./components/BookingConfigurator";
 import ContactBox from "./components/ContactBox";
 import HeaderBookingSummary from "./components/HeaderBookingSummary";
@@ -25,7 +26,7 @@ export default function Home() {
       <div className="td-container td-header-inner">
         <div className="td-brand td-header-brand"><Link href="/" className="td-logo-shine" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></Link><span className="td-brand-text"><span className="td-brand-title-row"><Link href="/">Fahrzeugcodierung</Link></span><span className="td-brand-location">Leipzig-Süd - Remote deutschlandweit</span></span></div>
         <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><Link href="/konto/wissenswertes" prefetch={false}>Wissenswertes</Link><a href="#kontakt">Kontakt</a></nav>
-        <div className="td-header-actions"><a href={googleBusiness} className="td-top-google-rating" target="_blank" rel="noopener noreferrer" aria-label="Google-Bewertung: 5 von 5 Sternen bei 10 Rezensionen, Stand 5. Dezember 2026" title="Google: 5,0 von 5 bei 10 Rezensionen · Stand 05.12.2026"><Star aria-hidden="true"/><span><strong>5.0</strong></span></a><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
+        <div className="td-header-actions"><GoogleRating href={googleBusiness}/><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
       <SelectedVehicleHeader />
     </header>
