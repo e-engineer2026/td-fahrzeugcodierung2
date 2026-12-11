@@ -1101,3 +1101,12 @@
 .td-home .td-santa-tow-rope::before{transform:rotate(24deg)}.td-home .td-santa-tow-rope::after{transform:rotate(-24deg)}
 @keyframes td-santa-cloth-wave{0%,100%{clip-path:polygon(0 7%,20% 12%,45% 13%,70% 7%,100% 0,100% 100%,70% 93%,45% 96%,20% 96%,0 87%);background-position:0 0,0 0}50%{clip-path:polygon(0 2%,20% 6%,45% 10%,70% 11%,100% 0,100% 100%,70% 91%,45% 92%,20% 94%,0 97%);background-position:0 0,-50px 0}}
 @media(max-width:600px){.td-home .td-santa-fabric-banner{min-height:27px;padding:7px 10px 8px}.td-home .td-santa-fabric-banner .td-santa-discount-copy{font-size:12px}.td-home .td-santa-tow-rope{width:16px;height:16px}}
+
+/* Clearer price hierarchy without changing amounts or payment rules. */
+.booking-flow .td-coding-item>label>b{font-size:clamp(16px,4vw,19px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.35}
+.td-home .td-retrofit-price{font-size:clamp(15px,3.8vw,18px)!important;font-weight:800!important}
+.td-cart-price{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.td-summary-amount{font-size:clamp(20px,5vw,25px);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.td-summary-amount.td-summary-total{font-size:clamp(25px,6.2vw,32px);line-height:1.15}
+.td-payment-amount{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:400px){.td-cart-price{font-size:16px}.td-summary-amount{font-size:20px}.td-summary-amount.td-summary-total{font-size:25px}}
