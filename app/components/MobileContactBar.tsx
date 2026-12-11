@@ -102,7 +102,7 @@ export default function MobileContactBar() {
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
-        {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 truncate"><b>{selectionCount} {selectionCount === 1 ? "Codierung" : "Codierungen"}</b> · {summaryPrice.replace(/^.*Gesamt: /, "")}</span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
+        {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 truncate"><b>{selectionCount} {selectionCount === 1 ? "Codierung" : "Codierungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong></span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
         <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5">
           <a
             href={whatsappUrl}
