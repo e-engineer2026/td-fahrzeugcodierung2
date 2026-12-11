@@ -13,6 +13,7 @@ test("knowledge content is server-gated and excluded from indexing",()=>{
  assert.match(read("app/components/HomeMenu.tsx"),/\/konto\/wissenswertes/);
 });
 test("request copy requires personal confirmation",()=>{
- assert.match(read("app/components/ConfiguratorLiveActions.tsx"),/persönlich geprüft und bestätigt/);
+ assert.doesNotMatch(read("app/components/ConfiguratorLiveActions.tsx"),/Deine Terminanfrage wird persönlich geprüft und bestätigt/);
+ assert.match(read("app/components/ConfiguratorLiveActions.tsx"),/Erst die persönliche Bestätigung/);
  assert.match(read("app/components/ContactBox.tsx"),/Anfrage persönlich/);
 });
