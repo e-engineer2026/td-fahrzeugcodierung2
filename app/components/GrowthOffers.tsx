@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CarFront, ChevronDown, Radio, ScanLine, Wrench } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import {growthServices,serviceHref,partnerHref} from "../lib/growthServices";
 
 const visuals = [
-  {src:"/vehicle-images/logo-free/skoda/td-vehicle-octavia-5e.webp", Icon:CarFront, title:"Gebrauchtwagen-Kaufprüfung", hint:"Mit Auto-Scan, ohne Hebebühne"},
-  {src:"/vehicle-images/logo-free/vw/graphitgrauer-golf-vii-auf-hellem-steinplatz.webp", Icon:Radio, title:"Radio-Software retten", hint:"Für geeignete MIB-Systeme"},
-  {src:"/vehicle-images/logo-free/vw/graphitgrauer-passat-b9-auf-steinplatz.webp", Icon:Wrench, title:"Anhängerkupplung codieren", hint:"Nur Software-Inbetriebnahme"},
-  {src:"/hero-a6-winter.webp", Icon:ScanLine, title:"Fahrzeugdiagnose", hint:"Fehlerspeicher & Fehleranalyse"},
+  {title:"Gebrauchtwagen-Kaufprüfung", hint:"Mit Auto-Scan, ohne Hebebühne"},
+  {title:"Radio-Software retten", hint:"Für geeignete MIB-Systeme"},
+  {title:"Anhängerkupplung codieren", hint:"Nur Software-Inbetriebnahme"},
+  {title:"Fahrzeugdiagnose", hint:"Fehlerspeicher & Fehleranalyse"},
 ] as const;
 
 export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
@@ -20,9 +20,9 @@ export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
       <div className="td-growth-panel">
         <ul className="td-growth-list">
           {growthServices.map((service,index)=>{
-            const {src,Icon,title,hint}=visuals[index];
+            const {title,hint}=visuals[index];
             return <li key={service.slug}><Link className="td-growth-service" href={serviceHref(service.slug)}>
-              <span className="td-growth-image"><Image src={src} alt="" fill sizes="100px" loading="lazy"/><span className="td-growth-image-icon"><Icon size={16} aria-hidden="true"/></span></span>
+              <span className="td-growth-image" data-motif={index}><Image src="/service-thumbnails.webp" alt="" width={224} height={172} loading="lazy" unoptimized className="td-growth-motifs"/></span>
               <span className="td-growth-service-copy"><strong>{title}</strong><small>{hint}</small><b>{service.price} €</b></span>
               <ArrowRight size={16} className="td-growth-arrow" aria-hidden="true"/>
             </Link></li>;

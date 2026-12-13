@@ -1141,3 +1141,9 @@
 @media(min-width:1200px){.td-home .td-growth-layout{grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:18px}.td-growth-layout>.td-growth-sidebar{grid-column:2;grid-row:1}.td-growth-layout>.td-finder-wrap{grid-column:1;grid-row:1}}
 @media(max-width:1199px){.td-growth-summary{min-height:48px}.td-growth-panel{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.td-growth-chevron{transition:none}}
+
+/* Four illustrative service photographs in one locally hosted, cacheable WebP. */
+.td-growth-image .td-growth-motifs{position:absolute;top:0;left:0;width:200%;height:200%;max-width:none;object-fit:fill}
+.td-growth-image[data-motif="1"] .td-growth-motifs{left:-100%}
+.td-growth-image[data-motif="2"] .td-growth-motifs{top:-100%}
+.td-growth-image[data-motif="3"] .td-growth-motifs{top:-100%;left:-100%}
