@@ -1157,3 +1157,7 @@
 /* Four service choices remain legible on narrow screens. */
 .td-home .td-service-choices{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.td-home .td-service-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Only the actively selected service list is visible; the common cart stays independent. */
+.td-home .td-booking-area:has(#konfigurator[data-service-panel="package"]),.td-home .td-booking-area:has(#konfigurator:not([data-selection-count="0"])){display:block}
+.td-home .td-booking-area:has(#konfigurator[data-service-panel="none"][data-selection-count="0"]),.td-home .td-booking-area:has(#konfigurator[data-service-panel="retrofit"][data-selection-count="0"]){display:none}

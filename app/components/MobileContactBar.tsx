@@ -13,7 +13,6 @@ export default function MobileContactBar() {
   const [diagnosisUrl, setDiagnosisUrl] = useState("https://cal.com/timo-drechsler-lej6jm/vag-codierung-vor-ort?codierungen=Fahrzeugdiagnose&gesamtpreis=39.00+EUR");
   const [hasSelection, setHasSelection] = useState(false);
   const [hasPackageSelection,setHasPackageSelection]=useState(false);
-  const [hasVehicle,setHasVehicle]=useState(false);
   const [hasRetrofitSelection, setHasRetrofitSelection] = useState(false);
   const [selectionCount, setSelectionCount] = useState(0);
   const [summaryPrice, setSummaryPrice] = useState("");
@@ -29,11 +28,10 @@ export default function MobileContactBar() {
       const selected = count > 0;
 
       setHasSelection(selected);
-      setHasVehicle(Boolean(configurator?.dataset.contactYear && configurator?.dataset.contactVehicle));
       setSelectionCount(count);
 
       setSummaryPrice(selected ? `Rabatt: −${configurator?.dataset.discount || "0,00"} € · Gesamt: ${configurator?.dataset.total || "0,00"} €` : "");
-      setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#fahrzeugauswahl");
+      setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#buchen");
       const diagnosisParams = new URLSearchParams({ codierungen: "Fahrzeugdiagnose", gesamtpreis: "39.00 EUR", zahlung: "Beim Termin: Bar, PayPal oder Sofortüberweisung" });
       if (configurator?.dataset.contactVehicle) diagnosisParams.set("fahrzeug", configurator.dataset.contactVehicle);
       if (configurator?.dataset.contactYear) diagnosisParams.set("baujahr", configurator.dataset.contactYear);
@@ -154,7 +152,7 @@ export default function MobileContactBar() {
           }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800">
             <Wrench className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Nachrüstungen</strong><small className="block text-xs text-slate-600">{hasRetrofitSelection ? "Ausgewählte Nachrüstungen anfragen" : "Fahrzeug und Nachrüstung auswählen"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </a>
-          <a href={hasPackageSelection?"#termin-zahlung":"/#pauschalleistungen"} onClick={event=>{track("mobile_package_booking");bookingDialog.current?.close();if(!hasPackageSelection&&window.location.pathname==="/"){event.preventDefault();window.location.hash="pauschalleistungen";requestAnimationFrame(()=>document.getElementById(hasVehicle?"pauschalleistungen":"fahrzeugauswahl")?.scrollIntoView({block:"start"}));}}} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Pauschalleistungen</strong><small className="block text-xs text-slate-600">{hasPackageSelection?"Ausgewählte Pauschalleistungen anfragen":"Kaufprüfung, Radio, AHK und Diagnose"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
+          <a href={hasPackageSelection?"#termin-zahlung":"/#pauschalleistungen"} onClick={event=>{track("mobile_package_booking");bookingDialog.current?.close();if(!hasPackageSelection&&window.location.pathname==="/"){event.preventDefault();window.location.hash="pauschalleistungen";requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Pauschalleistungen</strong><small className="block text-xs text-slate-600">{hasPackageSelection?"Ausgewählte Pauschalleistungen anfragen":"Kaufprüfung, Radio, AHK und Diagnose"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
           <a href={diagnosisUrl} target="_blank" rel="noopener noreferrer" onClick={() => { track("mobile_diagnosis_booking"); bookingDialog.current?.close(); }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800">
             <Stethoscope className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Diagnose</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">39 €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </a>
