@@ -7,3 +7,8 @@ export const growthServices = [
 export const serviceHref=(slug:string)=>"/leistungen/"+slug;
 export const partnerHref="/werkstatt-partner";
 export function serviceWhatsApp(title:string){return "https://wa.me/4915563047044?text="+encodeURIComponent("Hallo, ich interessiere mich für "+title+". Fahrzeug / Baujahr: ");}
+
+// Fixed-price packages are not subject to the coding discount ladder.
+export function packageAvailable(slug:string,mode:"onsite"|"remote"){return mode==="onsite"||slug==="anhaengerkupplung-codieren-leipzig";}
+export function packageConflicts(slug:string,names:readonly string[]){return slug==="anhaengerkupplung-codieren-leipzig"?names.some(n=>/anhängerkupplung|anhängervorrichtung|\bahk\b/i.test(n)):slug==="fahrzeugdiagnose-leipzig"?names.some(n=>/^(?:fahrzeugdiagnose|steuergeräte.diagnose|komplettdiagnose|fehlerspeicher auslesen)(?:\s|$)/i.test(n)):false;}
+export function packageDiscountTotals(codingAndRetrofit:number,packages:number,rate:number){const subtotal=codingAndRetrofit+packages;const discount=Math.round(codingAndRetrofit*rate*100)/100;return {subtotal,discount,total:Math.round((subtotal-discount)*100)/100};}

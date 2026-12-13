@@ -11,10 +11,10 @@ const visuals = [
 ] as const;
 
 export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
-  return <aside className="td-growth-sidebar" aria-label="Weitere Leistungen">
+  return <aside className="td-growth-sidebar" aria-label="Pauschalleistungen">
     <details className="td-growth-disclosure">
       <summary className="td-growth-summary">
-        <span><strong>Weitere Leistungen</strong><small>4 Angebote · feste Preise</small></span>
+        <span><strong>Pauschalleistungen</strong><small>4 Angebote · feste Preise</small></span>
         <ChevronRight className="td-growth-chevron" size={20} aria-hidden="true"/>
       </summary>
       <div className="td-growth-panel">

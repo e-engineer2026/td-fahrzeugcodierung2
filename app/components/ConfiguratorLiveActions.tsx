@@ -18,6 +18,8 @@ type Snapshot = {
   rate: number;
   nextTier: string;
   nextDifference: string;
+  discountableSubtotal?:number;
+  packageSubtotal?:number;
   mode: "onsite" | "remote";
   calUrl: string;
   vehicle: string;
@@ -82,10 +84,11 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
               <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Aktionsrabatt</div><div className="td-cart-price mt-1 font-black text-blue-700">−{snapshot.discount} €</div><div className="mt-1 text-xs text-slate-500">({snapshot.rate} %)</div></div>
               <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change td-cart-price td-cart-total mt-1 font-black">{snapshot.total} €</div></div>
             </div>
-            <div className="mt-3 rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm leading-6 text-slate-600">
+            {Boolean(snapshot.packageSubtotal)&&<p className="mt-2 text-sm text-slate-600">Pauschalleistungen: {snapshot.packageSubtotal?.toFixed(2).replace(".",",")} € · nicht rabattiert.</p>}
+            {(!snapshot.packageSubtotal || Boolean(snapshot.discountableSubtotal))&&<div className="mt-3 rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm leading-6 text-slate-600">
               <div className="mt-1 font-semibold text-blue-700">{snapshot.nextTier ? `Noch ${snapshot.nextDifference} € bis ${snapshot.nextTier} € (${snapshot.nextTier === "50" ? 10 : snapshot.nextTier === "100" ? 15 : snapshot.nextTier === "150" ? 20 : 25} % Rabatt).` : "25 % Maximalrabatt erreicht."}</div>
-              <div className="td-discount-track" data-rate={snapshot.rate} role="progressbar" aria-label="Fortschritt zur nächsten Rabattstufe" aria-valuemin={0} aria-valuemax={Number(snapshot.nextTier || 200)} aria-valuenow={Math.min(Number(snapshot.subtotal.replace(/\./g, "").replace(",", ".")), Number(snapshot.nextTier || 200))}><div style={{ width: `${Math.min(100, Number(snapshot.subtotal.replace(/\./g, "").replace(",", ".")) / Number(snapshot.nextTier || 200) * 100)}%` }} /></div><p className="mt-2">Gültig vom 04.10.2026 bis einschließlich 31.01.2027.</p>
-            </div>
+              <div className="td-discount-track" data-rate={snapshot.rate} role="progressbar" aria-label="Fortschritt zur nächsten Rabattstufe" aria-valuemin={0} aria-valuemax={Number(snapshot.nextTier || 200)} aria-valuenow={Math.min((snapshot.discountableSubtotal??Number(snapshot.subtotal.replace(/\./g, "").replace(",", "."))), Number(snapshot.nextTier || 200))}><div style={{ width: `${Math.min(100, (snapshot.discountableSubtotal??Number(snapshot.subtotal.replace(/\./g, "").replace(",", "."))) / Number(snapshot.nextTier || 200) * 100)}%` }} /></div><p className="mt-2">Gültig vom 04.10.2026 bis einschließlich 31.01.2027.</p>
+            </div>}
             <div className="mt-3 rounded-xl border border-blue-100 bg-white p-3 text-sm leading-6 text-slate-700">
               <b>Zahlung</b>
               {snapshot.review ? <p>Technische Freigabe und verbindliche Preisbestätigung vor Zahlung. SFD1 bei Bedarf +10 €, sofern nicht bereits berücksichtigt.</p> : snapshot.mode === "onsite" ? <div className="mt-1">
@@ -118,9 +121,9 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
         ) : (
           <>
             <div className="text-xs font-black uppercase tracking-[.14em] text-blue-700">Schnell anfragen</div>
-            <div className="mt-1 font-black text-slate-950">Codierungen auswählen und komplette Auswahl direkt per WhatsApp senden.</div>
-            <button type="button" disabled className="mt-4 w-full cursor-not-allowed rounded-xl bg-slate-200 px-5 py-3 font-semibold text-slate-500">Termin online vereinbaren – zuerst Codierungen auswählen</button>
-            <p className="mt-2 text-sm leading-6 text-slate-600">Terminart, Fahrzeug, Codierungen, Aktionsrabatt und Gesamtpreis werden automatisch in die Nachricht übernommen.</p>
+            <div className="mt-1 font-black text-slate-950">Leistungen auswählen und komplette Auswahl direkt per WhatsApp senden.</div>
+            <button type="button" disabled className="mt-4 w-full cursor-not-allowed rounded-xl bg-slate-200 px-5 py-3 font-semibold text-slate-500">Termin online vereinbaren – zuerst Leistungen auswählen</button>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Terminart, Fahrzeug, Leistungen, Aktionsrabatt und Gesamtpreis werden automatisch in die Nachricht übernommen.</p>
           </>
         )}
       </div>

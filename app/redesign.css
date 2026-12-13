@@ -1153,3 +1153,7 @@
 .td-growth-image[data-motif="1"] .td-growth-motifs{left:-100%}
 .td-growth-image[data-motif="2"] .td-growth-motifs{top:-100%}
 .td-growth-image[data-motif="3"] .td-growth-motifs{top:-100%;left:-100%}
+
+/* Four service choices remain legible on narrow screens. */
+.td-home .td-service-choices{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.td-home .td-service-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
