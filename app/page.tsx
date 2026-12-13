@@ -45,8 +45,10 @@ export default function Home() {
     </section>
 
 
-    <GrowthOffers googleBusiness={googleBusiness} />
-    <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
+    <div className="td-container td-growth-layout">
+      <GrowthOffers googleBusiness={googleBusiness} />
+      <section id="fahrzeugauswahl" className="td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
+    </div>
 
     <section id="buchen" className="td-container td-booking-area" aria-label="Fahrzeugcodierungen auswählen" tabIndex={-1}>
       <BookingConfigurator integrated />
