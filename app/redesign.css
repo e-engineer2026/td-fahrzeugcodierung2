@@ -1111,15 +1111,24 @@
 @media(min-width:380px) and (max-width:520px){.booking-flow .td-cart-price{font-size:clamp(16px,4.4vw,20px)}.booking-flow .td-cart-total{font-size:clamp(19px,5vw,25px)}}
 
 /* Compact service sidebar: native details works without client JavaScript. */
-.td-growth-sidebar{position:sticky;left:0;top:clamp(120px,28vh,220px);z-index:75;width:max-content;height:0;max-width:calc(100vw - 12px);min-width:0}
-/* The sidebar anchor follows the hero in document flow. Its closed tab never floats over the vehicle picture above it. */
-.td-growth-sidebar>.td-growth-disclosure:not([open]){position:absolute;left:0;top:8px;width:max-content}
-.td-growth-sidebar>.td-growth-disclosure[open]{position:fixed;left:0;top:clamp(110px,18vh,160px);width:min(330px,calc(100vw - 12px));max-height:calc(100dvh - clamp(110px,18vh,160px) - 80px)}
-.td-growth-disclosure:not([open]) .td-growth-summary{writing-mode:vertical-rl;transform:rotate(180deg);gap:8px;min-height:0;padding:12px 9px;color:#fff;background:#12375e;border-radius:10px 0 0 10px}
+.td-service-shell{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:0;min-width:0}
+.td-service-main{min-width:0}
+.td-growth-sidebar{position:sticky;left:0;top:clamp(120px,28vh,220px);z-index:5;width:100%;min-width:0;padding-top:8px;align-self:start}
+.td-growth-sidebar>.td-growth-disclosure:not([open]){width:18px;border:0;box-shadow:none}
+.td-growth-disclosure:not([open]) .td-growth-summary{writing-mode:vertical-rl;transform:rotate(180deg);gap:5px;width:18px;min-height:0;padding:9px 0;color:#fff;background:#12375e;border-radius:6px 0 0 6px;align-items:center;justify-content:center}
+.td-growth-disclosure:not([open]) .td-growth-summary strong{font-size:10px;line-height:1.1}
+.td-growth-disclosure:not([open]) .td-growth-chevron{width:12px;height:12px}
+.td-service-shell:has(>.td-growth-sidebar>.td-growth-disclosure[open]){grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:12px}
+.td-growth-sidebar>.td-growth-disclosure[open]{width:100%;max-height:calc(100dvh - clamp(120px,28vh,220px) - 24px)}
+@media(max-width:900px){
+ .td-service-shell:has(>.td-growth-sidebar>.td-growth-disclosure[open]){grid-template-columns:minmax(0,1fr);gap:8px}
+ .td-service-shell:has(>.td-growth-sidebar>.td-growth-disclosure[open])>.td-growth-sidebar{position:static;width:min(330px,100%);padding:8px 0 0}
+ .td-growth-sidebar>.td-growth-disclosure[open]{max-height:none}
+}
 .td-growth-disclosure:not([open]) .td-growth-summary small{display:none}
 .td-growth-disclosure:not([open]) .td-growth-chevron{color:#fff;transform:rotate(180deg)}
-.td-growth-sidebar .td-growth-disclosure{border-radius:0 12px 12px 0;overflow:hidden}
-.td-growth-disclosure[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 156px);box-shadow:4px 8px 26px #142d4b26}
+.td-growth-sidebar .td-growth-disclosure{border-radius:0 8px 8px 0;overflow:hidden}
+.td-growth-disclosure[open]{display:flex;flex-direction:column;box-shadow:4px 8px 26px #142d4b26}
 .td-growth-disclosure[open] .td-growth-summary{flex-shrink:0}
 .td-growth-disclosure[open] .td-growth-panel{min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .td-growth-disclosure{background:#fff;border:1px solid #dce5ef;border-radius:12px;box-shadow:0 3px 12px #1632510b}
@@ -1147,7 +1156,7 @@
 .td-growth-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:10px;border-top:1px solid #e6edf5}
 .td-growth-links a{font-size:11px;line-height:1.3;font-weight:700;color:#174e97;text-decoration:underline;text-underline-offset:2px}
 
-@media(max-width:600px){.td-growth-sidebar{top:clamp(120px,38vh,240px)}.td-growth-disclosure:not([open]) .td-growth-summary{padding:10px 6px}.td-growth-disclosure:not([open]) .td-growth-summary strong{font-size:12px}.td-growth-sidebar .td-growth-panel{max-width:100%}}
+@media(max-width:600px){.td-growth-sidebar{top:clamp(120px,38vh,240px)}.td-growth-sidebar .td-growth-panel{max-width:100%}.td-service-main>.td-container{width:calc(100% - 16px)}}
 @media(prefers-reduced-motion:reduce){.td-growth-chevron{transition:none}}
 
 /* Four illustrative service photographs in one locally hosted, cacheable WebP. */
