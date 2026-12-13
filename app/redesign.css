@@ -1109,3 +1109,35 @@
 .booking-flow .td-cart-price{font-size:clamp(18px,4.6vw,24px);font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
 .booking-flow .td-cart-total{font-size:clamp(22px,5.6vw,30px)}
 @media(min-width:380px) and (max-width:520px){.booking-flow .td-cart-price{font-size:clamp(16px,4.4vw,20px)}.booking-flow .td-cart-total{font-size:clamp(19px,5vw,25px)}}
+
+/* Compact service sidebar: native details works without client JavaScript. */
+.td-home .td-growth-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;margin-block:12px 0}
+.td-home .td-growth-layout>.td-finder-wrap{min-width:0;width:100%;margin:0}
+.td-growth-sidebar{min-width:0}
+.td-growth-disclosure{background:#fff;border:1px solid #dce5ef;border-radius:12px;box-shadow:0 3px 12px #1632510b}
+.td-growth-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 14px;cursor:pointer;list-style:none;color:#142d4b}
+.td-growth-summary::-webkit-details-marker{display:none}
+.td-growth-summary strong,.td-growth-summary small{display:block}
+.td-growth-summary strong{font-size:15px;line-height:1.3}
+.td-growth-summary small{font-size:11px;color:#506078}
+.td-growth-chevron{flex-shrink:0;color:#075bff;transition:transform .18s ease}
+.td-growth-disclosure[open] .td-growth-chevron{transform:rotate(180deg)}
+.td-growth-summary:focus-visible,.td-growth-service:focus-visible,.td-growth-links a:focus-visible{outline:2px solid #075bff;outline-offset:3px}
+.td-growth-panel{border-top:1px solid #e6edf5;padding:8px 10px 12px}
+.td-growth-list{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.td-growth-list li+li{border-top:1px solid #e6edf5}
+.td-growth-service{display:flex;align-items:center;gap:10px;min-height:90px;padding:10px 3px;text-decoration:none;color:#142d4b}
+.td-growth-service:hover{background:#f5f8fc}
+.td-growth-image{position:relative;width:88px;height:68px;flex-shrink:0;border-radius:8px;overflow:hidden;background:#e8eef5}
+.td-growth-image img{object-fit:cover}
+.td-growth-image-icon{position:absolute;bottom:3px;right:3px;display:grid;place-items:center;width:25px;height:25px;border-radius:5px;color:#fff;background:#12375edb}
+.td-growth-service-copy{display:grid;min-width:0;flex:1;gap:2px}
+.td-growth-service-copy strong{font-size:13px;line-height:1.25}
+.td-growth-service-copy small{font-size:11px;line-height:1.25;color:#506078}
+.td-growth-service-copy b{font-size:19px;line-height:1.15;color:#075bff;font-weight:800}
+.td-growth-arrow{flex-shrink:0;color:#075bff}
+.td-growth-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:10px;border-top:1px solid #e6edf5}
+.td-growth-links a{font-size:11px;line-height:1.3;font-weight:700;color:#174e97;text-decoration:underline;text-underline-offset:2px}
+@media(min-width:1200px){.td-home .td-growth-layout{grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:18px}.td-growth-layout>.td-growth-sidebar{grid-column:2;grid-row:1}.td-growth-layout>.td-finder-wrap{grid-column:1;grid-row:1}}
+@media(max-width:1199px){.td-growth-summary{min-height:48px}.td-growth-panel{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.td-growth-chevron{transition:none}}
