@@ -1,3 +1,40 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, CarFront, ChevronDown, Radio, ScanLine, Wrench } from "lucide-react";
 import {growthServices,serviceHref,partnerHref} from "../lib/growthServices";
-export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){return <section className="td-container py-5 text-slate-950" aria-labelledby="growth-title"><div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"><h2 id="growth-title" className="text-xl font-black sm:text-2xl">Mehr aus deinem Fahrzeug herausholen</h2><p className="mt-2 text-sm text-slate-700">Codierung, Freischaltung und Diagnose für VW, Audi, Škoda, SEAT und CUPRA. Persönlich in Leipzig-Süd oder bei geeigneten Leistungen deutschlandweit per Remote.</p><div className="mt-3 flex flex-wrap gap-2"><a className="btn-primary" href="#fahrzeugauswahl">Codierungen &amp; Preise</a><a className="btn-secondary" href="https://wa.me/4915563047044" target="_blank" rel="noopener noreferrer">WhatsApp-Anfrage</a><a className="btn-secondary" href={googleBusiness} target="_blank" rel="noopener noreferrer">Google-Bewertungen ansehen</a></div><h3 className="mt-5 text-lg font-bold">Gefragte Leistungen</h3><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{growthServices.map(service=><Link key={service.slug} href={serviceHref(service.slug)} className="flex min-w-0 flex-col rounded-xl border border-slate-200 p-3 hover:border-blue-500"><strong>{service.title}</strong><span className="my-1 text-xl font-black text-blue-800">{service.price} €</span><span className="text-sm text-slate-600">{service.description}</span><span className="mt-auto pt-3 font-semibold text-blue-700">Details &amp; Terminanfrage →</span></Link>)}</div><div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-blue-700"><Link href="/ratgeber">Öffentlicher Ratgeber</Link><Link href={partnerHref}>Für Werkstätten und Händler</Link><Link href="/fahrzeugcodierung-leipzig">Leipzig und Umgebung</Link></div></div></section>}
+
+const visuals = [
+  {src:"/vehicle-images/logo-free/skoda/td-vehicle-octavia-5e.webp", Icon:CarFront, title:"Gebrauchtwagen-Kaufprüfung", hint:"Mit Auto-Scan, ohne Hebebühne"},
+  {src:"/vehicle-images/logo-free/vw/graphitgrauer-golf-vii-auf-hellem-steinplatz.webp", Icon:Radio, title:"Radio-Software retten", hint:"Für geeignete MIB-Systeme"},
+  {src:"/vehicle-images/logo-free/vw/graphitgrauer-passat-b9-auf-steinplatz.webp", Icon:Wrench, title:"Anhängerkupplung codieren", hint:"Nur Software-Inbetriebnahme"},
+  {src:"/hero-a6-winter.webp", Icon:ScanLine, title:"Fahrzeugdiagnose", hint:"Fehlerspeicher & Fehleranalyse"},
+] as const;
+
+export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
+  return <aside className="td-growth-sidebar" aria-label="Weitere Leistungen">
+    <details className="td-growth-disclosure">
+      <summary className="td-growth-summary">
+        <span><strong>Weitere Leistungen</strong><small>4 Angebote · feste Preise</small></span>
+        <ChevronDown className="td-growth-chevron" size={20} aria-hidden="true"/>
+      </summary>
+      <div className="td-growth-panel">
+        <ul className="td-growth-list">
+          {growthServices.map((service,index)=>{
+            const {src,Icon,title,hint}=visuals[index];
+            return <li key={service.slug}><Link className="td-growth-service" href={serviceHref(service.slug)}>
+              <span className="td-growth-image"><Image src={src} alt="" fill sizes="100px" loading="lazy"/><span className="td-growth-image-icon"><Icon size={16} aria-hidden="true"/></span></span>
+              <span className="td-growth-service-copy"><strong>{title}</strong><small>{hint}</small><b>{service.price} €</b></span>
+              <ArrowRight size={16} className="td-growth-arrow" aria-hidden="true"/>
+            </Link></li>;
+          })}
+        </ul>
+        <div className="td-growth-links">
+          <a href="https://wa.me/4915563047044" target="_blank" rel="noopener noreferrer">WhatsApp-Anfrage</a>
+          <a href={googleBusiness} target="_blank" rel="noopener noreferrer">Google-Bewertungen</a>
+          <Link href="/ratgeber">Ratgeber</Link>
+          <Link href={partnerHref}>Werkstattpartner</Link>
+        </div>
+      </div>
+    </details>
+  </aside>;
+}
