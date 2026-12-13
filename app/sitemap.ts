@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import {growthServices,serviceHref,partnerHref} from "./lib/growthServices";
 import { seoVehicles, vehiclePath } from "./lib/vehicleSeo";
 import {seoTopics,topicHref} from "./lib/seoTopics";
 import {seoArticles,articleHref} from "./lib/seoArticles";
@@ -54,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {url:base+"/ratgeber"},
     ...seoTopics.map(topic=>({url:base+topicHref(topic.slug)})),
     ...seoArticles.map(article=>({url:base+articleHref(article.slug)})),
+    ...growthServices.map(service=>({url:base+serviceHref(service.slug)})),
+    {url:base+partnerHref},
     ...vehiclePages,
     ...guidePages,
     { url: `${base}/impressum`, changeFrequency: "yearly", priority: 0.2 },
