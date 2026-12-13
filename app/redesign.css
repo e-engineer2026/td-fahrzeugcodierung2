@@ -136,7 +136,7 @@
 .td-footer-bottom{border-top:1px solid #e1e7ef;display:flex;justify-content:space-between;gap:20px;padding-block:20px;font-size:13px}
 .td-footer-bottom nav{display:flex;flex-wrap:wrap;gap:20px}
 .td-home .td-booking-area{padding-top:30px;padding-bottom:56px}
-.td-home .td-booking-area:not(:has(#konfigurator[data-contact-year]:not([data-contact-year=""]))){display:none}
+.td-home .td-booking-area:not(:has(#konfigurator[data-contact-year]:not([data-contact-year=""]))):not(:has(#konfigurator[data-service-panel="package"])):not(:has(#konfigurator:not([data-selection-count="0"]))){display:none}
 .td-home .booking-flow[data-integrated="true"]>section.coding-list-section{margin-top:0;border-radius:12px;border-color:#d9e2ee;box-shadow:0 5px 24px #18345105}
 .td-home .booking-flow .card{background:#fff}
 .td-home #buchen:focus{outline:none}
