@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarCheck, ChevronRight, MapPin, MessageCircle, Phone, Stethoscope, Wrench, X } from "lucide-react";
+import { CalendarCheck, ChevronRight, MapPin, MessageCircle, Phone, PackageCheck, Stethoscope, Wrench, X } from "lucide-react";
 import Link from "next/link";
 
 import { trackAnalytics } from "../lib/analytics";
@@ -12,6 +12,7 @@ export default function MobileContactBar() {
   const bookingDialog = useRef<HTMLDialogElement>(null);
   const [diagnosisUrl, setDiagnosisUrl] = useState("https://cal.com/timo-drechsler-lej6jm/vag-codierung-vor-ort?codierungen=Fahrzeugdiagnose&gesamtpreis=39.00+EUR");
   const [hasSelection, setHasSelection] = useState(false);
+  const [hasPackageSelection,setHasPackageSelection]=useState(false);
   const [hasRetrofitSelection, setHasRetrofitSelection] = useState(false);
   const [selectionCount, setSelectionCount] = useState(0);
   const [summaryPrice, setSummaryPrice] = useState("");
@@ -30,7 +31,7 @@ export default function MobileContactBar() {
       setSelectionCount(count);
 
       setSummaryPrice(selected ? `Rabatt: −${configurator?.dataset.discount || "0,00"} € · Gesamt: ${configurator?.dataset.total || "0,00"} €` : "");
-      setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#fahrzeugauswahl");
+      setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#buchen");
       const diagnosisParams = new URLSearchParams({ codierungen: "Fahrzeugdiagnose", gesamtpreis: "39.00 EUR", zahlung: "Beim Termin: Bar, PayPal oder Sofortüberweisung" });
       if (configurator?.dataset.contactVehicle) diagnosisParams.set("fahrzeug", configurator.dataset.contactVehicle);
       if (configurator?.dataset.contactYear) diagnosisParams.set("baujahr", configurator.dataset.contactYear);
@@ -39,16 +40,17 @@ export default function MobileContactBar() {
       if (selected && configurator) {
         const codings = JSON.parse(configurator.dataset.codings || "[]") as string[];
         setHasRetrofitSelection(Boolean(calUrl) && codings.some(name => name.startsWith("Nachrüstung: ")));
+        setHasPackageSelection(Boolean(calUrl)&&codings.some(name=>name.startsWith("Pauschalleistung: ")));
         const vehicle = configurator.dataset.vehicle || "Fahrzeug";
         const subtotal = configurator.dataset.subtotal ?? "0,00";
         const discount = configurator.dataset.discount ?? "0,00";
         const total = configurator.dataset.total ?? "0,00";
         const lines = [
-          "Hallo, ich möchte folgende Codierungen anfragen:",
+          "Hallo, ich möchte folgende Leistungen anfragen:",
           "",
           `Terminart: ${configurator.dataset.bookingMode === "remote" ? "Remote-Codierung" : "Vor Ort in Leipzig-Süd"}`,
           `Fahrzeug: ${vehicle}`,
-          "Codierungen:",
+          "Leistungen:",
           ...codings.map((coding) => `• ${coding}`),
           "",
           `Normalpreis: ${subtotal} €`,
@@ -61,6 +63,7 @@ export default function MobileContactBar() {
         setWhatsappUrl(`https://wa.me/4915563047044?text=${encodeURIComponent(lines.join("\n"))}`);
       } else {
         setHasRetrofitSelection(false);
+        setHasPackageSelection(false);
         setWhatsappUrl("https://wa.me/4915563047044");
       }
     };
@@ -102,7 +105,7 @@ export default function MobileContactBar() {
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
-        {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 truncate"><b>{selectionCount} {selectionCount === 1 ? "Codierung" : "Codierungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong></span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
+        {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 truncate"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong></span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
         <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5">
           <a
             href={whatsappUrl}
@@ -149,6 +152,7 @@ export default function MobileContactBar() {
           }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800">
             <Wrench className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Nachrüstungen</strong><small className="block text-xs text-slate-600">{hasRetrofitSelection ? "Ausgewählte Nachrüstungen anfragen" : "Fahrzeug und Nachrüstung auswählen"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </a>
+          <a href={hasPackageSelection?"#termin-zahlung":"/#pauschalleistungen"} onClick={event=>{track("mobile_package_booking");bookingDialog.current?.close();if(!hasPackageSelection&&window.location.pathname==="/"){event.preventDefault();window.location.hash="pauschalleistungen";requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Pauschalleistungen</strong><small className="block text-xs text-slate-600">{hasPackageSelection?"Ausgewählte Pauschalleistungen anfragen":"Kaufprüfung, Radio, AHK und Diagnose"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
           <a href={diagnosisUrl} target="_blank" rel="noopener noreferrer" onClick={() => { track("mobile_diagnosis_booking"); bookingDialog.current?.close(); }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800">
             <Stethoscope className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Diagnose</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">39 €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </a>

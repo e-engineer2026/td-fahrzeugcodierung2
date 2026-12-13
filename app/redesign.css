@@ -136,7 +136,7 @@
 .td-footer-bottom{border-top:1px solid #e1e7ef;display:flex;justify-content:space-between;gap:20px;padding-block:20px;font-size:13px}
 .td-footer-bottom nav{display:flex;flex-wrap:wrap;gap:20px}
 .td-home .td-booking-area{padding-top:30px;padding-bottom:56px}
-.td-home .td-booking-area:not(:has(#konfigurator[data-contact-year]:not([data-contact-year=""]))){display:none}
+.td-home .td-booking-area:not(:has(#konfigurator[data-contact-year]:not([data-contact-year=""]))):not(:has(#konfigurator[data-service-panel="package"])):not(:has(#konfigurator:not([data-selection-count="0"]))){display:none}
 .td-home .booking-flow[data-integrated="true"]>section.coding-list-section{margin-top:0;border-radius:12px;border-color:#d9e2ee;box-shadow:0 5px 24px #18345105}
 .td-home .booking-flow .card{background:#fff}
 .td-home #buchen:focus{outline:none}
@@ -1109,3 +1109,55 @@
 .booking-flow .td-cart-price{font-size:clamp(18px,4.6vw,24px);font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
 .booking-flow .td-cart-total{font-size:clamp(22px,5.6vw,30px)}
 @media(min-width:380px) and (max-width:520px){.booking-flow .td-cart-price{font-size:clamp(16px,4.4vw,20px)}.booking-flow .td-cart-total{font-size:clamp(19px,5vw,25px)}}
+
+/* The 46px summary overlaps only the lower edge of the hero; the expanded panel stays in flow below it. */
+.td-home .td-growth-bar{position:relative;z-index:20;min-width:0;margin-block:-46px 10px}
+.td-growth-disclosure{background:transparent;border:0;box-shadow:none}
+.td-growth-disclosure>.td-growth-summary{box-sizing:border-box;height:46px;min-height:46px;background:rgba(10,35,70,.78);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:11px 11px 0 0}
+.td-growth-disclosure>.td-growth-summary strong,.td-growth-disclosure>.td-growth-summary small,.td-growth-disclosure>.td-growth-summary .td-growth-chevron{color:#fff}
+.td-growth-disclosure>.td-growth-summary>span{min-width:0}
+.td-growth-disclosure>.td-growth-panel{background:#fff;border:1px solid #dce5ef;border-top:0;border-radius:0 0 11px 11px;box-shadow:0 3px 12px #1632510b}
+.td-growth-disclosure{border-radius:12px}
+.td-growth-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 14px;cursor:pointer;list-style:none;color:#142d4b;background:#eef4fc;border-radius:11px}
+.td-growth-summary::-webkit-details-marker{display:none}
+.td-growth-summary strong,.td-growth-summary small{display:block}
+.td-growth-summary strong{font-size:15px;line-height:1.3}
+.td-growth-summary small{font-size:11px;color:#506078}
+.td-growth-chevron{flex-shrink:0;color:#075bff;transition:transform .18s ease}
+.td-growth-disclosure[open] .td-growth-chevron{transform:rotate(180deg)}
+.td-growth-disclosure[open] .td-growth-summary{border-radius:11px 11px 0 0}
+.td-growth-summary:focus-visible,.td-growth-service:focus-visible,.td-growth-links a:focus-visible{outline:2px solid #075bff;outline-offset:3px}
+.td-growth-panel{border-top:1px solid #e6edf5;padding:8px 10px 12px}
+.td-growth-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.td-growth-list li{min-width:0;border:1px solid #e6edf5;border-radius:8px}
+.td-growth-service{display:flex;align-items:center;gap:10px;min-height:80px;padding:7px;text-decoration:none;color:#142d4b}
+.td-growth-service:hover{background:#f5f8fc}
+.td-growth-image{position:relative;width:88px;height:68px;flex-shrink:0;border-radius:8px;overflow:hidden;background:#e8eef5}
+.td-growth-image img{object-fit:cover}
+.td-growth-image-icon{position:absolute;bottom:3px;right:3px;display:grid;place-items:center;width:25px;height:25px;border-radius:5px;color:#fff;background:#12375edb}
+.td-growth-service-copy{display:grid;min-width:0;flex:1;gap:2px}
+.td-growth-service-copy strong{font-size:13px;line-height:1.25}
+.td-growth-service-copy small{font-size:11px;line-height:1.25;color:#506078}
+.td-growth-service-copy b{font-size:19px;line-height:1.15;color:#075bff;font-weight:800}
+.td-growth-arrow{flex-shrink:0;color:#075bff}
+.td-growth-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:10px;border-top:1px solid #e6edf5}
+.td-growth-links a{font-size:11px;line-height:1.3;font-weight:700;color:#174e97;text-decoration:underline;text-underline-offset:2px}
+
+ .td-growth-booking{display:flex;align-items:center;justify-content:center;gap:8px;margin-block:10px;padding:10px 8px;border-radius:8px;background:#075bff;color:white;font-size:13px;font-weight:700;text-align:center}
+@media(max-width:600px){.td-growth-list{grid-template-columns:minmax(0,1fr)}.td-growth-summary{padding:9px 10px}.td-growth-summary strong{font-size:13px}.td-growth-summary small{display:none}.td-growth-image{width:80px;height:60px}}
+@media(max-width:360px){.td-growth-disclosure>.td-growth-summary{padding:5px 8px;gap:6px}.td-growth-summary strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.td-growth-chevron{transition:none}}
+
+/* Four illustrative service photographs in one locally hosted, cacheable WebP. */
+.td-growth-image .td-growth-motifs{position:absolute;top:0;left:0;width:200%;height:200%;max-width:none;object-fit:fill}
+.td-growth-image[data-motif="1"] .td-growth-motifs{left:-100%}
+.td-growth-image[data-motif="2"] .td-growth-motifs{top:-100%}
+.td-growth-image[data-motif="3"] .td-growth-motifs{top:-100%;left:-100%}
+
+/* Four service choices remain legible on narrow screens. */
+.td-home .td-service-choices{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.td-home .td-service-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Only the actively selected service list is visible; the common cart stays independent. */
+.td-home .td-booking-area:has(#konfigurator[data-service-panel="package"]),.td-home .td-booking-area:has(#konfigurator:not([data-selection-count="0"])){display:block}
+.td-home .td-booking-area:has(#konfigurator[data-service-panel="none"][data-selection-count="0"]),.td-home .td-booking-area:has(#konfigurator[data-service-panel="retrofit"][data-selection-count="0"]){display:none}

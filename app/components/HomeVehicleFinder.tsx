@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowRight, BookOpen, MapPin, Settings2, Wifi, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, MapPin, PackageCheck, Settings2, Wifi, Wrench } from "lucide-react";
 import Link from "next/link";
 import { brands, vehicles } from "../data/catalog";
-import { serviceVehicleKey, setServiceVehicle, setServiceQuery, useServiceCart } from "../lib/homeServiceCart";
-import { homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
+import { serviceVehicleKey, setServiceVehicle, setServiceQuery, useServiceCart, useServicePanel, selectServicePanel, panelForHash } from "../lib/homeServiceCart";
+import { homeBookingModeEvent, homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
 
 const HomeRetrofitList = dynamic(() => import("./HomeRetrofitList"), { loading: () => <p className="td-retrofit-loading">Nachrüstungen werden geladen …</p> });
 
 export default function HomeVehicleFinder() {
-  const [retrofitOpen, setRetrofitOpen] = useState(false);
+  const panel=useServicePanel();
+  const retrofitOpen=panel==="retrofit";
   const [retrofitQuery, setRetrofitQuery] = useState("");
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
@@ -49,12 +50,9 @@ export default function HomeVehicleFinder() {
 
   useEffect(() => {
     const syncHash = () => {
-      if (window.location.hash === "#nachruestungen") {
-        setRetrofitOpen(true);
-        setRetrofitQuery(new URLSearchParams(window.location.search).get("q") || "");
-      } else if (["#buchen", "#konfigurator"].includes(window.location.hash)) {
-        setRetrofitOpen(false);
-      }
+      const next=panelForHash(window.location.hash);
+      if(next)selectServicePanel(next);
+      if(next==="retrofit")setRetrofitQuery(new URLSearchParams(window.location.search).get("q") || "");
     };
     syncHash();
     window.addEventListener("hashchange", syncHash);
@@ -62,14 +60,15 @@ export default function HomeVehicleFinder() {
   }, []);
 
   useEffect(() => {
+    if(panel==="package"&&window.location.hash==="#pauschalleistungen"){document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"});return;}
     if (!retrofitOpen) return;
     if (window.location.hash === "#nachruestungen") {
       document.getElementById(ready ? "nachruestungen" : "fahrzeugauswahl")?.scrollIntoView({ block: "start" });
     }
-  }, [retrofitOpen, ready]);
+  }, [retrofitOpen, ready, panel]);
 
   function openRetrofits() {
-    setRetrofitOpen(true);
+    selectServicePanel("retrofit");
     window.history.replaceState(window.history.state, "", "#nachruestungen");
   }
 
@@ -83,6 +82,7 @@ export default function HomeVehicleFinder() {
 
   function selectMode(nextMode: "onsite" | "remote") {
     setMode(nextMode);
+    window.dispatchEvent(new CustomEvent(homeBookingModeEvent,{detail:nextMode}));
     if (!ready) return;
     const detail: HomeVehicleSelection = { brand, model, year, mode: nextMode, scrollToBooking: false };
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
@@ -105,8 +105,9 @@ export default function HomeVehicleFinder() {
     <section className="td-service-chooser" aria-labelledby="finder-service-title">
       <h3 id="finder-service-title">Was möchtest du?</h3>
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} aria-pressed={ready && !retrofitOpen} className="td-service-choice" onClick={() => { if (!ready) return; setRetrofitOpen(false); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Funktionen auswählen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" aria-pressed={panel==="package"} className="td-service-choice" onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong><small>Feste Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span></button>}
       </div>
     </section>

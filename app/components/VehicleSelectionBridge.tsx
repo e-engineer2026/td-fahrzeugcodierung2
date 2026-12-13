@@ -30,11 +30,13 @@ export default function VehicleSelectionBridge() {
       if (applied || document.getElementById("konfigurator")?.dataset.vehicleReady !== "true") return;
       applied = true;
       const retrofit = window.location.hash === "#nachruestungen";
-      window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { ...selection, ...(retrofit ? {scrollToBooking:false} : {}) } }));
+      const packages = window.location.hash === "#pauschalleistungen";
+      window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { ...selection, ...(retrofit||packages ? {scrollToBooking:false} : {}) } }));
       try { window.sessionStorage.removeItem(vehiclePrefillStorageKey); } catch { /* Optional storage. */ }
       const cleaned = new URL(window.location.href);
       for (const key of ["brand", "model", "year", "mode"]) cleaned.searchParams.delete(key);
-      window.history.replaceState(window.history.state, "", `${cleaned.pathname}${cleaned.search}${retrofit ? "#nachruestungen" : selection.year ? "#buchen" : "#fahrzeugauswahl"}`);
+      window.history.replaceState(window.history.state, "", `${cleaned.pathname}${cleaned.search}${packages ? "#pauschalleistungen" : retrofit ? "#nachruestungen" : selection.year ? "#buchen" : "#fahrzeugauswahl"}`);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
       window.removeEventListener(homeVehicleReadyEvent, apply);
     };
 

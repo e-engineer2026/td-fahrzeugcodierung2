@@ -1,4 +1,5 @@
 import Image from "next/image";
+import GrowthOffers from "./components/GrowthOffers";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
@@ -34,9 +35,9 @@ export default function Home() {
 
     <section className="td-hero" aria-labelledby="home-title">
       <HeroVehicleCarousel />
-      <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" preload /></div>
+      <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" loading="lazy" /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
-        <h1 id="home-title" className="sr-only">TD Fahrzeugcodierung</h1>
+        <h1 id="home-title" className="sr-only">Fahrzeugcodierung und Diagnose in Leipzig | TD Fahrzeugcodierung</h1>
         <div className="td-hero-actions">
           <a className="td-quiet-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />Frage per WhatsApp stellen</a>
         </div>
@@ -44,6 +45,7 @@ export default function Home() {
     </section>
 
 
+    <GrowthOffers googleBusiness={googleBusiness} />
     <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
 
     <section id="buchen" className="td-container td-booking-area" aria-label="Fahrzeugcodierungen auswählen" tabIndex={-1}>
