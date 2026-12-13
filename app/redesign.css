@@ -1110,9 +1110,14 @@
 .booking-flow .td-cart-total{font-size:clamp(22px,5.6vw,30px)}
 @media(min-width:380px) and (max-width:520px){.booking-flow .td-cart-price{font-size:clamp(16px,4.4vw,20px)}.booking-flow .td-cart-total{font-size:clamp(19px,5vw,25px)}}
 
-/* Horizontal package bar: normal document flow, directly after the vehicle hero. */
-.td-home .td-growth-bar{position:static;min-width:0;margin-block:8px 10px}
-.td-growth-disclosure{background:#fff;border:1px solid #dce5ef;border-radius:12px;box-shadow:0 3px 12px #1632510b}
+/* The 46px summary overlaps only the lower edge of the hero; the expanded panel stays in flow below it. */
+.td-home .td-growth-bar{position:relative;z-index:20;min-width:0;margin-block:-46px 10px}
+.td-growth-disclosure{background:transparent;border:0;box-shadow:none}
+.td-growth-disclosure>.td-growth-summary{box-sizing:border-box;height:46px;min-height:46px;background:rgba(10,35,70,.78);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:11px 11px 0 0}
+.td-growth-disclosure>.td-growth-summary strong,.td-growth-disclosure>.td-growth-summary small,.td-growth-disclosure>.td-growth-summary .td-growth-chevron{color:#fff}
+.td-growth-disclosure>.td-growth-summary>span{min-width:0}
+.td-growth-disclosure>.td-growth-panel{background:#fff;border:1px solid #dce5ef;border-top:0;border-radius:0 0 11px 11px;box-shadow:0 3px 12px #1632510b}
+.td-growth-disclosure{border-radius:12px}
 .td-growth-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 14px;cursor:pointer;list-style:none;color:#142d4b;background:#eef4fc;border-radius:11px}
 .td-growth-summary::-webkit-details-marker{display:none}
 .td-growth-summary strong,.td-growth-summary small{display:block}
@@ -1140,6 +1145,7 @@
 
  .td-growth-booking{display:flex;align-items:center;justify-content:center;gap:8px;margin-block:10px;padding:10px 8px;border-radius:8px;background:#075bff;color:white;font-size:13px;font-weight:700;text-align:center}
 @media(max-width:600px){.td-growth-list{grid-template-columns:minmax(0,1fr)}.td-growth-summary{padding:9px 10px}.td-growth-summary strong{font-size:13px}.td-growth-summary small{display:none}.td-growth-image{width:80px;height:60px}}
+@media(max-width:360px){.td-growth-disclosure>.td-growth-summary{padding:5px 8px;gap:6px}.td-growth-summary strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.td-growth-chevron{transition:none}}
 
 /* Four illustrative service photographs in one locally hosted, cacheable WebP. */
