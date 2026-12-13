@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import {growthServices,serviceHref,partnerHref} from "../lib/growthServices";
 
 const visuals = [
@@ -11,11 +11,11 @@ const visuals = [
 ] as const;
 
 export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
-  return <aside className="td-growth-sidebar" aria-label="Pauschalleistungen">
+  return <section className="td-container td-growth-bar" aria-label="Pauschalleistungen für alle Fahrzeuge">
     <details className="td-growth-disclosure">
       <summary className="td-growth-summary">
-        <span><strong>Pauschalleistungen</strong><small>4 Angebote · feste Preise</small></span>
-        <ChevronRight className="td-growth-chevron" size={20} aria-hidden="true"/>
+        <span><strong>Pauschalleistungen für alle Fahrzeuge</strong><small>4 Angebote · feste Preise</small></span>
+        <ChevronDown className="td-growth-chevron" size={20} aria-hidden="true"/>
       </summary>
       <div className="td-growth-panel">
         <ul className="td-growth-list">
@@ -28,6 +28,7 @@ export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
             </Link></li>;
           })}
         </ul>
+        <a className="td-growth-booking" href="/#pauschalleistungen">Pauschalleistungen auswählen &amp; Termin anfragen <ArrowRight size={16} aria-hidden="true"/></a>
         <div className="td-growth-links">
           <a href="https://wa.me/4915563047044" target="_blank" rel="noopener noreferrer">WhatsApp-Anfrage</a>
           <a href={googleBusiness} target="_blank" rel="noopener noreferrer">Google-Bewertungen</a>
@@ -36,5 +37,5 @@ export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
         </div>
       </div>
     </details>
-  </aside>;
+  </section>;
 }
