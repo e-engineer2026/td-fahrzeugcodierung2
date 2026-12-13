@@ -1,4 +1,6 @@
 import test from "node:test";
+import {readFileSync} from "node:fs";
+import {growthServices,serviceHref,partnerHref,serviceWhatsApp} from "../app/lib/growthServices.ts";
 import assert from "node:assert/strict";
 import {changedUrls} from "../app/lib/indexNowDiff.ts";
 import {seoTopics,matchingTopicLinks,topicHref} from "../app/lib/seoTopics.ts";
@@ -21,3 +23,5 @@ test("Topic and article URLs are unique and articles point to registered topics"
  assert.equal(new Set(urls).size,urls.length);
  for(const a of seoArticles)assert.ok(seoTopics.some(t=>t.slug===a.topic));
 });
+
+test("Growth offers have unique public paths, stated prices and safe contact links",()=>{const urls=growthServices.map(s=>serviceHref(s.slug));assert.equal(new Set(urls).size,4);assert.deepEqual(growthServices.map(s=>s.price),[99,69,69,39]);for(const s of growthServices){assert.match(serviceWhatsApp(s.title),/^https:\/\/wa\.me\/4915563047044\?text=/);assert.ok(s.details.length>=3);}assert.equal(partnerHref,"/werkstatt-partner");const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");assert.match(read("app/page.tsx"),/<GrowthOffers googleBusiness=\{googleBusiness\}/);assert.match(read("app/sitemap.ts"),/growthServices.map/);assert.match(read("app/konto/business-center/page.tsx"),/if \(!\(await isGuideAdmin\(\)\)\) notFound\(\)/);});
