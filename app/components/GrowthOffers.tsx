@@ -4,7 +4,7 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import {growthServices,serviceHref,partnerHref} from "../lib/growthServices";
 
 const visuals = [
-  {title:"Gebrauchtwagen-Kaufprüfung", hint:"Mit Auto-Scan, ohne Hebebühne"},
+  {title:"Gebrauchtwagen-Kaufprüfung", hint:"Auto-Scan, KM-Stand & Lackdicke"},
   {title:"Radio-Software retten", hint:"Für geeignete MIB-Systeme"},
   {title:"Anhängerkupplung codieren", hint:"Nur Software-Inbetriebnahme"},
   {title:"Fahrzeugdiagnose", hint:"Fehlerspeicher & Fehleranalyse"},
