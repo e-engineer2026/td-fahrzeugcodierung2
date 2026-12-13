@@ -96,6 +96,18 @@ export default function GoogleAnalytics() {
           gtagEvent("guide_pdf_opened");
           return;
         }
+        if (path.startsWith("/leistungen/")) {
+          gtagEvent("service_page_click", { service_path: path.slice(0,120) });
+          return;
+        }
+        if (path === "/werkstatt-partner") {
+          gtagEvent("partner_page_click");
+          return;
+        }
+        if (url.hash === "#fahrzeugauswahl") {
+          gtagEvent("vehicle_configurator_click");
+          return;
+        }
         if (path === "/codieranleitungen") {
           gtagEvent("guide_catalog_opened");
           return;
