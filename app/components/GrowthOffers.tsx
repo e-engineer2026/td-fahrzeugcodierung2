@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import {growthServices,serviceHref,partnerHref} from "../lib/growthServices";
 
 const visuals = [
@@ -15,7 +15,7 @@ export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
     <details className="td-growth-disclosure">
       <summary className="td-growth-summary">
         <span><strong>Weitere Leistungen</strong><small>4 Angebote · feste Preise</small></span>
-        <ChevronDown className="td-growth-chevron" size={20} aria-hidden="true"/>
+        <ChevronRight className="td-growth-chevron" size={20} aria-hidden="true"/>
       </summary>
       <div className="td-growth-panel">
         <ul className="td-growth-list">
