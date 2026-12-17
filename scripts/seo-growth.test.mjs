@@ -1,6 +1,6 @@
 import test from "node:test";
 import {readFileSync} from "node:fs";
-import {growthServices,serviceHref,partnerHref,serviceWhatsApp,packageAvailable,packageConflicts,packageDiscountTotals} from "../app/lib/growthServices.ts";
+import {growthServices,serviceSeo,serviceHref,partnerHref,serviceWhatsApp,packageAvailable,packageConflicts,packageDiscountTotals} from "../app/lib/growthServices.ts";
 import assert from "node:assert/strict";
 import {changedUrls} from "../app/lib/indexNowDiff.ts";
 import {seoTopics,matchingTopicLinks,topicHref} from "../app/lib/seoTopics.ts";
@@ -35,3 +35,19 @@ test("Purchase inspection includes mileage plausibility and paint thickness",()=
 test("Fixed-price packages are bookable and not discounted twice",()=>{assert.equal(packageAvailable(growthServices[0].slug,"remote"),false);assert.equal(packageAvailable(growthServices[2].slug,"remote"),true);assert.equal(packageConflicts(growthServices[2].slug,["Anhängerkupplung nachrüsten"]),true);assert.deepEqual(packageDiscountTotals(0,79,0),{subtotal:79,discount:0,total:79});assert.deepEqual(packageDiscountTotals(100,79,.15),{subtotal:179,discount:15,total:164});const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");assert.match(read("app/components/MobileContactBar.tsx"),/Termin für Pauschalleistungen/);assert.match(read("app/components/BookingConfigurator.tsx"),/Pauschalleistung: /);});
 
 test("Package tab is independent of the vehicle catalog, and other lists remain separate",()=>{const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");const finder=read("app/components/HomeVehicleFinder.tsx");const booking=read("app/components/BookingConfigurator.tsx");assert.match(finder,/<button type="button" aria-pressed=\{panel==="package"\}/);assert.match(booking,/integrated&&panel==="package"&&<section id="pauschalleistungen"/);assert.match(booking,/\(!integrated\|\|panel==="coding"\)&&<section/);assert.match(booking,/manualReady/);assert.match(booking,/data-service-panel/);assert.match(booking,/serviceCount === 0/);assert.match(read("app/components/MobileContactBar.tsx"),/getElementById\("pauschalleistungen"\)/);});
+
+test("Service search snippets match fixed-price services and link to real articles",()=>{
+ for(const service of growthServices){
+   const seo=serviceSeo[service.slug];
+   assert.ok(seo.title.includes(String(service.price)+" €"));
+   assert.ok(seo.title.length<=60);
+   assert.ok(seo.description.length>=70&&seo.description.length<=160);
+   assert.ok(seo.description.includes(String(service.price)+" €"));
+   assert.ok(seoArticles.some(article=>article.slug===seo.article));
+ }
+ assert.equal(new Set(Object.values(serviceSeo).map(seo=>seo.title)).size,growthServices.length);
+ const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+ assert.match(read("app/leistungen/[slug]/page.tsx"),/price:s.price,priceCurrency:"EUR"/);
+ assert.match(read("app/ratgeber/[slug]/page.tsx"),/serviceSeo\[s\.slug\]\.article===slug/);
+ assert.match(read("app/sitemap.ts"),/\$\{base\}\/anfahrt/);
+});

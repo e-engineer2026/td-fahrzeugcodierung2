@@ -9,9 +9,10 @@ import { publishedGuideCatalog, type PublishedGuideLink } from "../lib/published
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Professionelle Codier-PDF-Anleitungen | TD Fahrzeugcodierung",
-  description: "Professionelle VAG-Codieranleitungen mit Angaben zu geeignetem Interface und Hardwarevoraussetzungen. Für qualifizierte Fachkräfte.",
+  title: { absolute: "VAG Codieranleitungen als PDF | VCDS & VCP" },
+  description: "Fahrzeugspezifische PDF-Codieranleitungen für VW, Audi, Škoda, SEAT und CUPRA. Nach Fahrzeug, Baujahr und Thema auswählen. Für qualifizierte Fachkräfte.",
   alternates: { canonical: "/codieranleitungen" },
+  openGraph:{type:"website",locale:"de_DE",siteName:"TD Fahrzeugcodierung",url:"/codieranleitungen",title:"VAG Codieranleitungen als PDF | VCDS & VCP",description:"Fahrzeugspezifische PDF-Anleitungen für VAG-Codierungen und Nachrüstungen.",images:[{url:"/td-hero-chrome-v2.webp"}]},
   robots: { index: true, follow: true },
 };
 
