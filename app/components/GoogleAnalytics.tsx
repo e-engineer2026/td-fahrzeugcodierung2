@@ -1,12 +1,11 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { trackAnalytics } from "../lib/analytics";
 
 const CONSENT_KEY = "td_ga_consent";
-const GA_ID = "G-T8R5MJJW2P";
+const GA_ID = "G-MZCEY3WV5C";
 let configured = false;
 
 type GtagWindow = Window & {
@@ -37,7 +36,6 @@ function updateConsent(value: "granted" | "denied") {
 }
 
 export default function GoogleAnalytics() {
-  const pathname = usePathname();
   const [choice, setChoice] = useState<"granted" | "denied" | null>(null);
   const [showBanner, setShowBanner] = useState(false);
 
@@ -56,11 +54,12 @@ export default function GoogleAnalytics() {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
-    if (choice !== "granted" || !pathname) return;
+    if (choice !== "granted") return;
+    const pathname = window.location.pathname;
     if (!configured) {
       const gtag = getGtag();
       gtag("js", new Date());
-      gtag("config", GA_ID, { send_page_view: false, page_location: window.location.origin + pathname, allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag("config", GA_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
       configured = true;
     }
     gtagEvent("page_view", {
@@ -68,7 +67,9 @@ export default function GoogleAnalytics() {
       page_location: `${window.location.origin}${pathname}`,
       page_title: document.title,
     });
-  }, [choice, pathname]);
+    // The verified GA4 stream has enhanced history-change page views enabled.
+    // Only send the initial consented page view here, not a second view on each SPA navigation.
+  }, [choice]);
 
   useEffect(() => {
     if (choice !== "granted") return;
