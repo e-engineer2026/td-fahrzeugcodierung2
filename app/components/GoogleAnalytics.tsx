@@ -1,10 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Script from "next/script";
 import { useEffect, useState } from "react";
 import { trackAnalytics } from "../lib/analytics";
 
 const CONSENT_KEY = "td_ga_consent";
+const GA_ID = "G-T8R5MJJW2P";
+let configured = false;
 
 type GtagWindow = Window & {
   dataLayer?: unknown[];
@@ -40,7 +43,8 @@ export default function GoogleAnalytics() {
 
   /* eslint-disable react-hooks/set-state-in-effect -- The consent preference is hydrated once from browser-only storage. */
   useEffect(() => {
-    const stored = window.localStorage.getItem(CONSENT_KEY);
+    let stored: string | null = null;
+    try { stored = window.localStorage.getItem(CONSENT_KEY); } catch { /* No storage: no tracking. */ }
     if (stored === "granted" || stored === "denied") {
       setChoice(stored);
       updateConsent(stored);
@@ -53,6 +57,12 @@ export default function GoogleAnalytics() {
 
   useEffect(() => {
     if (choice !== "granted" || !pathname) return;
+    if (!configured) {
+      const gtag = getGtag();
+      gtag("js", new Date());
+      gtag("config", GA_ID, { send_page_view: false, page_location: window.location.origin + pathname, allow_google_signals: false, allow_ad_personalization_signals: false });
+      configured = true;
+    }
     gtagEvent("page_view", {
       page_path: pathname,
       page_location: `${window.location.origin}${pathname}`,
@@ -112,7 +122,8 @@ export default function GoogleAnalytics() {
           gtagEvent("guide_catalog_opened");
           return;
         }
-        if (host === "cal.com") {
+        if (host === "cal.com" || host === "app.cal.com") {
+          if (element.dataset.bookingFallback === "true") return;
           gtagEvent("booking_start", {
             booking_mode: path.includes("remote-codierung") ? "remote" : "onsite",
           });
@@ -128,6 +139,10 @@ export default function GoogleAnalytics() {
         }
         if (path.startsWith("/fahrzeuge/") && path.split("/").filter(Boolean).length >= 3) {
           gtagEvent("vehicle_page_click", { vehicle_path: path.slice(0, 120) });
+          return;
+        }
+        if (url.hash === "#direktbuchung") {
+          gtagEvent("direct_booking_section_click");
           return;
         }
         if (url.hash === "#buchen") {
@@ -155,7 +170,7 @@ export default function GoogleAnalytics() {
   }, [choice]);
 
   const saveChoice = (value: "granted" | "denied") => {
-    window.localStorage.setItem(CONSENT_KEY, value);
+    try { window.localStorage.setItem(CONSENT_KEY, value); } catch { value = "denied"; }
     updateConsent(value);
     setChoice(value);
     setShowBanner(false);
@@ -163,6 +178,7 @@ export default function GoogleAnalytics() {
 
   return (
     <>
+      {choice === "granted" && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />}
       {showBanner && (
         <div role="region" aria-label="Analyse-Einstellungen" className="td-analytics-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-5">
           <div className="text-base font-black text-slate-900">Analyse-Einstellungen</div>

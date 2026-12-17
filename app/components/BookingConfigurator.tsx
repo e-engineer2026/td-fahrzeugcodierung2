@@ -204,7 +204,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   if (catalogVehicleReady||manualReady) { calParams.set("fahrzeug",requestVehicle);if(requestYear)calParams.set("baujahr",requestYear); }
   if (chosen) calParams.set("codierungen", chosen);
   calParams.set("gesamtpreis", `${chosenRetrofits.length>0?"Richtpreis ab ":needsRetrofitReview?"Angebot ":""}${total.toFixed(2)} EUR${sfdFee ? " inkl. SFD (1) (Aktionsrabatt berücksichtigt)" : ""}`);
-  calParams.set("zahlung", needsRetrofitReview ? "Nach technischer Freigabe; keine Vorauszahlung vor Preisbestätigung" : mode === "remote" ? `PayPal 70% vorab (${prepay.toFixed(2)} EUR) / 30% danach (${finalpay.toFixed(2)} EUR)` : "Im Voraus: PayPal; direkt beim Termin: Bar, PayPal oder Sofortüberweisung");
+  calParams.set("zahlung", needsRetrofitReview ? "Nach technischer Freigabe; keine Vorauszahlung vor Preisbestätigung" : mode === "remote" ? `PayPal 70% vorab (${prepay.toFixed(2)} EUR) / 30% danach (${finalpay.toFixed(2)} EUR)` : "Bezahlung vor Ort beim Termin: Bar, PayPal oder Sofortüberweisung; keine Vorauszahlung erforderlich");
   const calUrl = bookingDisabled ? "" : `${calBase}?${calParams.toString()}`;
   const resetSelection = () => { setQuoteFile(null); setQuoteShareMessage(""); setSelected([]); setActiveGroup("Alle"); setExpandedGroups([]); setShowSelectedOnly(false); };
   const changeMode = (value: "remote" | "onsite") => { setMode(value); track("booking_mode_selected", { mode: value }); };

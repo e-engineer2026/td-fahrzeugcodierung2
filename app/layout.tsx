@@ -8,7 +8,6 @@ import "./globals.css";
 import "./booking-overrides.css";
 
 const siteUrl = "https://td-fahrzeugcodierung.de";
-const gaId = "G-T8R5MJJW2P";
 const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=TD-Fahrzeugcodierung&query_place_id=ChIJbx46otT5pkcRX9IqdbeMmdU";
 
 const structuredData = {
@@ -143,14 +142,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ad_personalization: 'denied',
               wait_for_update: 500
             });
-            gtag('js', new Date());
-            gtag('config', '${gaId}', { send_page_view: false });
           `}
         </Script>
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-          strategy="afterInteractive"
-        />
       </head>
       <body>
         {children}

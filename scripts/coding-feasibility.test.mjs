@@ -36,6 +36,8 @@ test('all catalog model/year combinations enforce the final year and protection 
     if (year >= 2024) assert.deepEqual(entries, [], `${vehicle.model} ${year}`);
     for (const entry of entries) assert.ok(yearAllowed(entry.name, year), `${vehicle.model} ${year}: ${entry.name}`);
     assert.equal(new Set(entries.map((e) => e.id)).size, entries.length, `${vehicle.model}: duplicate offer IDs`);
+    const { codingNameKey } = loadTs("app/lib/codingListCleanup");
+    assert.equal(new Set(entries.map(e=>codingNameKey(e.name))).size, entries.length, `${vehicle.model} ${year}: duplicate display names`);
   }
   assert.ok(combinations > 700);
 });
@@ -112,4 +114,15 @@ test('restored platform functions cannot bypass protection or year checks', () =
   assert.deepEqual(entriesFor('Golf 8 (CD)', 2024), []);
   assert.ok(!entriesFor('Octavia 3 5E', 2015).some((entry) => /Emergency Assist|Traffic Jam Assist|Trailer Assist/.test(entry.name)));
   assert.ok(!entriesFor('Polo AW', 2022).some((entry) => /MQB.evo|bis 2023/.test(entry.name)));
+});
+
+test("specific evidence does not create a second generic service",()=>{
+  const example = (name, uiGroup) => ({id:"sample",name,uiGroup,price:20,source:"vehicle"});
+  for(const [name,group] of [
+    ["Schiebedach - Komfortöffnen via Fernbedienung","Komfort"],
+    ["Coming Home/Leaving Home via Nebelscheinwerfer","Licht"],
+    ["Ambientebeleuchtung (mehrfarbig) - Aktivierung/Freischaltung","Licht"],
+    ["Spurhalteassistent / Spurverlassenwarnung – Einschaltzustand anpassen","Assistenz"],
+    ["US-Tagfahrlicht oder Standlicht - Aufhebung der Dimmung beim Blinken","Licht"],
+  ]) assert.equal(curateCodingEntries([example(name,group)]).length,1,name);
 });

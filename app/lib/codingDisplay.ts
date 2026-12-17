@@ -80,6 +80,12 @@ const curatedAssistRules: CuratedAssistRule[] = [
   { name: "Auto Hold anpassen", price: 20, match: /auto[ -]?hold/i },
 ];
 
+function firstMatchingRule<T extends { name: string; match: RegExp }>(entry: UnifiedCodingEntry, rules: T[], priority: string[] = []): number {
+  const preferred = priority.map(name => rules.findIndex(rule => rule.name === name))
+    .find(index => index >= 0 && rules[index].match.test(entry.name));
+  return preferred ?? rules.findIndex(rule => rule.match.test(entry.name));
+}
+
 function curateAssistEntries(entries: UnifiedCodingEntry[]): UnifiedCodingEntry[] {
   const assistCandidate = (entry: UnifiedCodingEntry) =>
     entry.uiGroup === "Assistenz" ||
@@ -92,7 +98,7 @@ function curateAssistEntries(entries: UnifiedCodingEntry[]): UnifiedCodingEntry[
 );
 
   const curated = curatedAssistRules.flatMap((rule, index) => {
-    const matches = candidates.filter((entry) => rule.match.test(entry.name));
+    const matches = candidates.filter((entry) => firstMatchingRule(entry, curatedAssistRules) === index || (rule.name === "Emergency Assist freischalten" && /traffic jam assist|stauassistent/i.test(entry.name) && rule.match.test(entry.name)));
     if (!matches.length) return [];
 
     const source = matches[0];
@@ -162,7 +168,7 @@ function curateComfortEntries(entries: UnifiedCodingEntry[]): UnifiedCodingEntry
   const otherEntries = entries.filter((entry) => entry.uiGroup !== "Komfort");
 
   const curated = curatedComfortRules.flatMap((rule, index) => {
-    const matches = candidates.filter((entry) => rule.match.test(entry.name));
+    const matches = candidates.filter((entry) => firstMatchingRule(entry, curatedComfortRules, ["Easy Open / Easy Close anpassen", "Tränenwischen Front / Heck aktivieren", "Schiebedach – Komfortöffnen / Komfortschließen"]) === index);
     if (!matches.length) return [];
     // The combined offer requires evidence for both functions, not just a menu or a tank-lock setting.
     if (index === 0 && !(matches.some((entry) => /auto[- ]?lock/i.test(entry.name)) && matches.some((entry) => /auto[- ]?unlock/i.test(entry.name)))) return [];
@@ -255,7 +261,7 @@ function curateDisplayGroup(
   const otherEntries = entries.filter((entry) => entry.uiGroup !== group);
 
   const curated = rules.flatMap((rule, index) => {
-    const matches = candidates.filter((entry) => rule.match.test(entry.name));
+    const matches = candidates.filter((entry) => firstMatchingRule(entry, rules, group === "Licht" ? ["Coming Home / Leaving Home aktivieren", "Coming Home / Leaving Home Einstellungen anpassen", "US-Standlicht / US-Tagfahrlicht aktivieren", "Tagfahrlicht mit Heckleuchten aktivieren", "Ambientebeleuchtung – Farben erweitern bis zu 10", "Fußraumbeleuchtung freischalten / anpassen", "Lichthupe Einstellungen anpassen"] : ["Navigations- / Kartendarstellung anpassen", "Virtual Cockpit / Tacho Darstellung anpassen"]) === index);
     if (!matches.length) return [];
 
     const source = matches[0];

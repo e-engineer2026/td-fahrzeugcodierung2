@@ -34,3 +34,34 @@ export async function calendarOverview():Promise<{upcoming:CalendarGroup;pending
   const [upcoming,pending]=await Promise.all([load("upcoming"),load("unconfirmed")]);return {upcoming,pending};
  }catch{return null}
 }
+
+/** Real Cal.com booking records, not clicks. Cursor pagination includes all statuses. */
+export async function recentBookingStats(): Promise<{total:number;accepted:number;pending:number;cancelled:number;other:number}|null> {
+ const key=process.env.CALCOM_API_KEY;
+ if(!key)return null;
+ try{
+  const params=new URLSearchParams({afterCreatedAt:new Date(Date.now()-30*86400000).toISOString(),take:"100"});
+  const seen=new Set<string>();
+  const stats={total:0,accepted:0,pending:0,cancelled:0,other:0};
+  for(let page=0;page<20;page++){
+   const response=await fetch("https://api.cal.com/v2/bookings?"+params,{headers:{Authorization:"Bearer "+key,"cal-api-version":"2026-05-01"},cache:"no-store",signal:AbortSignal.timeout(6000)});
+   if(!response.ok)return null;
+   const result=await response.json();
+   if(result.status!=="success"||!Array.isArray(result.data))return null;
+   for(const booking of result.data){
+    if(typeof booking?.uid!=="string"||seen.has(booking.uid))continue;
+    seen.add(booking.uid);
+    const status=String(booking.status??"").toLowerCase();
+    stats.total++;
+    if(status==="accepted"||status==="confirmed")stats.accepted++;
+    else if(status==="pending"||status==="unconfirmed")stats.pending++;
+    else if(status==="cancelled"||status==="canceled"||status==="rejected")stats.cancelled++;
+    else stats.other++;
+   }
+   if(!result.pagination?.hasMore)return stats;
+   if(typeof result.pagination.nextCursor!=="string"||result.pagination.nextCursor===params.get("cursor"))return null;
+   params.set("cursor",result.pagination.nextCursor);
+  }
+  return null; // Never report a partially paginated count as complete.
+ }catch{return null;}
+}
