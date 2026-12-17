@@ -22,3 +22,25 @@
     line-height: 1.75rem;
   }
 }
+
+
+/* Let the full train clear the wall, including the trailing booking banner. */
+.td-home .td-airplane-sky .td-airplane-flight { --tow-clearance: 100%; }
+.td-home .td-booking-pennant {
+  pointer-events: auto;
+  color: #123f76;
+  text-decoration: none;
+  animation-delay: -.75s;
+}
+.td-home .td-booking-pennant .td-santa-discount-copy { color: inherit; }
+.td-home .td-booking-pennant svg { width: clamp(13px, 2vw, 16px); height: auto; }
+.td-home .td-airplane-flight:has(.td-booking-pennant:hover) { animation-play-state: paused; }
+.td-home .td-airplane-flight:has(.td-booking-pennant:focus-visible) {
+  animation: none;
+  right: auto;
+  left: 8px;
+}
+.td-home .td-booking-pennant:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

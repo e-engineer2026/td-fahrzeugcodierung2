@@ -5,7 +5,7 @@ import { ArrowRight, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-rea
 import AccountMenu from "./components/AccountMenu";
 import BookingConfigurator from "./components/BookingConfigurator";
 import ContactBox from "./components/ContactBox";
-import HeaderBookingSummary, { HeaderBookingLink } from "./components/HeaderBookingSummary";
+import HeaderBookingSummary from "./components/HeaderBookingSummary";
 import SelectedVehicleHeader from "./components/SelectedVehicleHeader";
 import HomeMenu from "./components/HomeMenu";
 import HomeVehicleFinder from "./components/HomeVehicleFinder";
@@ -30,7 +30,6 @@ export default function Home() {
       </div>
       <SelectedVehicleHeader />
     </header>
-    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><HeaderBookingLink /></div></div>
 
 
     <section className="td-hero" aria-labelledby="home-title">

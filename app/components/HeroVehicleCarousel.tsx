@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { CalendarCheck } from "lucide-react";
+import { openSelectedBooking } from "../lib/bookingShortcut";
 import { useEffect, useRef, useState } from "react";
 import { vehicles as catalog } from "../data/catalog";
 import { homeVehiclePreviewEvent, homeVehicleUpdatedEvent, resolveHomeVehicleSelection, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
@@ -103,7 +105,18 @@ export default function HeroVehicleCarousel() {
 
   return <div className="td-hero-picture" data-wall-scene={hasSelectedPhoto ? "selected" : String(active)} data-selected-model={selection?.model || ""} data-image-src={hasSelectedPhoto ? shownSrc : showDefault ? vehicles[active].src : ""}>
     <div className="td-snowfall" aria-hidden="true"><span className="td-snowfall-near" /><span className="td-snowfall-far" /></div>
-    <div className="td-airplane-sky" aria-hidden="true"><div className="td-airplane-flight">
+    <div className="td-airplane-sky"><div className="td-airplane-flight">
+      <a className="td-airplane-banner td-santa-fabric-banner td-booking-pennant"
+        href="#fahrzeugauswahl"
+        aria-label="Onlinebuchung – Termin buchen"
+        onClick={event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (openSelectedBooking()) event.preventDefault();
+        }}>
+        <CalendarCheck aria-hidden="true" size={16} />
+        <strong className="td-santa-discount-copy">Onlinebuchung</strong>
+      </a>
+      <span className="td-airplane-rope td-santa-tow-rope" aria-hidden="true" />
       <span className="td-airplane-banner td-santa-fabric-banner"><strong className="td-santa-discount-copy">Aktionsrabatt bis 25%</strong></span><span className="td-airplane-rope td-santa-tow-rope"></span>
       <span className="td-santa-sleigh"><Image className="td-santa-frame td-santa-static" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-0" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-1" src="/santa-sleigh-mid1.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-2" src="/santa-sleigh-run.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-3" src="/santa-sleigh-mid2.webp" alt="" width={1200} height={400} /></span>
     </div></div>
