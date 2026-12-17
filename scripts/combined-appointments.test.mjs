@@ -30,3 +30,13 @@ test("mobile booking menu includes retrofit selection and hides timezone note",(
  assert.match(read("app/components/HomeVehicleFinder.tsx"),/ready \? "nachruestungen" : "fahrzeugauswahl"/);
  assert.doesNotMatch(read("app/components/UpcomingAppointments.tsx"),/Zeitzone Deutschland/);
 });
+
+test("the appointments section offers an actionable path before and after selection",()=>{
+ const ui=readFileSync(new URL("../app/components/UpcomingAppointments.tsx",import.meta.url),"utf8");
+ const embed=readFileSync(new URL("../app/components/BookingEmbed.tsx",import.meta.url),"utf8");
+ assert.match(ui,/href="#fahrzeugauswahl"/);
+ assert.match(ui,/if\(openSelectedBooking\(\)\)event\.preventDefault\(\)/);
+ assert.match(embed,/booking_calendar_/);
+ assert.match(embed,/reportCalendar\("failed", "timeout"\)/);
+ assert.match(embed,/externalUrl\.searchParams\.set\("metadata\[td_source\]", "website"\)/);
+});
