@@ -23,8 +23,7 @@ function getCal(): CalRoot {
     if (args[0] === "init" && typeof args[1] === "string") {
       const namespace = args[1];
       if (!cal.ns[namespace]) {
-        const api = ((...commands: unknown[]) => api.q.push(commands)) as CalCall;
-        api.q = [];
+        const api: CalCall = Object.assign((...commands: unknown[]) => { api.q.push(commands); }, { q: [] as unknown[][] });
         cal.ns[namespace] = api;
       }
       cal.ns[namespace].q.push(args);
