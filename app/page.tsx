@@ -1,7 +1,7 @@
 import Image from "next/image";
 import GrowthOffers from "./components/GrowthOffers";
 import Link from "next/link";
-import { ArrowRight, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, ChevronDown, LockKeyhole, Mail, MapPin, MessageCircle, Star } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import BookingConfigurator from "./components/BookingConfigurator";
 import ContactBox from "./components/ContactBox";
@@ -57,6 +57,40 @@ export default function Home() {
 
     <section id="faq" className="td-container py-4" aria-label="Wissenswertes"><Link href="/konto/wissenswertes" prefetch={false} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-blue-800"><span className="flex min-w-0 items-center gap-3"><LockKeyhole size={20} className="shrink-0" aria-hidden="true"/><span><strong className="block">Wissenswertes</strong><small className="block text-slate-600">Häufige Fragen · Zugang mit Anmeldung</small></span></span><ArrowRight size={18} className="shrink-0" aria-hidden="true"/></Link></section>
 
-    <footer className="td-footer"><div className="td-container"><div className="td-footer-main"><Link href="/" className="td-brand" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="68px" /><span>Fahrzeugcodierung</span></Link><a href={maps} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" />Kundenparkplatz gegenüber · Schenkendorfstraße 33</a><a href="mailto:info@td-fahrzeugcodierung.de">info@td-fahrzeugcodierung.de</a></div><nav className="td-footer-services" aria-label="Leistungen und Marken"><Link href="/fahrzeuge">Fahrzeuge &amp; Preise</Link><Link href="/fahrzeugcodierung-leipzig">Fahrzeugcodierung Leipzig</Link><Link href="/vw-codierung-leipzig">VW</Link><Link href="/audi-codierung-leipzig">Audi</Link><Link href="/skoda-codierung-leipzig">Škoda</Link><Link href="/seat-codierung-leipzig">SEAT</Link><Link href="/cupra-codierung-leipzig">CUPRA</Link><Link href="/ratgeber">Ratgeber</Link><Link href="/vcds-codierung-leipzig">VCDS</Link><Link href="/vcp-codierung-leipzig">VCP</Link><Link href="/schluessel-anlernen-leipzig">Schlüssel anlernen</Link><Link href="/remote-fahrzeugcodierung">Remote</Link><a href={googleBusiness} target="_blank" rel="noreferrer">Google-Profil</a></nav><div className="td-footer-bottom"><span>© 2026 TD Fahrzeugcodierung</span><nav aria-label="Rechtliche Informationen"><Link href="/impressum">Impressum</Link><Link href="/bildnachweise">Bildnachweise</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/widerruf">Widerruf</Link><Link href="/agb">AGB</Link></nav></div></div></footer>
+    <footer className="td-footer">
+      <div className="td-container">
+        <div className="td-footer-main">
+          <Link href="/" className="td-brand" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="68px" /><span>Fahrzeugcodierung</span></Link>
+          <a href={maps} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" />Kundenparkplatz gegenüber · Schenkendorfstraße 33</a>
+        </div>
+        <details className="td-footer-more">
+          <summary>Kontakt &amp; weitere Links <ChevronDown aria-hidden="true" size={18} /></summary>
+          <div className="td-footer-content">
+            <a className="td-footer-email" href="mailto:info@td-fahrzeugcodierung.de">
+              <Mail aria-hidden="true" size={16} />info@td-fahrzeugcodierung.de
+            </a>
+            <nav className="td-footer-services" aria-label="Leistungen und Marken">
+              <Link href="/fahrzeuge">Fahrzeuge &amp; Preise</Link>
+              <Link href="/fahrzeugcodierung-leipzig">Fahrzeugcodierung Leipzig</Link>
+              <Link href="/vw-codierung-leipzig">VW</Link>
+              <Link href="/audi-codierung-leipzig">Audi</Link>
+              <Link href="/skoda-codierung-leipzig">Škoda</Link>
+              <Link href="/seat-codierung-leipzig">SEAT</Link>
+              <Link href="/cupra-codierung-leipzig">CUPRA</Link>
+              <Link href="/ratgeber">Ratgeber</Link>
+              <Link href="/vcds-codierung-leipzig">VCDS</Link>
+              <Link href="/vcp-codierung-leipzig">VCP</Link>
+              <Link href="/schluessel-anlernen-leipzig">Schlüssel anlernen</Link>
+              <Link href="/remote-fahrzeugcodierung">Remote</Link>
+              <a href={googleBusiness} target="_blank" rel="noreferrer">Google-Profil</a>
+            </nav>
+          </div>
+        </details>
+        <div className="td-footer-bottom">
+          <span>© 2026 TD Fahrzeugcodierung</span>
+          <nav aria-label="Rechtliche Informationen"><Link href="/impressum">Impressum</Link><Link href="/bildnachweise">Bildnachweise</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/widerruf">Widerruf</Link><Link href="/agb">AGB</Link></nav>
+        </div>
+      </div>
+    </footer>
   </main>;
 }

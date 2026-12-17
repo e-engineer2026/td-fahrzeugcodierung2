@@ -1161,3 +1161,39 @@
 /* Only the actively selected service list is visible; the common cart stays independent. */
 .td-home .td-booking-area:has(#konfigurator[data-service-panel="package"]),.td-home .td-booking-area:has(#konfigurator:not([data-selection-count="0"])){display:block}
 .td-home .td-booking-area:has(#konfigurator[data-service-panel="none"][data-selection-count="0"]),.td-home .td-booking-area:has(#konfigurator[data-service-panel="retrofit"][data-selection-count="0"]){display:none}
+
+
+/* Compact homepage footer */
+.td-home .td-footer { padding-top: 18px; }
+.td-home .td-footer-main { gap: 8px 20px; }
+.td-footer-more {
+  margin-top: 12px;
+  border-top: 1px solid #dce4ef;
+}
+.td-footer-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #174eab;
+}
+.td-footer-more summary::-webkit-details-marker { display: none; }
+.td-footer-more[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .td-footer-more summary svg { transition: transform .18s ease; }
+}
+.td-footer-email { display: inline-flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.td-footer-content .td-footer-services { margin-top: 10px; padding-bottom: 14px; gap: 6px 18px; }
+.td-footer-services a, .td-footer-email, .td-footer-bottom a { display: inline-flex; align-items: center; min-height: 28px; }
+.td-home .td-footer-bottom { padding-block: 10px; align-items: center; gap: 6px 16px; flex-wrap: wrap; }
+.td-home .td-footer-bottom nav { gap: 2px 14px; margin-top: 0; }
+@media (max-width: 600px) {
+  .td-home .td-footer { padding-top: 12px; font-size: 13px; }
+  .td-home .td-footer-main { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .td-footer-more { margin-top: 8px; }
+  .td-home .td-footer-bottom { padding-block: 8px 4px; }
+  .td-home .td-footer-bottom nav { margin-top: 3px; gap: 0 11px; }
+}
