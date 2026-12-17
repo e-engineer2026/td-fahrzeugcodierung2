@@ -29,8 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Published PDF sitemap unavailable", error);
   }
 
-  return [
-    { url: base, changeFrequency: "weekly", priority: 1 },
+  const pages: MetadataRoute.Sitemap = [
+    { url: base+"/", changeFrequency: "weekly", priority: 1 },
     { url: `${base}/fahrzeugcodierung-leipzig`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/vw-codierung-leipzig`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/audi-codierung-leipzig`, changeFrequency: "monthly", priority: 0.85 },
@@ -59,9 +59,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {url:base+partnerHref},
     ...vehiclePages,
     ...guidePages,
+    { url: `${base}/anfahrt`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/impressum`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/datenschutz`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/agb`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/widerruf`, changeFrequency: "yearly", priority: 0.2 },
   ];
+  return Array.from(new Map(pages.map(page=>[page.url,page])).values());
 }
