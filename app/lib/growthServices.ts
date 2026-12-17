@@ -12,3 +12,39 @@ export function serviceWhatsApp(title:string){return "https://wa.me/491556304704
 export function packageAvailable(slug:string,mode:"onsite"|"remote"){return mode==="onsite"||slug==="anhaengerkupplung-codieren-leipzig";}
 export function packageConflicts(slug:string,names:readonly string[]){return slug==="anhaengerkupplung-codieren-leipzig"?names.some(n=>/anhängerkupplung|anhängervorrichtung|\bahk\b/i.test(n)):slug==="fahrzeugdiagnose-leipzig"?names.some(n=>/^(?:fahrzeugdiagnose|steuergeräte.diagnose|komplettdiagnose|fehlerspeicher auslesen)(?:\s|$)/i.test(n)):false;}
 export function packageDiscountTotals(codingAndRetrofit:number,packages:number,rate:number){const subtotal=codingAndRetrofit+packages;const discount=Math.round(codingAndRetrofit*rate*100)/100;return {subtotal,discount,total:Math.round((subtotal-discount)*100)/100};}
+
+/** Page-specific search snippets and useful preparation information, separate from booking data. */
+export const serviceSeo = {
+  "gebrauchtwagen-kaufpruefung-leipzig": {
+    title: "Gebrauchtwagen-Kaufprüfung Leipzig – 79 €",
+    description: "Gebrauchtwagen vor dem Kauf in Leipzig-Süd prüfen lassen: Auto-Scan, Kilometerstand-Plausibilität und Lackdickenmessung für 79 €. Termin buchen.",
+    heading: "Vor dem Gebrauchtwagenkauf gezielt prüfen lassen",
+    guidance: "Bei Fahrzeugen von VW, Audi, Škoda, SEAT und CUPRA können gespeicherte Fehler und auffällige Messwerte zusätzliche Hinweise für die Kaufentscheidung liefern. Bringe das Fahrzeug nach Absprache mit dem Verkäufer zum Termin. Die Ergebnisse dienen als Grundlage für deine Entscheidung und gegebenenfalls weitere Untersuchungen.",
+    article: "gebrauchtwagen-elektronische-kaufpruefung",
+    articleLabel: "Ratgeber: Was zeigt eine elektronische Kaufprüfung?"
+  },
+  "mib-radio-software-wiederherstellung": {
+    title: "MIB-Radio Software wiederherstellen – 69 €",
+    description: "VAG-MIB-Radio hängt nach einem Update? Software-Wiederherstellung geeigneter Infotainmentsysteme für 69 € nach technischer Prüfung anfragen.",
+    heading: "Bei Updatefehlern des Infotainments",
+    guidance: "Notiere vor der Anfrage die Teilenummer, den Softwarestand und die sichtbare Fehlermeldung. Auch Fotos vom Bildschirm und Angaben zum vorausgegangenen Update helfen bei der Einschätzung. Ob eine Wiederherstellung möglich ist, wird anhand des konkreten Geräts geprüft.",
+    article: "mib2-software-update-fehler",
+    articleLabel: "Ratgeber: MIB2-Updatefehler und benötigte Angaben"
+  },
+  "anhaengerkupplung-codieren-leipzig": {
+    title: "Anhängerkupplung codieren Leipzig – 69 €",
+    description: "Nachgerüstete Anhängerkupplung bei geeigneten VAG-Fahrzeugen für 69 € codieren lassen. Vor Ort in Leipzig-Süd oder Remote nach Eignung.",
+    heading: "Software-Inbetriebnahme nach der AHK-Nachrüstung",
+    guidance: "Nach der Montage einer Anhängerkupplung mit passendem Elektrosatz können je nach Fahrzeug Anpassungen an mehreren Steuergeräten nötig sein. Gib bei der Anfrage Fahrzeugmodell, Baujahr und Hersteller beziehungsweise Teilenummer des verbauten Elektrosatzes an. Für SFD1 gilt bei Bedarf der angegebene Aufpreis.",
+    article: "anhaengerkupplung-nachruesten-codieren",
+    articleLabel: "Ratgeber: Warum die AHK-Codierung wichtig ist"
+  },
+  "fahrzeugdiagnose-leipzig": {
+    title: "Fahrzeugdiagnose Leipzig – 39 €",
+    description: "Fehlerspeicher bei VW, Audi, Škoda, SEAT und CUPRA in Leipzig-Süd auslesen und bewerten lassen. Elektronische Fahrzeugdiagnose für 39 € buchen.",
+    heading: "Fehler eingrenzen statt auf Verdacht Teile tauschen",
+    guidance: "Bei Warnmeldungen, sporadischen Störungen oder unklaren Elektronikproblemen hilft ein fahrzeugbezogener Auto-Scan bei der Wahl der nächsten Diagnoseschritte. Beschreibe, wann das Problem auftritt, welche Meldungen angezeigt werden und welche Arbeiten bereits durchgeführt wurden.",
+    article: "vcds-oder-vcp",
+    articleLabel: "Ratgeber: VCDS und VCP für die Fahrzeugdiagnose"
+  },
+} satisfies Record<(typeof growthServices)[number]["slug"], {title:string;description:string;heading:string;guidance:string;article:string;articleLabel:string}>;
