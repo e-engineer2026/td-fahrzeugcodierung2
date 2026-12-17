@@ -57,8 +57,9 @@ test('MQB-evo assistant entries do not leak to ordinary MQB and SFD1 activations
 test('camera software, licensing, navigation and Travel Assist prerequisites survive grouping', () => {
   const adaptive = entriesFor('Golf 8 (CD)', 2022).find((e) => /Adaptive Spurführung/.test(e.name));
   assert.ok(adaptive?.reviewOnly); assert.match(adaptive.requirements, /Travel Assist ab Werk/);
-  const vze = entriesFor('Golf 7 (5G)', 2018).find((e) => /Verkehrszeichenerkennung freischalten/.test(e.name));
-  assert.ok(vze?.reviewOnly); assert.match(vze.hardware, /Navigation/); assert.match(vze.hardware, /SWaP\/FEC/);
+  const vze = entriesFor('Golf 7 (5G)', 2018).filter((e) => /Verkehrszeichenerkennung.*(?:freischalt|aktivier)/i.test(e.name));
+  assert.equal(vze.length, 1); assert.equal(vze[0].price, 49);
+  assert.ok(vze[0].reviewOnly); assert.match(vze[0].hardware, /Navigation/); assert.match(vze[0].hardware, /FEC.*SWaP|SWaP\/FEC/);
   const maps = entriesFor('Golf 7 (5G)', 2018).find((e) => /Smartphone-Navigation/.test(e.name));
   assert.match(maps.requirements, /MU1102|MU1367/);
   const rain = entriesFor('Golf 7 (5G)', 2018).find((e) => /Regenschließen/.test(e.name));
@@ -125,4 +126,17 @@ test("specific evidence does not create a second generic service",()=>{
     ["Spurhalteassistent / Spurverlassenwarnung – Einschaltzustand anpassen","Assistenz"],
     ["US-Tagfahrlicht oder Standlicht - Aufhebung der Dimmung beim Blinken","Licht"],
   ]) assert.equal(curateCodingEntries([example(name,group)]).length,1,name);
+});
+
+test("Golf 7: one VZE activation at the approved model-specific price across all model years",()=>{
+ const vehicle=vehicles.find(v=>v.model==="Golf 7 (5G)");
+ for(let year=vehicle.startYear;year<=vehicle.endYear;year++){
+   const offers=entriesFor(vehicle.model,year).filter(e=>/Verkehrszeichenerkennung.*(?:freischalt|aktivier)/i.test(e.name));
+   assert.equal(offers.length,1,`Golf 7 ${year}`);
+   assert.equal(offers[0].price,49);
+   assert.ok(offers[0].reviewOnly);
+ }
+ const {selectedGolf7OfferKey}=loadTs("app/data/selectedGolf7Offers");
+ assert.equal(selectedGolf7OfferKey("Verkehrszeichenerkennung – Aufhebungszeichen anzeigen"),undefined);
+ assert.equal(selectedGolf7OfferKey("Verkehrszeichenerkennung deaktivieren"),undefined);
 });
