@@ -30,6 +30,9 @@ function mergedEvidence(entries: UnifiedCodingEntry[]) {
     hardware: mergePrerequisites(...entries.map((entry) => entry.hardware)),
     requirements: mergePrerequisites(...entries.map((entry) => entry.requirements)),
     interfaceInfo: mergePrerequisites(...entries.map((entry) => entry.interfaceInfo)),
+    reviewOnly: entries[0]?.uiGroup === "Assistenz"
+      ? entries.some(entry => entry.reviewOnly === true || (entry.source === "platform" && entry.reviewOnly === undefined))
+      : entries[0]?.reviewOnly,
   };
 }
 
@@ -97,8 +100,9 @@ function curateAssistEntries(entries: UnifiedCodingEntry[]): UnifiedCodingEntry[
   !/(ausstiegswarnung|front.*kamera.*kalibrier|vorfeldkamera.*kalibrier)/i.test(entry.name)
 );
 
+  const ownership = new Map(candidates.map(entry => [entry, firstMatchingRule(entry, curatedAssistRules)]));
   const curated = curatedAssistRules.flatMap((rule, index) => {
-    const matches = candidates.filter((entry) => firstMatchingRule(entry, curatedAssistRules) === index || (rule.name === "Emergency Assist freischalten" && /traffic jam assist|stauassistent/i.test(entry.name) && rule.match.test(entry.name)));
+    const matches = candidates.filter((entry) => ownership.get(entry) === index || (rule.name === "Emergency Assist freischalten" && /traffic jam assist|stauassistent/i.test(entry.name) && rule.match.test(entry.name)));
     if (!matches.length) return [];
 
     const source = matches[0];
@@ -167,8 +171,9 @@ function curateComfortEntries(entries: UnifiedCodingEntry[]): UnifiedCodingEntry
   const candidates = entries.filter((entry) => entry.uiGroup === "Komfort");
   const otherEntries = entries.filter((entry) => entry.uiGroup !== "Komfort");
 
+  const ownership = new Map(candidates.map(entry => [entry, firstMatchingRule(entry, curatedComfortRules, ["Easy Open / Easy Close anpassen", "Tränenwischen Front / Heck aktivieren", "Schiebedach – Komfortöffnen / Komfortschließen"])]));
   const curated = curatedComfortRules.flatMap((rule, index) => {
-    const matches = candidates.filter((entry) => firstMatchingRule(entry, curatedComfortRules, ["Easy Open / Easy Close anpassen", "Tränenwischen Front / Heck aktivieren", "Schiebedach – Komfortöffnen / Komfortschließen"]) === index);
+    const matches = candidates.filter((entry) => ownership.get(entry) === index);
     if (!matches.length) return [];
     // The combined offer requires evidence for both functions, not just a menu or a tank-lock setting.
     if (index === 0 && !(matches.some((entry) => /auto[- ]?lock/i.test(entry.name)) && matches.some((entry) => /auto[- ]?unlock/i.test(entry.name)))) return [];
@@ -260,8 +265,10 @@ function curateDisplayGroup(
   const candidates = entries.filter((entry) => entry.uiGroup === group);
   const otherEntries = entries.filter((entry) => entry.uiGroup !== group);
 
+  const priority = group === "Licht" ? ["Coming Home / Leaving Home aktivieren", "Coming Home / Leaving Home Einstellungen anpassen", "US-Standlicht / US-Tagfahrlicht aktivieren", "Tagfahrlicht mit Heckleuchten aktivieren", "Ambientebeleuchtung – Farben erweitern bis zu 10", "Fußraumbeleuchtung freischalten / anpassen", "Lichthupe Einstellungen anpassen"] : ["Navigations- / Kartendarstellung anpassen", "Virtual Cockpit / Tacho Darstellung anpassen"];
+  const ownership = new Map(candidates.map(entry => [entry, firstMatchingRule(entry, rules, priority)]));
   const curated = rules.flatMap((rule, index) => {
-    const matches = candidates.filter((entry) => firstMatchingRule(entry, rules, group === "Licht" ? ["Coming Home / Leaving Home aktivieren", "Coming Home / Leaving Home Einstellungen anpassen", "US-Standlicht / US-Tagfahrlicht aktivieren", "Tagfahrlicht mit Heckleuchten aktivieren", "Ambientebeleuchtung – Farben erweitern bis zu 10", "Fußraumbeleuchtung freischalten / anpassen", "Lichthupe Einstellungen anpassen"] : ["Navigations- / Kartendarstellung anpassen", "Virtual Cockpit / Tacho Darstellung anpassen"]) === index);
+    const matches = candidates.filter((entry) => ownership.get(entry) === index);
     if (!matches.length) return [];
 
     const source = matches[0];
@@ -400,6 +407,7 @@ export function curateCodingEntries(entries: UnifiedCodingEntry[]): UnifiedCodin
     // Unbestätigte, rein plattformweite Referenzen behalten reviewOnly=true.
     const assistantActivation = entry.uiGroup === "Assistenz" && /(freischalt|aktivier)/i.test(entry.name);
     const reviewOnly = Boolean(entry.reviewOnly ||
+      (assistantActivation && /adaptive spurführung|verkehrszeichenerkennung/i.test(entry.name)) ||
       (entry.uiGroup !== "Assistenz" && (smartphoneActivation || startStopDeactivation)));
     return { ...entry, price: servicePrice(entry.price), reviewOnly,
       // Bereits fahrzeugspezifisch beschriebene Lane-Assist-Hardware nicht mit
