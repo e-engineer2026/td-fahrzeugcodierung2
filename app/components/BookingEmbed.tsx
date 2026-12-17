@@ -47,6 +47,9 @@ type Props = {
 function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> & { onClose: () => void }) {
   const container = useRef<HTMLDivElement>(null);
   const completed = useRef(false);
+  const externalUrl = new URL(url);
+  externalUrl.searchParams.set("metadata[td_source]", "website");
+  externalUrl.searchParams.set("metadata[td_service]", service);
   const [status, setStatus] = useState<"loading" | "ready" | "failed" | "success">("loading");
   useEffect(() => {
     const wrapper = container.current;
@@ -56,13 +59,22 @@ function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> &
     let active = true;
     const bookingUrl = new URL(url);
     const namespace = "td-booking-" + (++nextInstance);
-    const timeout = window.setTimeout(() => { if (active && !completed.current) setStatus(current => current === "loading" ? "failed" : current); }, 15000);
+    const reported = new Set<string>();
+    const reportCalendar = (outcome: "ready" | "failed", reason?: string) => {
+      if (!active || completed.current || reported.has(outcome)) return;
+      reported.add(outcome);
+      trackAnalytics("booking_calendar_" + outcome, { booking_mode: mode, service, ...(reason ? { reason } : {}) });
+      setStatus(outcome);
+    };
+    const timeout = window.setTimeout(() => {
+      if (!reported.has("ready")) reportCalendar("failed", "timeout");
+    }, 15000);
     try {
       const cal = getCal();
       cal("init", namespace, { origin: "https://cal.com" });
       const api = cal.ns[namespace];
-      api("on", { action: "linkReady", callback: () => { if (active && !completed.current) setStatus("ready"); } });
-      api("on", { action: "linkFailed", callback: () => { if (active && !completed.current) setStatus("failed"); } });
+      api("on", { action: "linkReady", callback: () => { window.clearTimeout(timeout); reportCalendar("ready"); } });
+      api("on", { action: "linkFailed", callback: () => { window.clearTimeout(timeout); reportCalendar("failed", "embed"); } });
       api("on", { action: "bookingSuccessfulV2", callback: (event: CustomEvent) => {
         if (!active || completed.current) return;
         completed.current = true;
@@ -75,7 +87,7 @@ function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> &
         calLink: bookingUrl.pathname.replace(/^\//, ""),
         config: { ...Object.fromEntries(bookingUrl.searchParams), layout: "month_view", theme: "light", "metadata[td_source]": "website", "metadata[td_service]": service },
       });
-    } catch { setStatus("failed"); }
+    } catch { window.clearTimeout(timeout); reportCalendar("failed", "initialization"); }
     return () => { active = false; window.clearTimeout(timeout); target.remove(); };
   }, [url, mode, service]);
 
@@ -85,7 +97,7 @@ function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> &
     {status === "failed" && <p role="alert" className="mt-3 text-sm text-slate-700">Kalender konnte nicht geladen werden. Nutze den alternativen Buchungslink unten.</p>}
     {status === "success" && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm font-bold text-emerald-900">Terminanfrage übermittelt. Bitte beachte die Bestätigung von Cal.com bzw. TD Fahrzeugcodierung.</p>}
     <div ref={container} className="mt-2 w-full min-w-0 overflow-x-auto" />
-    {status !== "success" && <a href={url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-semibold text-blue-700 underline" data-booking-fallback="true" onClick={() => trackAnalytics("booking_external_fallback", { booking_mode: mode, service })}>Alternativ: Buchung bei Cal.com öffnen</a>}
+    {status !== "success" && <a href={externalUrl.toString()} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-semibold text-blue-700 underline" data-booking-fallback="true" onClick={() => trackAnalytics("booking_external_fallback", { booking_mode: mode, service })}>Alternativ: Buchung bei Cal.com öffnen</a>}
   </section>;
 }
 
