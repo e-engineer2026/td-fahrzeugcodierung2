@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "Fahrzeugcodierung Leipzig | VW, Audi, Škoda & VAG Diagnose",
-  description: "Fahrzeugcodierung in Leipzig-Süd für VW, Audi, Škoda, SEAT und CUPRA. VCDS, VCP und ODIS, Diagnose, Assistenzsysteme sowie Licht- und Komfortcodierungen.",
+  title: { absolute: "Fahrzeugcodierung Leipzig | VW, Audi, Škoda, SEAT, CUPRA" },
+  description: "VAG-Codierung in Leipzig-Süd für VW, Audi, Škoda, SEAT und CUPRA. Fahrzeugdiagnose 39 €, Kaufprüfung 79 €. Preise berechnen und Termin buchen.",
   alternates: { canonical: "/fahrzeugcodierung-leipzig" },
+  openGraph: { type:"website", locale:"de_DE", siteName:"TD Fahrzeugcodierung", url:"/fahrzeugcodierung-leipzig", title:"Fahrzeugcodierung Leipzig", description:"VAG-Codierung, Fahrzeugdiagnose und Kaufprüfung in Leipzig-Süd. Preise und Termine online.", images:[{url:"/td-hero-chrome-v2.webp"}] },
 };
 
 export default function Page() {
@@ -23,6 +24,10 @@ export default function Page() {
       "Neben Vor-Ort-Terminen in Leipzig-Süd ist für geeignete Fahrzeuge und Aufgaben auch Remote-Codierung möglich. Voraussetzung sind ein kompatibles Diagnoseinterface, eine stabile Verbindung und eine Funktion, die sich technisch sicher aus der Ferne durchführen lässt."
     ]}
     relatedLinks={[
+      { href: "/leistungen/gebrauchtwagen-kaufpruefung-leipzig", label: "Gebrauchtwagen-Kaufprüfung Leipzig – 79 €", description: "Auto-Scan, Kilometerstand-Plausibilität und Lackdickenmessung vor dem Kauf." },
+      { href: "/leistungen/fahrzeugdiagnose-leipzig", label: "Fahrzeugdiagnose Leipzig – 39 €", description: "Fehlerspeicher auslesen, Fehlerbild bewerten und weitere Diagnoseschritte planen." },
+      { href: "/leistungen/anhaengerkupplung-codieren-leipzig", label: "Anhängerkupplung codieren – 69 €", description: "Software-Inbetriebnahme einer bereits eingebauten Anhängerkupplung." },
+      { href: "/leistungen/mib-radio-software-wiederherstellung", label: "MIB-Radio Software wiederherstellen – 69 €", description: "Geeignete VAG-Infotainmentsysteme nach einem fehlgeschlagenen Update prüfen." },
       { href: "/vw-codierung-leipzig", label: "VW Codierung Leipzig", description: "Codierungen und Diagnose für Golf 5 bis 8, Passat, Tiguan, Polo, T-Roc und weitere VW-Modelle." },
       { href: "/audi-codierung-leipzig", label: "Audi Codierung Leipzig", description: "Audi-spezifische Codierungen, Anpassungen und Diagnose für A1, A3, A4, A5, A6, A7 und Q-Modelle." },
       { href: "/skoda-codierung-leipzig", label: "Škoda Codierung Leipzig", description: "Codierungen für Octavia 3 und 4, Superb, Fabia, Kodiaq, Karoq, Enyaq und weitere Baureihen." },
