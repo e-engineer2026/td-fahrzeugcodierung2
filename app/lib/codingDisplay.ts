@@ -375,8 +375,8 @@ export function curateCodingEntries(entries: UnifiedCodingEntry[]): UnifiedCodin
     : [entry]);
   const selectedGolf7Offers = entries.filter((entry) => isSelectedGolf7OfferId(entry.id));
   // An undefined key means "unrelated offer", not "duplicate of the Golf 7 PDF".
-  // The VZE special offer has no overlap key, so a Set containing undefined
-  // used to hide every unrelated Golf 7 coding from the configurator.
+  // Never treat unrelated entries with undefined keys as duplicates. The
+  // model-specific VZE activation now has its own explicit overlap key.
   const selectedKeys = new Set(selectedGolf7Offers
     .map((entry) => selectedGolf7OfferKey(entry.name))
     .filter((key): key is string => Boolean(key)));

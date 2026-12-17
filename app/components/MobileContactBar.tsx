@@ -69,7 +69,12 @@ export default function MobileContactBar() {
 
     update();
 
-    const observer = new MutationObserver(update);
+    let pendingFrame: number | null = null;
+    const scheduleUpdate = () => {
+      if (pendingFrame !== null) return;
+      pendingFrame = window.requestAnimationFrame(() => { pendingFrame = null; update(); });
+    };
+    const observer = new MutationObserver(scheduleUpdate);
     observer.observe(document.body, {
       childList: true,
       subtree: true,
@@ -93,32 +98,33 @@ export default function MobileContactBar() {
         "data-next-difference",
       ],
     });
-    document.addEventListener("change", update);
+    document.addEventListener("change", scheduleUpdate);
 
     return () => {
       observer.disconnect();
-      document.removeEventListener("change", update);
+      if (pendingFrame !== null) window.cancelAnimationFrame(pendingFrame);
+      document.removeEventListener("change", scheduleUpdate);
     };
   }, []);
 
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
-        {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 truncate"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong></span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
+        {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 break-words"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong></span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
         <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
             onClick={() => track(hasSelection ? "mobile_whatsapp_selection" : "mobile_whatsapp")}
-            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-700 px-1 text-[10px] leading-tight font-bold text-center text-white"
+            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-700 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
             <MessageCircle className="h-4 w-4" /> {hasSelection ? "Auswahl senden" : "WhatsApp"}
           </a>
           <a
             href="tel:+4915563047044"
             onClick={() => track("mobile_phone")}
-            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-900 px-1 text-[10px] leading-tight font-bold text-center text-white"
+            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-900 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
             <Phone className="h-4 w-4" /> Anrufen
           </a>
@@ -130,11 +136,11 @@ export default function MobileContactBar() {
               track("mobile_booking_options");
               bookingDialog.current?.showModal();
             }}
-            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[10px] leading-tight font-bold text-center text-white"
+            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
             <CalendarCheck className="h-4 w-4" aria-hidden="true" />{hasSelection ? (calendarUrl === "#termin-zahlung" ? "Auswahl buchen" : "Auswahl prüfen") : "Termin buchen"}
           </button>
-          <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[10px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
+          <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[11px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
         </div>
       </div>
       <dialog ref={bookingDialog} aria-labelledby="td-mobile-booking-title" onClick={event => { if (event.target === event.currentTarget) bookingDialog.current?.close(); }} className="fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none max-h-[85dvh] overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/45">

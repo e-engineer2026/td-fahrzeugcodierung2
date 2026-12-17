@@ -70,6 +70,7 @@ export function isSelectedGolf7OfferId(id: string): boolean {
 // Identify overlapping platform references so the specific, hardware-checked
 // offer appears once, with the same price on the model page and configurator.
 export function selectedGolf7OfferKey(name: string): string | undefined {
+  if (/(verkehrszeichenerkennung|\bvze\b|sign assist)/i.test(name) && /(?:freischalt|\baktivier)/i.test(name) && !/deaktivier/i.test(name)) return "vze-activation";
   if (/zweites telefon/i.test(name)) return "second-phone";
   if (/rückfahrkamera.*parktaste/i.test(name)) return "camera-park-button";
   if (/gebläseprofile|lüfterstufen.*sanft.*mittel.*intensiv/i.test(name)) return "climate-fan-profiles";

@@ -30,6 +30,7 @@ function sportImage(choice: HomeVehicleSelection | null): VehicleHeroImage | nul
 
 export default function HeroVehicleCarousel() {
   const [active, setActive] = useState(0);
+  const [heroReady, setHeroReady] = useState(false);
   const [selection, setSelection] = useState<HomeVehicleSelection | null>(null);
   const [photos, setPhotos] = useState<VehicleHeroImage[]>([]);
   const [shownSrc, setShownSrc] = useState<string | null>(null);
@@ -64,7 +65,7 @@ export default function HeroVehicleCarousel() {
   }, []);
 
   useEffect(() => {
-    if (selection || shownSrc) return;
+    if (!heroReady || selection || shownSrc) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
     const schedule = () => {
@@ -79,7 +80,7 @@ export default function HeroVehicleCarousel() {
       document.removeEventListener("visibilitychange", schedule);
       preference.removeEventListener("change", schedule);
     };
-  }, [active, selection, shownSrc]);
+  }, [active, selection, shownSrc, heroReady]);
 
   useEffect(() => {
     if (!requested || !sport) return;
@@ -122,7 +123,7 @@ export default function HeroVehicleCarousel() {
     </div></div>
     <div className="td-hero-brands" aria-label="Unterstützte Marken">{["Audi", "Volkswagen", "Škoda", "SEAT", "CUPRA"].map((brand) => { const visibleBrand = selection ? (selection.brand === "SEAT / CUPRA" ? (/cupra|formentor|born|tavascan|terramar/i.test(selection.model) ? "CUPRA" : "SEAT") : selection.brand) : vehicles[active].brand; return <span key={brand} className={brand === visibleBrand ? "is-active" : undefined}>{brand}</span>; })}</div>
     {vehicles.map((vehicle, index) => <div key={vehicle.src} className={`td-hero-slide${showDefault && active === index ? " is-active" : ""}`} aria-hidden={!showDefault || active !== index}>
-      <Image src={vehicle.src} alt={vehicle.alt} fill unoptimized preload={index === 0} loading={index === 0 ? undefined : "eager"} sizes="100vw" />
+      {(index === 0 || heroReady) && <Image src={vehicle.src} alt={vehicle.alt} fill unoptimized preload={index === 0} loading={index === 0 ? undefined : "eager"} sizes="100vw" onLoad={index === 0 ? () => setHeroReady(true) : undefined} onError={index === 0 ? () => { setHeroReady(true); setActive(1); } : undefined} />}
     </div>)}
     {photos.map((photo) => <div key={`selected-${photo.src}`} className={`td-hero-slide td-hero-model-photo${hasSelectedPhoto && shownSrc === photo.src ? " is-active" : ""}`} aria-hidden={!hasSelectedPhoto || shownSrc !== photo.src}>
       <Image src={photo.src} alt={photo.alt} fill unoptimized sizes="100vw" loading="eager" onLoad={() => {
