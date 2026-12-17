@@ -1,11 +1,11 @@
 import Image from "next/image";
 import GrowthOffers from "./components/GrowthOffers";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
 import BookingConfigurator from "./components/BookingConfigurator";
 import ContactBox from "./components/ContactBox";
-import HeaderBookingSummary from "./components/HeaderBookingSummary";
+import HeaderBookingSummary, { HeaderBookingLink } from "./components/HeaderBookingSummary";
 import SelectedVehicleHeader from "./components/SelectedVehicleHeader";
 import HomeMenu from "./components/HomeMenu";
 import HomeVehicleFinder from "./components/HomeVehicleFinder";
@@ -30,7 +30,7 @@ export default function Home() {
       </div>
       <SelectedVehicleHeader />
     </header>
-    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><a href="#fahrzeugauswahl" className="td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Termin buchen – Bezahlung vor Ort</strong></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a></div></div>
+    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><HeaderBookingLink /></div></div>
 
 
     <section className="td-hero" aria-labelledby="home-title">

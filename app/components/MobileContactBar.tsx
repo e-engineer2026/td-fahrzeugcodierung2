@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { CalendarCheck, ChevronRight, MapPin, MessageCircle, Phone, PackageCheck, Stethoscope, Wrench, X } from "lucide-react";
 import Link from "next/link";
 
+import { openSelectedBooking } from "../lib/bookingShortcut";
 import { trackAnalytics } from "../lib/analytics";
 
 function track(channel: string) { trackAnalytics("contact_clicked", { channel }); }
 
 export default function MobileContactBar() {
   const bookingDialog = useRef<HTMLDialogElement>(null);
+  const [directService, setDirectService] = useState(false);
   const [hasSelection, setHasSelection] = useState(false);
   const [hasPackageSelection,setHasPackageSelection]=useState(false);
   const [hasRetrofitSelection, setHasRetrofitSelection] = useState(false);
@@ -26,6 +28,7 @@ export default function MobileContactBar() {
       const calUrl = configurator?.dataset.calUrl;
       const selected = count > 0;
 
+      setDirectService(Boolean(document.querySelector("#direktbuchung [data-booking-trigger]")));
       setHasSelection(selected);
       setSelectionCount(count);
 
@@ -121,11 +124,15 @@ export default function MobileContactBar() {
           </a>
           <button
             type="button"
-            aria-haspopup="dialog"
-            onClick={() => { track("mobile_booking_options"); bookingDialog.current?.showModal(); }}
+            aria-haspopup={hasSelection || directService ? undefined : "dialog"}
+            onClick={() => {
+              if (openSelectedBooking()) return;
+              track("mobile_booking_options");
+              bookingDialog.current?.showModal();
+            }}
             className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[10px] leading-tight font-bold text-center text-white"
           >
-            <CalendarCheck className="h-4 w-4" aria-hidden="true" />Termin buchen
+            <CalendarCheck className="h-4 w-4" aria-hidden="true" />{hasSelection ? (calendarUrl === "#termin-zahlung" ? "Auswahl buchen" : "Auswahl prüfen") : "Termin buchen"}
           </button>
           <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[10px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
         </div>

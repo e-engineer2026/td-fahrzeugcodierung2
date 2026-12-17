@@ -1,23 +1,53 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ShoppingCart } from "lucide-react";
+import { ArrowRight, CalendarCheck, ShoppingCart } from "lucide-react";
+import { openSelectedBooking } from "../lib/bookingShortcut";
 
-export default function HeaderBookingSummary() {
+function useBookingSummary() {
   const [count, setCount] = useState(0);
-  const [pulse, setPulse] = useState(0);
+  const [remote, setRemote] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const update = () => {
       const source = document.getElementById("konfigurator");
       setCount(Number(source?.dataset.selectionCount ?? 0));
+      setRemote(source?.dataset.bookingMode === "remote");
+      setReady(Boolean(source?.dataset.calUrl));
     };
 
     update();
     const observer = new MutationObserver(update);
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-selection-count"] });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-selection-count", "data-booking-mode", "data-cal-url"] });
     return () => observer.disconnect();
   }, []);
+
+  return { count, remote, ready };
+}
+
+export function HeaderBookingLink() {
+  const { count, remote, ready } = useBookingSummary();
+  const label = count && !ready ? "Auswahl prüfen"
+    : remote ? "Remote-Termin anfragen"
+    : count ? (count === 1 ? "Ausgewählte Leistung buchen" : "Ausgewählte Leistungen buchen")
+    : "Termin buchen – Bezahlung vor Ort";
+  return (
+    <a className="td-online-booking-link" href={count ? "#termin-zahlung" : "#fahrzeugauswahl"}
+      onClick={event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (openSelectedBooking()) event.preventDefault();
+      }}>
+      <CalendarCheck aria-hidden="true" />
+      <span className="td-online-booking-copy"><strong>{label}</strong></span>
+      <ArrowRight className="td-online-booking-arrow" aria-hidden="true" />
+    </a>
+  );
+}
+
+export default function HeaderBookingSummary() {
+  const { count } = useBookingSummary();
+  const [pulse, setPulse] = useState(0);
 
   useEffect(() => {
     const animate = () => {

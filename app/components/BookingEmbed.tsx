@@ -79,7 +79,7 @@ function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> &
     return () => { active = false; window.clearTimeout(timeout); target.remove(); };
   }, [url, mode, service]);
 
-  return <section className="mt-4 rounded-xl border border-blue-200 bg-white p-3 sm:p-4" aria-label="Online-Terminbuchung">
+  return <section data-booking-calendar="" tabIndex={-1} className="mt-4 scroll-mt-36 rounded-xl border border-blue-200 bg-white p-3 sm:p-4" aria-label="Online-Terminbuchung">
     <div className="flex items-center justify-between gap-3"><h3 className="font-bold text-slate-900">Wunschtermin wählen</h3><button type="button" className="text-sm font-bold text-blue-700 underline" onClick={() => { if (!completed.current) trackAnalytics("booking_closed", { booking_mode: mode, service }); onClose(); }}>Schließen</button></div>
     {status === "loading" && <p role="status" className="mt-3 text-sm text-slate-600">Kalender wird geladen …</p>}
     {status === "failed" && <p role="alert" className="mt-3 text-sm text-slate-700">Kalender konnte nicht geladen werden. Nutze den alternativen Buchungslink unten.</p>}
@@ -93,7 +93,7 @@ export default function BookingEmbed({ url, mode, service, onBook }: Props) {
   const [openUrl, setOpenUrl] = useState("");
   const open = openUrl === url;
   return <div className="mt-4">
-    <button type="button" aria-expanded={open} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16365c] px-4 py-3 text-center font-bold text-white transition hover:bg-blue-900" onClick={() => {
+    <button type="button" data-booking-trigger="" aria-expanded={open} className="scroll-mt-36 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16365c] px-4 py-3 text-center font-bold text-white transition hover:bg-blue-900" onClick={() => {
       if (open) return;
       trackAnalytics("booking_start", { booking_mode: mode, service });
       onBook?.();
