@@ -1,6 +1,5 @@
 import Image from "next/image";
 import GrowthOffers from "./components/GrowthOffers";
-import DirectServiceBooking from "./components/DirectServiceBooking";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, LockKeyhole, MapPin, MessageCircle, Star } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
@@ -31,7 +30,7 @@ export default function Home() {
       </div>
       <SelectedVehicleHeader />
     </header>
-    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><a href="#direktbuchung" className="td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Termin buchen – Bezahlung vor Ort</strong></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a></div></div>
+    <div className="td-booking-strip"><div className="td-container td-booking-strip-inner"><a href="#fahrzeugauswahl" className="td-online-booking-link"><CalendarCheck aria-hidden="true"/><span className="td-online-booking-copy"><strong>Termin buchen – Bezahlung vor Ort</strong></span><ArrowRight className="td-online-booking-arrow" aria-hidden="true"/></a></div></div>
 
 
     <section className="td-hero" aria-labelledby="home-title">
@@ -47,7 +46,6 @@ export default function Home() {
 
 
     <GrowthOffers googleBusiness={googleBusiness} />
-    <DirectServiceBooking />
     <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
 
     <section id="buchen" className="td-container td-booking-area" aria-label="Fahrzeugcodierungen auswählen" tabIndex={-1}>
