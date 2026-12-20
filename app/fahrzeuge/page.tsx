@@ -4,13 +4,13 @@ import Link from "next/link";
 import { seoVehicles, vehiclePath } from "../lib/vehicleSeo";
 
 export const metadata: Metadata = {
-  title: "Fahrzeugcodierungen VW Audi Škoda SEAT CUPRA",
-  description: "Fahrzeugbezogene Codiermöglichkeiten und Preise für Volkswagen, Audi, Škoda, SEAT und CUPRA. Modell auswählen und Codierungen ansehen.",
+  title: { absolute: "Fahrzeugcodierung Leipzig – Modelle und Preise | TD" },
+  description: "Wähle dein Modell von VW, Audi, Škoda, SEAT oder CUPRA. Prüfe Codierungen und Preise für dein Baujahr und frage einen Termin in Leipzig-Süd an.",
   alternates: { canonical: "https://td-fahrzeugcodierung.de/fahrzeuge" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Fahrzeugcodierungen VW Audi Škoda SEAT CUPRA | TD Fahrzeugcodierung",
-    description: "Fahrzeugbezogene Codiermöglichkeiten und Preise für Volkswagen, Audi, Škoda, SEAT und CUPRA.",
+    title: "Fahrzeugcodierung Leipzig – Modelle und Preise | TD",
+    description: "Wähle dein Modell von VW, Audi, Škoda, SEAT oder CUPRA. Prüfe Codierungen und Preise für dein Baujahr und frage einen Termin in Leipzig-Süd an.",
     url: "https://td-fahrzeugcodierung.de/fahrzeuge",
     siteName: "TD Fahrzeugcodierung",
     locale: "de_DE",

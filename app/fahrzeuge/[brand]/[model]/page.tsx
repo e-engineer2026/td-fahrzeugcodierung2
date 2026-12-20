@@ -1,3 +1,6 @@
+import { publishedGuideCatalog } from "../../../lib/publishedGuideCatalog";
+import { growthServices, serviceHref } from "../../../lib/growthServices";
+
 import { vehicleBookingHref } from "../../../lib/homeVehicleSelection";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,6 +11,40 @@ import { needsProtectionReview, vehicleSpecificCodings, protectionReviewMessage 
 import { codingGroups } from "../../../data/catalog";
 import { priorityVehicleSeoByPath as prioritySeoByPath } from "../../../lib/priorityVehicleSeo";
 import { findVehicleBySlugs, seoVehicles, vehicleBrandSlug, vehicleModelSlug } from "../../../lib/vehicleSeo";
+
+export const revalidate = 3600;
+
+// Exact platform matches only. Keep facelift, brand and generation boundaries.
+const catalogAliases: Record<string, string> = {
+  "audi-a3-s3-8v":"audi-a3-8v", "audi-a4-s4-b9":"audi-a4-b9-8w",
+  "audi-a5-s5-f5":"audi-a5-f5", "audi-a6-s6-c8":"audi-a6-c8-4a",
+  "audi-a7-s7-4k":"audi-a7-c8-4k", "seat-leon-5f":"seat-leon-iii-5f",
+  "seat-ateca-kh7":"seat-ateca-kh", "skoda-kodiaq-ns":"skoda-kodiaq-i-ns",
+  "skoda-octavia-3-5e":"skoda-octavia-iii-5e",
+  "skoda-octavia-3-5e-facelift":"skoda-octavia-iii-5e-facelift",
+  "skoda-superb-3v":"skoda-superb-iii-3v", "vw-touran-5t":"vw-touran-ii-5t",
+  "vw-tiguan-ii-ad-bw":"vw-tiguan-ii-ad1"
+};
+
+function guidePaths(brand: string, model: string) {
+  const key = (brand === "seat-cupra" ? "" : brand + "-") + model.replace(/-codierung$/, "");
+  const id = catalogAliases[key] ?? key;
+  const paths = new Set(["/codieranleitungen/vze-modelle/" + id,
+    ...["fla","lane","tja","trailer"].map(topic => "/codieranleitungen/mqb-assistenten/mqb-" + topic + "-" + id)]);
+  if (id === "vw-golf-7-5g") paths.add("/codieranleitungen/golf7-vze");
+  return paths;
+}
+
+async function vehicleGuides(brand: string, model: string) {
+  const paths = guidePaths(brand, model);
+  try {
+    const {links} = await publishedGuideCatalog();
+    return links.filter(link => paths.has(link.href));
+  } catch {
+    // The vehicle page remains available during a shop outage.
+    return [];
+  }
+}
 
 const BASE = "https://td-fahrzeugcodierung.de";
 type PageParams = { brand: string; model: string };
@@ -75,7 +112,10 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const reviewActionLabel = "Diagnose oder Vorprüfung anfragen";
   const years = vehicle.endYear >= 2026 ? `ab ${vehicle.startYear}` : `${vehicle.startYear}–${vehicle.endYear}`;
   const url = `${BASE}/fahrzeuge/${params.brand}/${params.model}`;
-  const landing = brandLanding(vehicle.brand);
+  const landing = params.model.startsWith("cupra-")
+    ? {href:"/cupra-codierung-leipzig",label:"CUPRA Codierung Leipzig"}
+    : brandLanding(vehicle.brand);
+  const guides = vehicle.diagnosticsOnly ? [] : await vehicleGuides(params.brand, params.model);
   const exampleYear = Math.min(vehicle.endYear, 2023);
   const serviceCodings = reviewFirst ? [] : vehicleSpecificCodings(vehicle, exampleYear, Boolean(vehicle.sfd1From && exampleYear >= vehicle.sfd1From), false).filter((coding) => coding.id !== "vehicle-diagnose");
   const relatedPriority = Object.entries(prioritySeoByPath)
@@ -101,13 +141,18 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type":"ListItem", position:1, name:"Startseite", item:BASE + "/" },
+        { "@type":"ListItem", position:2, name:"Fahrzeuge", item:BASE + "/fahrzeuge" },
+        { "@type":"ListItem", position:3, name, item:url }
+      ] },
       {
         "@type": "Service",
         name: vehicle.diagnosticsOnly ? `${name} Fahrzeugdiagnose` : `${name} Codierung und Diagnose`,
         serviceType: vehicle.diagnosticsOnly ? ["Fahrzeugdiagnose"] : ["Fahrzeugcodierung", "Fahrzeugdiagnose"],
         url,
         areaServed: { "@type": "City", name: "Leipzig" },
-        provider: { "@type": "LocalBusiness", name: "TD Fahrzeugcodierung", url: BASE },
+        provider: { "@id": BASE + "/#business", "@type": "LocalBusiness", name: "TD Fahrzeugcodierung", url: BASE },
       },
       ...(faq.length
         ? [{ "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }]
@@ -239,6 +284,27 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
           </div>
         </section>
       ) : null}
+
+      <section className="border-t border-slate-200 bg-white">
+        <div className="container-x py-10">
+          <h2 className="text-2xl font-black">Diagnose und Kaufprüfung für {name} in Leipzig-Süd</h2>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {growthServices.filter(service => service.slug === "fahrzeugdiagnose-leipzig" || service.slug === "gebrauchtwagen-kaufpruefung-leipzig").map(service =>
+              <Link key={service.slug} href={serviceHref(service.slug)} className="rounded-xl border border-blue-100 bg-slate-50 p-4 hover:border-blue-400">
+                <strong className="text-blue-800">{service.title} · {service.price} €</strong>
+                <span className="mt-1 block text-slate-700">{service.slug === "fahrzeugdiagnose-leipzig"
+                  ? "Eine Warnmeldung im Display? Lass den Fehlerspeicher auslesen und die Einträge einordnen."
+                  : "Vor dem Kauf zusätzlich den Kilometerstand auf Plausibilität und die Lackschichtdicke prüfen lassen."}</span>
+              </Link>)}
+          </div>
+          {guides.length > 0 && <div className="mt-8">
+            <h2 className="text-xl font-bold">PDF-Codieranleitungen für die Baureihe</h2>
+            <p className="mt-2 text-slate-600">Vergleiche vor dem Kauf Modellvariante, Baujahr und Ausstattung mit den Voraussetzungen der jeweiligen Anleitung.</p>
+            <ul className="mt-3 space-y-2">{guides.map(guide =>
+              <li key={guide.href}><Link className="font-semibold text-blue-700 underline" href={guide.href}>{guide.title}</Link></li>)}</ul>
+          </div>}
+        </div>
+      </section>
 
       {priority && (relatedPriority.length || landing) ? (
         <section className="border-t border-blue-100 bg-slate-50">
