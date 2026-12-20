@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CalendarCheck, ChevronRight, MapPin, MessageCircle, Phone, PackageCheck, Stethoscope, Wrench, X } from "lucide-react";
+import { inspectionPrice } from "../lib/growthServices";
 import Link from "next/link";
 
 import { openSelectedBooking } from "../lib/bookingShortcut";
@@ -165,7 +166,7 @@ export default function MobileContactBar() {
           <a href="/leistungen/fahrzeugdiagnose-leipzig#direktbuchung" onClick={() => { track("mobile_diagnosis_booking"); bookingDialog.current?.close(); }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800">
             <Stethoscope className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Diagnose</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">39 €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </a>
-          <a href="/leistungen/gebrauchtwagen-kaufpruefung-leipzig#direktbuchung" onClick={() => bookingDialog.current?.close()} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Kaufprüfung</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">79 €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
+          <a href="/leistungen/gebrauchtwagen-kaufpruefung-leipzig#direktbuchung" onClick={() => bookingDialog.current?.close()} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Kaufprüfung</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">{inspectionPrice} €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
         </div>
       </dialog>
       <div className={hasSelection ? "h-32 md:hidden" : "h-20 md:hidden"} aria-hidden="true" />

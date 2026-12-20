@@ -1,9 +1,10 @@
 export const growthServices = [
- {slug:"gebrauchtwagen-kaufpruefung-leipzig",title:"Gebrauchtwagen-Kaufprüfung Leipzig",price:79,description:"Gebrauchtwagen-Kaufprüfung für VW, Audi, Škoda, SEAT und CUPRA inklusive Auto-Scan, Kilometerstand- und Lackdickenprüfung.",details:["Fehlerspeicher aller erreichbaren Steuergeräte und Diagnoseprotokoll.","Prüfung des Original-Kilometerstands auf Plausibilität anhand verfügbarer Steuergerätedaten und Hinweise auf mögliche Manipulationen. Ein zweifelsfreier Nachweis der tatsächlichen Laufleistung ist nicht immer möglich.","Lackdickenprüfung mit Schichtdickenmessgerät an geeigneten Karosserieflächen zur Erkennung von Hinweisen auf Nachlackierungen und Reparaturen.","Je nach Ausstattung: Messwerte zu Motor, DPF, DSG, Allrad und Assistenzsystemen."],mode:"Vor Ort in Leipzig-Süd"},
+ {slug:"gebrauchtwagen-kaufpruefung-leipzig",title:"Gebrauchtwagen-Kaufprüfung Leipzig",price:69,description:"Gebrauchtwagen-Kaufprüfung für VW, Audi, Škoda, SEAT und CUPRA inklusive Auto-Scan, Kilometerstand- und Lackdickenprüfung.",details:["Fehlerspeicher aller erreichbaren Steuergeräte und Diagnoseprotokoll.","Prüfung des Original-Kilometerstands auf Plausibilität anhand verfügbarer Steuergerätedaten und Hinweise auf mögliche Manipulationen. Ein zweifelsfreier Nachweis der tatsächlichen Laufleistung ist nicht immer möglich.","Lackdickenprüfung mit Schichtdickenmessgerät an geeigneten Karosserieflächen zur Erkennung von Hinweisen auf Nachlackierungen und Reparaturen.","Je nach Ausstattung: Messwerte zu Motor, DPF, DSG, Allrad und Assistenzsystemen."],mode:"Vor Ort in Leipzig-Süd"},
  {slug:"mib-radio-software-wiederherstellung",title:"MIB-Radio-Software wiederherstellen",price:69,description:"Software-Wiederherstellung geeigneter VAG-Infotainmentsysteme nach fehlgeschlagenen Updates.",details:["Teilenummer, Softwarestand und aktuelles Fehlerbild vorab mitteilen.","Geeignete MIB-Systeme mit erreichbarem Wiederherstellungsmodus können geprüft werden.","Keine Hardware-Reparatur; Erfolg hängt von Systemzustand und kompatibler Software ab."],mode:"Nach technischer Abklärung"},
  {slug:"anhaengerkupplung-codieren-leipzig",title:"Anhängerkupplung codieren Leipzig",price:69,description:"Softwareseitige Inbetriebnahme einer bereits eingebauten Anhängerkupplung.",details:["Passenden Elektrosatz und fachgerechten mechanischen Einbau vorausgesetzt.","Einbindung der Anhängererkennung in unterstützte Steuergeräte und Funktionsprüfung nach Herstellervorgaben.","Kein Hardwareeinbau. SFD1 bei Bedarf zusätzlich 10 €, SFD2 wird nicht angeboten."],mode:"Leipzig-Süd oder Remote nach Eignung"},
  {slug:"fahrzeugdiagnose-leipzig",title:"Fahrzeugdiagnose und Fehlerspeicher",price:39,description:"Fehlerspeicher auslesen und elektronische Fehler an unterstützten VAG-Fahrzeugen eingrenzen.",details:["Auto-Scan der erreichbaren Steuergeräte und Bewertung des Fehlerbilds.","Messwerte nach Bedarf prüfen und sinnvolle weitere Diagnoseschritte besprechen.","Eine elektronische Diagnose ersetzt keine mechanische Untersuchung."],mode:"Vor Ort in Leipzig-Süd"}
 ] as const;
+export const inspectionPrice = growthServices[0].price;
 export const serviceHref=(slug:string)=>"/leistungen/"+slug;
 export const partnerHref="/werkstatt-partner";
 export function serviceWhatsApp(title:string){return "https://wa.me/4915563047044?text="+encodeURIComponent("Hallo, ich interessiere mich für "+title+". Fahrzeug / Baujahr: ");}
@@ -16,8 +17,8 @@ export function packageDiscountTotals(codingAndRetrofit:number,packages:number,r
 /** Page-specific search snippets and useful preparation information, separate from booking data. */
 export const serviceSeo = {
   "gebrauchtwagen-kaufpruefung-leipzig": {
-    title: "Gebrauchtwagen-Kaufprüfung Leipzig – 79 €",
-    description: "Gebrauchtwagen vor dem Kauf in Leipzig-Süd prüfen lassen: Auto-Scan, Kilometerstand-Plausibilität und Lackdickenmessung für 79 €. Termin buchen.",
+    title: `Gebrauchtwagencheck Leipzig – Kaufprüfung für ${inspectionPrice} €`,
+    description: `Gebrauchtwagencheck in Leipzig-Süd für ${inspectionPrice} € mit Fehlerspeicher, Kilometerstand-Check und Lackdickenmessung für VW, Audi, Škoda, SEAT und CUPRA.`,
     heading: "Vor dem Gebrauchtwagenkauf gezielt prüfen lassen",
     guidance: "Bei Fahrzeugen von VW, Audi, Škoda, SEAT und CUPRA können gespeicherte Fehler und auffällige Messwerte zusätzliche Hinweise für die Kaufentscheidung liefern. Bringe das Fahrzeug nach Absprache mit dem Verkäufer zum Termin. Die Ergebnisse dienen als Grundlage für deine Entscheidung und gegebenenfalls weitere Untersuchungen.",
     article: "gebrauchtwagen-elektronische-kaufpruefung",
@@ -44,7 +45,7 @@ export const serviceSeo = {
     description: "Fehlerspeicher bei VW, Audi, Škoda, SEAT und CUPRA in Leipzig-Süd auslesen und bewerten lassen. Elektronische Fahrzeugdiagnose für 39 € buchen.",
     heading: "Fehler eingrenzen statt auf Verdacht Teile tauschen",
     guidance: "Bei Warnmeldungen, sporadischen Störungen oder unklaren Elektronikproblemen hilft ein fahrzeugbezogener Auto-Scan bei der Wahl der nächsten Diagnoseschritte. Beschreibe, wann das Problem auftritt, welche Meldungen angezeigt werden und welche Arbeiten bereits durchgeführt wurden.",
-    article: "vcds-oder-vcp",
-    articleLabel: "Ratgeber: VCDS und VCP für die Fahrzeugdiagnose"
+    article: "fehlerspeicher-auslesen-leipzig",
+    articleLabel: "Fehlerspeicher auslesen lassen – Ablauf und Vorbereitung"
   },
 } satisfies Record<(typeof growthServices)[number]["slug"], {title:string;description:string;heading:string;guidance:string;article:string;articleLabel:string}>;
