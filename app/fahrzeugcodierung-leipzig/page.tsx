@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
+import { inspectionPrice } from "../lib/growthServices";
 
 export const metadata: Metadata = {
   title: { absolute: "Fahrzeugcodierung Leipzig | VW, Audi, Škoda, SEAT, CUPRA" },
-  description: "VAG-Codierung in Leipzig-Süd für VW, Audi, Škoda, SEAT und CUPRA. Fahrzeugdiagnose 39 €, Kaufprüfung 79 €. Preise berechnen und Termin buchen.",
+  description: `VAG-Codierung in Leipzig-Süd für VW, Audi, Škoda, SEAT und CUPRA. Fahrzeugdiagnose 39 €, Kaufprüfung ${inspectionPrice} €. Preise berechnen und Termin buchen.`,
   alternates: { canonical: "/fahrzeugcodierung-leipzig" },
   openGraph: { type:"website", locale:"de_DE", siteName:"TD Fahrzeugcodierung", url:"/fahrzeugcodierung-leipzig", title:"Fahrzeugcodierung Leipzig", description:"VAG-Codierung, Fahrzeugdiagnose und Kaufprüfung in Leipzig-Süd. Preise und Termine online.", images:[{url:"/td-hero-chrome-v2.webp"}] },
 };
@@ -24,7 +25,7 @@ export default function Page() {
       "Neben Vor-Ort-Terminen in Leipzig-Süd ist für geeignete Fahrzeuge und Aufgaben auch Remote-Codierung möglich. Voraussetzung sind ein kompatibles Diagnoseinterface, eine stabile Verbindung und eine Funktion, die sich technisch sicher aus der Ferne durchführen lässt."
     ]}
     relatedLinks={[
-      { href: "/leistungen/gebrauchtwagen-kaufpruefung-leipzig", label: "Gebrauchtwagen-Kaufprüfung Leipzig – 79 €", description: "Auto-Scan, Kilometerstand-Plausibilität und Lackdickenmessung vor dem Kauf." },
+      { href: "/leistungen/gebrauchtwagen-kaufpruefung-leipzig", label: `Gebrauchtwagen-Kaufprüfung Leipzig – ${inspectionPrice} €`, description: "Auto-Scan, Kilometerstand-Plausibilität und Lackdickenmessung vor dem Kauf." },
       { href: "/leistungen/fahrzeugdiagnose-leipzig", label: "Fahrzeugdiagnose Leipzig – 39 €", description: "Fehlerspeicher auslesen, Fehlerbild bewerten und weitere Diagnoseschritte planen." },
       { href: "/leistungen/anhaengerkupplung-codieren-leipzig", label: "Anhängerkupplung codieren – 69 €", description: "Software-Inbetriebnahme einer bereits eingebauten Anhängerkupplung." },
       { href: "/leistungen/mib-radio-software-wiederherstellung", label: "MIB-Radio Software wiederherstellen – 69 €", description: "Geeignete VAG-Infotainmentsysteme nach einem fehlgeschlagenen Update prüfen." },
