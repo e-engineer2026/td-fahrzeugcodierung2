@@ -4,6 +4,16 @@ export const growthServices = [
  {slug:"anhaengerkupplung-codieren-leipzig",title:"Anhängerkupplung codieren Leipzig",price:69,description:"Softwareseitige Inbetriebnahme einer bereits eingebauten Anhängerkupplung.",details:["Passenden Elektrosatz und fachgerechten mechanischen Einbau vorausgesetzt.","Einbindung der Anhängererkennung in unterstützte Steuergeräte und Funktionsprüfung nach Herstellervorgaben.","Kein Hardwareeinbau. SFD1 bei Bedarf zusätzlich 10 €, SFD2 wird nicht angeboten."],mode:"Leipzig-Süd oder Remote nach Eignung"},
  {slug:"fahrzeugdiagnose-leipzig",title:"Fahrzeugdiagnose und Fehlerspeicher",price:39,description:"Fehlerspeicher auslesen und elektronische Fehler an unterstützten VAG-Fahrzeugen eingrenzen.",details:["Auto-Scan der erreichbaren Steuergeräte und Bewertung des Fehlerbilds.","Messwerte nach Bedarf prüfen und sinnvolle weitere Diagnoseschritte besprechen.","Eine elektronische Diagnose ersetzt keine mechanische Untersuchung."],mode:"Vor Ort in Leipzig-Süd"}
 ] as const;
+export const workshopServices = [
+ {slug:"service-reset",title:"Service- und Ölwechselanzeige zurücksetzen",price:15,description:"Nach durchgeführter Wartung oder einem Ölwechsel."},
+ {slug:"service-battery",title:"Batterie anlernen",price:25,description:"Neue 12-V-Batterie nach dem Einbau registrieren."},
+ {slug:"service-ecu",title:"Steuergeräteinformationen auslesen",price:15,description:"Teilenummern und Softwarestände ermitteln."},
+ {slug:"service-obd",title:"Abgasbereitschaft prüfen (OBD)",price:19,description:"Bereitschaft der Abgasüberwachung auslesen. Ersetzt keine AU."},
+ {slug:"service-acceleration",title:"Beschleunigung messen",price:25,description:"Zeitmessung auf geeigneter abgesperrter Strecke."},
+ {slug:"service-dyno",title:"Digitale Leistungsmessung (Dyno)",price:25,description:"Leistung aus Fahrdaten auf abgesperrter Strecke schätzen. Kein Prüfstandsprotokoll."},
+ {slug:"service-fault",title:"Fehlerspeicher auslesen und löschen",price:25,description:"Gespeicherte Fehler anzeigen und nach Rücksprache löschen. Für die Ursachenanalyse bitte Fahrzeugdiagnose wählen."}
+] as const;
+export const bookablePackages = [...growthServices,...workshopServices];
 export const inspectionPrice = growthServices[0].price;
 export const serviceHref=(slug:string)=>"/leistungen/"+slug;
 export const partnerHref="/werkstatt-partner";
@@ -11,7 +21,10 @@ export function serviceWhatsApp(title:string){return "https://wa.me/491556304704
 
 // Fixed-price packages are not subject to the coding discount ladder.
 export function packageAvailable(slug:string,mode:"onsite"|"remote"){return mode==="onsite"||slug==="anhaengerkupplung-codieren-leipzig";}
-export function packageConflicts(slug:string,names:readonly string[]){return slug==="anhaengerkupplung-codieren-leipzig"?names.some(n=>/anhängerkupplung|anhängervorrichtung|\bahk\b/i.test(n)):slug==="fahrzeugdiagnose-leipzig"?names.some(n=>/^(?:fahrzeugdiagnose|steuergeräte.diagnose|komplettdiagnose|fehlerspeicher auslesen)(?:\s|$)/i.test(n)):false;}
+export function packageConflicts(slug:string,names:readonly string[]){if(slug==="service-battery")return names.some(n=>/batterie.*(anlern|registr|anpass)/i.test(n));
+ if(slug==="service-reset")return names.some(n=>/(service|ölwechsel).*(reset|zurücksetz)/i.test(n));
+ if(slug==="service-fault")return names.some(n=>/fehlerspeicher|fahrzeugdiagnose|komplettdiagnose/i.test(n));
+ return slug==="anhaengerkupplung-codieren-leipzig"?names.some(n=>/anhängerkupplung|anhängervorrichtung|\bahk\b/i.test(n)):slug==="fahrzeugdiagnose-leipzig"?names.some(n=>/^(?:fahrzeugdiagnose|steuergeräte.diagnose|komplettdiagnose|fehlerspeicher auslesen)(?:\s|$)/i.test(n)):false;}
 export function packageDiscountTotals(codingAndRetrofit:number,packages:number,rate:number){const subtotal=codingAndRetrofit+packages;const discount=Math.round(codingAndRetrofit*rate*100)/100;return {subtotal,discount,total:Math.round((subtotal-discount)*100)/100};}
 
 /** Page-specific search snippets and useful preparation information, separate from booking data. */
