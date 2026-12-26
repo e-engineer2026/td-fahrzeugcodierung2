@@ -7,6 +7,7 @@ import MobileContactBar from "./components/MobileContactBar";
 import "./globals.css";
 import "./booking-overrides.css";
 import "./konfigurator-preview.css";
+import "./theme.css";
 
 const siteUrl = "https://td-fahrzeugcodierung.de";
 const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=TD-Fahrzeugcodierung&query_place_id=ChIJbx46otT5pkcRX9IqdbeMmdU";
@@ -125,8 +126,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}>
-    <html lang="de" data-scroll-behavior="smooth">
+    <html suppressHydrationWarning lang="de" data-scroll-behavior="smooth">
       <head>
+        <script dangerouslySetInnerHTML={{__html:"(()=>{try{const m=localStorage.getItem('td-theme');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch{}})()"}} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
