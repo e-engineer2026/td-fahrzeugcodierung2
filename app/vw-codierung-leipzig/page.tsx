@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <SeoServicePage
+    directBooking
     eyebrow="Volkswagen · Leipzig"
     title="VW Codierung in Leipzig"
     intro="Du möchtest, dass dein Golf beim Abschließen die Spiegel anklappt? Wähle Modell und Baujahr für die Preisliste. Wir prüfen, ob Spiegel und Türsteuergeräte die Funktion unterstützen."
@@ -25,7 +26,7 @@ export default function Page() {
       "Bei Volkswagen werden besonders häufig Komfort- und Lichtfunktionen angefragt. Dazu zählen beispielsweise Coming Home und Leaving Home, Spiegelanklappen, Spiegelabsenkung, Fensterkomfort, Auto-Lock/Unlock, Komfortblinken sowie Anpassungen am Tagfahrlicht und an den Heckleuchten. Welche Kanäle verfügbar sind, hängt von Plattform und Steuergerät ab.",
       "Auch Kombiinstrument- und Assistenzfunktionen können je nach Fahrzeug angepasst werden. Dazu gehören unter anderem Zeigertest/Staging, Verkehrszeichenerkennung, Fernlichtassistent und weitere Funktionen, wenn die dafür erforderliche Hardware bereits vorhanden und kompatibel ist.",
       "Die technische Basis unterscheidet sich deutlich zwischen älteren PQ-Fahrzeugen wie Golf 5, Golf 6 oder Tiguan 5N und neueren MQB- bzw. MQB-evo-Fahrzeugen wie Golf 7, Golf 8, Passat B8/B9 oder aktuellen Tiguan-Baureihen. Deshalb werden Codierungen nicht pauschal übertragen, sondern immer passend zum konkreten Steuergerät durchgeführt.",
-      "Bei neueren VW-Modellen kann SFD den Zugriff auf geschützte Anpassungen einschränken. SFD1 wird bei geeigneten Fahrzeugen berücksichtigt. Bei SFD2 prüfen wir ausgewählte Carista-Anpassungen je nach Modell und Ausstattung. So lässt sich vor dem Termin klären, ob eine gewünschte Änderung ohne unnötige Versuche realistisch möglich ist.",
+      "Bei neueren VW-Modellen kann SFD den Zugriff auf geschützte Anpassungen einschränken. SFD1 wird bei geeigneten Fahrzeugen berücksichtigt. Für unterstützte SFD2-Varianten kannst du die Funktionen zum Festpreis auswählen und direkt buchen.",
       "Für viele unterstützte Modelle sind konkrete Codierungen und Preise bereits in der Fahrzeugübersicht hinterlegt. Dort kannst du dein Modell auswählen, mehrere Funktionen kombinieren und den Gesamtpreis inklusive der hinterlegten Rabattstaffel direkt sehen."
     ]}
     relatedLinks={[
@@ -41,7 +42,7 @@ export default function Page() {
       { question: "Kann mein VW auch remote codiert werden?", answer: "Bei geeigneter Hardware, einem kompatiblen Diagnoseinterface und stabiler Verbindung ist für viele Aufgaben auch eine Remote-Durchführung möglich. Die Eignung wird vorab geprüft." },
       { question: "Sind alle aufgeführten VW-Funktionen garantiert möglich?", answer: "Nein. Entscheidend sind Baujahr, Plattform, Steuergeräte, Softwarestand und vorhandene Hardware. Die Machbarkeit wird deshalb vor der Durchführung geprüft." },
       { question: "Kann bei Golf 7 oder Passat B8 mit VCDS codiert werden?", answer: "Viele Anpassungen dieser MQB-Fahrzeuge lassen sich mit VCDS durchführen. Einzelne Funktionen erfordern je nach Steuergerät andere Werkzeuge oder zusätzliche Voraussetzungen." },
-      { question: "Was ist bei Golf 8 oder Passat B9 zu beachten?", answer: "Neuere MQB-evo-Fahrzeuge verfügen häufiger über geschützte Anpassungen und neuere Sicherheitsmechanismen. SFD1 kann bei geeigneten Anpassungen berücksichtigt werden. Bei SFD2 prüfen wir einzelne Carista-Funktionen vorab." },
+      { question: "Was ist bei Golf 8 oder Passat B9 zu beachten?", answer: "Neuere MQB-evo-Fahrzeuge verfügen häufiger über geschützte Anpassungen und neuere Sicherheitsmechanismen. SFD1 kann bei geeigneten Anpassungen berücksichtigt werden. Bei unterstützten SFD2-Modellen findest du die Funktionen mit Einzelpreisen direkt in der Codierliste." },
       { question: "Kann ich eine VW-Codierung anfragen, die nicht auf der Website steht?", answer: "Ja. Sende Modell, Baujahr und die gewünschte Funktion. Wenn möglich, hilft zusätzlich ein VCDS-Autoscan bei der technischen Vorprüfung." }
     ]}
   />;

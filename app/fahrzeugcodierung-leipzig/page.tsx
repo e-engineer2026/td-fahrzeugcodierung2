@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <SeoServicePage
+    directBooking
     eyebrow="Leipzig-Süd"
     title="Fahrzeugcodierung in Leipzig"
     intro="Spiegel beim Abschließen anklappen oder den Weg zur Haustür beleuchten? Wähle dein Fahrzeug für die Einzelpreise. Vor dem Termin prüfen wir, was mit deiner Ausstattung möglich ist."
@@ -26,7 +27,7 @@ export default function Page() {
     details={[
       "Zum Leistungsspektrum gehören Komfort-, Licht-, Infotainment- und Assistenzfunktionen, Anpassungen nach Nachrüstungen sowie Diagnose und Grundeinstellungen. Häufig angefragt werden Coming Home und Leaving Home, Spiegelanklappen und Spiegelabsenkung, Fensterkomfort, Tagfahrlicht, Zeigertest/Staging sowie – bei vorhandener kompatibler Hardware – Verkehrszeichenerkennung, Lane Assist und Fernlichtassistent.",
       "Welche Codierung tatsächlich möglich ist, hängt nicht nur vom Modellnamen ab. Entscheidend sind unter anderem Baujahr, Plattform, verbaute Steuergeräte, Softwarestand und die vorhandene Hardware. Deshalb wird vor jeder Änderung geprüft, ob die gewünschte Funktion technisch unterstützt wird und ob zusätzliche Voraussetzungen bestehen.",
-      "Bei neueren VAG-Fahrzeugen können Schutzmechanismen wie SFD den Zugriff auf Anpassungskanäle einschränken. SFD1 wird bei geeigneten Fahrzeugen berücksichtigt. Bei SFD2 prüfen wir ausgewählte Carista-Anpassungen je nach Modell und Ausstattung. Dadurch bleibt schon vor dem Termin klar, welche Arbeiten realistisch umsetzbar sind.",
+      "Bei neueren VAG-Fahrzeugen können Schutzmechanismen wie SFD den Zugriff auf Anpassungskanäle einschränken. SFD1 wird bei geeigneten Fahrzeugen berücksichtigt. Für unterstützte SFD2-Varianten kannst du die Funktionen zum Festpreis auswählen und direkt buchen.",
       "Für viele Fahrzeuge sind die verfügbaren Leistungen direkt im Online-Konfigurator hinterlegt. Dort lassen sich Fahrzeug, Baujahr und gewünschte Codierungen auswählen. Der Preis wird transparent angezeigt; bei mehreren Codierungen wird die hinterlegte Rabattstaffel automatisch berücksichtigt.",
       "Neben Vor-Ort-Terminen in Leipzig-Süd ist für geeignete Fahrzeuge und Aufgaben auch Remote-Codierung möglich. Voraussetzung sind ein kompatibles Diagnoseinterface, eine stabile Verbindung und eine Funktion, die sich technisch sicher aus der Ferne durchführen lässt."
     ]}

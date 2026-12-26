@@ -18,8 +18,8 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "vw/golf-8-cd-codierung": {
     label: "VW Golf 8 (CD)",
     title: "VW Golf 8 (CD) Codierung Leipzig | SFD1, VAG Diagnose | TD",
-    description: "VW Golf 8 Codierung in Leipzig-Süd: SFD1-relevante Anpassungen, Assistenzfunktionen, Komfort und Diagnose. Technische Machbarkeit vorab prüfen.",
-    intro: "Der VW Golf 8 (CD) nutzt eine neuere VAG-Elektronikarchitektur. Deshalb werden Codierung, Anpassung, SFD-Relevanz und die verbaute Hardware vor jeder Änderung gezielt geprüft.",
+    description: "VW Golf 8 (CD) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Für den Golf 8.5 kannst du zum Beispiel die Nachtankmenge oder die Öltemperatur einblenden lassen. Wähle dein Baujahr für die passende Codierliste mit Einzelpreisen.",
     focus: ["SFD1-relevante Anpassungen, soweit technisch möglich", "Assistenzsysteme bei passender Serienhardware", "Komfort- und Anzeigeanpassungen", "Diagnose und Prüfung von Steuergeräte-Konfigurationen"],
   },
   "vw/tiguan-5n-codierung": {
@@ -61,15 +61,15 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "skoda/octavia-4-nx-codierung": {
     label: "Škoda Octavia 4 (NX)",
     title: "Škoda Octavia 4 (NX) Codierung Leipzig | SFD1 & Diagnose | TD",
-    description: "Škoda Octavia 4 Codierung in Leipzig-Süd: SFD1-relevante Anpassungen, Assistenzfunktionen, Komfort und Diagnose. Machbarkeit vorab prüfen.",
-    intro: "Beim Škoda Octavia 4 (NX) spielen SFD, Softwarestand und die Ausstattung der Assistenzsysteme eine wichtige Rolle. Deshalb erfolgt vor jeder Anpassung eine fahrzeugbezogene Prüfung.",
+    description: "Škoda Octavia 4 (NX) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Welche Anzeigen möchtest du im Cockpit deines Octavia IV sehen? Wähle dein Baujahr und stelle die Funktionen für deine Ausstattung zusammen.",
     focus: ["SFD1-relevante Anpassungen, soweit unterstützt", "Anzeige- und Komfortanpassungen", "Assistenzsysteme bei vorhandener Serienhardware", "Diagnose und Prüfung der Steuergeräte-Konfiguration"],
   },
   "skoda/karoq-nu-codierung": {
     label: "Škoda Karoq (NU)",
     title: "Škoda Karoq Codierung Leipzig | VCDS, Komfort & Diagnose | TD",
-    description: "Škoda Karoq Codierung in Leipzig oder Remote: Komfort, Licht, Assistenzsysteme und Diagnose. Ausstattung und Machbarkeit fahrzeugbezogen prüfen.",
-    intro: "Beim Škoda Karoq (NU) sind je nach Ausstattung zahlreiche Komfort-, Licht- und Assistenzanpassungen möglich. Kamera, Sensorik, Steuergeräte und Softwarestand werden vorab geprüft.",
+    description: "Škoda Karoq (NU) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Beim Karoq hängen die verfügbaren Komfort-, Licht- und Anzeigefunktionen von Baujahr und Ausstattung ab. Die Einzelpreise findest du in der Codierliste.",
     focus: ["Komfort- und Spiegelanpassungen", "Licht- und Tagfahrlicht-Funktionen", "Assistenzsysteme bei kompatibler Serienhardware", "Diagnose und Grundeinstellungen"],
   },
   "skoda/enyaq-5a-codierung": {
@@ -82,16 +82,16 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "audi/a4-s4-b9-codierung": {
     label: "Audi A4 / S4 B9",
     title: "Audi A4 B9 Codierliste – Preise & Termin in Leipzig",
-    description: "Codierliste für Audi A4 und S4 B9 mit Einzelpreisen für Spiegel, Licht und Assistenz. Ausstattung prüfen lassen und Termin in Leipzig oder per Remote anfragen.",
-    intro: "Sollen sich die Außenspiegel beim Verriegeln automatisch anklappen? Dafür braucht dein A4 oder S4 B9 elektrisch anklappbare Spiegel und passende Türsteuergeräte. Für Baujahr 2024 prüfen wir zuerst den Diagnoseschutz.",
+    description: "Audi A4 / S4 B9 in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Sollen sich die Außenspiegel beim Verriegeln automatisch anklappen? Dafür braucht dein A4 oder S4 B9 elektrisch anklappbare Spiegel und passende Türsteuergeräte. Wähle dein Baujahr für die zugehörige Funktionsliste.",
     priceExample: "Außenspiegel automatisch anklappen",
     focus: ["Komfort- und Zentralverriegelungsfunktionen", "Licht- und Anzeigeanpassungen", "Assistenzfunktionen bei kompatibler Hardware", "Diagnose und Prüfung nach Nachrüstung oder Steuergerätetausch"],
   },
   "audi/a5-s5-f5-codierung": {
     label: "Audi A5 / S5 F5",
     title: "Audi A5 F5 Codierung Leipzig | VCDS, VCP & Diagnose | TD",
-    description: "Audi A5 F5 Codierung in Leipzig oder Remote: Komfort, Licht, Assistenzsysteme und Diagnose. Technische Voraussetzungen fahrzeugbezogen prüfen.",
-    intro: "Beim Audi A5 F5 werden gewünschte Anpassungen anhand von Ausstattung, verbauten Steuergeräten und Softwarestand geprüft. Das gilt besonders für Assistenz-, Licht- und Infotainmentfunktionen.",
+    description: "Audi A5 / S5 F5 in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Die Funktionsliste für deinen Audi A5 oder S5 F5 richtet sich nach Baujahr und Ausstattung. Im Konfigurator kannst du mehrere Anpassungen kombinieren.",
     focus: ["Komfort- und Verriegelungsanpassungen", "Licht- und Anzeigeoptionen", "Assistenzsysteme bei geeigneter Kamera- und Sensorhardware", "Diagnose und Codierprüfung nach Reparatur oder Nachrüstung"],
   },
   "audi/a3-s3-8v-codierung": {
@@ -125,15 +125,15 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "vw/t-roc-a11-codierung": {
     label: "VW T-Roc (A11)",
     title: "VW T-Roc Codierung Leipzig | VCDS, VCP & Diagnose | TD",
-    description: "VW T-Roc Codierung in Leipzig oder Remote: Komfort, Licht, Anzeige, Assistenzsysteme und Diagnose. Ausstattung und Machbarkeit vorab prüfen.",
-    intro: "Beim VW T-Roc (A11) sind je nach Modelljahr und Ausstattung zahlreiche Komfort-, Licht-, Anzeige- und Assistenzanpassungen möglich. Vor der Durchführung werden Steuergeräte, Softwarestand und vorhandene Hardware geprüft.",
+    description: "VW T-Roc (A11) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Beim T-Roc bestimmt die Ausstattung, welche Komfort- und Anzeigefunktionen du nutzen kannst. Wähle die passende Modellvariante und dein Baujahr.",
     focus: ["Komfort- und Verriegelungsfunktionen", "Tagfahrlicht, Coming Home / Leaving Home und weitere Lichtoptionen", "Anzeige- und Infotainmentanpassungen", "Assistenzsysteme nur bei geeigneter Kamera- und Sensorhardware"],
   },
   "vw/t-cross-c1-codierung": {
     label: "VW T-Cross (C1)",
     title: "VW T-Cross Codierung Leipzig | VCDS, Assistenz & Diagnose | TD",
-    description: "VW T-Cross Codierung in Leipzig oder Remote: Komfort, Licht, Virtual Cockpit, Assistenzsysteme und Diagnose. Funktionen und Preise vorab prüfen.",
-    intro: "Beim VW T-Cross (C1) können abhängig von Ausstattung und Softwarestand unter anderem Komfort-, Licht-, Infotainment- und Assistenzfunktionen angepasst werden. Die konkrete Fahrzeugkonfiguration wird vor jeder Änderung geprüft.",
+    description: "VW T-Cross (C1) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Beim T-Cross kannst du je nach Baujahr und Ausstattung die Anzeigen und Komfortfunktionen anpassen. Im Warenkorb siehst du den Gesamtpreis.",
     focus: ["Virtual Cockpit, Anzeige- und Infotainmentanpassungen", "Tagfahrlicht, Heckleuchten und Lichtfunktionen", "Spiegel-, Fenster- und KESSY-Komfortfunktionen", "Lane Assist, Light Assist und VZE nur bei geeigneter Hardware"],
   },
   "vw/taigo-cs-codierung": {
@@ -160,9 +160,9 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "vw/passat-b9-codierung": {
     label: "VW Passat B9",
     title: "VW Passat B9 Codierung Leipzig | SFD1, VAG Diagnose | TD",
-    description: "VW Passat B9 Codierung in Leipzig: SFD1-relevante Anpassungen, Komfort, Assistenzsysteme und Diagnose. Machbarkeit fahrzeugbezogen prüfen.",
-    intro: "Beim VW Passat B9 sind Softwarestand, SFD-Relevanz und die verbaute Assistenzhardware entscheidend. Anpassungen werden deshalb vor der Durchführung fahrzeugbezogen geprüft.",
-    focus: ["SFD1-relevante Anpassungen, soweit technisch unterstützt", "Komfort- und Anzeigeanpassungen", "Assistenzsysteme bei vorhandener kompatibler Hardware", "Diagnose und Prüfung moderner MQB-evo-Steuergeräte"],
+    description: "VW Passat B9 in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Beim Passat B9 kannst du zum Beispiel die Nachtankmenge im Bordcomputer anzeigen lassen oder das Cockpit-Design ändern. Wähle die Funktionen passend zu deiner Ausstattung.",
+    focus: ["Nachtankmenge im Bordcomputer", "Öltemperatur anzeigen", "Cockpit-Design auswählen", "Startlogo im Kombiinstrument"],
   },
   "skoda/superb-3v-codierung": {
     label: "Škoda Superb 3V",
@@ -174,8 +174,8 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "seat-cupra/cupra-formentor-km-codierung": {
     label: "CUPRA Formentor (KM)",
     title: "CUPRA Formentor Codierung Leipzig | SFD1 & Diagnose | TD",
-    description: "CUPRA Formentor Codierung in Leipzig: SFD1-relevante Anpassungen, Komfort, Anzeige, Assistenzsysteme und Diagnose. Machbarkeit vorab prüfen.",
-    intro: "Beim CUPRA Formentor (KM) spielen SFD, Softwarestand und die tatsächlich verbaute Assistenz- und Komforthardware eine wichtige Rolle. Deshalb erfolgt vor jeder Änderung eine fahrzeugbezogene technische Prüfung.",
+    description: "CUPRA Formentor (KM) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Wähle das Baujahr deines Formentor für die passende Codierliste. Für das Facelift findest du darin unter anderem verschiedene Cockpitanzeigen.",
     focus: ["SFD1-relevante Anpassungen, soweit unterstützt", "Komfort- und Anzeigeanpassungen", "Licht- und Infotainmentfunktionen", "Assistenzsysteme nur bei vorhandener kompatibler Hardware"],
   },
   "audi/q6-e-tron-gf-codierung": {
@@ -188,9 +188,9 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "skoda/kodiaq-ii-ps-codierung": {
     label: "Škoda Kodiaq II (PS)",
     title: "Škoda Kodiaq II (PS) Codierung & Diagnose Leipzig | TD",
-    description: "Škoda Kodiaq II PS in Leipzig: Diagnose, Steuergeräte- und Softwareprüfung sowie technische Vorprüfung von Codierwünschen. Ausgewählte Carista-Anpassungen nach Prüfung.",
-    intro: "Beim Škoda Kodiaq II (PS) sind die aktuelle MQB-evo-Elektronik, Softwarestände und Schutzmechanismen entscheidend. Diagnose und technische Vorprüfung sind möglich; für SFD2 prüfen wir ausgewählte Carista-Anpassungen individuell.",
-    focus: ["Fehlerspeicher und Steuergeräte-Konfiguration prüfen", "Softwarestand und Schutzmechanismen vor Änderungen bewerten", "Codierwünsche nur nach fahrzeugbezogener Machbarkeitsprüfung", "Carista-Anpassungen nach Fahrzeugprüfung"],
+    description: "Škoda Kodiaq II (PS) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    intro: "Öltemperatur, Nachtankmenge oder ein anderes Cockpit-Design für deinen Kodiaq II? Wähle die gewünschten Anzeigen und buche deinen Termin in Leipzig-Süd.",
+    focus: ["Nachtankmenge im Bordcomputer", "Öltemperatur anzeigen", "Cockpit-Design auswählen", "Startlogo im Kombiinstrument"],
   },
   "seat-cupra/cupra-tavascan-kx-codierung": {
     label: "CUPRA Tavascan (KX)",

@@ -25,7 +25,7 @@ const { vehicleSpecificCodings, needsProtectionReview, yearAllowed } = loadTs('a
 const { curateCodingEntries, mergePrerequisites } = loadTs('app/lib/codingDisplay');
 const entriesFor = (model, year) => {
   const vehicle = vehicles.find((v) => v.model === model); assert.ok(vehicle);
-  return vehicleSpecificCodings(vehicle, year, Boolean(vehicle.sfd1From && year >= vehicle.sfd1From && year < 2024), needsProtectionReview(year));
+  return vehicleSpecificCodings(vehicle, year, Boolean(vehicle.sfd1From && year >= vehicle.sfd1From && year < 2024), needsProtectionReview(year, vehicle));
 };
 
 test('all catalog model/year combinations enforce the final year and protection restrictions', () => {
@@ -33,7 +33,12 @@ test('all catalog model/year combinations enforce the final year and protection 
   for (const vehicle of vehicles) for (let year = vehicle.startYear; year <= vehicle.endYear; year++) {
     const entries = vehicleSpecificCodings(vehicle, year, Boolean(vehicle.sfd1From && year >= vehicle.sfd1From && year < 2024), false);
     combinations++;
-    if (year >= 2024) assert.deepEqual(entries, [], `${vehicle.model} ${year}`);
+    if (year >= 2024) {
+      const { sfd2Profile } = loadTs("app/lib/sfd2Codings");
+      const profile = sfd2Profile(vehicle.brand, vehicle.model, year);
+      assert.equal(needsProtectionReview(year, vehicle), !profile);
+      assert.deepEqual(entries.map(e=>e.id), (profile?.options ?? []).map(id=>"vehicle-sfd2-"+id), `${vehicle.model} ${year}`);
+    }
     for (const entry of entries) assert.ok(yearAllowed(entry.name, year), `${vehicle.model} ${year}: ${entry.name}`);
     assert.equal(new Set(entries.map((e) => e.id)).size, entries.length, `${vehicle.model}: duplicate offer IDs`);
     const { codingNameKey } = loadTs("app/lib/codingListCleanup");
@@ -44,7 +49,7 @@ test('all catalog model/year combinations enforce the final year and protection 
 
 test('an unmarked 2024 Audi needs review without claiming SFD2 was detected', () => {
   assert.equal(needsProtectionReview(2024), true);
-  assert.deepEqual(entriesFor('A6 / S6 C8', 2024), []);
+  assert.deepEqual(entriesFor('A3 / S3 8Y', 2024), []);
   assert.equal(needsProtectionReview(2023), false);
 });
 
@@ -112,7 +117,7 @@ test('restore matching MQB platform references as visible but unbookable until m
 });
 
 test('restored platform functions cannot bypass protection or year checks', () => {
-  assert.deepEqual(entriesFor('Golf 8 (CD)', 2024), []);
+  assert.ok(entriesFor('Golf 8 (CD)', 2024).every(e=>e.source==='vehicle'));
   assert.ok(!entriesFor('Octavia 3 5E', 2015).some((entry) => /Emergency Assist|Traffic Jam Assist|Trailer Assist/.test(entry.name)));
   assert.ok(!entriesFor('Polo AW', 2022).some((entry) => /MQB.evo|bis 2023/.test(entry.name)));
 });
@@ -141,46 +146,34 @@ test("Golf 7: one VZE activation at the approved model-specific price across all
  assert.equal(selectedGolf7OfferKey("Verkehrszeichenerkennung deaktivieren"),undefined);
 });
 
-test('Carista keeps variant and year boundaries, preserves the review gate and links every source', () => {
-  const { caristaProfiles, caristaProfile, caristaOptions } = loadTs('app/lib/caristaSfd2');
+test('SFD2 offers are directly bookable only within each variant and year range', () => {
+  const { sfd2Profiles, sfd2Profile, sfd2Options } = loadTs('app/lib/sfd2Codings');
   const { sfdDatesForVehicle } = loadTs('app/lib/sfdProtection');
   const keys = new Set();
-  for (const p of caristaProfiles) {
+  for (const p of sfd2Profiles) {
     const vehicle = vehicles.find(v => v.brand === p.brand && v.model === p.model);
     assert.ok(vehicle && !vehicle.diagnosticsOnly, p.model);
     const date = sfdDatesForVehicle({vehicleBrand:p.brand,vehicleModel:p.model}).sfd2;
     assert.ok(date && Number(date.slice(-4)) <= p.from, p.model);
     assert.ok(vehicle.startYear <= p.from && p.from <= p.until && p.until <= vehicle.endYear, p.model);
-    assert.match(p.source, /^https:\/\/carista\.com\/de(?:-[a-z]+)?\/apps\/supported-cars\//);
     assert.ok(p.options.length && new Set(p.options).size === p.options.length);
-    assert.ok(p.options.every(id => caristaOptions[id]?.price > 0));
+    assert.ok(p.options.every(id => sfd2Options[id]?.price > 0));
     for (let year = p.from; year <= p.until; year++) {
       const key = [p.brand,p.model,year].join('|');
       assert.ok(!keys.has(key)); keys.add(key);
-      assert.equal(caristaProfile(p.brand,p.model,year),p);
-      assert.equal(entriesFor(p.model,year).length,0);
+      assert.equal(sfd2Profile(p.brand,p.model,year),p);
+      const entries = entriesFor(p.model,year);
+      assert.deepEqual(entries.map(e=>[e.name,e.price]), p.options.map(id=>[sfd2Options[id].name,sfd2Options[id].price]));
+      assert.ok(entries.every(e=>[15,19,25].includes(e.price) && !e.reviewOnly && !e.sfd && e.source==='vehicle'));
+      assert.deepEqual(vehicleSpecificCodings(vehicle,year,false,true),[]);
+      assert.deepEqual(vehicleSpecificCodings({...vehicle,diagnosticsOnly:true},year,false,false),[]);
     }
   }
-  assert.ok(keys.size > 0);
-  assert.equal(caristaProfile('Volkswagen','Golf 8 (CD)',2023),undefined);
-  assert.equal(caristaProfile('Audi','A6 / S6 C8',2026),undefined);
-  assert.equal(caristaProfile('Audi','Q6 e-tron (GF)',2025),undefined);
-  assert.equal(caristaProfile('SEAT / CUPRA','CUPRA Born K11',2025),undefined);
-  assert.equal(caristaProfile('Audi','Golf 8 (CD)',2025),undefined);
-});
-
-test('Carista requests only include selected, unique model-specific options and their indicative total', () => {
-  const { caristaProfile, caristaSummary } = loadTs('app/lib/caristaSfd2');
-  const golf = caristaProfile('Volkswagen','Golf 8 (CD)',2025);
-  const a = caristaSummary(golf,2025,['tank','tank','logo','mirror'],true);
-  assert.equal(a.total,34);
-  assert.equal(a.selected.length,2);
-  const url = new URL(a.href);
-  assert.equal(url.host,'wa.me');
-  const text = url.searchParams.get('text');
-  assert.match(text,/Golf 8.5.*2025/);
-  assert.match(text,/34 €/);
-  assert.match(text,/Fernzugriff/);
-  assert.doesNotMatch(text,/Außenspiegel/);
-  assert.equal(caristaSummary(golf,2025,[]).total,0);
+  assert.equal(sfd2Profiles.length,26);
+  assert.equal(sfd2Profiles.reduce((sum,p)=>sum+p.options.length,0),340);
+  assert.equal(sfd2Profile('Volkswagen','Golf 8 (CD)',2023),undefined);
+  assert.equal(sfd2Profile('Audi','A6 / S6 C8',2026),undefined);
+  assert.equal(sfd2Profile('Audi','Q6 e-tron (GF)',2025),undefined);
+  assert.equal(sfd2Profile('SEAT / CUPRA','CUPRA Born K11',2025),undefined);
+  assert.equal(sfd2Profile('Audi','Golf 8 (CD)',2025),undefined);
 });

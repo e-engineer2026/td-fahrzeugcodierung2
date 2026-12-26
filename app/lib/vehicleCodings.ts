@@ -1,3 +1,4 @@
+import { sfd2Options, sfd2Profile } from "./sfd2Codings";
 import { curateCodingEntries, type UnifiedCodingEntry, mergePrerequisites } from "./codingDisplay";
 import { isSmartphoneAidId, smartphoneAidForVehicle } from "../data/smartphoneAid";
 import { cockpitDesignForVehicle, isCockpitDesignName } from "../data/cockpitDesigns";
@@ -6,9 +7,20 @@ import { platformCodingSources, type PlatformCodingEntry, type PlatformCodingSou
 import { mqbCodingEntries } from "../data/mqbCodingList";
 import { pricePlatformSource, type PlatformCodingGroup, type PricedPlatformCodingEntry } from "../data/platformCodingPricing";
 
-// A calendar year is a review trigger, never evidence that a particular ECU has SFD2.
-export function needsProtectionReview(year: number): boolean { return year >= 2024; }
-export const protectionReviewMessage = "Ab Baujahr 2024 prüfen wir zuerst den Auto-Scan, Modelljahr, Steuergeräte und den tatsächlichen SFD-/SFD2-Schutz. Codierungen sind bis zur Bestätigung nicht direkt buchbar. Für ausgewählte SFD2-Varianten kannst du Anpassungen mit Carista anfragen. Diagnose und Vorprüfung kannst du weiterhin anfragen.";
+// A year alone never enables the legacy platform catalog for newer models.
+export function needsProtectionReview(year: number, vehicle?: Vehicle): boolean {
+  return year >= 2024 && (!vehicle || !!vehicle.diagnosticsOnly || !sfd2Profile(vehicle.brand, vehicle.model, year));
+}
+export const protectionReviewMessage = "Für diese Baureihe sind ab 2024 keine Codierungen zur direkten Buchung hinterlegt. Diagnose und individuelle Anfragen sind weiterhin möglich.";
+
+const sfd2Groups = {
+  Cockpit: "Infotainment",
+  "Einheiten & Sprache": "Infotainment",
+  "Komfort & Klima": "Komfort",
+  Licht: "Licht",
+  Einparkhilfe: "Assistenz",
+} as const satisfies Record<(typeof sfd2Options)[keyof typeof sfd2Options]["category"], PlatformCodingGroup>;
+
 
 type PricedPlatformCodingSource = Omit<PlatformCodingSource, "entries"> & { entries: PricedPlatformCodingEntry[] };
 
@@ -86,8 +98,19 @@ export function vehicleSpecificCodings(
   isSfd1: boolean,
   requiresProtectionReview: boolean
 ): UnifiedCodingEntry[] {
-  // No self-service quote before the protection status of newer vehicles has been checked.
-  if (requiresProtectionReview || needsProtectionReview(year) || !Number.isInteger(year) || year < vehicle.startYear || year > vehicle.endYear) return [];
+  if (requiresProtectionReview || !Number.isInteger(year) || year < vehicle.startYear || year > vehicle.endYear) return [];
+  if (year >= 2024) {
+    const profile = !vehicle.diagnosticsOnly && sfd2Profile(vehicle.brand, vehicle.model, year);
+    if (!profile) return [];
+    return profile.options.map((id): UnifiedCodingEntry => {
+      const item = sfd2Options[id];
+      return {
+        id: "vehicle-sfd2-" + id, name: item.name, price: item.price,
+        uiGroup: sfd2Groups[item.category], source: "vehicle",
+        hardware: id === "mirror" ? "Elektrisch anklappbare Außenspiegel" : undefined,
+      };
+    });
+  }
 
   const ids = new Set(codingsForVehicle(vehicle));
   const vehicleCatalog = codingCatalog
