@@ -14,7 +14,7 @@ export function setServiceQuery(key:string,query:string){if(current.key!==key)se
 export function toggleRetrofit(key:string,id:string){if(current.key!==key)setServiceVehicle(key);update({...current,retrofits:current.retrofits.includes(id)?current.retrofits.filter(x=>x!==id):[...current.retrofits,id]})}
 export function useServiceCart(key:string){const state=useSyncExternalStore(subscribe,get,server);return state.key===key?state:empty}
 
-export type ServicePanel="none"|"coding"|"retrofit"|"package";
+export type ServicePanel="none"|"coding"|"retrofit"|"package"|"service";
 let panel:ServicePanel="none";
 const panelListeners=new Set<()=>void>();
 const subscribePanel=(fn:()=>void)=>{panelListeners.add(fn);return()=>{panelListeners.delete(fn)}};
@@ -22,4 +22,4 @@ const getPanel=()=>panel;
 const serverPanel=():ServicePanel=>"none";
 export function selectServicePanel(next:ServicePanel){if(panel!==next){panel=next;panelListeners.forEach(fn=>fn())}}
 export function useServicePanel(){return useSyncExternalStore(subscribePanel,getPanel,serverPanel)}
-export function panelForHash(hash:string):ServicePanel|null{if(hash==="#pauschalleistungen")return "package";if(hash==="#nachruestungen")return "retrofit";if(hash==="#buchen"||hash==="#konfigurator")return "coding";return null;}
+export function panelForHash(hash:string):ServicePanel|null{if(hash==="#service-diagnose")return "service";if(hash==="#pauschalleistungen")return "package";if(hash==="#nachruestungen")return "retrofit";if(hash==="#buchen"||hash==="#konfigurator")return "coding";return null;}
