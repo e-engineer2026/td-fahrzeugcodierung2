@@ -4,6 +4,7 @@ export type PriorityVehicleSeo = {
   description: string;
   intro: string;
   focus: string[];
+  priceExample?: string;
 };
 
 export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
@@ -51,9 +52,10 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "skoda/octavia-3-5e-facelift-codierung": {
     label: "Škoda Octavia 3 Facelift (5E)",
-    title: "Škoda Octavia 3 Facelift Codierung Leipzig | VCDS & Diagnose | TD",
-    description: "Škoda Octavia 3 Facelift Codierung in Leipzig oder Remote: Komfort, Licht, Assistenzsysteme und Diagnose. Funktionen und Voraussetzungen prüfen.",
-    intro: "Beim Škoda Octavia 3 Facelift (5E) unterscheiden sich je nach Modelljahr und Ausstattung einzelne Steuergeräte und Anpassungskanäle. Deshalb wird die konkrete Fahrzeugkonfiguration vor der Codierung geprüft.",
+    title: "Škoda Octavia 3 Facelift – Codierliste & Preise Leipzig",
+    description: "Codierungen für den Octavia 5E Facelift (2017–2020) mit Preisen und Voraussetzungen. Licht, Spiegel und Anzeigen auswählen und Termin in Leipzig anfragen.",
+    intro: "Soll dein Licht nach dem Aussteigen noch den Weg beleuchten? Beim Octavia 5E Facelift (2017–2020) prüfen wir für Coming Home das Bordnetzsteuergerät und für die Automatik auch den Lichtsensor.",
+    priceExample: "Coming Home / Leaving Home aktivieren",
     focus: ["Komfortfunktionen und Spiegelanpassungen", "Coming Home / Leaving Home und Lichtoptionen", "Anzeige- und Staging-Anpassungen", "VZE, Lane Assist und FLA nur bei passender Hardware"],
   },
   "skoda/octavia-4-nx-codierung": {
@@ -79,9 +81,10 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "audi/a4-s4-b9-codierung": {
     label: "Audi A4 / S4 B9",
-    title: "Audi A4 B9 Codierung Leipzig | VCDS, VCP & Diagnose | TD",
-    description: "Audi A4 B9 Codierung in Leipzig-Süd oder Remote: Komfort, Licht, Assistenzsysteme und Diagnose. Voraussetzungen und Preise vorab prüfen.",
-    intro: "Beim Audi A4 B9 hängen viele Anpassungen von Ausstattung, MMI-Variante, Assistenzhardware und Softwarestand ab. Vor der Codierung wird deshalb die konkrete Fahrzeugkonfiguration geprüft.",
+    title: "Audi A4 B9 Codierliste – Preise & Termin in Leipzig",
+    description: "Codierliste für Audi A4 und S4 B9 mit Einzelpreisen für Spiegel, Licht und Assistenz. Ausstattung prüfen lassen und Termin in Leipzig oder per Remote anfragen.",
+    intro: "Sollen sich die Außenspiegel beim Verriegeln automatisch anklappen? Dafür braucht dein A4 oder S4 B9 elektrisch anklappbare Spiegel und passende Türsteuergeräte. Für Baujahr 2024 prüfen wir zuerst den Diagnoseschutz.",
+    priceExample: "Außenspiegel automatisch anklappen",
     focus: ["Komfort- und Zentralverriegelungsfunktionen", "Licht- und Anzeigeanpassungen", "Assistenzfunktionen bei kompatibler Hardware", "Diagnose und Prüfung nach Nachrüstung oder Steuergerätetausch"],
   },
   "audi/a5-s5-f5-codierung": {

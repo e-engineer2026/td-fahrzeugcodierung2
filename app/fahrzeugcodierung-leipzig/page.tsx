@@ -3,17 +3,23 @@ import SeoServicePage from "../components/SeoServicePage";
 import { inspectionPrice } from "../lib/growthServices";
 
 export const metadata: Metadata = {
-  title: { absolute: "Fahrzeugcodierung Leipzig | VW, Audi, Škoda, SEAT, CUPRA" },
-  description: `VAG-Codierung in Leipzig-Süd für VW, Audi, Škoda, SEAT und CUPRA. Fahrzeugdiagnose 39 €, Kaufprüfung ${inspectionPrice} €. Preise berechnen und Termin buchen.`,
+  title: { absolute: "Fahrzeugcodierung Leipzig – Funktionen, Preise & Termine" },
+  description: "VW, Audi, Škoda, SEAT oder CUPRA in Leipzig-Süd codieren lassen. Wähle dein Modell, sieh die Einzelpreise und frage deinen Wunschtermin an.",
   alternates: { canonical: "/fahrzeugcodierung-leipzig" },
-  openGraph: { type:"website", locale:"de_DE", siteName:"TD Fahrzeugcodierung", url:"/fahrzeugcodierung-leipzig", title:"Fahrzeugcodierung Leipzig", description:"VAG-Codierung, Fahrzeugdiagnose und Kaufprüfung in Leipzig-Süd. Preise und Termine online.", images:[{url:"/td-hero-chrome-v2.webp"}] },
+  openGraph: { type:"website", locale:"de_DE", siteName:"TD Fahrzeugcodierung", url:"/fahrzeugcodierung-leipzig", title:"Fahrzeugcodierung Leipzig – Funktionen, Preise & Termine", description:"VW, Audi, Škoda, SEAT oder CUPRA in Leipzig-Süd codieren lassen. Wähle dein Modell, sieh die Einzelpreise und frage deinen Wunschtermin an.", images:[{url:"/td-hero-chrome-v2.webp"}] },
 };
 
 export default function Page() {
   return <SeoServicePage
     eyebrow="Leipzig-Süd"
     title="Fahrzeugcodierung in Leipzig"
-    intro="TD Fahrzeugcodierung bietet VAG-Codierung, Diagnose und Anpassungen für Volkswagen, Audi, Škoda, SEAT und CUPRA direkt in Leipzig-Süd. Unterstützt werden zahlreiche Baureihen wie Golf 7 und 8, Tiguan, Passat, Audi A3 bis A6 sowie Škoda Octavia 3 und 4. Vor jeder Änderung werden Steuergeräte, Softwarestand und vorhandene Hardware geprüft."
+    intro="Spiegel beim Abschließen anklappen oder den Weg zur Haustür beleuchten? Wähle dein Fahrzeug für die Einzelpreise. Vor dem Termin prüfen wir, was mit deiner Ausstattung möglich ist."
+    modelLinks={[
+      { label: "Audi A4 B9", href: "/fahrzeuge/audi/a4-s4-b9-codierung" },
+      { label: "Octavia 3 Facelift", href: "/fahrzeuge/skoda/octavia-3-5e-facelift-codierung" },
+      { label: "VW Golf 7", href: "/fahrzeuge/vw/golf-7-5g-codierung" },
+      { label: "VW Golf 8", href: "/fahrzeuge/vw/golf-8-cd-codierung" },
+    ]}
     benefits={["Vor Ort in Leipzig-Süd", "VW · Audi · Škoda · SEAT · CUPRA", "VCDS · VCP · ODIS je nach Aufgabe", "Transparente Preise und technische Vorprüfung"]}
     models={["VW Golf 7 / Golf 8", "VW Passat", "VW Tiguan", "Audi A3", "Audi A4 / A5", "Audi A6", "Škoda Octavia 3 / 4", "Škoda Superb", "SEAT Leon", "CUPRA Formentor"]}
     detailsTitle="Codierung, Diagnose und Anpassungen vor Ort"

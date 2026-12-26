@@ -118,6 +118,12 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const guides = vehicle.diagnosticsOnly ? [] : await vehicleGuides(params.brand, params.model);
   const exampleYear = Math.min(vehicle.endYear, 2023);
   const serviceCodings = reviewFirst ? [] : vehicleSpecificCodings(vehicle, exampleYear, Boolean(vehicle.sfd1From && exampleYear >= vehicle.sfd1From), false).filter((coding) => coding.id !== "vehicle-diagnose");
+  const example = priority?.priceExample
+    ? serviceCodings.find(item => item.name === priority.priceExample)
+    : undefined;
+  const inquiryUrl = "https://wa.me/4915563047044?text=" + encodeURIComponent(
+    `Hallo Timo, bitte prüfe eine Codierung für meinen ${name}.\nBaujahr: \nGewünschte Funktion: \nWunschtermin: `
+  );
   const relatedPriority = Object.entries(prioritySeoByPath)
     .filter(([key]) => key !== seoKey && key.startsWith(`${params.brand}/`))
     .slice(0, 5);
@@ -186,10 +192,20 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{priority?.intro ?? (vehicle.diagnosticsOnly
               ? `Fahrzeugdiagnose für den ${name} in Leipzig-Süd. Für die PPE-Plattform sind aktuell noch keine Codierungen im Baukasten freigegeben.`
               : `Codierungen und Fahrzeugdiagnose für den ${name} – persönlich in Leipzig-Süd oder, je nach Funktion, per Remote. Die verfügbaren Leistungen werden fahrzeugbezogen geprüft.`)}</p>
+            {example && (
+              <div className="mt-5 max-w-3xl rounded-xl border border-blue-200 bg-white p-4">
+                <div className="flex items-start justify-between gap-3 font-bold">
+                  <span>{example.name}</span><span className="shrink-0 text-blue-800">{example.price} €</span>
+                </div>
+                <p className="mt-1 text-sm text-slate-600">Preisbeispiel bei passender Ausstattung</p>
+                <a className="mt-2 inline-flex min-h-11 items-center font-semibold text-blue-700 underline underline-offset-4" href="#codierliste">Zur Codierliste mit Einzelpreisen ↓</a>
+              </div>
+            )}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href={mainActionHref} className="btn-primary w-full text-center sm:w-auto">
                 {reviewFirst ? reviewActionLabel : vehicle.diagnosticsOnly ? "Diagnose auswählen & Preis berechnen" : "Codierung auswählen & Preis berechnen"}
               </Link>
+              {example && <a className="btn-secondary w-full text-center sm:w-auto" href={inquiryUrl} target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a>}
               {!reviewFirst && <Link href={contactHref} className="btn-secondary w-full text-center sm:w-auto">{vehicle.diagnosticsOnly ? "Diagnose anfragen" : "Machbarkeit anfragen"}</Link>}
               {landing ? <Link href={landing.href} className="btn-secondary w-full text-center sm:w-auto">{landing.label}</Link> : null}
             </div>
@@ -211,7 +227,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
         </section>
       ) : null}
 
-      <section className="container-x py-12 sm:py-16 lg:py-20">
+      <section id="codierliste" className="container-x py-12 sm:py-16 lg:py-20">
         <div className="grid gap-6 lg:grid-cols-[1fr_280px] lg:gap-10">
           <div>
             <div className="max-w-3xl">
