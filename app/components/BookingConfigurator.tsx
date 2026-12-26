@@ -161,7 +161,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   const profile = selectedVehicle && !selectedVehicle.diagnosticsOnly ? sfd2Profile(brand, vehicleModel, year) : undefined;
   const codingVehicle = profile
     ? (brand === "SEAT / CUPRA" ? profile.variant : `${brand} ${profile.variant}`)
-    : `${brand} ${vehicleModel}`;
+    : brand === "SEAT / CUPRA" ? vehicleModel : `${brand} ${vehicleModel}`;
   const available = useMemo<UnifiedCodingEntry[]>(() => { if (!selectedVehicle || !year) return []; return vehicleSpecificCodings(selectedVehicle, year, isSfd1, requiresProtectionReview); }, [isSfd1, requiresProtectionReview, selectedVehicle, year]);
   // Open the first populated category after choosing a different vehicle.
   useEffect(() => {

@@ -92,6 +92,38 @@ const baseCodingSources: PlatformCodingSource[] = [
 ];
 const codingSources: PricedPlatformCodingSource[] = baseCodingSources.map((source) => ({ ...source, entries: pricePlatformSource(source) }));
 
+// Leon IV before facelift, 2020–23. Reference: https://carista.com/en-intl/apps/supported-cars/seat/leon/mk4
+function leonKlCodings(): UnifiedCodingEntry[] {
+  const ids = [
+    "tank", "logo", "style", "compass", "oil", "gearbox", "turbo", "torque", "power", "gforce",
+    "time", "date", "temp", "distance", "fuel", "press", "volume", "mirror", "wiper", "climate", "puddle", "passenger",
+  ] as const;
+  const extras: [string, string, PlatformCodingGroup, number, string][] = [
+    ["dip", "Beifahrerspiegel beim Rückwärtsfahren absenken", "Komfort", 25, "Spiegel mit Positionsspeicher und geeignetes Türsteuergerät"],
+    ["park", "Türen in Stellung P automatisch entriegeln", "Komfort", 19, "Automatikgetriebe"],
+    ["locking", "Menü für automatisches Ver- und Entriegeln", "Komfort", 19, "Kompatibles Infotainment"],
+    ["windows", "Komfortöffnen und -schließen der Fenster per Schlüssel im Menü", "Komfort", 25, "Elektrische Fensterheber mit Automatikfunktion"],
+    ["roof", "Öffnungsverhalten des Schiebedachs per Schlüssel", "Komfort", 19, "Elektrisches Schiebedach mit Komfortöffnung"],
+    ["fade", "Innenbeleuchtung sanft ein- und ausblenden", "Licht", 19, "Dimmbare Innenbeleuchtung"],
+    ["splash", "Startlogo im Infotainment", "Infotainment", 19, "Infotainment mit hinterlegten Startlogos"],
+    ["speed-unit", "Einheit der Geschwindigkeitsanzeige", "Infotainment", 15, "Kombiinstrument mit umstellbaren Einheiten"],
+  ];
+  return [
+    ...ids.map((id): UnifiedCodingEntry => {
+      const item = sfd2Options[id];
+      const hardware = id === "mirror" ? "Elektrisch anklappbare Außenspiegel"
+        : id === "wiper" ? "Heckscheibenwischer"
+        : id === "climate" ? "Climatronic"
+        : item.category === "Licht" ? "Einstiegsleuchte auf der jeweiligen Seite"
+        : id === "compass" ? "Werksnavigation mit Anzeige im Kombiinstrument"
+        : "Kompatibles Kombiinstrument und verfügbare Anzeigedaten je nach Motor und Getriebe";
+      return { id: "vehicle-leon-kl-" + id, name: item.name, price: item.price, uiGroup: sfd2Groups[item.category], hardware, source: "vehicle" };
+    }),
+    ...extras.map(([id, name, uiGroup, price, hardware]): UnifiedCodingEntry =>
+      ({id: "vehicle-leon-kl-" + id, name, price, uiGroup, hardware, source: "vehicle"})),
+  ];
+}
+
 export function vehicleSpecificCodings(
   vehicle: Vehicle,
   year: number,
@@ -187,7 +219,10 @@ export function vehicleSpecificCodings(
       previous.sfd === "Nein" || entry.sfd === "Nein" ? "Nein" : undefined;
     byName.set(key, { ...preferred, hardware: mergePrerequisites(previous.hardware, entry.hardware), requirements: mergePrerequisites(previous.requirements, entry.requirements), sfd });
   }
-  return curateCodingEntries(Array.from(byName.values()).filter((entry) => yearAllowed(entry.name, year))).filter((entry) => yearAllowed(entry.name, year))
+  const entries = curateCodingEntries(Array.from(byName.values()).filter((entry) => yearAllowed(entry.name, year))).filter((entry) => yearAllowed(entry.name, year))
     .map((entry) => ({ ...entry, sfd: isSfd1 && entry.sfd === "Ja" ? "Ja" as const : undefined }));
+  if (vehicle.platform === "MQBevo" && vehicle.brand === "SEAT / CUPRA" && vehicle.model === "SEAT Leon KL" && year >= 2020 && year <= 2023 && !vehicle.diagnosticsOnly) {
+    return [...entries, ...leonKlCodings()];
+  }
+  return entries;
 }
-

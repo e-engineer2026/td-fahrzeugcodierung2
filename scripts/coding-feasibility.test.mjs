@@ -177,3 +177,14 @@ test('SFD2 offers are directly bookable only within each variant and year range'
   assert.equal(sfd2Profile('SEAT / CUPRA','CUPRA Born K11',2025),undefined);
   assert.equal(sfd2Profile('Audi','Golf 8 (CD)',2025),undefined);
 });
+
+test('SEAT Leon KL MQB evo has model-specific offers only before the facelift', () => {
+  for (const year of [2020,2021,2022,2023]) {
+    const list = entriesFor('SEAT Leon KL',year);
+    const added = list.filter(e=>e.id.startsWith('vehicle-leon-kl-'));
+    assert.equal(added.length,30);
+    assert.ok(added.every(e=>e.hardware && !e.reviewOnly && [15,19,25].includes(e.price)));
+    assert.ok(list.some(e=>e.id==='vehicle-leon-kl-mirror'));
+  }
+  for (const year of [2024,2025,2026]) assert.ok(!entriesFor('SEAT Leon KL',year).some(e=>e.id.startsWith('vehicle-leon-kl-')));
+});
