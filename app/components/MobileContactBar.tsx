@@ -17,6 +17,7 @@ export default function MobileContactBar() {
   const [hasPackageSelection,setHasPackageSelection]=useState(false);
   const [hasRetrofitSelection, setHasRetrofitSelection] = useState(false);
   const [selectionCount, setSelectionCount] = useState(0);
+  const [tierHint,setTierHint]=useState("");
   const [progress,setProgress]=useState(0);
   const [summaryPrice, setSummaryPrice] = useState("");
   const [calendarUrl, setCalendarUrl] = useState("/#fahrzeugauswahl");
@@ -34,7 +35,9 @@ export default function MobileContactBar() {
       setHasSelection(selected);
       setSelectionCount(count);
 
-      setProgress(Math.min(100,Number(configurator?.dataset.progress||0)/2));
+      const amount=Number(configurator?.dataset.progress||0),goal=Number(configurator?.dataset.nextTier||0);
+      setTierHint(!amount?"":goal?"Noch "+configurator?.dataset.nextDifference+" € bis "+(goal/10+5)+" % Rabatt":"25 % Rabatt erreicht");
+      setProgress(Math.min(100,amount*100/(goal||200)));
       setSummaryPrice(selected ? `Rabatt: −${configurator?.dataset.discount || "0,00"} € · Gesamt: ${configurator?.dataset.total || "0,00"} €` : "");
       setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#buchen");
 
@@ -113,9 +116,9 @@ export default function MobileContactBar() {
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
-        {hasSelection && <div className="td-meter mobile-meter"><i style={{width:progress+"%"}} /></div>}
-        {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 break-words"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong></span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
-        <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5">
+        {hasSelection && tierHint && <div className="td-meter mobile-meter"><i style={{width:progress+"%"}} /></div>}
+        {hasSelection && <a href="#warenkorb" className="td-mobile-sum mx-auto mb-1 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 break-words"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong>{tierHint&&<small className="block">{tierHint}</small>}</span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Warenkorb →</span></a>}
+        <div className="mx-auto grid max-w-lg td-compact-links grid-cols-4 gap-1.5">
           <a
             href={whatsappUrl}
             target="_blank"

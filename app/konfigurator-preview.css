@@ -119,3 +119,59 @@ body .td-home .td-booking-pennant::after{display:none}
 body .td-home .td-booking-pennant .td-santa-discount-copy{
   color:white;text-shadow:none;font-family:system-ui,sans-serif;font-size:clamp(12px,1.3vw,16px);font-weight:800
 }
+
+#finder-service-title{scroll-margin-top:155px}
+.td-last,.td-remember{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0;color:#153a67}
+.td-last{justify-content:space-between;background:#eff6ff;border-radius:12px;padding:0 12px;font-weight:650}
+.td-last button{min-height:44px;text-align:left}.td-last button+button{min-width:40px;text-align:center;font-size:22px}
+.td-remember{min-height:40px}.td-remember input{width:18px;height:18px;accent-color:#135bcc}
+.td-star{color:#a16400}
+body #konfigurator .td-coding-item:has(input:checked){background:#e8f2ff;border-color:#4884d6;box-shadow:inset 3px 0 #125ac3}
+.td-cart-tier{margin:10px 0;padding:12px;background:#eef6ff;color:#113e76;border-radius:12px;font-size:14px}
+.td-cart-tier>div:not(.td-meter){display:flex;align-items:center;justify-content:space-between}
+.td-cart-tier>div>button:first-child{min-height:44px;text-align:left;font-weight:650;color:#104ba6}
+body .td-mobile-sum{padding:5px 10px;line-height:1.22}
+body .td-mobile-sum small{font-size:12px;color:#174686}
+body .td-compact-links>a,body .td-compact-links>button{min-height:44px;padding-block:4px}
+@media(min-width:768px){#finder-service-title{scroll-margin-top:130px}}
+
+/* Selective glass surfaces, solid text and focus rings */
+body .td-home .td-growth-bar details.td-growth-disclosure{
+  background:transparent!important;border:0!important;overflow:visible;
+  box-shadow:0 6px 20px #082a5821;border-radius:17px
+}
+body .td-home .td-growth-bar details.td-growth-disclosure>summary.td-growth-summary,
+body .td-home .td-growth-bar a.td-growth-booking{
+  background:linear-gradient(115deg,#ffffff22,transparent 37%,#64baff24),#082950d9!important;
+  color:white!important;border:1px solid #ffffff96!important;border-radius:16px;
+  box-shadow:inset 0 1px 0 #ffffff54,inset 0 -1px 1px #03224d40,0 5px 16px #04245020;
+  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%)
+}
+body .td-home .td-growth-bar summary.td-growth-summary :is(strong,small,svg){color:white!important;opacity:1}
+body .td-home .td-growth-bar details[open]>.td-growth-panel{background:#f7fbff;border-radius:0 0 16px 16px}
+body .td-home .td-finder .td-service-chooser{
+  padding:12px 8px;border-radius:19px;
+  background:radial-gradient(ellipse at 98% 20%,#b4d7ff99,transparent 64%),linear-gradient(125deg,#e6effc,#f4f9ff 60%,#dceffc)
+}
+body .td-home .td-finder :is(.td-makes button,.td-service-choice){
+  background:linear-gradient(135deg,#ffffffe0,#ffffff70)!important;
+  border:1px solid #ffffffed!important;border-radius:14px;
+  box-shadow:inset 0 1px #fff,0 0 0 1px #19396815,0 4px 11px #09376d10;
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  color:#132f54
+}
+body .td-home .td-finder .td-service-choice:disabled{
+  background:#ffffff57!important;box-shadow:inset 0 1px #ffffff90;
+  opacity:1!important;cursor:not-allowed
+}
+body .td-home .td-finder .td-service-choice:disabled :is(strong,small,svg){color:#53657c!important;opacity:1}
+body .td-home .td-finder .td-service-choice strong{font-size:clamp(13px,3.55vw,16px);overflow-wrap:anywhere}
+body .td-home .td-finder :is(.td-makes button,.td-service-choice):not(:disabled):hover{box-shadow:0 0 0 1px #3984da,0 5px 12px #1748a91c}
+body .td-home .td-finder :is(.td-makes button,.td-service-choice)[aria-pressed=true]:not(:disabled){
+  background:linear-gradient(120deg,#0963d8ed,#123e99ed)!important;color:white!important;
+  box-shadow:inset 0 1px #ffffff63,0 5px 14px #1555a735
+}
+body .td-home .td-finder [aria-pressed=true]:not(:disabled) :is(svg,strong,small){color:white!important;opacity:1}
+body .td-home :is(.td-growth-summary,.td-makes button,.td-service-choice):focus-visible{outline:3px solid #1063c7;outline-offset:3px}
+body .td-mobile-sum{background:linear-gradient(125deg,#e9f4ffc9,#d4e6ff99);border:1px solid #bcd7f7;box-shadow:inset 0 1px #fff}
+@media(max-width:480px){body .td-home .td-finder .td-service-chooser{margin-inline:-6px;padding-inline:6px}}
