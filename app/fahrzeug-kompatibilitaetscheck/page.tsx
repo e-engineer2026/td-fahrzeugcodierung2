@@ -1,3 +1,4 @@
+import CodingHint from "../components/CodingHint";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sfd2Profile } from "../lib/sfd2Codings";
@@ -44,7 +45,6 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
       <div className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-950">
         <h2 className="text-xl font-black">{selected.brand} {selected.model} · {year}</h2>
         <p className="mt-2 text-sm">Plattform: <strong>{selected.platform}</strong></p>
-        {!profile&&<p className="mt-2 text-sm">SFD-Hinweis laut Baureihenübersicht: {dates.sfd1?"SFD1 ab "+dates.sfd1+". ":""}{dates.sfd2?"SFD2 ab "+dates.sfd2+". ":""}{!dates.sfd1&&!dates.sfd2?"Keine Angabe hinterlegt.":""} Der tatsächliche Schutz ist am Steuergerät zu prüfen.</p>}
         <p className="mt-3 text-sm font-bold">{selected.diagnosticsOnly?"Derzeit nur Diagnose im Katalog":review?"Technische Vorprüfung erforderlich":profile?entries.length+" direkt buchbare Funktionen für "+profile.variant:entries.length+" Codierangebote und Prüfkandidaten im Katalog"}</p>
         {review&&<p className="mt-2 text-sm text-amber-800">Auto-Scan, Modelljahr, Steuergeräte und Softwarestand müssen geprüft werden.</p>}
         <p className="mt-2 text-sm text-slate-600">{profile?"Die Funktionen gelten für die angegebene Variante mit passender Ausstattung.":"Dieses Ergebnis ist keine Funktionsgarantie. Ausstattung, Hardware, Software, Lizenz und rechtliche Zulässigkeit müssen vor Durchführung bestätigt werden."}</p>
@@ -53,12 +53,8 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
         <h3 className="text-lg font-black">{query?"Ergebnis für „"+query+"“":"Codiermöglichkeiten"} ({results.length})</h3>
         {!results.length&&<p className="rounded-xl border p-4 text-sm">Kein passender Eintrag gefunden.</p>}
         {results.map(entry=><article key={entry.id} className="rounded-xl border border-slate-200 bg-white p-4 text-slate-950">
-          <div className="flex flex-wrap items-start justify-between gap-2"><h4 className="font-bold">{entry.name}</h4><span className="text-sm font-bold">{entry.price} €</span></div>
+          <div className="flex flex-wrap items-start justify-between gap-2"><h4 className="font-bold">{entry.name}<CodingHint entry={entry} /></h4><span className="text-sm font-bold">{entry.price} €</span></div>
           <p className={"mt-2 text-sm font-semibold "+(entry.reviewOnly?"text-amber-800":"text-blue-800")}>{entry.reviewOnly?"Plattformreferenz – Vorprüfung nötig":profile?"Direkt buchbar":"Im Fahrzeugkatalog – Ausstattung prüfen"}</p>
-          {entry.hardware&&<p className="mt-2 text-sm">Hardware: {entry.hardware}</p>}
-          {entry.requirements&&<p className="mt-2 text-sm">Voraussetzungen: {entry.requirements}</p>}
-          {entry.interfaceInfo&&<p className="mt-2 text-sm">Diagnosezugang: {entry.interfaceInfo}</p>}
-          {entry.sfd==="Ja"&&<p className="mt-2 text-sm">SFD1-Freischaltung erforderlich; Zuschlag gemäß Konfigurator.</p>}
         </article>)}
       </div>}
       <div className="flex flex-wrap gap-3">

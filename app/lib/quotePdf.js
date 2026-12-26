@@ -50,7 +50,7 @@ export async function downloadQuotePdf({ vehicle, model, vehicleImage, entries, 
       for (const part of lines.slice(1)) { line(part, 42, y, 9, true); y -= 13; }
     }
     ensure(85);
-    if (sfdFee) { line('SFD (1)', 42, y); line(money(sfdFee), 500, y); y -= 16; }
+    if (sfdFee) { line('Freischaltung', 42, y); line(money(sfdFee), 500, y); y -= 16; }
     line('Zwischensumme', 42, y); line(money(subtotal), 500, y); y -= 16;
     line(`Aktionsrabatt (${Math.round(rate * 100)} %)`, 42, y); line('-' + money(discount), 500, y); y -= 18;
     line('Gesamtpreis', 42, y, 12, true); line(money(total), 500, y, 12, true); y -= 24;
@@ -69,8 +69,8 @@ export async function downloadQuotePdf({ vehicle, model, vehicleImage, entries, 
   for (const entry of entries) {
     const nextGroup = entry.uiGroup || 'Weitere';
     const nameLines = wrap(entry.name);
-    const notes = [entry.reviewOnly ? 'Nur auf Anfrage' : '', entry.interfaceInfo ? 'Diagnosezugang: ' + entry.interfaceInfo : '', entry.hardware ? 'Voraussetzung: ' + entry.hardware : '', entry.requirements ? 'Hinweis: ' + entry.requirements : '', entry.sfd === 'Ja' ? 'SFD (1)' : ''].filter(Boolean);
-    const noteLines = notes.flatMap(note => wrap(note, 90));
+    const notes = [entry.reviewOnly ? 'Nur auf Anfrage' : '', entry.interfaceInfo ? 'Diagnosezugang: ' + entry.interfaceInfo : '', entry.hardware ? 'Voraussetzung: ' + entry.hardware : '', entry.requirements ? 'Hinweis: ' + entry.requirements : '', entry.sfd === 'Ja' ? 'Freischaltung' : ''].filter(Boolean);
+    const noteLines = notes.map(note => note.replace(/SFD\s*\(?[12]\)?-?Freischaltung/gi, 'Freischaltung').replace(/SFD\s*\(?[12]\)?/gi, 'Diagnoseschutz')).flatMap(note => wrap(note, 90));
     // Keep the bold function, its notes and the checkbox on the same page.
     // Notes sit directly below the function; spacing follows the entire block.
     const blockHeight = nameLines.length * 12 + noteLines.length * 11 + 9;
