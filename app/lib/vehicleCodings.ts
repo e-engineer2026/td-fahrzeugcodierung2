@@ -230,7 +230,7 @@ export function vehicleSpecificCodings(
         source: "platform" as const,
         reviewOnly: needsModelCheck,
         requirements: needsModelCheck
-          ? "Ergänzende Plattformreferenz: vor Auftrag Fahrzeugausstattung, Steuergeräte, Softwarestand und gegebenenfalls Funktionslizenzen prüfen. Erst nach Bestätigung buchbar."
+          ? "Ergänzende Plattformreferenz: vor Auftrag Fahrzeugausstattung, Steuergeräte, Softwarestand und gegebenenfalls Funktionslizenzen prüfen."
           : undefined,
       };
     });

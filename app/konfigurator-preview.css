@@ -109,3 +109,13 @@ body .td-home .td-contact-compact .td-contact-review-row .td-button{background:#
  body .td-home .td-contact-compact .td-direct-contact-links{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
  body .td-home .td-contact-compact .td-direct-contact-links a{padding:7px 4px;gap:5px;font-size:13px}
 }
+
+body .td-home .td-airplane-flight .td-booking-pennant{
+  width:max-content;color:white;background:linear-gradient(115deg,#ab081b,#d91026 52%,#b6081d);
+  gap:6px;padding:8px 13px;border:1px solid white;
+}
+body .td-home .td-booking-pennant::before{background:none;border-block:1px solid #ffffffbf;box-shadow:none}
+body .td-home .td-booking-pennant::after{display:none}
+body .td-home .td-booking-pennant .td-santa-discount-copy{
+  color:white;text-shadow:none;font-family:system-ui,sans-serif;font-size:clamp(12px,1.3vw,16px);font-weight:800
+}

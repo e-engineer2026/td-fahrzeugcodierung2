@@ -424,7 +424,7 @@ export function curateCodingEntries(entries: UnifiedCodingEntry[]): UnifiedCodin
         assistantActivation && !reviewOnly
           ? "Technische Machbarkeit vor Durchführung anhand von Ausstattung, Steuergeräten, Softwarestand und gegebenenfalls Funktionslizenzen prüfen."
           : undefined,
-        reviewOnly ? "Vor Auftrag sind Teilenummern, Ausstattung, Softwarestand und gegebenenfalls vorhandene Funktionslizenzen zu prüfen. Erst nach Bestätigung buchbar." : undefined,
+        reviewOnly ? "Vor Auftrag sind Teilenummern, Ausstattung, Softwarestand und gegebenenfalls vorhandene Funktionslizenzen zu prüfen." : undefined,
       ),
     };
   });
