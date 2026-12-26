@@ -136,13 +136,19 @@ export default function MobileContactBar() {
             type="button"
             aria-haspopup={hasSelection || directService ? undefined : "dialog"}
             onClick={() => {
+              const picker = document.getElementById("terminart");
+              if (hasSelection && picker) {
+                picker.focus({preventScroll:true});
+                picker.scrollIntoView({block:"center"});
+                return;
+              }
               if (openSelectedBooking()) return;
               track("mobile_booking_options");
               bookingDialog.current?.showModal();
             }}
             className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
-            <CalendarCheck className="h-4 w-4" aria-hidden="true" />{hasSelection ? (calendarUrl === "#termin-zahlung" ? "Auswahl buchen" : "Auswahl prüfen") : "Termin buchen"}
+            <CalendarCheck className="h-4 w-4" aria-hidden="true" />{hasSelection ? (calendarUrl === "#termin-zahlung" ? "Terminart wählen" : "Auswahl prüfen") : "Termin buchen"}
           </button>
           <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[11px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
         </div>

@@ -3,7 +3,7 @@
 import { vehicleSpecificCodings } from "../lib/vehicleCodings";
 import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
-import { ArrowRight, BookOpen, MapPin, PackageCheck, Settings2, Wifi, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, PackageCheck, Settings2, Wrench } from "lucide-react";
 import Link from "next/link";
 import { vehicles } from "../data/catalog";
 import { serviceVehicleKey, setServiceVehicle, setServiceQuery, useServiceCart, useServicePanel, selectServicePanel, panelForHash } from "../lib/homeServiceCart";
@@ -46,13 +46,18 @@ export default function HomeVehicleFinder() {
       setYear(selection.year);
       setMode(selection.mode);
     };
+    const syncMode = (event: Event) => {
+      const value = (event as CustomEvent<string>).detail;
+      if (value === "onsite" || value === "remote") setMode(value);
+    };
+    window.addEventListener(homeBookingModeEvent, syncMode);
     window.addEventListener(homeVehicleUpdatedEvent, synchronize);
     try {
       if (window.location.hash === "#buchen" && !window.location.search && !window.sessionStorage.getItem("td_vehicle_prefill")) {
         document.getElementById("fahrzeugauswahl")?.scrollIntoView({ block: "start" });
       }
     } catch { /* The form remains usable when browser storage is disabled. */ }
-    return () => window.removeEventListener(homeVehicleUpdatedEvent, synchronize);
+    return () => { window.removeEventListener(homeVehicleUpdatedEvent, synchronize); window.removeEventListener(homeBookingModeEvent, syncMode); };
   }, []);
 
   useEffect(() => {
@@ -87,27 +92,12 @@ export default function HomeVehicleFinder() {
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
 
-  function selectMode(nextMode: "onsite" | "remote") {
-    setMode(nextMode);
-    window.dispatchEvent(new CustomEvent(homeBookingModeEvent,{detail:nextMode}));
-    if (!ready) return;
-    const detail: HomeVehicleSelection = { brand, model, year, mode: nextMode, scrollToBooking: false };
-    window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
-  }
-
   return <><div className="td-finder" role="group" aria-labelledby="finder-title">
-    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Angebot &amp; Buchung</li></ol>
-    <div className="td-finder-top">
-      <div><h2 id="finder-title">Dein Fahrzeug.</h2></div>
-      <div className="td-mode" role="group" aria-label="Terminart">
-        <button type="button" aria-pressed={mode === "onsite"} onClick={() => selectMode("onsite")}><MapPin aria-hidden="true" />Vor Ort in Leipzig</button>
-        <button type="button" aria-pressed={mode === "remote"} onClick={() => selectMode("remote")}><Wifi aria-hidden="true" />Per Remote</button>
-      </div>
-    </div>
+    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Buchung</li></ol>
     <div className="td-showroom">
       <div>
-        <strong>{model ? (brand==="SEAT / CUPRA" ? model : (brand==="Volkswagen"?"VW":brand)+" "+model) : active || "Wähle deine Marke"}</strong>
-        <p>{ready ? [year, vehicle?.platform==="MQBevo"?"MQB evo":vehicle?.platform, count ? count+" Codierungen" : "Diagnose & Kontakt"].filter(Boolean).join(" · ") : "Modell und Baujahr für deine Funktionsliste auswählen"}</p>
+        <strong id="finder-title">{model ? (brand==="SEAT / CUPRA" ? model : (brand==="Volkswagen"?"VW":brand)+" "+model) : "Marke wählen"}</strong>
+        {ready && <p>{[year, vehicle?.platform==="MQBevo"?"MQB evo":vehicle?.platform, count ? count+" Codierungen" : "Diagnose & Kontakt"].filter(Boolean).join(" · ")}</p>}
         <div className="td-makes" role="group" aria-label="Marke direkt wählen">
           {makes.map((make,i)=><button type="button" key={make} aria-pressed={active===make} onClick={()=>{
             if(active===make)return;
@@ -134,7 +124,7 @@ export default function HomeVehicleFinder() {
         {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span></button>}
       </div>
     </section>
-    {mode === "remote" && <p className="td-remote-note">Mit eigenem Diagnoseinterface, Windows-PC/Laptop, stabiler Internetverbindung und vereinbarter Remote-Software. Interface und Spannungsversorgung stimmen wir vorher ab.</p>}
+
   </div>
     {retrofitOpen && ready && <section id="nachruestungen" className={`td-retrofit-open booking-flow ${cart.query.trim()?"td-search-active":""}`} aria-label="Nachrüstungen auswählen"><HomeRetrofitList key={JSON.stringify([brand,model,year])} brand={brand} model={model} year={year} mode={mode} initialQuery={retrofitQuery} /></section>}
   </>;
