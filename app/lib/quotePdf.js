@@ -64,25 +64,25 @@ export async function downloadQuotePdf({ vehicle, model, vehicleImage, entries, 
       line('Fahrzeugauswahl erneut öffnen', 145, y - 20, 10, true); line('QR-Code mit dem Smartphone scannen', 145, y - 36, 9); y -= 112;
     } catch { ensure(22); line('Auswahl-Link konnte nicht als QR-Code dargestellt werden.', 42, y, 9); y -= 18; }
   }
-  ensure(40); line('Alle Codierungen und Preise', 42, y, 12, true); y -= 18;
+  ensure(40); line(`Alle Codierungen und Preise (${entries.length})`, 42, y, 12, true); y -= 18;
   let group = '';
-  for (const entry of [...entries].sort((a, b) => (a.uiGroup || 'Weitere').localeCompare(b.uiGroup || 'Weitere', 'de') || a.name.localeCompare(b.name, 'de'))) {
+  for (const entry of entries) {
     const nextGroup = entry.uiGroup || 'Weitere';
     const nameLines = wrap(entry.name);
-    const notes = [entry.hardware ? 'Voraussetzung: ' + entry.hardware : '', entry.requirements ? 'Hinweis: ' + entry.requirements : '', entry.sfd === 'Ja' ? 'SFD (1)' : ''].filter(Boolean);
+    const notes = [entry.reviewOnly ? 'Nur auf Anfrage' : '', entry.interfaceInfo ? 'Diagnosezugang: ' + entry.interfaceInfo : '', entry.hardware ? 'Voraussetzung: ' + entry.hardware : '', entry.requirements ? 'Hinweis: ' + entry.requirements : '', entry.sfd === 'Ja' ? 'SFD (1)' : ''].filter(Boolean);
     const noteLines = notes.flatMap(note => wrap(note, 90));
     // Keep the bold function, its notes and the checkbox on the same page.
     // Notes sit directly below the function; spacing follows the entire block.
     const blockHeight = nameLines.length * 12 + noteLines.length * 11 + 9;
     if (nextGroup !== group) { ensure(blockHeight + 20); group = nextGroup; y -= 4; line(group, 42, y, 10, true); y -= 16; }
-    else ensure(blockHeight);
+    else if (y - blockHeight < 48) { start(); line(group, 42, y, 10, true); y -= 16; }
     ops.push(`0.6 w 43 ${y - 1} 9 9 re S`); if (selected.includes(entry.id)) { ops.push(`43 ${y - 1} m 52 ${y + 8} l S 43 ${y + 8} m 52 ${y - 1} l S`); }
     line(nameLines[0], 60, y, 9, true); line(money(entry.price), 500, y, 9, true); y -= 12;
     for (const part of nameLines.slice(1)) { line(part, 60, y, 9, true); y -= 12; }
     for (const part of noteLines) { line(part, 60, y, 8); y -= 11; }
     y -= 9;
   }
-  for (const t of wrap('Preis und Durchführbarkeit vorbehaltlich Prüfung von Fahrzeug, Ausstattung und Softwarestand. Kleinunternehmer gemäß § 19 UStG; Umsatzsteuer wird nicht gesondert ausgewiesen.', 98)) { ensure(15); line(t, 42, y, 8); y -= 12; }
+  for (const t of wrap('Die Funktionen hängen von Ausstattung und Softwarestand ab. Kleinunternehmer gemäß § 19 UStG; Umsatzsteuer wird nicht gesondert ausgewiesen.', 98)) { ensure(15); line(t, 42, y, 8); y -= 12; }
   const objects = [null]; const add = data => { objects.push(data); return objects.length - 1; };
   const catalog = add(null), pageTree = add(null), font = add(bytes('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>')), bold = add(bytes('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'));
   const logo = image ? add(concat(bytes(`<< /Type /XObject /Subtype /Image /Width 450 /Height 160 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${image.length} >>\nstream\n`), image, bytes('\nendstream'))) : null;
