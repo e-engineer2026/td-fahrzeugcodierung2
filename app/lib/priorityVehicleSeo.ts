@@ -188,9 +188,9 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "skoda/kodiaq-ii-ps-codierung": {
     label: "Škoda Kodiaq II (PS)",
     title: "Škoda Kodiaq II (PS) Codierung & Diagnose Leipzig | TD",
-    description: "Škoda Kodiaq II PS in Leipzig: Diagnose, Steuergeräte- und Softwareprüfung sowie technische Vorprüfung von Codierwünschen. SFD2-geschützte Codierungen werden nicht angeboten.",
-    intro: "Beim Škoda Kodiaq II (PS) sind die aktuelle MQB-evo-Elektronik, Softwarestände und Schutzmechanismen entscheidend. Diagnose und technische Vorprüfung sind möglich; Codierwünsche werden fahrzeugbezogen geprüft, SFD2-geschützte Änderungen werden nicht angeboten.",
-    focus: ["Fehlerspeicher und Steuergeräte-Konfiguration prüfen", "Softwarestand und Schutzmechanismen vor Änderungen bewerten", "Codierwünsche nur nach fahrzeugbezogener Machbarkeitsprüfung", "Keine SFD2-geschützten Codierungen"],
+    description: "Škoda Kodiaq II PS in Leipzig: Diagnose, Steuergeräte- und Softwareprüfung sowie technische Vorprüfung von Codierwünschen. Ausgewählte Carista-Anpassungen nach Prüfung.",
+    intro: "Beim Škoda Kodiaq II (PS) sind die aktuelle MQB-evo-Elektronik, Softwarestände und Schutzmechanismen entscheidend. Diagnose und technische Vorprüfung sind möglich; für SFD2 prüfen wir ausgewählte Carista-Anpassungen individuell.",
+    focus: ["Fehlerspeicher und Steuergeräte-Konfiguration prüfen", "Softwarestand und Schutzmechanismen vor Änderungen bewerten", "Codierwünsche nur nach fahrzeugbezogener Machbarkeitsprüfung", "Carista-Anpassungen nach Fahrzeugprüfung"],
   },
   "seat-cupra/cupra-tavascan-kx-codierung": {
     label: "CUPRA Tavascan (KX)",

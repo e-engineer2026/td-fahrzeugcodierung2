@@ -8,7 +8,7 @@ import { pricePlatformSource, type PlatformCodingGroup, type PricedPlatformCodin
 
 // A calendar year is a review trigger, never evidence that a particular ECU has SFD2.
 export function needsProtectionReview(year: number): boolean { return year >= 2024; }
-export const protectionReviewMessage = "Ab Baujahr 2024 prüfen wir zuerst den Auto-Scan, Modelljahr, Steuergeräte und den tatsächlichen SFD-/SFD2-Schutz. Codierungen sind bis zur Bestätigung nicht direkt buchbar. Für SFD2-geschützte Funktionen bieten wir keine Codierung an. Diagnose und Vorprüfung kannst du weiterhin anfragen.";
+export const protectionReviewMessage = "Ab Baujahr 2024 prüfen wir zuerst den Auto-Scan, Modelljahr, Steuergeräte und den tatsächlichen SFD-/SFD2-Schutz. Codierungen sind bis zur Bestätigung nicht direkt buchbar. Für ausgewählte SFD2-Varianten kannst du Anpassungen mit Carista anfragen. Diagnose und Vorprüfung kannst du weiterhin anfragen.";
 
 type PricedPlatformCodingSource = Omit<PlatformCodingSource, "entries"> & { entries: PricedPlatformCodingEntry[] };
 

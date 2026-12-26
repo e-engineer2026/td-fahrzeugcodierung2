@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CaristaSfd2 from "../components/CaristaSfd2";
 import CompatibilityForm from "../components/CompatibilityForm";
 import { vehicles } from "../data/catalog";
 import { needsProtectionReview, vehicleSpecificCodings } from "../lib/vehicleCodings";
@@ -44,9 +45,10 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
         <p className="mt-2 text-sm">Plattform: <strong>{selected.platform}</strong></p>
         <p className="mt-2 text-sm">SFD-Hinweis laut Baureihenübersicht: {dates.sfd1?"SFD1 ab "+dates.sfd1+". ":""}{dates.sfd2?"SFD2 ab "+dates.sfd2+". ":""}{!dates.sfd1&&!dates.sfd2?"Keine Angabe hinterlegt.":""} Der tatsächliche Schutz ist am Steuergerät zu prüfen.</p>
         <p className="mt-3 text-sm font-bold">{selected.diagnosticsOnly?"Derzeit nur Diagnose im Katalog":review?"Technische Vorprüfung erforderlich":entries.length+" Codierangebote und Prüfkandidaten im Katalog"}</p>
-        {review&&<p className="mt-2 text-sm text-amber-800">Auto-Scan, Modelljahr, Steuergeräte und Softwarestand müssen geprüft werden. Keine direkte Codierfreigabe. SFD2-geschützte Funktionen werden nicht angeboten.</p>}
+        {review&&<p className="mt-2 text-sm text-amber-800">Auto-Scan, Modelljahr, Steuergeräte und Softwarestand müssen geprüft werden. Für ausgewählte SFD2-Varianten kannst du Carista-Anpassungen unverbindlich anfragen.</p>}
         <p className="mt-2 text-sm text-slate-600">Dieses Ergebnis ist keine Funktionsgarantie. Ausstattung, Hardware, Software, Lizenz und rechtliche Zulässigkeit müssen vor Durchführung bestätigt werden.</p>
       </div>
+      {review&&!selected.diagnosticsOnly&&<CaristaSfd2 brand={selected.brand} model={selected.model} year={year} initialQuery={query} />}
       {!review&&!selected.diagnosticsOnly&&<div className="space-y-3">
         <h3 className="text-lg font-black">{query?"Ergebnis für „"+query+"“":"Codiermöglichkeiten"} ({results.length})</h3>
         {!results.length&&<p className="rounded-xl border p-4 text-sm">Kein passender Eintrag gefunden. Das bedeutet nicht automatisch, dass die Funktion unmöglich ist. Bitte individuell prüfen lassen.</p>}

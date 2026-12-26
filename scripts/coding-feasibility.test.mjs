@@ -140,3 +140,47 @@ test("Golf 7: one VZE activation at the approved model-specific price across all
  assert.equal(selectedGolf7OfferKey("Verkehrszeichenerkennung – Aufhebungszeichen anzeigen"),undefined);
  assert.equal(selectedGolf7OfferKey("Verkehrszeichenerkennung deaktivieren"),undefined);
 });
+
+test('Carista keeps variant and year boundaries, preserves the review gate and links every source', () => {
+  const { caristaProfiles, caristaProfile, caristaOptions } = loadTs('app/lib/caristaSfd2');
+  const { sfdDatesForVehicle } = loadTs('app/lib/sfdProtection');
+  const keys = new Set();
+  for (const p of caristaProfiles) {
+    const vehicle = vehicles.find(v => v.brand === p.brand && v.model === p.model);
+    assert.ok(vehicle && !vehicle.diagnosticsOnly, p.model);
+    const date = sfdDatesForVehicle({vehicleBrand:p.brand,vehicleModel:p.model}).sfd2;
+    assert.ok(date && Number(date.slice(-4)) <= p.from, p.model);
+    assert.ok(vehicle.startYear <= p.from && p.from <= p.until && p.until <= vehicle.endYear, p.model);
+    assert.match(p.source, /^https:\/\/carista\.com\/de(?:-[a-z]+)?\/apps\/supported-cars\//);
+    assert.ok(p.options.length && new Set(p.options).size === p.options.length);
+    assert.ok(p.options.every(id => caristaOptions[id]?.price > 0));
+    for (let year = p.from; year <= p.until; year++) {
+      const key = [p.brand,p.model,year].join('|');
+      assert.ok(!keys.has(key)); keys.add(key);
+      assert.equal(caristaProfile(p.brand,p.model,year),p);
+      assert.equal(entriesFor(p.model,year).length,0);
+    }
+  }
+  assert.ok(keys.size > 0);
+  assert.equal(caristaProfile('Volkswagen','Golf 8 (CD)',2023),undefined);
+  assert.equal(caristaProfile('Audi','A6 / S6 C8',2026),undefined);
+  assert.equal(caristaProfile('Audi','Q6 e-tron (GF)',2025),undefined);
+  assert.equal(caristaProfile('SEAT / CUPRA','CUPRA Born K11',2025),undefined);
+  assert.equal(caristaProfile('Audi','Golf 8 (CD)',2025),undefined);
+});
+
+test('Carista requests only include selected, unique model-specific options and their indicative total', () => {
+  const { caristaProfile, caristaSummary } = loadTs('app/lib/caristaSfd2');
+  const golf = caristaProfile('Volkswagen','Golf 8 (CD)',2025);
+  const a = caristaSummary(golf,2025,['tank','tank','logo','mirror'],true);
+  assert.equal(a.total,34);
+  assert.equal(a.selected.length,2);
+  const url = new URL(a.href);
+  assert.equal(url.host,'wa.me');
+  const text = url.searchParams.get('text');
+  assert.match(text,/Golf 8.5.*2025/);
+  assert.match(text,/34 €/);
+  assert.match(text,/Fernzugriff/);
+  assert.doesNotMatch(text,/Außenspiegel/);
+  assert.equal(caristaSummary(golf,2025,[]).total,0);
+});
