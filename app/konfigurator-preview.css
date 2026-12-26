@@ -90,3 +90,22 @@ body .td-home .td-finder .td-finder-fields>label:last-child{grid-area:1/2/2/3;mi
 .td-home #terminart .td-mode button:disabled{opacity:.5}
 .td-home #terminart .td-mode svg{width:18px;height:18px;flex-shrink:0}
 .td-home #terminart p{margin-top:10px;font-size:14px;color:#405773}
+
+/* Explicit foregrounds for the light contact card, including hover states. */
+body .td-home .td-contact-intro.td-contact-compact{background:#fff;color:#10243e;padding:20px 0}
+body .td-home .td-contact-compact :is(h2,h3){color:#10243e}
+body .td-home .td-contact-compact .td-contact-compact-copy p{color:#405773;font-size:14px}
+body .td-home .td-contact-compact .td-review-profile{color:#064db7;font-weight:600}
+body .td-home .td-contact-compact .td-direct-contact{border-color:#dce5f1}
+body .td-home .td-contact-compact .td-direct-contact-links a{background:#eff5ff;color:#103d79;border:1px solid #c8d9ef;min-height:44px;font-size:14px}
+body .td-home .td-contact-compact .td-direct-contact-links a:hover{background:#dceaff}
+body .td-home .td-contact-compact .td-direct-contact-links a.td-direct-whatsapp{background:#067159;color:white;border-color:#067159}
+body .td-home .td-contact-compact .td-contact-review-row{background:#edf5ff;border:0;padding:14px;gap:12px}
+body .td-home .td-contact-compact .td-contact-review-row .td-button{background:#0757cd;color:white;min-height:44px}
+@media(max-width:600px){
+ body .td-home .td-contact-compact>.td-container{width:100%;padding-inline:16px;gap:14px}
+ body .td-home .td-contact-compact .td-contact-review-row{display:grid;grid-template-columns:minmax(0,1fr)}
+ body .td-home .td-contact-compact .td-contact-review-row :is(.td-contact-compact-actions,.td-button){width:100%;justify-content:center}
+ body .td-home .td-contact-compact .td-direct-contact-links{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+ body .td-home .td-contact-compact .td-direct-contact-links a{padding:7px 4px;gap:5px;font-size:13px}
+}
