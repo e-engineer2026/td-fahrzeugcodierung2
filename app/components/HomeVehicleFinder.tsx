@@ -88,6 +88,7 @@ export default function HomeVehicleFinder() {
     setYear(nextYear);
     preview(brand, model, nextYear);
     if (!vehicle || !years.includes(nextYear)) return;
+    if (panel === "none") selectServicePanel("coding");
     const detail: HomeVehicleSelection = { brand, model, year: nextYear, mode, scrollToBooking: false };
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }

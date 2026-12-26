@@ -24,11 +24,11 @@ export default function HomeRetrofitList({brand,model,year,initialQuery="",showS
  const entries=selected?homeRetrofitsFor(selected,year):[];
  const shown=entries.filter(v=>serviceMatches(query,v.title+" "+v.search));
  const chosenItems=entries.filter(v=>chosen.includes(v.id));
- const total=chosenItems.reduce((sum,v)=>sum+v.price,0);
+
  if(!selected)return null;
  return <section className="card td-retrofit-card">
   <div className="td-coding-step text-xs font-bold uppercase tracking-widest text-blue-600">2 · Nachrüstungen codieren</div>
-  <h3 className="td-coding-model font-black">{brand} {model} · {year}</h3>
+  <h3 className="td-coding-model font-black">{brand==="SEAT / CUPRA" ? model : brand+" "+model} · {year}</h3>
   {showSearch&&<ServiceSearchField value={query} onChange={value=>setServiceQuery(key,value)}/> }
   <p className="td-retrofit-note">Keine Hardware-Nachrüstung, nur softwareseitige Inbetriebnahme.</p>
   {review&&<p className="td-retrofit-warning">Technische Vorprüfung erforderlich. SFD2-geschützte Funktionen sind ausgeschlossen.</p>}
@@ -41,6 +41,6 @@ export default function HomeRetrofitList({brand,model,year,initialQuery="",showS
     </div>)}
    </div>
   </div>
-  <div className="td-retrofit-request"><div><b>{chosenItems.length} Nachrüstung(en) gewählt</b><small>Richtpreis {total} €</small></div><a href="#termin-zahlung" className="td-button"><ShoppingCart aria-hidden="true"/>Warenkorb</a></div>
+  {chosenItems.length>0 && <div className="td-retrofit-request"><b>{chosenItems.length} {chosenItems.length===1?"Nachrüstung":"Nachrüstungen"} gewählt</b><a href="#warenkorb" className="td-button"><ShoppingCart aria-hidden="true"/>Warenkorb</a></div>}
  </section>;
 }
