@@ -119,3 +119,48 @@ body .td-home .td-booking-pennant::after{display:none}
 body .td-home .td-booking-pennant .td-santa-discount-copy{
   color:white;text-shadow:none;font-family:system-ui,sans-serif;font-size:clamp(12px,1.3vw,16px);font-weight:800
 }
+
+/* Frosted selection panel */
+body .td-home .td-finder[role=group] {
+  background:radial-gradient(ellipse at 98% 5%,#8bbaff61,transparent 52%),
+    radial-gradient(ellipse at 0% 85%,#88d7ee40,transparent 48%),
+    linear-gradient(140deg,#ffffffda,#e4edff99);
+  border:1px solid #fff;
+  border-radius:24px;
+  box-shadow:inset 0 1px 1px white,0 12px 36px #19376012,0 0 0 1px #244a8214;
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+}
+body .td-home .td-finder .td-showroom {background:transparent;box-shadow:none;border:0}
+body .td-home .td-finder :is(.td-makes button,.td-service-choice,.td-finder-fields select){
+  background:linear-gradient(145deg,#ffffffdc,#ffffff75)!important;
+  border:1px solid #ffffffef!important;
+  box-shadow:inset 0 1px #fff,0 0 0 1px #19396016,0 4px 12px #153d7010;
+  color:#112c50;
+  border-radius:15px;
+}
+body .td-home .td-finder select option{background:white;color:#112c50}
+body .td-home .td-finder .td-service-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+body .td-home .td-finder .td-service-choice{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:13px 4px;gap:6px;min-height:98px}
+body .td-home .td-finder .td-service-choice strong{display:block;font-size:clamp(13px,3.55vw,16px);line-height:1.28;overflow-wrap:anywhere}
+body .td-home .td-finder .td-service-choice small{display:block;margin-top:3px;font-size:12px;color:#405876}
+body .td-home .td-finder .td-service-choice .td-choice-arrow{display:none}
+body .td-home .td-finder :is(.td-service-choice,select):disabled{
+  opacity:1!important;cursor:not-allowed;color:#52637a!important;
+  background:#f7faff59!important;border-color:#ffffff94!important;box-shadow:0 0 0 1px #5268881a
+}
+body .td-home .td-finder .td-service-choice:disabled :is(svg,strong,small){color:#53657c!important;opacity:1}
+body .td-home .td-finder :is(.td-makes button,.td-service-choice):not(:disabled):hover{background:#ffffffed!important;box-shadow:0 0 0 1px #226ee694,0 6px 16px #165fac19}
+body .td-home .td-finder :is(.td-makes button,.td-service-choice)[aria-pressed=true]:not(:disabled){
+  background:linear-gradient(125deg,#075ddced,#103b94f2)!important;color:white!important;
+  border-color:#ffffffb3!important;box-shadow:inset 0 1px #ffffff57,0 6px 15px #164baa38
+}
+body .td-home .td-finder [aria-pressed=true]:not(:disabled) :is(svg,strong,small){color:white!important;opacity:1}
+body .td-home .td-finder :is(button,a,select):focus-visible{outline:3px solid #083783;outline-offset:3px}
+@media(max-width:980px){
+  body .td-home .td-finder .td-service-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body .td-home .td-finder .td-service-choice:last-child{grid-column:1/-1;flex-direction:row;text-align:left;gap:12px;min-height:62px;padding:10px}
+}
+@media(prefers-reduced-transparency:reduce){
+  body .td-home .td-finder[role=group]{background:#eaf2fe;backdrop-filter:none}
+}
