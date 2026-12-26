@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "VW Codierung Leipzig | Golf 7, Golf 8, Tiguan & Passat",
-  description: "VW Codierung in Leipzig für Golf 5 bis 8, Passat, Tiguan, Polo, T-Roc, Touran, Caddy und Transporter. VCDS, VCP und ODIS je nach Fahrzeug und Aufgabe.",
+  title: { absolute: "VW Codierung Leipzig – Golf, Passat & Tiguan mit Preisen" },
+  description: "Was lässt sich bei deinem VW codieren? Wähle Golf, Passat oder Tiguan, prüfe die Einzelpreise und frage deinen Termin in Leipzig-Süd an.",
   alternates: { canonical: "/vw-codierung-leipzig" },
 };
 
@@ -11,7 +11,13 @@ export default function Page() {
   return <SeoServicePage
     eyebrow="Volkswagen · Leipzig"
     title="VW Codierung in Leipzig"
-    intro="Codierungen und Diagnose für zahlreiche Volkswagen-Modelle in Leipzig – von Golf 5, Golf 6 und Tiguan 5N bis Golf 7, Golf 8, Passat B8/B9 und aktuelle MQB-evo-Fahrzeuge. Je nach Fahrzeug können Komfort-, Licht-, Infotainment- und Assistenzfunktionen mit VCDS, VCP oder ODIS angepasst werden."
+    intro="Du möchtest, dass dein Golf beim Abschließen die Spiegel anklappt? Wähle Modell und Baujahr für die Preisliste. Wir prüfen, ob Spiegel und Türsteuergeräte die Funktion unterstützen."
+    modelLinks={[
+      { label: "VW Golf 7", href: "/fahrzeuge/vw/golf-7-5g-codierung" },
+      { label: "VW Golf 8", href: "/fahrzeuge/vw/golf-8-cd-codierung" },
+      { label: "Passat B8", href: "/fahrzeuge/vw/passat-b8-3g-codierung" },
+      { label: "Tiguan II", href: "/fahrzeuge/vw/tiguan-ii-ad-bw-codierung" },
+    ]}
     benefits={["VW-Spezialisierung", "Vor Ort in Leipzig-Süd", "VCDS · VCP · ODIS je nach Aufgabe", "Machbarkeit vor Durchführung prüfen"]}
     models={["Golf 5 / 6 / 7 / 8", "Passat B6 / B7 / B8 / B9", "Tiguan 5N / Tiguan II", "Polo 6R / AW", "T-Roc", "Touran", "Caddy", "Transporter T5 / T6 / T6.1", "Touareg"]}
     detailsTitle="Typische VW-Codierungen und Anpassungen"

@@ -11,6 +11,7 @@ export type SeoServicePageProps = {
   intro: string;
   benefits: string[];
   models?: string[];
+  modelLinks?: SeoRelatedLink[];
   modelsTitle?: string;
   detailsTitle: string;
   details: string[];
@@ -28,6 +29,7 @@ export default function SeoServicePage({
   intro,
   benefits,
   models,
+  modelLinks,
   modelsTitle = "Häufig angefragte Modelle",
   detailsTitle,
   details,
@@ -35,6 +37,9 @@ export default function SeoServicePage({
   relatedLinks,
   relatedLinksTitle = "Passende Leistungen und Informationen",
 }: SeoServicePageProps) {
+  const contactUrl = modelLinks?.length
+    ? whatsapp + "?text=" + encodeURIComponent(`Hallo Timo, ich interessiere mich für ${title}.\nModell und Baujahr: \nGewünschte Funktion: \nWunschtermin: `)
+    : whatsapp;
   const faqStructuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -72,9 +77,22 @@ export default function SeoServicePage({
             <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">{title}</h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{intro}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/#buchen" className="btn-primary">Preis &amp; Termin konfigurieren</Link>
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="btn-secondary inline-flex items-center justify-center gap-2"><MessageCircle className="h-4 w-4" /> Per WhatsApp anfragen</a>
+              <Link href={modelLinks?.length ? "/#fahrzeugauswahl" : "/#buchen"} className="btn-primary">
+                {modelLinks?.length ? "Fahrzeug wählen & Preise sehen" : "Preis & Termin konfigurieren"}
+              </Link>
+              <a href={contactUrl} target="_blank" rel="noreferrer" className="btn-secondary inline-flex items-center justify-center gap-2"><MessageCircle className="h-4 w-4" /> Per WhatsApp anfragen</a>
             </div>
+            {modelLinks?.length ? (
+              <nav aria-label="Direkt zur Codierliste" className="mt-7 border-t border-blue-100 pt-5">
+                <h2 className="font-bold">Direkt zur Codierliste</h2>
+                <div className="mt-2 flex flex-wrap gap-x-5">
+                  {modelLinks.map(({href, label}) => (
+                    <Link key={href} href={href} className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline underline-offset-4">{label}</Link>
+                  ))}
+                  <Link href="/fahrzeuge" className="inline-flex min-h-11 items-center font-semibold text-blue-700">Alle Modelle →</Link>
+                </div>
+              </nav>
+            ) : null}
           </div>
         </div>
       </section>
