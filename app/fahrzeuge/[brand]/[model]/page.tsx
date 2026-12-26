@@ -1,6 +1,7 @@
 import { publishedGuideCatalog } from "../../../lib/publishedGuideCatalog";
 import { growthServices, serviceHref } from "../../../lib/growthServices";
 
+import { caristaProfiles } from "../../../lib/caristaSfd2";
 import { vehicleBookingHref } from "../../../lib/homeVehicleSelection";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -107,6 +108,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const name = vehicleDisplayName(vehicle);
   const photo = vehicleHeroImage({brand:vehicle.brand,model:vehicle.model,year:vehicle.startYear});
   const reviewFirst = !vehicle.diagnosticsOnly && needsProtectionReview(vehicle.startYear);
+  const carista = !vehicle.diagnosticsOnly && caristaProfiles.find(p => p.brand === vehicle.brand && p.model === vehicle.model);
   const contactHref = "/#kontakt";
   const mainActionHref = reviewFirst ? contactHref : vehicleBookingHref(vehicle);
   const reviewActionLabel = "Diagnose oder Vorprüfung anfragen";
@@ -205,6 +207,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
               <Link href={mainActionHref} className="btn-primary w-full text-center sm:w-auto">
                 {reviewFirst ? reviewActionLabel : vehicle.diagnosticsOnly ? "Diagnose auswählen & Preis berechnen" : "Codierung auswählen & Preis berechnen"}
               </Link>
+              {carista && <Link className="btn-secondary w-full text-center sm:w-auto" href={vehicleBookingHref(vehicle)}>Carista · SFD2 ab {carista.from} prüfen</Link>}
               {example && <a className="btn-secondary w-full text-center sm:w-auto" href={inquiryUrl} target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a>}
               {!reviewFirst && <Link href={contactHref} className="btn-secondary w-full text-center sm:w-auto">{vehicle.diagnosticsOnly ? "Diagnose anfragen" : "Machbarkeit anfragen"}</Link>}
               {landing ? <Link href={landing.href} className="btn-secondary w-full text-center sm:w-auto">{landing.label}</Link> : null}
