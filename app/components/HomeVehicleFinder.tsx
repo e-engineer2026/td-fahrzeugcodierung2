@@ -89,17 +89,33 @@ export default function HomeVehicleFinder() {
     window.history.replaceState(window.history.state, "", "#nachruestungen");
   }
 
+  const [last,setLast]=useState<{brand:string;model:string;year:number}|null>(null);
+  useEffect(()=>{
+    try {
+      const v=JSON.parse(localStorage.getItem("td_last_vehicle")||"null");
+      if(v && Number.isInteger(v.year)&&vehicles.some(x=>x.brand===v.brand&&x.model===v.model&&v.year>=x.startYear&&v.year<=x.endYear))setLast(v);
+    } catch {}
+  },[]);
+  function showServices(){
+    requestAnimationFrame(()=>document.getElementById("finder-service-title")?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));
+  }
   function selectYear(nextYear: number) {
     setYear(nextYear);
     preview(brand, model, nextYear);
     if (!vehicle || !years.includes(nextYear)) return;
     if (panel === "none") selectServicePanel("coding");
+    showServices();
     const detail: HomeVehicleSelection = { brand, model, year: nextYear, mode, scrollToBooking: false };
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
 
   return <><div className="td-finder" role="group" aria-labelledby="finder-title">
     <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Buchung</li></ol>
+    {!ready && last && <div className="td-last"><button type="button" onClick={()=>{
+      setBrand(last.brand);setModel(last.model);setYear(last.year);setBadge(last.brand==="SEAT / CUPRA"?last.model.split(" ")[0]:"");
+      if(panel==="none")selectServicePanel("coding");
+      window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent,{detail:{...last,mode,scrollToBooking:false}}));showServices();
+    }}>Zuletzt gewählt · {last.model} · {last.year} →</button><button type="button" aria-label="Gespeichertes Fahrzeug entfernen" onClick={()=>{setLast(null);try{localStorage.removeItem("td_last_vehicle")}catch{}}}>×</button></div>}
     <div className="td-showroom">
       <div>
         <strong id="finder-title">{model ? (brand==="SEAT / CUPRA" ? model : (brand==="Volkswagen"?"VW":brand)+" "+model) : "Marke wählen"}</strong>
@@ -121,10 +137,14 @@ export default function HomeVehicleFinder() {
       <label data-current-step={Boolean(brand && !model)}><span>Modell / Generation</span><select required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
       <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Jahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
     </div>
+    {ready && <label className="td-remember"><input type="checkbox" checked={last?.model===model && last.brand===brand && last.year===year} onChange={e=>{
+      const v=e.target.checked?{brand,model,year}:null;
+      try{if(v)localStorage.setItem("td_last_vehicle",JSON.stringify(v));else localStorage.removeItem("td_last_vehicle");setLast(v)}catch{e.target.checked=false}
+    }}/> Fahrzeug auf diesem Gerät merken</label>}
     <section className="td-service-chooser" aria-labelledby="finder-service-title">
       <h3 id="finder-service-title">Was möchtest du?</h3>
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>{ready && count ? count+" Codierungen" : "Funktionen & Preise"}</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Funktionen auswählen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={ready && panel==="service"} className="td-service-choice" onClick={()=>{selectServicePanel("service");window.history.replaceState(window.history.state,"","#service-diagnose");requestAnimationFrame(()=>document.getElementById("service-diagnose")?.scrollIntoView({block:"start"}));}}><ScanLine aria-hidden="true"/><span><strong>Service &amp; Diagnose</strong><small>Wartung &amp; Tests</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={ready && panel==="package"} className="td-service-choice" onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong><small>Feste Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
