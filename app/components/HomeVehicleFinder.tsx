@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { sideProfiles } from "../lib/sideProfiles";
 import { vehicleSpecificCodings } from "../lib/vehicleCodings";
 import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight, BookOpen, MapPin, PackageCheck, Settings2, Wifi, Wrench } from "lucide-react";
 import Link from "next/link";
-import { brands, vehicles } from "../data/catalog";
+import { vehicles } from "../data/catalog";
 import { serviceVehicleKey, setServiceVehicle, setServiceQuery, useServiceCart, useServicePanel, selectServicePanel, panelForHash } from "../lib/homeServiceCart";
 import { homeBookingModeEvent, homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
 
@@ -30,7 +28,6 @@ export default function HomeVehicleFinder() {
     ? vehicleSpecificCodings(vehicle,year,Boolean(vehicle.sfd1From && year>=vehicle.sfd1From && year<2024),false).length : 0,[vehicle,ready,year]);
   const makes = ["Volkswagen","Audi","Škoda","SEAT","CUPRA"];
   const active = brand==="SEAT / CUPRA" ? (badge || model.split(" ")[0]) : brand;
-  const picture = sideProfiles[model] || (!model ? "/hero-cutout-"+(["vw","audi","skoda","seat","cupra"][makes.indexOf(active)] || "vw")+".webp" : "");
   const query = { brand, model, year: String(year), mode };
   const cartKey = serviceVehicleKey(brand,model,year);
   const cart = useServiceCart(cartKey);
@@ -43,7 +40,7 @@ export default function HomeVehicleFinder() {
   useEffect(() => {
     const synchronize = (event: Event) => {
       const selection = (event as CustomEvent<HomeVehicleSelection>).detail;
-      setBadge("");
+      setBadge(selection.brand==="SEAT / CUPRA" ? selection.model.split(" ")[0] : "");
       setBrand(selection.brand);
       setModel(selection.model);
       setYear(selection.year);
@@ -123,10 +120,8 @@ export default function HomeVehicleFinder() {
           </button>)}
         </div>
       </div>
-      {picture && <Image key={picture} src={picture} alt={model || "Beispielfahrzeug"} width={720} height={260} unoptimized />}
     </div>
     <div className="td-finder-fields">
-      <label className="td-brand-field" data-current-step={!brand}><span>Marke</span><select required value={brand} onChange={(e) => { setBadge(""); setBrand(e.target.value); setModel(""); setYear(0); preview(e.target.value, ""); }}><option value="">Marke wählen</option>{[...brands].sort((a,b)=>a.localeCompare(b,"de")).map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
       <label data-current-step={Boolean(brand && !model)}><span>Modell / Generation</span><select required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
       <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Jahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
     </div>
