@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { caristaProfile } from "../lib/caristaSfd2";
 import dynamic from "next/dynamic";
 import { ArrowRight, BookOpen, MapPin, PackageCheck, Settings2, Wifi, Wrench } from "lucide-react";
 import Link from "next/link";
@@ -23,7 +22,6 @@ export default function HomeVehicleFinder() {
   const vehicle = models.find((item) => item.model === model);
   const years = vehicle ? Array.from({ length: vehicle.endYear - vehicle.startYear + 1 }, (_, i) => vehicle.endYear - i) : [];
   const ready = Boolean(vehicle && years.includes(year));
-  const carista = ready && !vehicle?.diagnosticsOnly && caristaProfile(brand, model, year);
   const query = { brand, model, year: String(year), mode };
   const cartKey = serviceVehicleKey(brand,model,year);
   const cart = useServiceCart(cartKey);
@@ -107,7 +105,7 @@ export default function HomeVehicleFinder() {
     <section className="td-service-chooser" aria-labelledby="finder-service-title">
       <h3 id="finder-service-title">Was möchtest du?</h3>
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>{carista ? "Carista · SFD2" : "Funktionen & Preise"}</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>Funktionen &amp; Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Funktionen auswählen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" aria-pressed={panel==="package"} className="td-service-choice" onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong><small>Feste Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span></button>}

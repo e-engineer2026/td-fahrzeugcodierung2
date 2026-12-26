@@ -17,6 +17,6 @@ export default function CompatibilityForm({ choices, initial, retrofit = false }
     <label className="text-sm font-bold">Modell / Generation<select className={field} name="model" disabled={!brand} required value={model} onChange={e=>{setModel(e.target.value);setYear(0);}}><option value="">Modell wählen</option>{models.map(v=><option key={v.model}>{v.model}</option>)}</select></label>
     <label className="text-sm font-bold">Baujahr<select className={field} name="year" required disabled={!vehicle} value={year||""} onChange={e=>setYear(Number(e.target.value))}><option value="">Baujahr wählen</option>{years.map(v=><option key={v} value={v}>{v}</option>)}</select></label>
     <label className="text-sm font-bold">{retrofit ? "Gewünschte Nachrüstung (optional)" : "Wunschfunktion (optional)"}<input className={field} name="q" maxLength={100} defaultValue={initial.query} placeholder={retrofit ? "z. B. Rückfahrkamera, AHK" : "z. B. Lane Assist, CarPlay"} /></label>
-    <button type="submit" disabled={!vehicle||!years.includes(year)} className="min-h-12 rounded-xl bg-blue-700 px-5 py-3 font-bold text-white disabled:opacity-50 sm:col-span-2">Kompatibilität prüfen</button>
+    <button type="submit" disabled={!vehicle||!years.includes(year)} className="min-h-12 rounded-xl bg-blue-700 px-5 py-3 font-bold text-white disabled:opacity-50 sm:col-span-2">Funktionen anzeigen</button>
   </form>;
 }

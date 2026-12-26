@@ -6,6 +6,7 @@ export type SeoFaq = { question: string; answer: string };
 export type SeoRelatedLink = { href: string; label: string; description?: string };
 
 export type SeoServicePageProps = {
+  directBooking?: boolean;
   eyebrow: string;
   title: string;
   intro: string;
@@ -24,6 +25,7 @@ const whatsapp = "https://wa.me/4915563047044";
 const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=TD-Fahrzeugcodierung&query_place_id=ChIJbx46otT5pkcRX9IqdbeMmdU";
 
 export default function SeoServicePage({
+  directBooking = false,
   eyebrow,
   title,
   intro,
@@ -77,7 +79,7 @@ export default function SeoServicePage({
             <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">{title}</h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{intro}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href={modelLinks?.length ? "/#fahrzeugauswahl" : "/#buchen"} className="btn-primary">
+              <Link href={directBooking || modelLinks?.length ? "/#fahrzeugauswahl" : "/#buchen"} className="btn-primary">
                 {modelLinks?.length ? "Fahrzeug wählen & Preise sehen" : "Preis & Termin konfigurieren"}
               </Link>
               <a href={contactUrl} target="_blank" rel="noreferrer" className="btn-secondary inline-flex items-center justify-center gap-2"><MessageCircle className="h-4 w-4" /> Per WhatsApp anfragen</a>
@@ -125,7 +127,9 @@ export default function SeoServicePage({
             <h2 className="text-2xl font-black sm:text-3xl">So läuft es ab</h2>
             <ol className="mt-5 space-y-4 text-slate-600">
               <li className="card p-4"><strong className="text-slate-900">1. Fahrzeug auswählen:</strong> Marke, Modell, Baujahr und gewünschte Funktion angeben.</li>
-              <li className="card p-4"><strong className="text-slate-900">2. Machbarkeit prüfen:</strong> Steuergeräte, Softwarestand und vorhandene Hardware werden vor Durchführung berücksichtigt.</li>
+              {directBooking
+                ? <li className="card p-4"><strong className="text-slate-900">2. Funktionen auswählen</strong> – Der Warenkorb zeigt dir die Einzelpreise und die Gesamtsumme mit Rabatt.</li>
+                : <li className="card p-4"><strong className="text-slate-900">2. Machbarkeit prüfen:</strong> Steuergeräte, Softwarestand und vorhandene Hardware werden vor Durchführung berücksichtigt.</li>}
               <li className="card p-4"><strong className="text-slate-900">3. Termin durchführen:</strong> Vor Ort in Leipzig-Süd oder – wenn technisch geeignet – per Remote.</li>
             </ol>
           </div>

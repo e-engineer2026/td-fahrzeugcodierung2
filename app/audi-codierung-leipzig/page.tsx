@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <SeoServicePage
+    directBooking
     eyebrow="Audi · Leipzig"
     title="Audi Codierung in Leipzig"
     intro="Codierungen, Diagnose und Anpassungen für zahlreiche Audi-Baureihen in Leipzig – vom A3 8V und A4/A5 B9 bis A6 C7/C8, Q5, Q7 und Q8. Je nach Plattform und Steuergerät kommen VCDS, VCP oder ODIS zum Einsatz; die gewünschte Funktion wird vorab fahrzeugbezogen geprüft."
@@ -19,7 +20,7 @@ export default function Page() {
       "Bei Audi reichen die möglichen Anpassungen von Komfort- und Lichtfunktionen über Kombiinstrument und Infotainment bis zu Assistenzsystemen. Häufig angefragt werden Spiegelanklappen und Spiegelabsenkung, Coming Home/Leaving Home, Tagfahrlicht- und Heckleuchten-Anpassungen, Zeigertest/Staging sowie die Aktivierung bereits hardwareseitig vorhandener Assistenzfunktionen wie Verkehrszeichenerkennung oder Fernlichtassistent.",
       "Audi nutzt je nach Baureihe sehr unterschiedliche Plattformen und Steuergerätegenerationen. Ein A3 8V auf MQB-Basis unterscheidet sich technisch deutlich von einem A6 C7 oder A7 4G auf MLB-Basis und nochmals von neueren MLBevo-Fahrzeugen wie A6 C8, A7 4K, Q7 4M oder Q8. Deshalb wird jede Codierung passend zur konkreten Baureihe und Software geprüft.",
       "Nachrüstungen oder Steuergerätetausch können zusätzliche Arbeiten erforderlich machen, zum Beispiel Codierung, Anpassungen, Grundeinstellungen oder Parametrierung. Ob diese Schritte mit VCDS, VCP oder ODIS sinnvoll und technisch umsetzbar sind, wird vor der Durchführung eingeordnet.",
-      "Bei neueren Audi-Modellen können Schutzmechanismen wie SFD einzelne Anpassungen sperren oder zusätzliche Freigaben verlangen. SFD1 wird bei geeigneten Fahrzeugen berücksichtigt. Bei SFD2 prüfen wir ausgewählte Carista-Anpassungen je nach Modell und Ausstattung. Dadurch kann schon vor dem Termin abgeschätzt werden, ob die gewünschte Änderung technisch erreichbar ist.",
+      "Bei neueren Audi-Modellen können Schutzmechanismen wie SFD einzelne Anpassungen sperren oder zusätzliche Freigaben verlangen. SFD1 wird bei geeigneten Fahrzeugen berücksichtigt. Für unterstützte SFD2-Varianten kannst du die Funktionen zum Festpreis auswählen und direkt buchen.",
       "Für unterstützte Audi-Baureihen sind viele Leistungen bereits mit Einzelpreis und technischem Hinweis in der Fahrzeugübersicht hinterlegt. Nicht gelistete Funktionen können mit Modell, Baujahr und möglichst einem aktuellen Autoscan individuell zur Vorprüfung angefragt werden."
     ]}
     relatedLinks={[
@@ -33,7 +34,7 @@ export default function Page() {
     ]}
     faq={[
       { question: "Welche Audi-Modelle sind abgedeckt?", answer: "Unter anderem A1, A3, A4, A5, A6, A7, TT sowie Q3, Q5, Q7 und Q8. Die genaue Baureihe und das Baujahr kannst du in der Fahrzeugübersicht auswählen." },
-      { question: "Sind Codierungen bei neueren Audi-Modellen möglich?", answer: "Teilweise ja. Schutzmechanismen und Softwarestände können einzelne Änderungen begrenzen. Die Machbarkeit wird vorab geprüft; SFD1 wird bei geeigneten Anpassungen berücksichtigt. Bei SFD2 prüfen wir ausgewählte Carista-Anpassungen vorab." },
+      { question: "Sind Codierungen bei neueren Audi-Modellen möglich?", answer: "Teilweise ja. Schutzmechanismen und Softwarestände können einzelne Änderungen begrenzen. SFD1 wird bei geeigneten Anpassungen berücksichtigt. Bei unterstützten SFD2-Modellen findest du die Funktionen mit Einzelpreisen direkt in der Codierliste." },
       { question: "Kann ich eine konkrete Audi-Funktion anfragen, die nicht gelistet ist?", answer: "Ja. Sende Fahrzeug, Baujahr und gewünschte Funktion per WhatsApp oder Kontaktformular. Ein aktueller VCDS-Scan erleichtert bei vielen Fällen die technische Vorprüfung." },
       { question: "Werden auch Audi-Steuergeräte nach einem Tausch codiert?", answer: "Je nach Steuergerät können Codierung, Anpassung oder Grundeinstellung möglich sein. Komponenten mit zusätzlichen Schutz- oder Anlernverfahren werden separat geprüft; eine pauschale Zusage ist nicht möglich." },
       { question: "Welche Werkzeuge werden bei Audi verwendet?", answer: "Je nach Plattform und Aufgabe kommen VCDS, VCP oder ODIS zum Einsatz. Entscheidend ist, welches Verfahren für das konkrete Steuergerät vorgesehen und technisch sinnvoll ist." },

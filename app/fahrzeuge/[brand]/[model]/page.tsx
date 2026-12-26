@@ -1,7 +1,7 @@
 import { publishedGuideCatalog } from "../../../lib/publishedGuideCatalog";
 import { growthServices, serviceHref } from "../../../lib/growthServices";
 
-import { caristaProfiles } from "../../../lib/caristaSfd2";
+import { sfd2Profiles } from "../../../lib/sfd2Codings";
 import { vehicleBookingHref } from "../../../lib/homeVehicleSelection";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -86,7 +86,7 @@ export async function generateMetadata(props: { params: Promise<PageParams> }): 
   const fullTitle = priority?.title ?? (vehicle.diagnosticsOnly ? `${name} Diagnose Leipzig | TD Fahrzeugcodierung` : `${name} Codierung Leipzig | TD`);
   const description = priority?.description ?? (vehicle.diagnosticsOnly
     ? `Fahrzeugdiagnose für ${name} in Leipzig. Für diese neue PPE-Plattform sind Codierfunktionen derzeit noch nicht im Baukasten hinterlegt.`
-    : `Codierung und Diagnose für ${name} in Leipzig oder per Remote. Funktionen, Voraussetzungen und Preise prüfen und Termin direkt konfigurieren.`);
+    : `Codierung und Diagnose für ${name} in Leipzig oder per Remote. Funktionen auswählen, Preise ansehen und Termin buchen.`);
 
   return {
     title: { absolute: fullTitle },
@@ -107,8 +107,8 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const priority = prioritySeoByPath[seoKey];
   const name = vehicleDisplayName(vehicle);
   const photo = vehicleHeroImage({brand:vehicle.brand,model:vehicle.model,year:vehicle.startYear});
-  const reviewFirst = !vehicle.diagnosticsOnly && needsProtectionReview(vehicle.startYear);
-  const carista = !vehicle.diagnosticsOnly && caristaProfiles.find(p => p.brand === vehicle.brand && p.model === vehicle.model);
+  const reviewFirst = !vehicle.diagnosticsOnly && needsProtectionReview(vehicle.startYear, vehicle);
+  const profile = vehicle.diagnosticsOnly ? undefined : sfd2Profiles.find(p => p.brand === vehicle.brand && p.model === vehicle.model);
   const contactHref = "/#kontakt";
   const mainActionHref = reviewFirst ? contactHref : vehicleBookingHref(vehicle);
   const reviewActionLabel = "Diagnose oder Vorprüfung anfragen";
@@ -120,11 +120,18 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const guides = vehicle.diagnosticsOnly ? [] : await vehicleGuides(params.brand, params.model);
   const exampleYear = Math.min(vehicle.endYear, 2023);
   const serviceCodings = reviewFirst ? [] : vehicleSpecificCodings(vehicle, exampleYear, Boolean(vehicle.sfd1From && exampleYear >= vehicle.sfd1From), false).filter((coding) => coding.id !== "vehicle-diagnose");
+  const catalogs = [
+    ...(profile ? [{
+      label: profile.variant + " · " + (profile.from === profile.until ? profile.from : profile.from + "–" + profile.until),
+      entries: vehicleSpecificCodings(vehicle, profile.from, false, false),
+    }] : []),
+    {label: profile ? "Beispiele bis Baujahr " + exampleYear : "", entries: serviceCodings},
+  ].filter(catalog => catalog.entries.length);
   const example = priority?.priceExample
     ? serviceCodings.find(item => item.name === priority.priceExample)
     : undefined;
   const inquiryUrl = "https://wa.me/4915563047044?text=" + encodeURIComponent(
-    `Hallo Timo, bitte prüfe eine Codierung für meinen ${name}.\nBaujahr: \nGewünschte Funktion: \nWunschtermin: `
+    `Hallo Timo, ich interessiere mich für eine Codierung für meinen ${name}.\nBaujahr: \nGewünschte Funktion: \nWunschtermin: `
   );
   const relatedPriority = Object.entries(prioritySeoByPath)
     .filter(([key]) => key !== seoKey && key.startsWith(`${params.brand}/`))
@@ -133,15 +140,15 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
     ? [
         {
           question: `Welche Codierungen sind beim ${name} möglich?`,
-          answer: `Das hängt von Baujahr, Ausstattung, Steuergeräten und Softwarestand ab. Besonders häufig werden ${priority.focus.slice(0, 3).join(", ")} geprüft. Die konkrete Machbarkeit wird vor der Durchführung bestätigt.`,
+          answer: profile ? `Für ${profile.variant} findest du die passenden Funktionen und Einzelpreise in der Codierliste. Die Auswahl hängt von Baujahr und Ausstattung ab.` : `Das hängt von Baujahr, Ausstattung, Steuergeräten und Softwarestand ab. Besonders häufig werden ${priority.focus.slice(0, 3).join(", ")} geprüft. Die konkrete Machbarkeit wird vor der Durchführung bestätigt.`,
         },
         {
           question: `Kann der ${name} auch per Remote codiert werden?`,
           answer: "Für technisch geeignete Arbeiten ist Remote-Codierung möglich. Voraussetzung sind ein kompatibles Diagnoseinterface, ein Windows-PC, eine stabile Internetverbindung und eine Funktion, die sich sicher aus der Ferne umsetzen lässt.",
         },
         {
-          question: `Was wird vor der Codierung beim ${name} geprüft?`,
-          answer: "Geprüft werden die tatsächlich verbauten Steuergeräte, der Softwarestand, die vorhandene Hardware und – sofern relevant – Schutzmechanismen wie SFD. Dadurch werden ungeeignete oder nicht unterstützte Anpassungen vorab ausgeschlossen.",
+          question: profile ? "Wie buche ich mehrere Funktionen?" : `Was wird vor der Codierung beim ${name} geprüft?`,
+          answer: profile ? "Wähle dein Baujahr und markiere alle gewünschten Funktionen. Im Warenkorb siehst du den Gesamtpreis mit Rabatt und kannst einen Termin buchen." : "Geprüft werden die tatsächlich verbauten Steuergeräte, der Softwarestand, die vorhandene Hardware und – sofern relevant – Schutzmechanismen wie SFD. Dadurch werden ungeeignete oder nicht unterstützte Anpassungen vorab ausgeschlossen.",
         },
       ]
     : [];
@@ -193,7 +200,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
             <h1 className="mt-5 text-4xl font-black leading-tight tracking-tight sm:text-5xl">{name} {vehicle.diagnosticsOnly ? "Diagnose" : "Codierung"} in Leipzig</h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{priority?.intro ?? (vehicle.diagnosticsOnly
               ? `Fahrzeugdiagnose für den ${name} in Leipzig-Süd. Für die PPE-Plattform sind aktuell noch keine Codierungen im Baukasten freigegeben.`
-              : `Codierungen und Fahrzeugdiagnose für den ${name} – persönlich in Leipzig-Süd oder, je nach Funktion, per Remote. Die verfügbaren Leistungen werden fahrzeugbezogen geprüft.`)}</p>
+              : `Codierungen und Fahrzeugdiagnose für den ${name} – persönlich in Leipzig-Süd oder, je nach Funktion, per Remote. Wähle dein Baujahr für die passende Funktionsliste.`)}</p>
             {example && (
               <div className="mt-5 max-w-3xl rounded-xl border border-blue-200 bg-white p-4">
                 <div className="flex items-start justify-between gap-3 font-bold">
@@ -207,9 +214,9 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
               <Link href={mainActionHref} className="btn-primary w-full text-center sm:w-auto">
                 {reviewFirst ? reviewActionLabel : vehicle.diagnosticsOnly ? "Diagnose auswählen & Preis berechnen" : "Codierung auswählen & Preis berechnen"}
               </Link>
-              {carista && <Link className="btn-secondary w-full text-center sm:w-auto" href={vehicleBookingHref(vehicle)}>Carista · SFD2 ab {carista.from} prüfen</Link>}
+
               {example && <a className="btn-secondary w-full text-center sm:w-auto" href={inquiryUrl} target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a>}
-              {!reviewFirst && <Link href={contactHref} className="btn-secondary w-full text-center sm:w-auto">{vehicle.diagnosticsOnly ? "Diagnose anfragen" : "Machbarkeit anfragen"}</Link>}
+              {!profile && !reviewFirst && <Link href={contactHref} className="btn-secondary w-full text-center sm:w-auto">{vehicle.diagnosticsOnly ? "Diagnose anfragen" : "Machbarkeit anfragen"}</Link>}
               {landing ? <Link href={landing.href} className="btn-secondary w-full text-center sm:w-auto">{landing.label}</Link> : null}
             </div>
           </div>
@@ -220,12 +227,12 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
       {priority ? (
         <section className="container-x py-10 sm:py-12">
           <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
-            <div className="text-xs font-bold uppercase tracking-[.16em] text-blue-600">Häufig geprüft</div>
+            <div className="text-xs font-bold uppercase tracking-[.16em] text-blue-600">Häufig nachgefragt</div>
             <h2 className="mt-2 text-2xl font-black">Typische Themen beim {priority.label}</h2>
             <div className="mt-5 grid gap-3 md:grid-cols-2">
               {priority.focus.map((item) => <div key={item} className="rounded-xl border border-slate-200 bg-slate-50 p-4 font-semibold leading-6 text-slate-800">{item}</div>)}
             </div>
-            <p className="mt-4 text-sm leading-6 text-slate-600">Die Auflistung beschreibt typische Prüf- und Codierthemen. Ob eine konkrete Funktion verfügbar ist, hängt immer von der tatsächlichen Fahrzeugausstattung ab.</p>
+            <p className="mt-4 text-sm leading-6 text-slate-600">Ob eine konkrete Funktion verfügbar ist, hängt immer von der tatsächlichen Fahrzeugausstattung ab.</p>
           </div>
         </section>
       ) : null}
@@ -240,12 +247,15 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
                 ? "Für diese Baureihe ist derzeit die Fehlerdiagnose hinterlegt. Codierungen werden erst ergänzt, wenn passende Funktionen für Plattform und Steuergeräte verifiziert sind."
                 : reviewFirst
                   ? "Die Fehlerdiagnose ist verfügbar. Wenn du eine Codierung wünschst, prüfen wir anhand von Modelljahr und Auto-Scan, welche Funktionen bei deinem Fahrzeug möglich sind."
-                  : "Die Beispiele gelten für unterstützte Ausstattungen bis Baujahr 2023. Wähle dein genaues Baujahr im Konfigurator. Die angezeigten Hardwarevoraussetzungen sind zu beachten. Preise gelten je ausgewählter Funktion. Mehrere Codierungen werden auf der Hauptseite automatisch nach der aktuellen Rabattstaffel zusammengefasst."}</p>
+                  : profile
+                    ? "Wähle dein Baujahr und die passenden Funktionen im Konfigurator. Dort siehst du die Einzelpreise und den Gesamtpreis inklusive Rabatt und kannst deinen Termin direkt buchen."
+                    : "Die Beispiele gelten für unterstützte Ausstattungen bis Baujahr 2023. Wähle dein genaues Baujahr im Konfigurator. Die angezeigten Hardwarevoraussetzungen sind zu beachten. Preise gelten je ausgewählter Funktion. Mehrere Codierungen werden auf der Hauptseite automatisch nach der aktuellen Rabattstaffel zusammengefasst."}</p>
             </div>
             {vehicle.diagnosticsOnly && <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 leading-7 text-slate-700">Fehlerspeicher auslesen und Steuergeräte prüfen: <strong>39 €</strong>. Für den Audi Q6 e-tron (PPE) sind noch keine Codierungen zur Auswahl freigegeben.</div>}
-            {serviceCodings.length > 0 && <div className="mt-8 space-y-9">
+            {catalogs.map(({label, entries}) => <div key={label} className="mt-8 space-y-9">
+              {label && <h3 className="text-2xl font-black">{label}</h3>}
               {codingGroups.map((group) => {
-                const list = serviceCodings.filter((coding) => coding.uiGroup === group);
+                const list = entries.filter((coding) => coding.uiGroup === group);
                 if (!list.length) return null;
                 return (
                   <section key={group}>
@@ -262,13 +272,13 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
                   </section>
                 );
               })}
-            </div>}
+            </div>)}
 
             <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
               <h2 className="text-2xl font-black">Technische Voraussetzungen beim {name}</h2>
               {reviewFirst ? <p className="mt-3 leading-7 text-slate-600">Für die Vorprüfung sind Modelljahr, Ausstattung, verbaute Steuergeräte und deren Softwarestand wichtig. Der Auto-Scan hilft uns, den tatsächlichen SFD-Schutz zu prüfen.</p> : <>
               <p className="mt-3 leading-7 text-slate-600">Der {name} gehört zur Plattform {vehicle.platform} und wurde {years} angeboten. Für die {vehicle.diagnosticsOnly ? "Diagnose" : "Codierungen"} sind die tatsächlich verbauten Steuergeräte, der Softwarestand und die vorhandene Hardware maßgeblich. Die nötigen Hardwarevoraussetzungen stehen bei den jeweiligen Funktionen.</p>
-              <p className="mt-3 leading-7 text-slate-600">Je nach gewünschter Funktion erfolgt die Umsetzung über Codierung, Anpassung oder Grundeinstellung. Für Remote-Termine wird zusätzlich geprüft, ob Diagnoseinterface und Verbindung für die jeweilige Arbeit geeignet sind.</p>
+              <p className="mt-3 leading-7 text-slate-600">Je nach gewünschter Funktion erfolgt die Umsetzung über Codierung, Anpassung oder Grundeinstellung. Für Remote-Termine brauchst du ein geeignetes Diagnoseinterface und eine stabile Internetverbindung.</p>
               </>}
             </section>
 
@@ -286,7 +296,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
               <div><dt className="text-slate-500">Baujahre</dt><dd className="font-semibold">{years}</dd></div>
               <div><dt className="text-slate-500">Plattform</dt><dd className="font-semibold">{vehicle.platform}</dd></div>
             </dl>
-            {vehicle.endYear >= 2024 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-slate-700"><b>Fahrzeuge ab 2024:</b> {protectionReviewMessage}</div>}
+            {!profile && vehicle.endYear >= 2024 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-slate-700"><b>Fahrzeuge ab 2024:</b> {protectionReviewMessage}</div>}
 
             <Link href={mainActionHref} className="btn-primary mt-5 w-full text-center">{reviewFirst ? reviewActionLabel : vehicle.diagnosticsOnly ? "Diagnose konfigurieren" : "Jetzt konfigurieren"}</Link>
           </aside>
