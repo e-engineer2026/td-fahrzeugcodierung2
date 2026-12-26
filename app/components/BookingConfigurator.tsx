@@ -76,10 +76,11 @@ export default function BookingConfigurator({ integrated = false }: { integrated
       if (!vehicle || !Number.isInteger(y) || y < vehicle.startYear || y > vehicle.endYear || !Array.isArray(data.codings)) return;
       const sfd1 = Boolean(vehicle.sfd1From && y >= vehicle.sfd1From && y < 2024);
       const review = needsProtectionReview(y, vehicle);
-      const ids = new Set(vehicleSpecificCodings(vehicle, y, sfd1, review).map((entry) => entry.id));
+      const restored = vehicleSpecificCodings(vehicle, y, sfd1, review);
+      const requested = new Set(data.codings);
       setBrand(vehicle.brand); setVehicleModel(vehicle.model); setYear(y);
       setMode(data.mode === "remote" ? "remote" : "onsite");
-      setSelected(data.codings.filter((id: unknown): id is string => typeof id === "string" && ids.has(id)).filter((id: string, i: number, all: string[]) => all.indexOf(id) === i));
+      setSelected(restored.filter(entry=>requested.has(entry.id) || entry.included?.some(item=>requested.has(item.id))).map(entry=>entry.id));
     } catch { /* Invalid links leave the configurator untouched. */ }
   }, [integrated]);
   useEffect(() => {
@@ -153,7 +154,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   const query=integrated?cart.query:"";
   const retrofitEntries=useMemo(()=>integrated&&selectedVehicle&&year?homeRetrofitsFor(selectedVehicle,year):[],[integrated,selectedVehicle,year]);
   const chosenRetrofits=retrofitEntries.filter(entry=>cart.retrofits.includes(entry.id));
-  const shown = available.filter(entry=>serviceMatches(query,entry.name)).filter((entry) => !showSelectedOnly || selected.includes(entry.id)).filter((entry) => query.trim() || activeGroup === "Alle" || displayCodingGroup(entry) === activeGroup);
+  const shown = available.filter(entry=>serviceMatches(query,[entry.name,...(entry.included??[]).map(item=>item.name)].join(" "))).filter((entry) => !showSelectedOnly || selected.includes(entry.id)).filter((entry) => query.trim() || activeGroup === "Alle" || displayCodingGroup(entry) === activeGroup);
   const selectedEntries = available.filter((entry) => selected.includes(entry.id));
   // Unverified platform references are selectable for review, not confirmed purchases.
   const chosenPackages=growthServices.filter(entry=>packageSelection.includes(entry.slug)&&packageAvailable(entry.slug,mode));

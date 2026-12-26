@@ -26,7 +26,7 @@ export default function Home() {
     <header className="td-header">
       <div className="td-container td-header-inner">
         <div className="td-brand td-header-brand"><Link href="/" className="td-logo-shine" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></Link><span className="td-brand-text"><span className="td-brand-title-row"><Link href="/">Fahrzeugcodierung</Link></span><span className="td-brand-location">Leipzig-Süd - Remote deutschlandweit</span></span></div>
-        <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><Link href="/konto/wissenswertes" prefetch={false}>Wissenswertes</Link><a href="#kontakt">Kontakt</a></nav>
+        <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><Link href="/wissenswertes" prefetch={false}>Wissenswertes</Link><a href="#kontakt">Kontakt</a></nav>
         <div className="td-header-actions"><BusinessRatingBadge profileUrl={googleBusiness} /><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
       <SelectedVehicleHeader />
@@ -56,7 +56,7 @@ export default function Home() {
     <UpcomingAppointments />
     <ContactBox homeReviewUrl={googleReview} homeProfileUrl={googleBusiness} />
 
-    <section id="faq" className="td-container py-4" aria-label="Wissenswertes"><Link href="/konto/wissenswertes" prefetch={false} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-blue-800"><span className="flex min-w-0 items-center gap-3"><LockKeyhole size={20} className="shrink-0" aria-hidden="true"/><span><strong className="block">Wissenswertes</strong><small className="block text-slate-600">Häufige Fragen · Zugang mit Anmeldung</small></span></span><ArrowRight size={18} className="shrink-0" aria-hidden="true"/></Link></section>
+    <section id="faq" className="td-container py-4" aria-label="Wissenswertes"><Link href="/wissenswertes" prefetch={false} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-blue-800"><span className="flex min-w-0 items-center gap-3"><span><strong className="block">Wissenswertes</strong><small className="block text-slate-600">Häufige Fragen und Antworten</small></span></span><ArrowRight size={18} className="shrink-0" aria-hidden="true"/></Link></section>
 
     <footer className="td-footer">
       <div className="td-container">

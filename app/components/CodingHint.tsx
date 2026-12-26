@@ -42,10 +42,11 @@ function points(value: string) {
 export default function CodingHint({entry, remote = true}: {entry: UnifiedCodingEntry; remote?: boolean}) {
   const id = useId();
   const anchor = useRef<HTMLButtonElement>(null);
-  const example = mayShowAssistExample(entry) ? getCodingExample(entry.name) : undefined;
+  const example = !entry.included && mayShowAssistExample(entry) ? getCodingExample(entry.name) : undefined;
   const hardware = Array.from(new Set([entry.hardware, example?.hardware].flatMap(v => v ? points(v) : [])));
   const rows = [
-    ["Details", example?.benefit || codingExplanation(entry.name)],
+    ["Enthaltene Einstellungen", entry.included?.map(item=>item.name).join("\n")],
+    ["Details", !entry.included && (example?.benefit || codingExplanation(entry.name))],
     ["Hardware", hardware.join("\n")],
     ["Hinweise", entry.requirements],
     ["Diagnosezugang", remote && entry.interfaceInfo],

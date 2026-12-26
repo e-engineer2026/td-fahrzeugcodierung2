@@ -16,6 +16,7 @@ export type UnifiedCodingEntry = {
   sfd?: "Ja" | "Nein" | "Unklar";
   source: "vehicle" | "platform";
   reviewOnly?: boolean;
+  included?: {id: string; name: string}[];
 };
 
 export function mergePrerequisites(...values: Array<string | undefined>): string | undefined {

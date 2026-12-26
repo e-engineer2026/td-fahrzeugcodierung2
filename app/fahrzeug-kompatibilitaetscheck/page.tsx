@@ -31,7 +31,7 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
   const sfd1=!!dates.sfd1&&year>=yearOf(dates.sfd1);
   const entries=selected&&!review&&!selected.diagnosticsOnly?vehicleSpecificCodings(selected,year,sfd1,false).filter(v=>v.id!=="vehicle-diagnose"):[];
   const terms=normalize(query).split(" ").filter(Boolean);
-  const results=entries.filter(v=>terms.every(t=>normalize(v.name).includes(t)));
+  const results=entries.filter(v=>terms.every(t=>normalize([v.name,...(v.included??[]).map(item=>item.name)].join(" ")).includes(t)));
   const contact="https://wa.me/4915563047044?text="+encodeURIComponent("Hallo, ich möchte die Kompatibilität prüfen lassen: "+brand+" "+model+", Baujahr "+year+(query?", Wunschfunktion: "+query:"")+".");
   return <main className="container-x min-h-screen max-w-5xl py-8 sm:py-12">
     <Link href="/" className="text-sm font-bold text-blue-700 hover:underline">← Zur Startseite</Link>

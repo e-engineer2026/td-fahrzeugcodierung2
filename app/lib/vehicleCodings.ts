@@ -1,4 +1,4 @@
-import { sfd2Options, sfd2Profile } from "./sfd2Codings";
+import { sfd2Options, sfd2Profile, type OptionId } from "./sfd2Codings";
 import { curateCodingEntries, type UnifiedCodingEntry, mergePrerequisites } from "./codingDisplay";
 import { isSmartphoneAidId, smartphoneAidForVehicle } from "../data/smartphoneAid";
 import { cockpitDesignForVehicle, isCockpitDesignName } from "../data/cockpitDesigns";
@@ -124,6 +124,39 @@ function leonKlCodings(): UnifiedCodingEntry[] {
   ];
 }
 
+// Group only related settings available for this variant at one identical price.
+const settingGroups: {key:string; name:string; ids: OptionId[]}[] = [
+  {key:"mfa", name:"MFA-Anpassung", ids:["tank","speed","lang","date","time","temp","press","fuel","volume","distance"]},
+  {key:"performance", name:"Sport- und Motoranzeigen", ids:["oil","gearbox","turbo","torque","power","gforce","lap"]},
+  {key:"cockpit", name:"Cockpit-Anzeigen", ids:["gear","phone","compass"]},
+  {key:"pdc", name:"Einparkhilfe – Töne und Lautstärke", ids:["pdcRear","pdcFront","pdcSoundRear","pdcSoundFront","pdcStart"]},
+  {key:"climate", name:"Klimaautomatik anpassen", ids:["fan","air","care","climate"]},
+  {key:"puddle", name:"Einstiegsbeleuchtung", ids:["puddle","passenger"]},
+  {key:"home", name:"Coming Home und Leaving Home", ids:["coming","leaving"]},
+  {key:"confirmation", name:"Blinkbestätigung beim Ver- und Entriegeln", ids:["lock","unlock"]},
+];
+
+function groupedSettings(options: OptionId[]): UnifiedCodingEntry[] {
+  const result: UnifiedCodingEntry[] = [];
+  const used = new Set<OptionId>();
+  for (const id of options) {
+    if (used.has(id)) continue;
+    const item = sfd2Options[id];
+    const group = settingGroups.find(g => g.ids.includes(id));
+    const members = group?.ids.filter(key => options.includes(key) && sfd2Options[key].price === item.price) ?? [];
+    const bundle = members.length > 1 ? group : undefined;
+    if (bundle) members.forEach(key => used.add(key));
+    result.push({
+      id: bundle ? "vehicle-sfd2-bundle-"+bundle.key+"-"+item.price : "vehicle-sfd2-"+id,
+      name: bundle?.name ?? item.name, price: item.price,
+      uiGroup: sfd2Groups[item.category], source: "vehicle",
+      hardware: id === "mirror" ? "Elektrisch anklappbare Außenspiegel" : undefined,
+      included: bundle ? members.map(key => ({id:"vehicle-sfd2-"+key,name:sfd2Options[key].name})) : undefined,
+    });
+  }
+  return result;
+}
+
 export function vehicleSpecificCodings(
   vehicle: Vehicle,
   year: number,
@@ -134,14 +167,7 @@ export function vehicleSpecificCodings(
   if (year >= 2024) {
     const profile = !vehicle.diagnosticsOnly && sfd2Profile(vehicle.brand, vehicle.model, year);
     if (!profile) return [];
-    return profile.options.map((id): UnifiedCodingEntry => {
-      const item = sfd2Options[id];
-      return {
-        id: "vehicle-sfd2-" + id, name: item.name, price: item.price,
-        uiGroup: sfd2Groups[item.category], source: "vehicle",
-        hardware: id === "mirror" ? "Elektrisch anklappbare Außenspiegel" : undefined,
-      };
-    });
+    return groupedSettings(profile.options);
   }
 
   const ids = new Set(codingsForVehicle(vehicle));
