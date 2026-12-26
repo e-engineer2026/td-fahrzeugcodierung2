@@ -61,7 +61,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment, m
       `Aktionsrabatt (${snapshot.rate} %): -${snapshot.discount} €`,
       "Für alle Kunden ohne Anmeldung, gültig bis einschließlich 31.01.2027.",
       ...(snapshot.sfdFee ? [`Im Normalpreis enthalten: Freischaltung ${snapshot.sfdFee.toFixed(2).replace(".", ",")} € (Aktionsrabatt berücksichtigt).`] : []),
-      `${snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot:":"Mein Preis:"} ${snapshot.total} €`,
+      `${snapshot.hasRetrofits?"Richtpreis":snapshot.review?"Angebot:":"Mein Preis:"} ${snapshot.total} €`,
       "",
       "Bitte kurz Machbarkeit und Termin bestätigen.",
     ];
@@ -84,7 +84,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment, m
             <div className="mt-4 grid gap-2 text-center min-[380px]:grid-cols-3">
               <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Normalpreis</div><div className="td-cart-price mt-1 font-black">{snapshot.subtotal} €</div></div>
               <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Aktionsrabatt</div><div className="td-cart-price mt-1 font-black text-blue-700">−{snapshot.discount} €</div><div className="mt-1 text-xs text-slate-500">({snapshot.rate} %)</div></div>
-              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change td-cart-price td-cart-total mt-1 font-black">{snapshot.total} €</div></div>
+              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change td-cart-price td-cart-total mt-1 font-black">{snapshot.total} €</div></div>
             </div>
             {Boolean(snapshot.packageSubtotal)&&<p className="mt-2 text-sm text-slate-600">Pauschalleistungen: {snapshot.packageSubtotal?.toFixed(2).replace(".",",")} € · nicht rabattiert.</p>}
             {(!snapshot.packageSubtotal || Boolean(snapshot.discountableSubtotal))&&<div className="mt-3 rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm leading-6 text-slate-600">

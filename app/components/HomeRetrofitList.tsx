@@ -37,10 +37,10 @@ export default function HomeRetrofitList({brand,model,year,initialQuery="",showS
    <div className="td-coding-group-body">
     {!shown.length&&<p className="p-3 text-xs text-slate-600">{entries.length?"Keine passende Nachrüstung gefunden.":"Keine belegte Nachrüst-Codierung für dieses Modell und Baujahr hinterlegt."}</p>}
     {shown.map(entry=><div key={entry.id} className="td-coding-item">
-     <label className="flex items-start justify-between gap-2 cursor-pointer"><span className="flex min-w-0 flex-1 items-start"><input type="checkbox" checked={chosen.includes(entry.id)} onChange={()=>{if(!chosen.includes(entry.id))window.dispatchEvent(new Event("td-coding-added"));trackAnalytics(chosen.includes(entry.id)?"retrofit_deselected":"retrofit_selected",{coding:entry.title,price:entry.price});toggleRetrofit(key,entry.id)}}/><span className="font-bold">{entry.title}</span></span><b className="td-retrofit-price">ab {entry.price} €</b></label>
+     <label className="flex items-start justify-between gap-2 cursor-pointer"><span className="flex min-w-0 flex-1 items-start"><input type="checkbox" checked={chosen.includes(entry.id)} onChange={()=>{if(!chosen.includes(entry.id))window.dispatchEvent(new Event("td-coding-added"));trackAnalytics(chosen.includes(entry.id)?"retrofit_deselected":"retrofit_selected",{coding:entry.title,price:entry.price});toggleRetrofit(key,entry.id)}}/><span className="font-bold">{entry.title}</span></span><b className="td-retrofit-price">{entry.price} €</b></label>
     </div>)}
    </div>
   </div>
-  <div className="td-retrofit-request"><div><b>{chosenItems.length} Nachrüstung(en) gewählt</b><small>Richtpreis ab {total} €</small></div><a href="#termin-zahlung" className="td-button"><ShoppingCart aria-hidden="true"/>Warenkorb</a></div>
+  <div className="td-retrofit-request"><div><b>{chosenItems.length} Nachrüstung(en) gewählt</b><small>Richtpreis {total} €</small></div><a href="#termin-zahlung" className="td-button"><ShoppingCart aria-hidden="true"/>Warenkorb</a></div>
  </section>;
 }
