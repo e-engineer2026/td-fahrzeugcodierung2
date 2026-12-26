@@ -9,7 +9,6 @@ import { homeVehiclePreviewEvent, homeVehicleUpdatedEvent, resolveHomeVehicleSel
 import { vehicleHeroImage, type VehicleHeroImage } from "../lib/vehicleHero";
 
 const vehicles = [
-  { src: "/hero-a6-winter.webp", brand: "Audi", label: "Audi A6 C8", alt: "Silberner Audi A6 C8 Avant mit TD-Schriftzug und eingeschalteten Scheinwerfern" },
   { src: "/hero-s6-winter.webp", brand: "Audi", label: "Audi S6 C8", alt: "Blauer Audi S6 C8 Avant mit S6-Emblem, TD-Schriftzug und eingeschalteten Scheinwerfern" },
   { src: "/hero-rs6-winter.webp", brand: "Audi", label: "Audi RS 6 C8", alt: "Roter Audi RS 6 Avant mit TD-Schriftzug vor winterlichen Bäumen" },
 ];
@@ -109,16 +108,15 @@ export default function HeroVehicleCarousel() {
     <div className="td-airplane-sky"><div className="td-airplane-flight">
       <a className="td-airplane-banner td-santa-fabric-banner td-booking-pennant"
         href="#fahrzeugauswahl"
-        aria-label="Onlinebuchung – Termin buchen"
+        aria-label="Bis 25 % auf Onlinebuchung – Termin buchen"
         onClick={event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           if (openSelectedBooking()) event.preventDefault();
         }}>
         <CalendarCheck aria-hidden="true" size={16} />
-        <strong className="td-santa-discount-copy">Onlinebuchung</strong>
+        <strong className="td-santa-discount-copy">Bis 25 % auf Onlinebuchung</strong>
       </a>
       <span className="td-airplane-rope td-santa-tow-rope" aria-hidden="true" />
-      <span className="td-airplane-banner td-santa-fabric-banner"><strong className="td-santa-discount-copy">NEU SFD2 Codierungen</strong></span><span className="td-airplane-rope td-santa-tow-rope"></span>
       <span className="td-santa-sleigh"><Image className="td-santa-frame td-santa-static" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-0" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-1" src="/santa-sleigh-mid1.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-2" src="/santa-sleigh-run.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-3" src="/santa-sleigh-mid2.webp" alt="" width={1200} height={400} /></span>
     </div></div>
     <div className="td-hero-brands" aria-label="Unterstützte Marken">{["Audi", "Volkswagen", "Škoda", "SEAT", "CUPRA"].map((brand) => { const visibleBrand = selection ? (selection.brand === "SEAT / CUPRA" ? (/cupra|formentor|born|tavascan|terramar/i.test(selection.model) ? "CUPRA" : "SEAT") : selection.brand) : vehicles[active].brand; return <span key={brand} className={brand === visibleBrand ? "is-active" : undefined}>{brand}</span>; })}</div>

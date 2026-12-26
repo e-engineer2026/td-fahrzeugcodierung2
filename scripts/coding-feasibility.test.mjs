@@ -37,7 +37,7 @@ test('all catalog model/year combinations enforce the final year and protection 
       const { sfd2Profile } = loadTs("app/lib/sfd2Codings");
       const profile = sfd2Profile(vehicle.brand, vehicle.model, year);
       assert.equal(needsProtectionReview(year, vehicle), !profile);
-      assert.deepEqual(entries.map(e=>e.id), (profile?.options ?? []).map(id=>"vehicle-sfd2-"+id), `${vehicle.model} ${year}`);
+      assert.deepEqual(entries.flatMap(e=>e.included?.map(i=>i.id)??[e.id]).sort(), (profile?.options ?? []).map(id=>"vehicle-sfd2-"+id).sort(), `${vehicle.model} ${year}`);
     }
     for (const entry of entries) assert.ok(yearAllowed(entry.name, year), `${vehicle.model} ${year}: ${entry.name}`);
     assert.equal(new Set(entries.map((e) => e.id)).size, entries.length, `${vehicle.model}: duplicate offer IDs`);
@@ -49,7 +49,7 @@ test('all catalog model/year combinations enforce the final year and protection 
 
 test('an unmarked 2024 Audi needs review without claiming SFD2 was detected', () => {
   assert.equal(needsProtectionReview(2024), true);
-  assert.deepEqual(entriesFor('A3 / S3 8Y', 2024), []);
+  assert.deepEqual(entriesFor('Q3 F3', 2024), []);
   assert.equal(needsProtectionReview(2023), false);
 });
 
@@ -154,7 +154,7 @@ test('SFD2 offers are directly bookable only within each variant and year range'
     const vehicle = vehicles.find(v => v.brand === p.brand && v.model === p.model);
     assert.ok(vehicle && !vehicle.diagnosticsOnly, p.model);
     const date = sfdDatesForVehicle({vehicleBrand:p.brand,vehicleModel:p.model}).sfd2;
-    assert.ok(date && Number(date.slice(-4)) <= p.from, p.model);
+    assert.ok(date && (Number(date.slice(-4)) <= p.from || (p.from===2024 && p.variant.includes("Facelift") && Number(date.slice(-4))===2025)), p.model);
     assert.ok(vehicle.startYear <= p.from && p.from <= p.until && p.until <= vehicle.endYear, p.model);
     assert.ok(p.options.length && new Set(p.options).size === p.options.length);
     assert.ok(p.options.every(id => sfd2Options[id]?.price > 0));
@@ -163,7 +163,7 @@ test('SFD2 offers are directly bookable only within each variant and year range'
       assert.ok(!keys.has(key)); keys.add(key);
       assert.equal(sfd2Profile(p.brand,p.model,year),p);
       const entries = entriesFor(p.model,year);
-      assert.deepEqual(entries.map(e=>[e.name,e.price]), p.options.map(id=>[sfd2Options[id].name,sfd2Options[id].price]));
+      assert.deepEqual(entries.flatMap(e=>(e.included??[e]).map(i=>[i.name,e.price])).sort(), p.options.map(id=>[sfd2Options[id].name,sfd2Options[id].price]).sort());
       assert.ok(entries.every(e=>[15,19,25].includes(e.price) && !e.reviewOnly && !e.sfd && e.source==='vehicle'));
       assert.deepEqual(vehicleSpecificCodings(vehicle,year,false,true),[]);
       assert.deepEqual(vehicleSpecificCodings({...vehicle,diagnosticsOnly:true},year,false,false),[]);
@@ -187,4 +187,15 @@ test('SEAT Leon KL MQB evo has model-specific offers only before the facelift', 
     assert.ok(list.some(e=>e.id==='vehicle-leon-kl-mirror'));
   }
   for (const year of [2024,2025,2026]) assert.ok(!entriesFor('SEAT Leon KL',year).some(e=>e.id.startsWith('vehicle-leon-kl-')));
+});
+
+test("2024 facelift uses a single price for all MFA settings",()=>{
+  for (const model of ["Golf 8 (CD)","SEAT Leon KL","CUPRA Leon KL","CUPRA Formentor KM","A3 / S3 8Y"]) {
+    const list=entriesFor(model,2024);
+    assert.deepEqual(list,entriesFor(model,2025));
+    const mfa=list.filter(e=>e.name==="MFA-Anpassung");
+    assert.equal(mfa.length,1,model);
+    assert.equal(mfa[0].price,15);
+    assert.ok(mfa[0].included.length>=2);
+  }
 });

@@ -29,7 +29,8 @@ type Snapshot = {
   requestYear?:string;
 };
 
-export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }: {
+export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment, modePicker }: {
+  modePicker?: React.ReactNode;
   snapshot: Snapshot | null;
   onBook: () => void;
   onPayment: () => void;
@@ -60,7 +61,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
       `Aktionsrabatt (${snapshot.rate} %): -${snapshot.discount} €`,
       "Für alle Kunden ohne Anmeldung, gültig bis einschließlich 31.01.2027.",
       ...(snapshot.sfdFee ? [`Im Normalpreis enthalten: Freischaltung ${snapshot.sfdFee.toFixed(2).replace(".", ",")} € (Aktionsrabatt berücksichtigt).`] : []),
-      `${snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot:":"Mein Preis:"} ${snapshot.total} €`,
+      `${snapshot.hasRetrofits?"Richtpreis":snapshot.review?"Angebot:":"Mein Preis:"} ${snapshot.total} €`,
       "",
       "Bitte kurz Machbarkeit und Termin bestätigen.",
     ];
@@ -83,14 +84,15 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment }:
             <div className="mt-4 grid gap-2 text-center min-[380px]:grid-cols-3">
               <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Normalpreis</div><div className="td-cart-price mt-1 font-black">{snapshot.subtotal} €</div></div>
               <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Aktionsrabatt</div><div className="td-cart-price mt-1 font-black text-blue-700">−{snapshot.discount} €</div><div className="mt-1 text-xs text-slate-500">({snapshot.rate} %)</div></div>
-              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis ab":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change td-cart-price td-cart-total mt-1 font-black">{snapshot.total} €</div></div>
+              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change td-cart-price td-cart-total mt-1 font-black">{snapshot.total} €</div></div>
             </div>
             {Boolean(snapshot.packageSubtotal)&&<p className="mt-2 text-sm text-slate-600">Pauschalleistungen: {snapshot.packageSubtotal?.toFixed(2).replace(".",",")} € · nicht rabattiert.</p>}
             {(!snapshot.packageSubtotal || Boolean(snapshot.discountableSubtotal))&&<div className="mt-3 rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm leading-6 text-slate-600">
               <div className="mt-1 font-semibold text-blue-700">{snapshot.nextTier ? `Noch ${snapshot.nextDifference} € bis ${snapshot.nextTier} € (${snapshot.nextTier === "50" ? 10 : snapshot.nextTier === "100" ? 15 : snapshot.nextTier === "150" ? 20 : 25} % Rabatt).` : "25 % Maximalrabatt erreicht."}</div>
               <div className="td-discount-track" data-rate={snapshot.rate} role="progressbar" aria-label="Fortschritt zur nächsten Rabattstufe" aria-valuemin={0} aria-valuemax={Number(snapshot.nextTier || 200)} aria-valuenow={Math.min((snapshot.discountableSubtotal??Number(snapshot.subtotal.replace(/\./g, "").replace(",", "."))), Number(snapshot.nextTier || 200))}><div style={{ width: `${Math.min(100, (snapshot.discountableSubtotal??Number(snapshot.subtotal.replace(/\./g, "").replace(",", "."))) / Number(snapshot.nextTier || 200) * 100)}%` }} /></div><p className="mt-2">Gültig vom 04.10.2026 bis einschließlich 31.01.2027.</p>
             </div>}
-            <BookingEmbed url={snapshot.calUrl} mode={snapshot.mode} service="configurator" onBook={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} />
+            {modePicker}
+            <BookingEmbed key={snapshot.mode} url={snapshot.calUrl} mode={snapshot.mode} service="configurator" onBook={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} />
             {snapshot.review ? <p className="mt-2 text-xs text-slate-600">Technische Freigabe und verbindliche Preisbestätigung vor Zahlung. Freischaltung bei Bedarf +10 €, sofern nicht berücksichtigt.</p> : snapshot.mode === "onsite" ? <details className="mt-3 rounded-xl border border-blue-100 bg-white p-3 text-sm text-slate-700"><summary className="cursor-pointer font-semibold">Optionale Vorauszahlung</summary><p className="mt-2">Direkt beim Termin: Bar · PayPal · Sofortüberweisung.</p><a href={`https://paypal.me/TiDrechsler/${snapshot.total.replace(/\./g, "").replace(",", ".")}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" aria-label={`Gesamtbetrag ${snapshot.total} € im Voraus per PayPal zahlen`} className="inline-block mt-2 text-sm font-semibold text-blue-700 underline">Freiwillig per PayPal vorauszahlen</a></details> : <p className="mt-2 text-xs text-slate-600">Remote: 70 % vor Beginn nach Bestätigung, 30 % nach Durchführung.</p>}
             <details className="mt-4 rounded-xl border border-blue-200 bg-white p-4"><summary className="cursor-pointer font-bold text-blue-700">Auswahl speichern & persönliches Angebot anfragen</summary><RequestComposer key={snapshot.vehicle+snapshot.mode+snapshot.codings.join("|")} selection={{vehicle:snapshot.requestVehicle??snapshot.vehicle,year:snapshot.requestYear??"",mode:snapshot.mode,services:snapshot.codings,estimateCents:Math.round(Number(snapshot.total.replace(/\./g,"").replace(",","."))*100)}}/></details>
             <a href={whatsappUrl} onClick={() => { if (snapshot.mode === "onsite") setShowArrival(true); }} target="_blank" rel="noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-3 font-semibold text-emerald-800 hover:bg-emerald-50 sm:w-auto">

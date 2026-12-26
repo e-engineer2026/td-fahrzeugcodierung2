@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { vehicleSpecificCodings } from "../lib/vehicleCodings";
+import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
-import { ArrowRight, BookOpen, MapPin, PackageCheck, Settings2, Wifi, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, PackageCheck, Settings2, Wrench } from "lucide-react";
 import Link from "next/link";
-import { brands, vehicles } from "../data/catalog";
+import { vehicles } from "../data/catalog";
 import { serviceVehicleKey, setServiceVehicle, setServiceQuery, useServiceCart, useServicePanel, selectServicePanel, panelForHash } from "../lib/homeServiceCart";
 import { homeBookingModeEvent, homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
 
@@ -18,10 +19,15 @@ export default function HomeVehicleFinder() {
   const [model, setModel] = useState("");
   const [year, setYear] = useState(0);
   const [mode, setMode] = useState<"onsite" | "remote">("onsite");
-  const models = vehicles.filter((item) => item.brand === brand).sort((a, b) => a.model.localeCompare(b.model, "de", { numeric: true, sensitivity: "base" }));
+  const [badge,setBadge] = useState("");
+  const models = vehicles.filter((item) => item.brand === brand && (!badge || item.model.startsWith(badge+" "))).sort((a, b) => a.model.localeCompare(b.model, "de", { numeric: true, sensitivity: "base" }));
   const vehicle = models.find((item) => item.model === model);
   const years = vehicle ? Array.from({ length: vehicle.endYear - vehicle.startYear + 1 }, (_, i) => vehicle.endYear - i) : [];
   const ready = Boolean(vehicle && years.includes(year));
+  const count = useMemo(() => vehicle && ready && !vehicle.diagnosticsOnly
+    ? vehicleSpecificCodings(vehicle,year,Boolean(vehicle.sfd1From && year>=vehicle.sfd1From && year<2024),false).length : 0,[vehicle,ready,year]);
+  const makes = ["Volkswagen","Audi","Škoda","SEAT","CUPRA"];
+  const active = brand==="SEAT / CUPRA" ? (badge || model.split(" ")[0]) : brand;
   const query = { brand, model, year: String(year), mode };
   const cartKey = serviceVehicleKey(brand,model,year);
   const cart = useServiceCart(cartKey);
@@ -34,18 +40,24 @@ export default function HomeVehicleFinder() {
   useEffect(() => {
     const synchronize = (event: Event) => {
       const selection = (event as CustomEvent<HomeVehicleSelection>).detail;
+      setBadge(selection.brand==="SEAT / CUPRA" ? selection.model.split(" ")[0] : "");
       setBrand(selection.brand);
       setModel(selection.model);
       setYear(selection.year);
       setMode(selection.mode);
     };
+    const syncMode = (event: Event) => {
+      const value = (event as CustomEvent<string>).detail;
+      if (value === "onsite" || value === "remote") setMode(value);
+    };
+    window.addEventListener(homeBookingModeEvent, syncMode);
     window.addEventListener(homeVehicleUpdatedEvent, synchronize);
     try {
       if (window.location.hash === "#buchen" && !window.location.search && !window.sessionStorage.getItem("td_vehicle_prefill")) {
         document.getElementById("fahrzeugauswahl")?.scrollIntoView({ block: "start" });
       }
     } catch { /* The form remains usable when browser storage is disabled. */ }
-    return () => window.removeEventListener(homeVehicleUpdatedEvent, synchronize);
+    return () => { window.removeEventListener(homeVehicleUpdatedEvent, synchronize); window.removeEventListener(homeBookingModeEvent, syncMode); };
   }, []);
 
   useEffect(() => {
@@ -76,29 +88,31 @@ export default function HomeVehicleFinder() {
     setYear(nextYear);
     preview(brand, model, nextYear);
     if (!vehicle || !years.includes(nextYear)) return;
+    if (panel === "none") selectServicePanel("coding");
     const detail: HomeVehicleSelection = { brand, model, year: nextYear, mode, scrollToBooking: false };
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
 
-  function selectMode(nextMode: "onsite" | "remote") {
-    setMode(nextMode);
-    window.dispatchEvent(new CustomEvent(homeBookingModeEvent,{detail:nextMode}));
-    if (!ready) return;
-    const detail: HomeVehicleSelection = { brand, model, year, mode: nextMode, scrollToBooking: false };
-    window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
-  }
-
   return <><div className="td-finder" role="group" aria-labelledby="finder-title">
-    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Angebot &amp; Buchung</li></ol>
-    <div className="td-finder-top">
-      <div><h2 id="finder-title">Dein Fahrzeug.</h2></div>
-      <div className="td-mode" role="group" aria-label="Terminart">
-        <button type="button" aria-pressed={mode === "onsite"} onClick={() => selectMode("onsite")}><MapPin aria-hidden="true" />Vor Ort in Leipzig</button>
-        <button type="button" aria-pressed={mode === "remote"} onClick={() => selectMode("remote")}><Wifi aria-hidden="true" />Per Remote</button>
+    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Buchung</li></ol>
+    <div className="td-showroom">
+      <div>
+        <strong id="finder-title">{model ? (brand==="SEAT / CUPRA" ? model : (brand==="Volkswagen"?"VW":brand)+" "+model) : "Marke wählen"}</strong>
+        {ready && <p>{[year, vehicle?.platform==="MQBevo"?"MQB evo":vehicle?.platform, count ? count+" Codierungen" : "Diagnose & Kontakt"].filter(Boolean).join(" · ")}</p>}
+        <div className="td-makes" role="group" aria-label="Marke direkt wählen">
+          {makes.map((make,i)=><button type="button" key={make} aria-pressed={active===make} onClick={()=>{
+            if(active===make)return;
+            const next=i>=3?"SEAT / CUPRA":make;
+            setBadge(i>=3?make:"");setBrand(next);setModel("");setYear(0);preview(next,"");
+          }}>
+            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              {i===0?<><circle cx="20" cy="13" r="11"/><path d="M15 4l5 8 5-8M10 9l6 12 4-7 4 7 6-12"/></>:i===1?[8,16,24,32].map(x=><circle key={x} cx={x} cy="13" r="7"/>):i===2?<><circle cx="20" cy="13" r="11"/><path d="M11 8l8 3-5-6 8 5-2-6q7 3 5 11h4l-3 3H15l2-3Z"/></>:i===3?<path fill="currentColor" stroke="none" d="M8 5Q8 2 15 2H27Q32 2 32 7H14L32 16V21L8 9ZM8 11L31 23H14Q8 23 8 18H24L8 15Z"/>:<path d="M5 4l15 5 15-5-10 10 5 7-10-9-10 9 5-7Z"/>}
+            </svg>{i===0?"VW":make}
+          </button>)}
+        </div>
       </div>
     </div>
     <div className="td-finder-fields">
-      <label className="td-brand-field" data-current-step={!brand}><span>Marke</span><select required value={brand} onChange={(e) => { setBrand(e.target.value); setModel(""); setYear(0); preview(e.target.value, ""); }}><option value="">Marke wählen</option>{[...brands].sort((a,b)=>a.localeCompare(b,"de")).map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
       <label data-current-step={Boolean(brand && !model)}><span>Modell / Generation</span><select required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
       <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Jahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
     </div>
@@ -111,7 +125,7 @@ export default function HomeVehicleFinder() {
         {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span></button>}
       </div>
     </section>
-    {mode === "remote" && <p className="td-remote-note">Mit eigenem Diagnoseinterface, Windows-PC/Laptop, stabiler Internetverbindung und vereinbarter Remote-Software. Interface und Spannungsversorgung stimmen wir vorher ab.</p>}
+
   </div>
     {retrofitOpen && ready && <section id="nachruestungen" className={`td-retrofit-open booking-flow ${cart.query.trim()?"td-search-active":""}`} aria-label="Nachrüstungen auswählen"><HomeRetrofitList key={JSON.stringify([brand,model,year])} brand={brand} model={model} year={year} mode={mode} initialQuery={retrofitQuery} /></section>}
   </>;

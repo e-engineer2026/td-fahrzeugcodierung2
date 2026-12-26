@@ -10,10 +10,14 @@ test("coding rows show the listed price without precheck badge or from prefix",(
  assert.ok(c.includes('review: needsRetrofitReview, hasRetrofits: chosenRetrofits.length>0'));
  assert.match(c,/Nachrüstung: \{entry.title\}/);
 });
-test("only retrofit selections carry a from-price label in combined offer and WhatsApp",()=>{
+test("retrofit prices omit the from prefix in list, cart and WhatsApp",()=>{
+ for(const name of ["HomeRetrofitList","BookingConfigurator","ConfiguratorLiveActions","MobileContactBar"]) {
+   assert.doesNotMatch(read("app/components/"+name+".tsx"),/Richtpreis ab|>ab \{entry\.price\}/);
+ }
  const actions=read("app/components/ConfiguratorLiveActions.tsx");
- assert.match(actions,/snapshot\.hasRetrofits\?"Richtpreis ab"/);
+ assert.match(actions,/snapshot\.hasRetrofits\?"Richtpreis"/);
  assert.match(actions,/!snapshot\.review && snapshot\.mode/);
  const mobile=read("app/components/MobileContactBar.tsx");
- assert.match(mobile,/dataset\.hasRetrofits==="true"\?"Richtpreis ab"/);
+ assert.match(mobile,/dataset\.hasRetrofits==="true"\?"Richtpreis"/);
 });
+

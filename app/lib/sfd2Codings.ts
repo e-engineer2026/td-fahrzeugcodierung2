@@ -91,7 +91,7 @@ export const sfd2Profiles: Sfd2Profile[] = [
     options: ["staging", "speed", "mirror", "puddle", "passenger", "pdcRear", "pdcFront", "pdcSoundRear", "pdcSoundFront", "pdcStart"],
   },
   {
-    brand: "Audi", model: "A3 / S3 8Y", variant: "A3 8Y · Facelift", from: 2025, until: 2026,
+    brand: "Audi", model: "A3 / S3 8Y", variant: "A3 8Y · Facelift", from: 2024, until: 2026,
     // https://carista.com/de-eu/apps/supported-cars/audi/a3/8yfl
     options: ["tank", "logo", "style", "compass", "oil", "gearbox", "turbo", "torque", "power", "gforce", "date", "time", "temp", "press", "fuel", "volume", "distance", "wiper"],
   },
@@ -156,7 +156,7 @@ export const sfd2Profiles: Sfd2Profile[] = [
     options: ["staging", "speed", "lap", "pdcRear", "pdcFront", "pdcSoundRear", "pdcSoundFront", "pdcStart"],
   },
   {
-    brand: "SEAT / CUPRA", model: "SEAT Leon KL", variant: "SEAT Leon IV · Facelift", from: 2025, until: 2026,
+    brand: "SEAT / CUPRA", model: "SEAT Leon KL", variant: "SEAT Leon IV · Facelift", from: 2024, until: 2026,
     // https://carista.com/de/apps/supported-cars/seat/leon/mk4-fl
     options: ["tank", "logo", "style", "compass", "oil", "gearbox", "turbo", "torque", "power", "gforce", "date", "time", "temp", "press", "fuel", "volume", "distance", "wiper"],
   },
@@ -176,12 +176,12 @@ export const sfd2Profiles: Sfd2Profile[] = [
     options: ["staging", "speed", "lap", "fan", "air", "pdcRear", "pdcFront", "pdcSoundRear", "pdcSoundFront", "pdcStart"],
   },
   {
-    brand: "SEAT / CUPRA", model: "CUPRA Leon KL", variant: "CUPRA Leon IV · Facelift", from: 2025, until: 2026,
+    brand: "SEAT / CUPRA", model: "CUPRA Leon KL", variant: "CUPRA Leon IV · Facelift", from: 2024, until: 2026,
     // https://carista.com/de/apps/supported-cars/cupra/leon/mk4-fl_sfd2
     options: ["tank", "logo", "style", "compass", "oil", "gearbox", "turbo", "torque", "power", "gforce", "date", "time", "temp", "press", "fuel", "volume", "distance", "wiper"],
   },
   {
-    brand: "SEAT / CUPRA", model: "CUPRA Formentor KM", variant: "CUPRA Formentor · Facelift", from: 2025, until: 2026,
+    brand: "SEAT / CUPRA", model: "CUPRA Formentor KM", variant: "CUPRA Formentor · Facelift", from: 2024, until: 2026,
     // https://carista.com/de-eu/apps/supported-cars/cupra/formentor/1st-gen-fl
     options: ["tank", "logo", "style", "compass", "oil", "gearbox", "turbo", "torque", "power", "gforce", "date", "time", "temp", "press", "fuel", "volume", "distance", "wiper"],
   },

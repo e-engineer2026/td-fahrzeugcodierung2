@@ -6,6 +6,7 @@ import GoogleAnalytics from "./components/GoogleAnalytics";
 import MobileContactBar from "./components/MobileContactBar";
 import "./globals.css";
 import "./booking-overrides.css";
+import "./konfigurator-preview.css";
 
 const siteUrl = "https://td-fahrzeugcodierung.de";
 const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=TD-Fahrzeugcodierung&query_place_id=ChIJbx46otT5pkcRX9IqdbeMmdU";

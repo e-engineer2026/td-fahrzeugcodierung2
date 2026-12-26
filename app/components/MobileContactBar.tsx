@@ -17,6 +17,7 @@ export default function MobileContactBar() {
   const [hasPackageSelection,setHasPackageSelection]=useState(false);
   const [hasRetrofitSelection, setHasRetrofitSelection] = useState(false);
   const [selectionCount, setSelectionCount] = useState(0);
+  const [progress,setProgress]=useState(0);
   const [summaryPrice, setSummaryPrice] = useState("");
   const [calendarUrl, setCalendarUrl] = useState("/#fahrzeugauswahl");
   const [whatsappUrl, setWhatsappUrl] = useState("https://wa.me/4915563047044");
@@ -33,6 +34,7 @@ export default function MobileContactBar() {
       setHasSelection(selected);
       setSelectionCount(count);
 
+      setProgress(Math.min(100,Number(configurator?.dataset.progress||0)/2));
       setSummaryPrice(selected ? `Rabatt: −${configurator?.dataset.discount || "0,00"} € · Gesamt: ${configurator?.dataset.total || "0,00"} €` : "");
       setCalendarUrl(selected && calUrl ? "#termin-zahlung" : "/#buchen");
 
@@ -56,7 +58,7 @@ export default function MobileContactBar() {
           `Normalpreis: ${subtotal} €`,
           `Rabatt: -${discount} €`,
           ...(Number((configurator.dataset.sfdFee || "0").replace(",", ".")) > 0 ? [`Im Normalpreis enthalten: SFD1-Freischaltung ${configurator.dataset.sfdFee} € (Aktionsrabatt berücksichtigt).`] : []),
-          `${configurator.dataset.hasRetrofits==="true"?"Richtpreis ab":configurator.dataset.retrofitReview==="true"?"Angebot:":"Mein Preis:"} ${total} €`,
+          `${configurator.dataset.hasRetrofits==="true"?"Richtpreis":configurator.dataset.retrofitReview==="true"?"Angebot:":"Mein Preis:"} ${total} €`,
           "",
           "Bitte kurz Machbarkeit und Termin bestätigen.",
         ];
@@ -111,6 +113,7 @@ export default function MobileContactBar() {
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
+        {hasSelection && <div className="td-meter mobile-meter"><i style={{width:progress+"%"}} /></div>}
         {hasSelection && <a href="#termin-zahlung" className="mx-auto mb-2 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 break-words"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong></span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Auswahl ansehen →</span></a>}
         <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5">
           <a
@@ -133,13 +136,19 @@ export default function MobileContactBar() {
             type="button"
             aria-haspopup={hasSelection || directService ? undefined : "dialog"}
             onClick={() => {
+              const picker = document.getElementById("terminart");
+              if (hasSelection && picker) {
+                picker.focus({preventScroll:true});
+                picker.scrollIntoView({block:"center"});
+                return;
+              }
               if (openSelectedBooking()) return;
               track("mobile_booking_options");
               bookingDialog.current?.showModal();
             }}
             className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
-            <CalendarCheck className="h-4 w-4" aria-hidden="true" />{hasSelection ? (calendarUrl === "#termin-zahlung" ? "Auswahl buchen" : "Auswahl prüfen") : "Termin buchen"}
+            <CalendarCheck className="h-4 w-4" aria-hidden="true" />{hasSelection ? (calendarUrl === "#termin-zahlung" ? "Terminart wählen" : "Auswahl prüfen") : "Termin buchen"}
           </button>
           <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[11px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
         </div>
