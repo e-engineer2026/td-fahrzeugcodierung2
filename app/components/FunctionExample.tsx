@@ -44,6 +44,11 @@ function exampleForFunction(name: string): string | undefined {
   return undefined;
 }
 
+export function getCodingExample(name: string) {
+  const key = exampleForFunction(name);
+  return key ? examples[key] : undefined;
+}
+
 export function hasFunctionExample(functionName: string): boolean {
   const key = exampleForFunction(functionName);
   return Boolean(key && examples[key]);
