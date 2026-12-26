@@ -45,7 +45,7 @@ export default function CodingHint({entry, remote = true}: {entry: UnifiedCoding
   const example = !entry.included && mayShowAssistExample(entry) ? getCodingExample(entry.name) : undefined;
   const hardware = Array.from(new Set([entry.hardware, example?.hardware].flatMap(v => v ? points(v) : [])));
   const rows = [
-    ["Enthaltene Einstellungen", entry.included?.map(item=>item.name).join("\n")],
+    ["Mögliche Änderungen", entry.included?.map(item=>item.name).join("\n")],
     ["Details", !entry.included && (example?.benefit || codingExplanation(entry.name))],
     ["Hardware", hardware.join("\n")],
     ["Hinweise", entry.requirements],
