@@ -33,6 +33,20 @@ body .td-theme-options button[aria-pressed=true]{background:#1359c3;color:white}
 & body .td-home .td-finder .td-service-choice:disabled{opacity:.72!important}
 & body .td-home .td-finder .td-config-steps [aria-current=step] span{background:#155bc7!important}
 & body .td-home .td-header .td-mobile-navigation nav a{color:#eaf3ff!important}
+
+& body .td-home .td-header .td-selected-vehicle,
+& body .td-home #konfigurator .td-coding-header,
+& body .td-home #konfigurator div:has(>.td-coding-group-heading){
+  background:#182230!important;color:#edf4ff!important;border-color:#35475e!important
+}
+& body .td-home .td-header .td-selected-vehicle:hover{background:#20314a!important}
+& body .td-home .td-header .td-selected-vehicle-image{background:transparent!important}
+& body .td-home .td-header .td-selected-vehicle strong,
+& body #konfigurator .td-coding-header .td-coding-model{color:#f3f7ff!important}
+& body .td-home .td-header .td-selected-vehicle small{color:#b6c8df!important}
+& body #konfigurator .td-coding-header .td-coding-step{color:#90c7ff!important}
+& body #konfigurator .td-coding-pdf button{background:#155bc7!important;color:#fff!important;border-color:#3979d8!important}
+& body #konfigurator .td-coding-pdf button:disabled{background:#32435b!important;color:#c5d5e7!important;opacity:1}
 }}
 @media screen and (prefers-color-scheme:dark){html:not([data-theme=light],[data-theme=dark]){color-scheme:dark;--ink-td:#ecf3ff;--td-ink:#ecf3ff;--accent-td:#83bdff;--edge-td:#344456;--shadow-td:0 8px 26px #0002;background:#0d1219;
 & body,& body .td-home,& body main:not(.td-home){background:#0d1219!important;color:#edf4fc!important}
@@ -59,4 +73,18 @@ body .td-theme-options button[aria-pressed=true]{background:#1359c3;color:white}
 & body .td-home .td-finder .td-service-choice:disabled{opacity:.72!important}
 & body .td-home .td-finder .td-config-steps [aria-current=step] span{background:#155bc7!important}
 & body .td-home .td-header .td-mobile-navigation nav a{color:#eaf3ff!important}
+
+& body .td-home .td-header .td-selected-vehicle,
+& body .td-home #konfigurator .td-coding-header,
+& body .td-home #konfigurator div:has(>.td-coding-group-heading){
+  background:#182230!important;color:#edf4ff!important;border-color:#35475e!important
+}
+& body .td-home .td-header .td-selected-vehicle:hover{background:#20314a!important}
+& body .td-home .td-header .td-selected-vehicle-image{background:transparent!important}
+& body .td-home .td-header .td-selected-vehicle strong,
+& body #konfigurator .td-coding-header .td-coding-model{color:#f3f7ff!important}
+& body .td-home .td-header .td-selected-vehicle small{color:#b6c8df!important}
+& body #konfigurator .td-coding-header .td-coding-step{color:#90c7ff!important}
+& body #konfigurator .td-coding-pdf button{background:#155bc7!important;color:#fff!important;border-color:#3979d8!important}
+& body #konfigurator .td-coding-pdf button:disabled{background:#32435b!important;color:#c5d5e7!important;opacity:1}
 }}
