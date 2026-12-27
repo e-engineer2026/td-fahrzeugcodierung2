@@ -116,8 +116,8 @@ export default function HeroVehicleCarousel() {
         <CalendarCheck aria-hidden="true" size={16} />
         <strong className="td-santa-discount-copy">Bis 25 % auf Onlinebuchung</strong>
       </a>
-      <span className="td-airplane-rope td-santa-tow-rope" aria-hidden="true" />
-      <span className="td-santa-sleigh"><Image className="td-santa-frame td-santa-static" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-0" src="/santa-sleigh.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-1" src="/santa-sleigh-mid1.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-2" src="/santa-sleigh-run.webp" alt="" width={1200} height={400} /><Image className="td-santa-frame td-santa-pose-3" src="/santa-sleigh-mid2.webp" alt="" width={1200} height={400} /></span>
+      <span className="td-airplane-rope" aria-hidden="true" />
+      <span className="td-airplane-body" aria-hidden="true"><Image className="td-airplane" src="/airplane-banner-tow.webp" alt="" width={960} height={320} /><span className="td-airplane-propeller" /></span>
     </div></div>
     <div className="td-hero-brands" aria-label="Unterstützte Marken">{["Audi", "Volkswagen", "Škoda", "SEAT", "CUPRA"].map((brand) => { const visibleBrand = selection ? (selection.brand === "SEAT / CUPRA" ? (/cupra|formentor|born|tavascan|terramar/i.test(selection.model) ? "CUPRA" : "SEAT") : selection.brand) : vehicles[active].brand; return <span key={brand} className={brand === visibleBrand ? "is-active" : undefined}>{brand}</span>; })}</div>
     {vehicles.map((vehicle, index) => <div key={vehicle.src} className={`td-hero-slide${showDefault && active === index ? " is-active" : ""}`} aria-hidden={!showDefault || active !== index}>
