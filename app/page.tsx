@@ -32,6 +32,9 @@ export default function Home() {
       <SelectedVehicleHeader />
     </header>
 
+    <div className="td-brand-switch">
+      <a href="/bmw-mini.html">BMW &amp; MINI Codierung <ArrowRight size={18} aria-hidden="true" /></a>
+    </div>
 
     <section className="td-hero" aria-labelledby="home-title">
       <HeroVehicleCarousel />
