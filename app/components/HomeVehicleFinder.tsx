@@ -130,6 +130,13 @@ export default function HomeVehicleFinder() {
               {i===0?<><circle cx="20" cy="13" r="11"/><path d="M15 4l5 8 5-8M10 9l6 12 4-7 4 7 6-12"/></>:i===1?[8,16,24,32].map(x=><circle key={x} cx={x} cy="13" r="7"/>):i===2?<><circle cx="20" cy="13" r="11"/><path d="M11 8l8 3-5-6 8 5-2-6q7 3 5 11h4l-3 3H15l2-3Z"/></>:i===3?<path fill="currentColor" stroke="none" d="M8 5Q8 2 15 2H27Q32 2 32 7H14L32 16V21L8 9ZM8 11L31 23H14Q8 23 8 18H24L8 15Z"/>:<path d="M5 4l15 5 15-5-10 10 5 7-10-9-10 9 5-7Z"/>}
             </svg>{i===0?"VW":make}
           </button>)}
+          <a href="/bmw-mini.html" aria-label="BMW – zur BMW- und MINI-Codierung">
+            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="20" cy="13" r="11" strokeWidth="1.7" />
+              <circle cx="20" cy="13" r="7.5" strokeWidth="1" />
+              <path fill="currentColor" stroke="none" d="M20 13h-7.5A7.5 7.5 0 0 1 20 5.5ZM20 13h7.5a7.5 7.5 0 0 1-7.5 7.5Z" />
+            </svg>BMW
+          </a>
         </div>
       </div>
     </div>
