@@ -169,8 +169,8 @@ test('SFD2 offers are directly bookable only within each variant and year range'
       assert.deepEqual(vehicleSpecificCodings({...vehicle,diagnosticsOnly:true},year,false,false),[]);
     }
   }
-  assert.equal(sfd2Profiles.length,26);
-  assert.equal(sfd2Profiles.reduce((sum,p)=>sum+p.options.length,0),340);
+  assert.equal(sfd2Profiles.length,28);
+  assert.equal(sfd2Profiles.reduce((sum,p)=>sum+p.options.length,0),423);
   assert.equal(sfd2Profile('Volkswagen','Golf 8 (CD)',2023),undefined);
   assert.equal(sfd2Profile('Audi','A6 / S6 C8',2026),undefined);
   assert.equal(sfd2Profile('Audi','Q6 e-tron (GF)',2025),undefined);
