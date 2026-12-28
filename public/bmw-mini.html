@@ -38,51 +38,348 @@ nav a{flex-direction:column;gap:4px;padding:7px 2px;font-size:11px}
 h2{font-size:21px}.inner{height:63px}.steps{margin-bottom:15px;padding-bottom:14px}
 }
 @media(max-width:370px){.hero h1{font-size:26px}.hero p{font-size:12px}.logo{font-size:12px}.glass summary small{font-size:10px}.tiles small{font-size:11px}}
-#bag{--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%203h3l3%2013h11l3-10H6M10%2020a1%201%200%201%201-2%200%201%201%200%201%201%202%200M19%2020a1%201%200%201%201-2%200%201%201%200%201%201%202%200%22/%3E%3C/svg%3E")}nav a:first-child{--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2017a9%209%200%201%201%204%203l-6%202z%20M8%208q0%207%208%208%22/%3E%3C/svg%3E")}nav a:nth-child(2){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203h4l2%205-2%202q2%204%206%206l2-2%205%202v4q-1%202-6%200Q5%2016%203%206Z%22/%3E%3C/svg%3E")}nav a:nth-child(3){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v16H4z%20M4%2010h16M8%203v4m8-4v4M9%2015l2%202%204-4%22/%3E%3C/svg%3E")}nav a:nth-child(4){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022S4%2014%204%209a8%208%200%201%201%2016%200c0%205-8%2013-8%2013ZM15%209a3%203%200%201%201-6%200%203%203%200%201%201%206%200%22/%3E%3C/svg%3E")}</style>
+#bag{--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%203h3l3%2013h11l3-10H6M10%2020a1%201%200%201%201-2%200%201%201%200%201%201%202%200M19%2020a1%201%200%201%201-2%200%201%201%200%201%201%202%200%22/%3E%3C/svg%3E")}nav a:first-child{--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2017a9%209%200%201%201%204%203l-6%202z%20M8%208q0%207%208%208%22/%3E%3C/svg%3E")}nav a:nth-child(2){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203h4l2%205-2%202q2%204%206%206l2-2%205%202v4q-1%202-6%200Q5%2016%203%206Z%22/%3E%3C/svg%3E")}nav a:nth-child(3){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v16H4z%20M4%2010h16M8%203v4m8-4v4M9%2015l2%202%204-4%22/%3E%3C/svg%3E")}nav a:nth-child(4){--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022S4%2014%204%209a8%208%200%201%201%2016%200c0%205-8%2013-8%2013ZM15%209a3%203%200%201%201-6%200%203%203%200%201%201%206%200%22/%3E%3C/svg%3E")}
+.fields{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(112px,.65fr)}
+.fields label{min-width:0;font-size:14px}
+.fields select{padding-inline:10px}
+.fields option{color:#f5f9ff;background:#121e2c}
+#vehicleNote,.model-help{font-size:14px;line-height:1.55;border-left:2px solid var(--a);padding:3px 0 3px 12px;color:#c6d6e5}
+#list .eyebrow{overflow-wrap:anywhere;letter-spacing:1px;margin-bottom:10px}
+#list .group{border-top:1px solid var(--line);padding:0}
+#list .group summary{padding:16px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:16px;gap:8px;font-weight:700}
+#list .group>summary:after{content:none}
+.group summary span{color:var(--a);font-size:13px;white-space:nowrap}
+.group summary span:after{content:' ＋'}
+.group[open] summary span:after{content:' −'}
+#list .item{gap:6px;min-height:54px}
+#list .item label{display:flex;gap:9px;align-items:center;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+#list .item input{margin:0;flex:none;width:18px;height:18px;accent-color:var(--a)}
+#list .item button{font-size:17px;width:36px;padding:4px;min-height:38px}
+#list .item strong{font-variant-numeric:tabular-nums}
+#filter{width:100%;margin:12px 0 18px;font:inherit;color:inherit;padding:12px 14px;background:#ffffff09;border:1px solid var(--line);border-radius:12px}
+#filter::placeholder{color:#afbdcc}
+#cart,#list,#vehicle{scroll-margin-top:95px}
+#cart button{flex:none}
+dialog{max-width:min(440px,90vw);border:1px solid #495566;background:#142133;color:#edf6ff;border-radius:20px;padding:22px}
+dialog::backdrop{background:#030912b3}
+@media(max-width:720px){.fields{grid-template-columns:minmax(0,1fr) 108px}.fields label:first-child{grid-column:1/-1}.fields select{font-size:15px}#list .item{font-size:14px}}
+@media(max-width:380px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
 <header><div class="inner"><a class="logo" href="#"><img src="td-logo-status.webp" alt="TD"><div>Fahrzeugcodierung<small>BMW & MINI · Leipzig-Süd</small></div></a><a id="bag" class="btn" style="margin:0" aria-label="Warenkorb" href="#vehicle">Auswahl · 0</a></div></header>
 <div class="hero"><div class="eyebrow">Fahrzeugcodierung · Leipzig</div><h1>BMW & MINI<br> <span>Codierung.</span></h1><p>Licht, Komfort und Anzeigen individuell einstellen.</p></div>
-<main><details class="glass"><summary>Pauschalleistungen <small>Diagnose · 39 €</small></summary><p>Fahrzeugdiagnose mit Auswertung · 39 €</p><a class="accent" href="#vehicle">Fahrzeug auswählen →</a></details>
+<main><details class="glass"><summary>Service &amp; Diagnose <small>Diagnose · 39 €</small></summary><p>Fahrzeugdiagnose mit Auswertung · 39 €</p><p>Weitere Leistungen und Preise findest du nach Auswahl deines Fahrzeugs.</p><a class="accent" href="#vehicle">Fahrzeug auswählen →</a></details>
 <section id="vehicle"><div class="steps"><b class="active"><span>1</span>Fahrzeug</b><i></i><b><span>2</span>Leistung</b><i></i><b><span>3</span>Termin</b></div>
 <button hidden id="last"></button><h2>Wähle deine Marke</h2><div class="grid"><button id="bmw" aria-pressed="false"><i class="round"></i>BMW</button><button id="mini" aria-pressed="false"><i class="wings"></i>MINI</button></div>
-<div class="fields"><label>Modell / Generation<select disabled id="model"><option>Modell wählen</option></select></label><label>Baujahr<select id="year" disabled><option>Jahr …</option></select></label></div>
-<label id="save" hidden><input type="checkbox" id="remember"> Fahrzeug auf diesem Gerät merken</label>
+<div class="fields"><label>Modellreihe<select disabled id="series"><option value="">Modell wählen</option></select></label><label>Generation / System<select disabled id="model"><option value="">Generation wählen</option></select></label><label>Baujahr<select id="year" disabled><option value="">Jahr …</option></select></label></div>
+<p id="vehicleNote" hidden></p><label id="save" hidden><input type="checkbox" id="remember"> Fahrzeug auf diesem Gerät merken</label>
 <hr><h3 id="choices">Was möchtest du?</h3><div class="tiles" id="tiles"></div></section>
 <section hidden id="list"></section><aside hidden id="cart"></aside>
-<section><h3>Häufige Fragen</h3><details><summary>Wie läuft der Termin ab?</summary><p>Du wählst deine Funktionen und schickst eine Terminanfrage. Nach Abstimmung setzen wir die Änderungen am Fahrzeug in Leipzig-Süd um.</p></details><hr><details><summary>Mein Modell fehlt. Was kann ich tun?</summary><p>Sende Modell, Baujahr und die gewünschte Änderung per WhatsApp. Die verfügbaren Funktionen hängen von den verbauten Steuergeräten ab.</p><a class="accent" href="https://wa.me/4915563047044?text=Hallo%2C%20ich%20habe%20eine%20Frage%20zu%20BMW%20oder%20MINI.">Modell anfragen →</a></details><hr><details><summary>Wie wird der Rabatt berechnet?</summary><p>Für Codierungen ab 50 € gelten 10 %, ab 100 € 15 %, ab 150 € 20 % und ab 200 € 25 %. Pauschalleistungen bleiben zum Festpreis.</p></details></section>
+<section><h3>Häufige Fragen</h3><details><summary>Welches System ist verbaut?</summary><p>CIC und NBT sind unterschiedliche BMW-Infotainmentsysteme. Bei einem Modellwechsel oder nach einer Nachrüstung reicht das Baujahr allein oft nicht aus. Schick uns bei Unsicherheit ein Foto vom iDrive-Hauptmenü.</p></details><hr><details><summary>Wie läuft der Termin ab?</summary><p>Du wählst deine Funktionen und schickst eine Terminanfrage. Nach Abstimmung setzen wir die Änderungen am Fahrzeug in Leipzig-Süd um.</p></details><hr><details><summary>Mein Modell fehlt. Was kann ich tun?</summary><p>Sende Modell, Baujahr und die gewünschte Änderung per WhatsApp. Die verfügbaren Funktionen hängen von den verbauten Steuergeräten ab.</p><a class="accent" href="https://wa.me/4915563047044?text=Hallo%2C%20ich%20habe%20eine%20Frage%20zu%20BMW%20oder%20MINI.">Modell anfragen →</a></details><hr><details><summary>Wie wird der Rabatt berechnet?</summary><p>Für Codierungen ab 50 € gelten 10 %, ab 100 € 15 %, ab 150 € 20 % und ab 200 € 25 %. Service, Diagnose und Live-Daten haben feste Preise.</p></details></section>
 </main><footer>Unabhängiger Anbieter<br><br><a href="https://td-fahrzeugcodierung.de/impressum">Impressum</a><a href="https://td-fahrzeugcodierung.de/datenschutz">Datenschutz</a><a href="https://td-fahrzeugcodierung.de/anfahrt">Anfahrt</a></footer>
 <nav><a id="wa" href="https://wa.me/4915563047044">WhatsApp</a><a href="tel:+4915563047044">Anrufen</a><a href="#vehicle" id="next">Termin</a><a href="https://td-fahrzeugcodierung.de/anfahrt">Standort</a></nav>
 <dialog id="info"><strong></strong><p></p><form method="dialog"><button>Schließen</button></form></dialog>
 <script>
-const $=id=>document.getElementById(id),models={BMW:['3er Limousine F30 · NBT','3er Touring F31 · NBT','3er Gran Turismo F34 · NBT','M3 F80 · NBT'],MINI:['Cooper F55 · 5-Türer','Cooper F56 · 3-Türer']};
-const tabs=[['Codierung','Funktionen & Preise','M3 7h8m4 0h6M3 17h3m4 0h11M11 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],['Nachrüstung','Wunsch anfragen','M14 4a6 6 0 0 0-6 8l-6 6 4 4 6-6a6 6 0 0 0 8-7l-4 4-4-4 4-5Z'],['Pauschalleistungen','Diagnose & Auswertung','M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10M7 5l10 5'],['DIY-PDF','Anleitung anfragen','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15']];
 const items=[
-[0,'Digitale Geschwindigkeit',15,'Geschwindigkeit als Zahl im Bordcomputer anzeigen.'],
-[0,'Leaving Home',19,'Leuchtdauer beim Entriegeln anpassen.'],
-[0,'Spiegelkomfort',25,'Verfügbare Spiegeleinstellungen je nach Ausstattung anpassen.'],
-[0,'Blinkbestätigung',15,'Optische Rückmeldung der Zentralverriegelung einstellen.'],
-[0,'Lichtautomatik',19,'Einschaltschwelle des automatischen Fahrlichts anpassen.','BMW'],
-[0,'Einparkhilfe',19,'Akustische Einstellungen bei vorhandener Einparkhilfe anpassen.','BMW'],
-[0,'Wischereinstellungen',19,'Verfügbare Einstellungen der Scheibenwischer anpassen.','MINI'],
-[2,'Fahrzeugdiagnose mit Auswertung',39,'Elektronische Diagnose mit persönlicher Einschätzung der Ergebnisse.']];
+[0,"Digitale Geschwindigkeit",15,"Geschwindigkeit als Zahl im Bordcomputer anzeigen.","Cockpit & Navigation"],
+[0,"Analoge Geschwindigkeitsanzeige",15,"","Cockpit & Navigation"],
+[0,"Datum und Uhrzeit im Cockpit",15,"","Cockpit & Navigation"],
+[0,"Uhr über GPS stellen",19,"Benötigt ein kompatibles Navigationssystem mit GPS.","Cockpit & Navigation"],
+[0,"Tankreserve und Restreichweitenwarnung",19,"Verfügbare Warnschwelle für Kraftstoffvorrat oder Restreichweite einstellen.","Cockpit & Navigation"],
+[0,"Tempomat-Anzeige",15,"Anzeigedauer der gesetzten Geschwindigkeit anpassen.","Cockpit & Navigation"],
+[0,"Leeransicht im Bordcomputer",15,"","Cockpit & Navigation"],
+[0,"Sportanzeigen für Leistung und Drehmoment",25,"Abhängig von Headunit und Navigationsausstattung.","Cockpit & Navigation"],
+[0,"Einheiten der Sportanzeigen",15,"Für vorhandene Sportanzeigen.","Cockpit & Navigation"],
+[0,"Schaltempfehlung und Ganganzeige",19,"","Cockpit & Navigation"],
+[0,"Reifendruck und Reifentemperatur",25,"Für Fahrzeuge mit geeigneten Radsensoren.","Cockpit & Navigation"],
+[0,"Tankstopp-Vorschlag in der Navigation",19,"","Cockpit & Navigation"],
+[0,"Navigationspfeile im Hauptmenü",19,"","Cockpit & Navigation"],
+[0,"Anzeigedauer von Meldungen",15,"","Cockpit & Navigation"],
+[0,"Momentanverbrauch im Bordcomputer",15,"","Cockpit & Navigation"],
+[0,"Beleuchtung des Kombiinstruments",19,"","Cockpit & Navigation"],
+[0,"Einheit der digitalen Geschwindigkeit",15,"","Cockpit & Navigation"],
+[0,"Temperatureinheit",15,"","Cockpit & Navigation"],
+[0,"M Drive im iDrive-Menü",25,"Nur bei vorhandener M-Drive-Funktion. Kein Leistungsupgrade.","Cockpit & Navigation"],
+[0,"Drehmomentverteilung im Cockpit",25,"Nur mit passendem Antrieb und Kombiinstrument.","Cockpit & Navigation"],
+[0,"USB-Videowiedergabe im Stand",29,"Nur mit unterstützter Headunit und im Stand.","Cockpit & Navigation"],
+[0,"Lichtautomatik",19,"Einschaltschwelle des automatischen Fahrlichts anpassen.","Licht & Sicht"],
+[0,"Lichtsensor im Bordmenü einstellen",19,"","Licht & Sicht"],
+[0,"Coming Home",19,"Je nach Steuergerät Auslöser oder Nachleuchtdauer einstellen.","Licht & Sicht"],
+[0,"Leaving Home",19,"Verfügbare Einstellungen für Begrüßungslicht, Leuchtdauer oder Dämmerungsschwelle.","Licht & Sicht"],
+[0,"Leuchten für das Begrüßungslicht",25,"Auswahl geeigneter Leuchten für die Begrüßung im Stand. Links und rechts sind im Preis enthalten.","Licht & Sicht"],
+[0,"Umfeldlicht beim Rückwärtsfahren",19,"","Licht & Sicht"],
+[0,"Tagfahrlicht und Schlüsselprofil",25,"Nur für zulässige Lichtkonfigurationen mit passenden Leuchten.","Licht & Sicht"],
+[0,"Komfortblinken",15,"Anzahl der Blinkimpulse beim Antippen des Hebels einstellen.","Licht & Sicht"],
+[0,"Abbiegelicht",25,"Bei vorhandener Lichttechnik die unterstützten Einschaltbedingungen prüfen und anpassen.","Licht & Sicht"],
+[0,"Fernlichtassistent im Automatikmodus",25,"Nur bei vorhandener Kamera und freigeschalteter Funktion.","Licht & Sicht"],
+[0,"Abschaltzeit des Parklichts",15,"","Licht & Sicht"],
+[0,"Sanftes Einschalten des Innenlichts",19,"","Licht & Sicht"],
+[0,"Innenbeleuchtung beim Entriegeln",15,"","Licht & Sicht"],
+[0,"Blinkbestätigung",15,"Optische Rückmeldung beim Ver- oder Entriegeln einstellen.","Verriegelung & Schlüssel"],
+[0,"Akustische Schließbestätigung",19,"Nur mit geeigneter Alarmanlage und nach Prüfung der Zulässigkeit.","Verriegelung & Schlüssel"],
+[0,"Automatische Türverriegelung",19,"","Verriegelung & Schlüssel"],
+[0,"Automatische Entriegelung",19,"","Verriegelung & Schlüssel"],
+[0,"Wiederverriegelung",19,"Nach dem Entriegeln wieder abschließen, wenn keine Tür geöffnet wurde.","Verriegelung & Schlüssel"],
+[0,"Selektive Türentriegelung",19,"Fahrertür oder alle Türen beim ersten Tastendruck entriegeln.","Verriegelung & Schlüssel"],
+[0,"Tankklappe entriegeln",15,"","Verriegelung & Schlüssel"],
+[0,"Komfortzugang einstellen",25,"Vorhandenes Comfort Access erforderlich.","Verriegelung & Schlüssel"],
+[0,"Kofferraum per Funkschlüssel öffnen",19,"","Verriegelung & Schlüssel"],
+[0,"Schlüsselauswurf beim Abstellen",19,"","Verriegelung & Schlüssel"],
+[0,"Schlüsselerinnerung",15,"","Verriegelung & Schlüssel"],
+[0,"Frosthinweis beim Start",15,"","Verriegelung & Schlüssel"],
+[0,"Zündung beim Türöffnen ausschalten",19,"Nur bei abgestelltem Fahrzeug und passender Ausstattung.","Verriegelung & Schlüssel"],
+[0,"Spiegelkomfort nach Geschwindigkeit",25,"Geschwindigkeit für das Ein- oder Ausklappen elektrisch anklappbarer Spiegel einstellen.","Spiegel, Fenster & Dach"],
+[0,"Automatisches Spiegelanklappen",25,"Elektrisch anklappbare Spiegel erforderlich.","Spiegel, Fenster & Dach"],
+[0,"Bordsteinautomatik",25,"Absenkung des Beifahrerspiegels beim Rückwärtsfahren. Je nach Fahrzeug mit Memory-Sitzen.","Spiegel, Fenster & Dach"],
+[0,"Innenspiegel automatisch abblenden",19,"","Spiegel, Fenster & Dach"],
+[0,"Außenspiegel automatisch abblenden",19,"","Spiegel, Fenster & Dach"],
+[0,"Außenspiegelheizung",19,"","Spiegel, Fenster & Dach"],
+[0,"Verzögerung der Komfortöffnung oder -schließung",19,"Zeit bis zur Reaktion auf Funkschlüssel oder Türgriff einstellen.","Spiegel, Fenster & Dach"],
+[0,"Fenster oder Dach per Funkschlüssel",25,"Verfügbare Komfortfunktionen bei vorhandenem Einklemmschutz.","Spiegel, Fenster & Dach"],
+[0,"Komfortschließen am Türgriff",25,"Mit Komfortzugang und funktionsfähigem Einklemmschutz.","Spiegel, Fenster & Dach"],
+[0,"Komfortbedienung am Türschloss",25,"","Spiegel, Fenster & Dach"],
+[0,"Fensterheber nach Zündungswechsel",19,"","Spiegel, Fenster & Dach"],
+[0,"Fensterheber mit einem Tastendruck",25,"Nur mit aktivem Einklemmschutz.","Spiegel, Fenster & Dach"],
+[0,"Schiebedach-Komfortbedienung",25,"","Spiegel, Fenster & Dach"],
+[0,"Regenschließen des Schiebedachs",25,"Mit passendem Regensensor und Einklemmschutz.","Spiegel, Fenster & Dach"],
+[0,"Fensterabsenkung beim Coupé",25,"","Spiegel, Fenster & Dach"],
+[0,"Klimakompressor im Automatikbetrieb",19,"","Klima & Wischer"],
+[0,"Gebläsestufe und AUTO-Anzeige",19,"","Klima & Wischer"],
+[0,"Umlufteinstellung speichern",19,"","Klima & Wischer"],
+[0,"Klimastatus im Schlüsselprofil",19,"","Klima & Wischer"],
+[0,"Gebläseintensität der Klimaautomatik",19,"","Klima & Wischer"],
+[0,"Laufzeit der Zusatzheizung",19,"","Klima & Wischer"],
+[0,"Regen- und Lichtsensor",19,"Empfindlichkeit des vorhandenen Sensors einstellen.","Klima & Wischer"],
+[0,"Nachwischen der Frontscheibe",19,"","Klima & Wischer"],
+[0,"Wischintervall im Stand",15,"","Klima & Wischer"],
+[0,"Heckwischer und Nachwischen",19,"","Klima & Wischer"],
+[0,"Heckwischer beim Rückwärtsfahren",19,"","Klima & Wischer"],
+[0,"Wischzyklus nach Zündung aus beenden",15,"","Klima & Wischer"],
+[0,"Scheinwerferreinigung",19,"Waschintervalle an die vorhandene Anlage anpassen.","Klima & Wischer"],
+[0,"Einparkhilfe beim Rückwärtsfahren",19,"","Parken & Komfort"],
+[0,"PDC-Ton und Lautstärke",19,"","Parken & Komfort"],
+[0,"PDC-Abschaltabstand",19,"","Parken & Komfort"],
+[0,"Abschaltschwelle der Rundumsichtkamera",19,"","Parken & Komfort"],
+[0,"Abschaltschwelle der Rückfahrkamera",19,"","Parken & Komfort"],
+[0,"Lenkrad-Einstiegshilfe",25,"Elektrisch verstellbare Lenksäule erforderlich.","Parken & Komfort"],
+[0,"Automatischer Gurtbringer",19,"Komfortfunktion bei vorhandenem Gurtbringer.","Parken & Komfort"],
+[0,"Start-Stopp-Einstellungen",25,"Nur nach Prüfung der zulässigen Herstelleroptionen. Keine dauerhafte Stilllegung.","Parken & Komfort"],
+[2,"Serviceanzeige zurücksetzen",15,"Nach erfolgter Wartung. Verfügbare Intervalle hängen vom Fahrzeug ab.","Service"],
+[2,"Batterie registrieren",25,"Neue, passend dimensionierte 12-Volt-Batterie nach dem Austausch anlernen.","Service"],
+[2,"Elektrische Parkbremse in Servicestellung",29,"Für fachgerechten Bremsenservice vor Ort. Keine mechanischen Arbeiten.","Service"],
+[2,"Steuergeräteinformationen",15,"Teilenummern und Softwarestände der erreichbaren Steuergeräte.","Service"],
+[2,"OBD-Abgasbereitschaft prüfen",19,"Status der Readiness-Monitore auslesen.","Service"],
+[2,"Beschleunigungsmessung",25,"Nur auf geeigneter abgesperrter Strecke.","Service"],
+[2,"Digitale Leistungsschätzung",25,"Schätzung anhand von Fahrdaten auf abgesperrter Strecke.","Service"],
+[2,"DPF-Regeneration prüfen",29,"Nur für Dieselfahrzeuge mit DPF. Die Prüfung umfasst keine erzwungene Regeneration.","Service"],
+[2,"Konfiguration des Kombiinstruments prüfen",19,"","Service"],
+[2,"Luftfederung prüfen",29,"Elektronische Prüfung ohne mechanische Arbeiten.","Service"],
+[2,"Motor- und OBD-Livedaten",19,"","Live-Daten"],
+[2,"Getriebedaten",19,"","Live-Daten"],
+[2,"Batterie- und Ladesystemdaten",19,"","Live-Daten"],
+[2,"Turbolader-Livedaten",19,"","Live-Daten"],
+[2,"Kilometerstände der Steuergeräte vergleichen",25,"Plausibilitätsprüfung der verfügbaren Werte ohne Garantie der tatsächlichen Laufleistung.","Live-Daten"],
+[2,"Partikelfilterdaten",19,"Bei Dieselfahrzeugen mit DPF.","Live-Daten"],
+[2,"Klimaanlagen-Livedaten",19,"","Live-Daten"],
+[2,"Parksensordaten",19,"","Live-Daten"],
+[2,"Raddrehzahlen",19,"","Live-Daten"],
+[2,"DSC-Livedaten",19,"","Live-Daten"],
+[2,"Reifendruck-Livedaten",19,"","Live-Daten"],
+[2,"Fahrzeugdiagnose mit Auswertung",39,"Elektronische Diagnose der erreichbaren Steuergeräte mit persönlicher Einschätzung der Ergebnisse.","Diagnose"]
+];
+const profiles=[
+{"brand":"BMW","series":"1er / 1er M Coupé","gen":"F40","from":2019,"until":2024,"options":[104,83,84,85,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/bmw/1series/f40"},
+{"brand":"BMW","series":"1er / 1er M Coupé","gen":"F52","from":2017,"until":2023,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/1series/f52"},
+{"brand":"BMW","series":"1er / 1er M Coupé","gen":"F20/F21 · NBT","from":2013,"until":2019,"options":[104,0,1,2,3,4,5,6,21,23,24,25,26,27,34,47,53,54,55,57,75,78,79,82,83,84,86,87,88,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/1series/f20_nbt"},
+{"brand":"BMW","series":"1er / 1er M Coupé","gen":"F20/F21 · CIC","from":2011,"until":2013,"options":[104,0,1,2,3,4,5,6,7,8,9,10,11,12,13,20,21,23,24,25,26,27,34,47,53,54,55,57,75,78,79,82,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/1series/f20"},
+{"brand":"BMW","series":"1er / 1er M Coupé","gen":"E81/E82/E87/E88","from":2008,"until":2013,"options":[104,0,1,4,5,6,14,15,22,23,25,27,28,29,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,54,55,56,57,58,59,60,62,63,64,66,68,69,70,71,72,73,74,75,81,82,83,84,86,87,88,89,90,91,93,95,96,97,98,99,100],"url":"https://carista.com/apps/supported-cars/bmw/1series/e81lci"},
+{"brand":"BMW","series":"1er / 1er M Coupé","gen":"E81/E82/E87/E88","from":2004,"until":2007,"options":[104,36,37,38,39,40,41,43,46,48,54,55,56,57,59,62,63,64,66,82,83,84,86,87,88,89,90,93,95,96,97,98,99,100],"url":"https://carista.com/apps/supported-cars/bmw/1series/e81"},
+{"brand":"BMW","series":"2er / M2","gen":"G87","from":2023,"until":null,"options":[104,86,88,93,97],"url":"https://carista.com/apps/supported-cars/bmw/2series/g87"},
+{"brand":"BMW","series":"2er / M2","gen":"G42","from":2022,"until":null,"options":[104,83,84,85,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/2series/g42"},
+{"brand":"BMW","series":"2er / M2","gen":"F44 Gran Coupé","from":2019,"until":null,"options":[104,83,84,85,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/2series/f44"},
+{"brand":"BMW","series":"2er / M2","gen":"F22/F23/F87","from":2014,"until":2021,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/2series/f22"},
+{"brand":"BMW","series":"2er / M2","gen":"F45/F46 Active Tourer","from":2014,"until":2021,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/2series/f45"},
+{"brand":"BMW","series":"3er / M3","gen":"G80/G81","from":2020,"until":null,"options":[104,83,84,86,87,88,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/bmw/3series/g80"},
+{"brand":"BMW","series":"3er / M3","gen":"G20/G21/G28","from":2018,"until":null,"options":[104,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/3series/g20"},
+{"brand":"BMW","series":"3er / M3","gen":"F30/F31/F34/F35/F80 · NBT","from":2013,"until":2019,"options":[104,0,1,2,3,4,5,6,21,23,24,25,26,27,34,47,53,54,55,57,75,78,79,82,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/3series/f30_nbt"},
+{"brand":"BMW","series":"3er / M3","gen":"F30/F31/F34/F35/F80 · CIC","from":2012,"until":2013,"options":[104,0,1,2,3,4,5,6,7,8,9,10,11,12,13,20,21,23,24,25,26,27,34,47,53,54,55,57,75,78,79,82,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/3series/f30"},
+{"brand":"BMW","series":"3er / M3","gen":"E90/E91/E92/E93","from":2008,"until":2012,"options":[104,0,1,4,5,6,14,15,22,23,25,27,28,29,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,52,54,55,56,57,58,59,60,62,63,64,65,66,67,68,69,70,71,72,73,74,75,81,82,83,84,86,87,88,89,90,91,93,94,95,96,97,98,99,100],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/3series/e90can"},
+{"brand":"BMW","series":"3er / M3","gen":"E90/E91/E92/E93","from":2004,"until":2007,"options":[104,34,35,36,37,38,39,40,41,43,46,48,54,55,56,57,59,83,84,86,87,88,90,93,95,96,98,99,100,101],"url":"https://carista.com/apps/supported-cars/bmw/3series/e90"},
+{"brand":"BMW","series":"4er / M4","gen":"G82/G83","from":2020,"until":null,"options":[104,83,84,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/4series/g82"},
+{"brand":"BMW","series":"4er / M4","gen":"G22/G23/G24","from":2020,"until":null,"options":[104,83,84,86,87,88,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/bmw/4series/g22"},
+{"brand":"BMW","series":"4er / M4","gen":"F32/F33/F36/F82/F83 · NBT","from":2012,"until":2020,"options":[104,0,1,2,3,4,5,6,21,23,24,25,26,27,34,47,53,54,55,57,75,78,79,82,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/4series/f32_nbt"},
+{"brand":"BMW","series":"4er / M4","gen":"F32/F33/F36/F82/F83 · CIC","from":2012,"until":2013,"options":[104,0,1,2,3,4,5,6,7,8,9,10,11,12,13,20,21,23,24,25,26,27,34,47,53,54,55,57,75,78,79,82,83,84,86,87,88,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/4series/f32"},
+{"brand":"BMW","series":"5er / M5","gen":"G30/G31/G38","from":2017,"until":2024,"options":[104,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/5series/g30"},
+{"brand":"BMW","series":"5er / M5","gen":"F07/F10/F11/F18 · NBT","from":2012,"until":2016,"options":[104,0,1,2,3,4,5,6,9,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98,101,102],"url":"https://carista.com/apps/supported-cars/bmw/5series/f10_nbt"},
+{"brand":"BMW","series":"5er / M5","gen":"F07/F10/F11/F18 · CIC","from":2010,"until":2012,"options":[104,0,1,2,3,4,5,6,7,8,9,10,11,12,13,20,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98,101,102],"url":"https://carista.com/apps/supported-cars/bmw/5series/f10"},
+{"brand":"BMW","series":"5er / M5","gen":"E60/E61 Facelift","from":2008,"until":2010,"options":[104,0,1,4,5,6,15,16,17,18,23,25,27,29,33,34,35,36,37,38,39,40,41,43,44,45,46,48,49,54,55,56,57,58,59,61,62,63,66,68,80,83,84,86,87,88,89,90,91,93,95,96,97,98,99,101],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/5series/e60lci"},
+{"brand":"BMW","series":"5er / M5","gen":"E60/E61","from":2003,"until":2007,"options":[104,23,25,27,29,33,34,35,36,37,38,39,40,41,43,46,48,54,55,56,57,59,68,83,84,86,87,88,89,90,93,95,96,97,98,99,100,101],"url":"https://carista.com/apps/supported-cars/bmw/5series/e60"},
+{"brand":"BMW","series":"6er / M6","gen":"G32","from":2017,"until":2023,"options":[104,83,84,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/6series/g32"},
+{"brand":"BMW","series":"6er / M6","gen":"F06/F12/F13 · NBT","from":2013,"until":2017,"options":[104,0,1,2,3,4,5,6,9,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98,101,102],"url":"https://carista.com/apps/supported-cars/bmw/6series/f12_nbt"},
+{"brand":"BMW","series":"6er / M6","gen":"F06/F12/F13 · CIC","from":2012,"until":2013,"options":[104,0,1,2,3,4,5,6,7,8,9,10,11,12,13,20,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98,101,102],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/6series/f12"},
+{"brand":"BMW","series":"6er / M6","gen":"E63/E64","from":2008,"until":2010,"options":[104,0,1,4,5,6,15,17,23,25,27,29,33,36,37,38,39,40,41,43,44,45,46,48,49,54,55,56,57,58,59,61,62,63,66,83,84,86,87,88,89,90,91,93,95,96,97,98,99,101],"url":"https://carista.com/apps/supported-cars/bmw/6series/e63can"},
+{"brand":"BMW","series":"6er / M6","gen":"E63/E64","from":2004,"until":2007,"options":[104,0,1,4,5,6,15,23,25,27,29,33,36,37,38,39,40,41,43,44,45,46,48,54,55,56,57,59,68,83,84,86,87,88,91,93,99,100,103],"url":"https://carista.com/apps/supported-cars/bmw/6series/e63"},
+{"brand":"BMW","series":"7er","gen":"G11/G12/Alpina B7","from":2015,"until":2022,"options":[104,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/7series/g11"},
+{"brand":"BMW","series":"7er","gen":"F01/F02/F03/F04 · NBT","from":2012,"until":2015,"options":[104,0,1,2,3,4,5,6,9,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,101,102],"url":"https://carista.com/apps/supported-cars/bmw/7series/f01_nbt"},
+{"brand":"BMW","series":"7er","gen":"F01/F02/F03/F04 · CIC","from":2008,"until":2013,"options":[104,0,1,2,3,4,5,6,7,8,9,10,11,12,13,20,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,90,92,93,94,95,96,97,98,101,102],"url":"https://carista.com/apps/supported-cars/bmw/7series/f01"},
+{"brand":"BMW","series":"7er","gen":"E65/E66/E67/E68","from":2001,"until":2008,"options":[104,23,25,27,29,68,83,86,87,88,90,93,95,96,98,99,100,101],"url":"https://carista.com/apps/supported-cars/bmw/7series/e65"},
+{"brand":"BMW","series":"8er","gen":"G14/G15/G16","from":2018,"until":2024,"options":[104,83,84,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/bmw/8series/g15"},
+{"brand":"BMW","series":"i3","gen":"1. Generation","from":2014,"until":null,"options":[104,24,26,34,47,53,68,69,70,71,83,84,85,86,88,93,95,97],"url":"https://carista.com/apps/supported-cars/bmw/i3/1st-gen"},
+{"brand":"BMW","series":"i4","gen":"G26","from":2021,"until":null,"options":[104,86,88,89,97],"url":"https://carista.com/apps/supported-cars/bmw/i4/1st-gen"},
+{"brand":"BMW","series":"i8","gen":"I12/I15","from":2014,"until":2020,"options":[104,24,26,34,47,53,68,69,70,71,83,84,85,86,88,89,93,94,95,97],"url":"https://carista.com/apps/supported-cars/bmw/i8/1st-gen"},
+{"brand":"BMW","series":"iX3","gen":"G08","from":2020,"until":null,"options":[104,86,88,89,97],"review":true,"url":"https://carista.com/en-eu/apps/supported-cars/bmw/ix3/1st-gen"},
+{"brand":"BMW","series":"X1","gen":"F48/F49","from":2016,"until":2022,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/x1/f48"},
+{"brand":"BMW","series":"X1","gen":"E84","from":2010,"until":2015,"options":[104,0,1,4,5,6,14,15,22,23,25,27,28,29,31,32,34,35,36,37,38,39,40,41,43,44,45,46,48,49,50,51,52,54,55,56,57,58,59,60,62,63,65,66,68,69,70,71,72,73,74,81,82,83,84,86,87,88,90,91,93,95,96,98,99,100,101],"url":"https://carista.com/apps/supported-cars/bmw/x1/e84"},
+{"brand":"BMW","series":"X2","gen":"F39","from":2017,"until":2023,"options":[104,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/x2/f39"},
+{"brand":"BMW","series":"X3 / X3M","gen":"G01/F97","from":2018,"until":2024,"options":[104,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/x3/g01"},
+{"brand":"BMW","series":"X3 / X3M","gen":"F25 · NBT","from":2013,"until":2017,"options":[104,0,1,2,3,4,5,6,9,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/x3/f25_nbt"},
+{"brand":"BMW","series":"X3 / X3M","gen":"F25 · CIC","from":2010,"until":2013,"options":[104,0,1,2,3,4,5,6,7,8,9,10,11,12,13,20,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/x3/f25"},
+{"brand":"BMW","series":"X4 / X4M","gen":"G02/F98","from":2018,"until":null,"options":[104,83,84,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/bmw/x4/g02"},
+{"brand":"BMW","series":"X4 / X4M","gen":"F26","from":2014,"until":2018,"options":[104,0,1,2,3,4,5,6,9,23,24,25,27,30,36,37,38,47,49,53,54,55,68,72,74,80,82,83,84,85,86,87,88,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/bmw/x4/f26"},
+{"brand":"BMW","series":"X5 / X5M","gen":"G05/F95","from":2018,"until":null,"options":[104,83,84,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/x5/g05"},
+{"brand":"BMW","series":"X5 / X5M","gen":"F15/F85","from":2014,"until":2018,"options":[104,0,1,2,3,4,5,6,9,24,26,34,47,53,68,82,83,84,85,86,87,88,90,92,93,94,95,96,97,98,101,102],"url":"https://carista.com/apps/supported-cars/bmw/x5/f15"},
+{"brand":"BMW","series":"X5 / X5M","gen":"E70","from":2007,"until":2013,"options":[104,0,1,4,5,16,18,19,23,25,27,28,29,31,32,36,37,38,39,40,41,43,44,45,46,48,49,51,52,54,55,56,57,58,59,68,69,70,71,72,73,74,80,81,83,84,85,86,87,88,90,91,93,94,95,96,98,99,101],"url":"https://carista.com/apps/supported-cars/bmw/x5/e70"},
+{"brand":"BMW","series":"X6 / X6M","gen":"G06/F96","from":2020,"until":null,"options":[104,83,84,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/x6/g06"},
+{"brand":"BMW","series":"X6 / X6M","gen":"F16/F86","from":2014,"until":2019,"options":[104,0,1,2,3,4,5,6,9,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,101,102],"url":"https://carista.com/apps/supported-cars/bmw/x6/f16"},
+{"brand":"BMW","series":"X6 / X6M","gen":"E71","from":2008,"until":2013,"options":[104,0,1,4,5,16,18,19,23,25,27,28,29,31,32,36,37,38,39,40,41,42,43,44,45,46,48,49,51,52,54,55,56,57,58,59,67,68,69,70,71,72,73,74,80,81,83,84,85,86,87,88,89,90,91,93,94,95,96,97,98,99,101],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/x6/e71"},
+{"brand":"BMW","series":"X7","gen":"G07/Alpina XB7","from":2018,"until":null,"options":[104,83,84,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/bmw/x7/g07"},
+{"brand":"BMW","series":"Z4","gen":"G29","from":2018,"until":null,"options":[104,83,84,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/z4/g29"},
+{"brand":"BMW","series":"Z4","gen":"E89","from":2009,"until":2016,"options":[104,0,1,4,5,6,14,15,16,18,22,23,25,27,28,29,31,32,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,52,54,55,56,57,58,59,60,62,64,67,68,69,70,71,72,73,74,75,81,82,83,84,85,86,87,88,89,91,93,95,96,99,100,101],"url":"https://carista.com/en-eu/apps/supported-cars/bmw/z4/e89"},
+{"brand":"MINI","series":"Cabrio","gen":"F57","from":2015,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/mini/cabrio/f57"},
+{"brand":"MINI","series":"Cabrio","gen":"R57","from":2009,"until":2014,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101,103],"url":"https://carista.com/en-eu/apps/supported-cars/mini/cabrio/r57"},
+{"brand":"MINI","series":"Clubman","gen":"F54","from":2015,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,93,94,95,96,97],"url":"https://carista.com/apps/supported-cars/mini/clubman/f54"},
+{"brand":"MINI","series":"Clubman","gen":"R55","from":2008,"until":2014,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,81,82,83,84,86,87,88,93,95,96,101],"url":"https://carista.com/apps/supported-cars/mini/clubman/r55"},
+{"brand":"MINI","series":"Clubvan","gen":"F54","from":2015,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,93,94,95,96,97],"review":true,"url":"https://carista.com/apps/supported-cars/mini/clubvan/f54"},
+{"brand":"MINI","series":"Clubvan","gen":"R55","from":2012,"until":2014,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,81,82,83,84,86,87,88,93,95,96,101],"review":true,"url":"https://carista.com/apps/supported-cars/mini/clubvan/r55"},
+{"brand":"MINI","series":"Cooper","gen":"F55/F56","from":2014,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/mini/cooper/f56"},
+{"brand":"MINI","series":"Cooper","gen":"R56","from":2006,"until":2015,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101,103],"url":"https://carista.com/apps/supported-cars/mini/cooper/r56"},
+{"brand":"MINI","series":"Cooper S","gen":"F55/F56","from":2014,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/mini/cooper-s/f56"},
+{"brand":"MINI","series":"Cooper S","gen":"R56","from":2007,"until":2013,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,90,93,94,95,96,98,100,101,103],"url":"https://carista.com/apps/supported-cars/mini/cooper-s/r56"},
+{"brand":"MINI","series":"Countryman","gen":"F60","from":2017,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/mini/countryman/f60"},
+{"brand":"MINI","series":"Countryman","gen":"R60","from":2010,"until":2016,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101],"url":"https://carista.com/apps/supported-cars/mini/countryman/r60"},
+{"brand":"MINI","series":"Coupé","gen":"R58","from":2011,"until":2015,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101,103],"url":"https://carista.com/apps/supported-cars/mini/coupe/r58"},
+{"brand":"MINI","series":"Hatch","gen":"F55/F56","from":2014,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/apps/supported-cars/mini/hatch/f56"},
+{"brand":"MINI","series":"Hatch","gen":"R56","from":2007,"until":2013,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101,103],"url":"https://carista.com/apps/supported-cars/mini/hatch/r56"},
+{"brand":"MINI","series":"One","gen":"F55/F56","from":2014,"until":null,"options":[104,0,1,2,3,4,5,6,24,26,34,47,53,68,69,70,71,82,83,84,85,86,87,88,89,90,93,94,95,96,97,98],"url":"https://carista.com/en-eu/apps/supported-cars/mini/one/f56"},
+{"brand":"MINI","series":"One","gen":"R56","from":2007,"until":2013,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101,103],"url":"https://carista.com/apps/supported-cars/mini/one/r56"},
+{"brand":"MINI","series":"Paceman","gen":"R61","from":2012,"until":2016,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101,103],"url":"https://carista.com/apps/supported-cars/mini/paceman/r61"},
+{"brand":"MINI","series":"Roadster","gen":"R59","from":2012,"until":2015,"options":[104,0,1,4,5,23,25,27,28,29,31,32,36,37,38,39,40,41,43,45,46,48,51,52,54,55,56,57,58,59,62,66,70,71,73,74,75,81,82,83,84,86,87,88,89,90,93,94,95,96,97,98,100,101,103],"url":"https://carista.com/apps/supported-cars/mini/roadster/r59"}
+];
+const $=id=>document.getElementById(id);
+const tabs=[['Codierung','Funktionen & Preise','M3 7h8m4 0h6M3 17h3m4 0h11M11 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],['Nachrüstung','Wunsch anfragen','M14 4a6 6 0 0 0-6 8l-6 6 4 4 6-6a6 6 0 0 0 8-7l-4 4-4-4 4-5Z'],['Service & Diagnose','Live-Daten & Wartung','M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10M7 5l10 5'],['DIY-PDF','Anleitung anfragen','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15']];
+
 let brand='',tab=0,chosen=new Set(),last;
-const key='td-bmw-mini-v1',money=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),car=()=>[brand,$('model').value,$('year').value].join(' '),wa=t=>'https://wa.me/4915563047044?text='+encodeURIComponent(t);
-const valid=(i)=>!items[i][4]||items[i][4]===brand;
-function options(id,values,label){$(id).replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));$(id).disabled=!values.length}
-function make(b){brand=b;document.body.classList.toggle('mini',b==='MINI');for(let id of ['bmw','mini'])$(id).setAttribute('aria-pressed',String(id===b.toLowerCase()));options('model',models[b],'Modell wählen');years()}
-function years(){const m=$('model').value,end=brand==='MINI'?2023:m.includes('F80')?2018:2019,start=brand==='MINI'||m.includes('F80')?2014:2013;options('year',m?Array.from({length:end-start+1},(_,i)=>end-i):[],'Jahr …');reset()}
-function reset(){chosen.clear();tab=0;$('save').hidden=!$('year').value;$('remember').checked=!!last&&car()===last.join(' ');render();sum()}
-$('bmw').onclick=()=>make('BMW');$('mini').onclick=()=>make('MINI');$('model').onchange=years;$('year').onchange=()=>{reset();if($('year').value)$('choices').scrollIntoView()};
-$('remember').onchange=()=>{try{if($('remember').checked){last=[brand,$('model').value,$('year').value];localStorage.setItem(key,JSON.stringify(last))}else{localStorage.removeItem(key);last=null}$('last').hidden=true}catch{$('remember').checked=false}};
-try{last=JSON.parse(localStorage.getItem(key));if(Array.isArray(last)&&models[last[0]]?.includes(last[1])&&/^20[12][0-9]$/.test(last[2])){$('last').hidden=false;$('last').textContent='Zuletzt gewählt · '+last.join(' ');$('last').onclick=()=>{make(last[0]);$('model').value=last[1];years();$('year').value=last[2];reset();$('last').hidden=true}}else last=null}catch{}
+const key='td-bmw-mini-v2',money=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),wa=t=>'https://wa.me/4915563047044?text='+encodeURIComponent(t);
+const period=p=>p.until?p.from+'–'+p.until:'ab '+p.from;
+const modelKey=p=>p.gen+' · '+period(p);
+const profile=()=>profiles.find(p=>p.brand===brand&&p.series===$('series').value&&modelKey(p)===$('model').value);
+const car=()=>[brand,$('series').value,profile()?.gen,$('year').value].join(' ');
+const available=g=>(profile()?.options||[]).filter(i=>items[i][0]===g);
+function options(id,values,label){
+ const el=$(id);
+ el.replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));
+ el.disabled=!values.length;
+}
+function make(b){
+ brand=b;document.body.classList.toggle('mini',b==='MINI');
+ for(const id of ['bmw','mini'])$(id).setAttribute('aria-pressed',String(id===b.toLowerCase()));
+ options('series',[...new Set(profiles.filter(p=>p.brand===brand).map(p=>p.series))],'Modell wählen');
+ generations();
+}
+function generations(){
+ const matching=profiles.filter(p=>p.brand===brand&&p.series===$('series').value);
+ options('model',matching.map(modelKey),'Generation wählen');
+ if(matching.length===1)$('model').value=modelKey(matching[0]);
+ years();
+}
+function years(){
+ const p=profile(),end=p?.until||new Date().getFullYear();
+ options('year',p?Array.from({length:Math.max(0,end-p.from+1)},(_,i)=>String(end-i)):[],'Jahr …');
+ reset();
+}
+function reset(){
+ chosen.clear();
+ const p=profile(),year=$('year').value;
+ tab=p&&!available(0).length?2:0;
+ $('save').hidden=!year;
+ $('remember').checked=!!last&&car()===last.label;
+ $('vehicleNote').hidden=!p;
+ if(p){
+  const notes=[p.gen+' · '+period(p)+'.'];
+  if(!available(0).length)notes.push('Für diese Generation sind aktuell nur Diagnose und Service gelistet.');
+  if(p.review)notes.push('Die Katalogangaben zur Baureihe oder zum Baujahr sind uneindeutig. Wir prüfen die Zuordnung vor der Terminbestätigung.');
+  if(year&&+year<=2007)notes.push('Bei älteren Steuergeräten prüfen wir die Kompatibilität der Diagnoseschnittstelle vorab.');
+  $('vehicleNote').textContent=notes.join(' ');
+ }
+ render();sum();
+}
+$('bmw').onclick=()=>make('BMW');$('mini').onclick=()=>make('MINI');
+$('series').onchange=generations;$('model').onchange=years;
+$('year').onchange=()=>{reset();if($('year').value)$('choices').scrollIntoView()};
+function lastButton(){
+ $('last').hidden=!last;
+ $('last').textContent=last?'Zuletzt gewählt · '+last.label+' →':'';
+}
+$('remember').onchange=()=>{
+ try{
+  if($('remember').checked){
+   last={brand,series:$('series').value,model:$('model').value,year:$('year').value,label:car()};
+   localStorage.setItem(key,JSON.stringify(last));
+  }else{localStorage.removeItem(key);last=null}
+  lastButton();
+ }catch{last=null;$('remember').checked=false;lastButton()}
+};
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ const p=profiles.find(p=>p.brand===saved?.brand&&p.series===saved.series&&modelKey(p)===saved.model);
+ if(p&&/^\d{4}$/.test(saved.year)&&+saved.year>=p.from&&+saved.year<=(p.until||new Date().getFullYear())){
+  last={...saved,label:[p.brand,p.series,p.gen,saved.year].join(' ')};
+ }
+}catch{}
+lastButton();
+$('last').onclick=()=>{if(!last)return;make(last.brand);$('series').value=last.series;generations();$('model').value=last.model;years();$('year').value=last.year;reset();$('choices').scrollIntoView()};
+function line(i){
+ const [,name,price,note]=items[i];
+ return '<div class="item row"><label><input type="checkbox" data-item="'+i+'" '+(chosen.has(i)?'checked':'')+'> '+name+'</label>'+(note?'<button type="button" aria-label="Hinweise zu '+name+'" data-note="'+i+'">ⓘ</button>':'')+'<strong>'+price+' €</strong></div>';
+}
 function render(){
-const ready=!!$('year').value;
-$('tiles').innerHTML=tabs.map(([t,h,d],i)=>'<button '+(ready?'':'disabled')+' aria-pressed="'+(ready&&tab===i)+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+t+'<small>'+(ready&&!i?items.filter((x,j)=>!x[0]&&valid(j)).length+' Funktionen':h)+'</small></button>').join('');
-[...$('tiles').children].forEach((el,i)=>el.onclick=()=>{tab=i;render();$('list').scrollIntoView()});
-$('list').hidden=!ready;if(!ready)return;
-let html='<div class="eyebrow">'+car()+'</div><h2>'+tabs[tab][0]+'</h2>';
-if(tab===1||tab===3)html+='<p>Welche '+(tab===1?'Nachrüstung':'Anleitung')+' interessiert dich?</p><a class="btn" href="'+wa('Hallo, ich suche für '+car()+' eine '+tabs[tab][0]+'. Mein Wunsch: ')+'">Per WhatsApp anfragen →</a>';
-items.forEach(([group,name,price,note],i)=>{if(group!==tab||!valid(i))return;html+='<div class="item row"><label><input type="checkbox" data-item="'+i+'" '+(chosen.has(i)?'checked':'')+'> '+name+'</label><button aria-label="Hinweise zu '+name+'" data-note="'+i+'">*</button><strong>'+price+' €</strong></div>'});
-$('list').innerHTML=html;
+ const ready=!!$('year').value;
+ $('tiles').innerHTML=tabs.map(([t,h,d],i)=>{
+  const count=available(i).length,disabled=!ready||(!i&&!count);
+  const caption=ready&&(i===0||i===2)?count?count+' Leistungen':'Nicht gelistet':h;
+  return '<button '+(disabled?'disabled':'')+' aria-pressed="'+(ready&&tab===i)+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+t+'<small>'+caption+'</small></button>';
+ }).join('');
+ [...$('tiles').children].forEach((el,i)=>el.onclick=()=>{tab=i;render();$('list').scrollIntoView()});
+ $('list').hidden=!ready;
+ if(!ready){$('list').innerHTML='';return}
+ let html='<div class="eyebrow">'+car()+'</div><h2>'+tabs[tab][0]+'</h2>';
+ if(tab===1||tab===3){
+  html+='<p>Welche '+(tab===1?'Nachrüstung':'Anleitung')+' interessiert dich?</p><a class="btn" href="'+wa('Hallo, ich suche für '+car()+' eine '+tabs[tab][0]+'. Mein Wunsch: ')+'">Per WhatsApp anfragen →</a>';
+ }else{
+  const ids=available(tab),groups=[...new Set(ids.map(i=>items[i][4]))];
+  html+='<p class="model-help">Preise gelten pro Leistung. Wir prüfen vorab, was bei deiner Motorisierung, Ausstattung und Software möglich und zulässig ist.</p>';
+  if(ids.length>6)html+='<input type="search" id="filter" placeholder="Leistung suchen …" aria-label="Leistung suchen">';
+  for(const [index,group] of groups.entries()){
+   const rows=ids.filter(i=>items[i][4]===group);
+   html+='<details class="group" '+(index===0||ids.length<=12||rows.some(i=>chosen.has(i))?'open':'')+'><summary>'+group+'<span>'+rows.length+'</span></summary>'+rows.map(line).join('')+'</details>';
+  }
+  html+='<p id="noResult" hidden>Keine passende Leistung gefunden. Probiere einen kürzeren Suchbegriff.</p>';
+ }
+ $('list').innerHTML=html;
+ if($('filter'))$('filter').oninput=()=>{
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  const q=norm($('filter').value);let hits=0;
+  $('list').querySelectorAll('details').forEach((el,index)=>{
+   let count=0;
+   el.querySelectorAll('.item').forEach(row=>{
+    const i=+row.querySelector('input').dataset.item;
+    row.hidden=!norm(items[i][1]+items[i][3]+items[i][4]).includes(q);
+    if(!row.hidden)count++;
+   });
+   el.hidden=!count;el.open=!!q||index===0||el.querySelector('input:checked')!==null;
+   el.querySelector('summary span').textContent=count;hits+=count;
+  });
+  $('noResult').hidden=!!hits;
+ };
 $('list').querySelectorAll('[data-note]').forEach(el=>el.onclick=()=>{const x=items[el.dataset.note];$('info').querySelector('strong').textContent=x[1];$('info').querySelector('p').textContent=x[3];$('info').showModal()});
 $('list').querySelectorAll('input').forEach(el=>el.onchange=()=>{const i=+el.dataset.item;if(el.checked){chosen.add(i)}else chosen.delete(i);sum()})
 }
@@ -92,9 +389,9 @@ const goal=[50,100,150,200].find(n=>raw<n),rate=raw<50?0:raw<100?10:raw<150?15:r
 document.querySelectorAll('.steps b').forEach((el,i)=>el.classList.toggle('active',i===(n?2:$('year').value?1:0)));
 $('bag').textContent=n?'Warenkorb · '+n:'Auswahl · 0';$('next').textContent=n?total+' →':'Termin';$('bag').href=$('next').href=n?'#cart':$('year').value?'#choices':'#vehicle';
 $('cart').hidden=!n;$('wa').href=wa('Hallo, ich möchte einen Termin in Leipzig anfragen. '+($('year').value?car():'BMW oder MINI')+(n?'\n'+lines.join('\n')+'\nGesamt '+total:''));
-if(!n)return;
+if(!n){$('cart').innerHTML='';return;}
 $('cart').innerHTML='<h2>Deine Auswahl</h2>'+[...chosen].map((i,j)=>'<div class="row item">'+lines[j]+'<button aria-label="'+items[i][1]+' entfernen" data-remove="'+i+'">×</button></div>').join('')+(raw?'<progress value="'+raw+'" max="'+(goal||200)+'"></progress><small>'+(goal?'Noch '+money(goal-raw)+' bis '+(goal/10+5)+' % Rabatt':'Maximalrabatt erreicht')+'</small>':'')+(rate?'<p class="accent">Du sparst '+money(raw*rate/100)+' ('+rate+' %)</p>':'')+'<hr><h3 class="row">Gesamt <span>'+total+'</span></h3><small>Vor Ort in Leipzig-Süd · Der Termin wird persönlich vereinbart.</small><a class="btn" href="'+$('wa').href+'">Termin per WhatsApp anfragen →</a>';
 $('cart').querySelectorAll('button').forEach(el=>el.onclick=()=>{chosen.delete(+el.dataset.remove);render();sum()})
 }
-years()
+generations();
 </script></html>
