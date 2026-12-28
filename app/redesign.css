@@ -1303,7 +1303,7 @@ html[data-theme="dark"] .td-home .td-hero > .td-brand-switch {
   transform: rotate(-8deg);
   display: grid; justify-items: center; gap: .16em;
   padding: .48em .74em;
-  font: 900 clamp(14px, 1.55vw, 22px)/1.04 Arial,sans-serif;
+  font: 900 clamp(12px, 1.24vw, 18px)/1.04 Arial,sans-serif;
   letter-spacing: .025em;
   text-transform: uppercase;
   text-decoration: none;
@@ -1320,5 +1320,9 @@ html[data-theme="dark"] .td-home .td-hero > .td-brand-switch {
 .td-sfd-stamp strong {border-top: 1px solid currentColor;padding-top:.14em;font-size:1.04em;font-weight:900}
 .td-home .td-hero > .td-sfd-stamp:hover {background: #fff}
 @media(max-width:600px) {
-  .td-home .td-hero > .td-sfd-stamp {font-size:clamp(11px,3.15vw,14px);bottom:62px;left:12px}
+  .td-home .td-hero > .td-sfd-stamp {font-size:clamp(10px,2.6vw,12px);bottom:62px;left:12px}
+}
+
+.td-home .td-hero > .td-hero-picture[data-selected-model]:not([data-selected-model=""]) ~ .td-sfd-stamp {
+  display: none;
 }
