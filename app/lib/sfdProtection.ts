@@ -73,6 +73,7 @@ export const SFD_VEHICLES: readonly SfdVehicle[] = [
   { brand: "Audi", name: "Q7 (4M)", catalogKey: "Audi|Q7 4M", sfd2: "08/2023" },
   { brand: "Audi", name: "Q8 (4M)", catalogKey: "Audi|Q8 4M", sfd2: "08/2023" },
 
+  { brand: "Škoda", name: "Superb IV", catalogKey: "Škoda|Superb IV", sfd2: "2024" },
   // Škoda: Modellnamen im Konfigurator können von Typcodes der Eingabe abweichen.
   { brand: "Škoda", name: "Octavia 4 (NX)", catalogKey: "Škoda|Octavia 4 NX", sfd1: "2020", sfd2: "03/2024" },
   { brand: "Škoda", name: "Enyaq (NY/5A)", catalogKey: "Škoda|Enyaq 5A", sfd1: "2020", sfd2: "2024" },

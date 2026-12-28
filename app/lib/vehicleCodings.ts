@@ -150,7 +150,11 @@ function groupedSettings(options: OptionId[]): UnifiedCodingEntry[] {
       id: bundle ? "vehicle-sfd2-bundle-"+bundle.key+"-"+item.price : "vehicle-sfd2-"+id,
       name: bundle?.name ?? item.name, price: item.price,
       uiGroup: sfd2Groups[item.category], source: "vehicle",
-      hardware: id === "mirror" ? "Elektrisch anklappbare Außenspiegel" : undefined,
+      hardware: id === "mirror" ? "Elektrisch anklappbare Außenspiegel"
+        : id === "ops" ? "Einparkhilfe mit kompatiblem Infotainment und optischer Anzeige"
+        : id === "pdcAuto" ? "Kompatible Einparkhilfe mit Frontsensoren"
+        : id === "pdcSpeed" ? "Kompatibles Steuergerät der Einparkhilfe"
+        : undefined,
       included: bundle ? members.map(key => ({id:"vehicle-sfd2-"+key,name:sfd2Options[key].name})) : undefined,
     });
   }
