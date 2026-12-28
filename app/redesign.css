@@ -941,9 +941,9 @@
 }
 
 
-/* Restore the brand line to the top of the image and keep Santa below it. */
+/* Keep the brand line, BMW link and airplane on separate rows. */
 .td-home .td-hero-brands{top:5px;bottom:auto;padding:5px 10px;min-height:26px}
-.td-home .td-airplane-flight{top:42px}
+.td-home .td-airplane-flight{top:88px}
 .td-home .td-booking-strip-inner{display:flex;align-items:center;justify-content:center;gap:14px}
 .td-home .td-booking-strip .td-online-booking-link{flex:0 1 auto;min-width:0}
 .td-home .td-top-google-rating{display:flex;align-items:center;gap:5px;flex-shrink:0;padding:4px 0 4px 12px;border-left:1px solid #dce5ef;color:#142a43;text-decoration:none}
@@ -954,7 +954,7 @@
 .td-home .td-top-google-rating:hover strong{text-decoration:underline}
 @media(max-width:600px){
  .td-home .td-hero-brands{top:3px;bottom:auto;min-height:24px;padding:4px 8px}
- .td-home .td-airplane-flight{top:34px}
+ .td-home .td-airplane-flight{top:72px}
  .td-home .td-booking-strip-inner{gap:7px}
  .td-home .td-booking-strip .td-online-booking-link{flex:1;gap:6px}
  .td-home .td-booking-strip .td-online-booking-arrow{display:none}
@@ -1198,25 +1198,53 @@
   .td-home .td-footer-bottom nav { margin-top: 3px; gap: 0 11px; }
 }
 
-.td-home .td-brand-switch {
-  display: flex;
-  justify-content: center;
-  padding: 9px 16px;
-}
-.td-home .td-brand-switch a {
+.td-home .td-hero > .td-brand-switch {
+  position: absolute;
+  z-index: 5;
+  top: 38px;
+  right: clamp(12px, 3vw, 48px);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 9px 20px;
-  border: 1px solid #609bf9;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 75%);
   border-radius: 999px;
-  background: linear-gradient(110deg, #123768, #095aca);
-  box-shadow: 0 3px 10px #09285c24;
-  color: #fff;
+  background: rgb(248 252 255 / 82%);
+  color: #102f54;
+  box-shadow: 0 2px 9px rgb(9 40 92 / 14%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font: 700 14px/1.2 Arial, sans-serif;
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 700;
 }
-.td-home .td-brand-switch a:hover { background: #094997; }
+.td-home .td-hero > .td-brand-switch::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.td-home .td-hero > .td-brand-switch:is(:hover, :focus-visible) {
+  background: #123e75;
+  color: white;
+}
+@media (max-width: 600px) {
+  .td-home .td-hero > .td-brand-switch {
+    top: 32px;
+    min-height: 32px;
+    padding: 5px 11px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+html[data-theme="dark"] .td-home .td-hero > .td-brand-switch {
+  background: rgb(12 32 56 / 82%);
+  color: #f5faff;
+  border-color: rgb(255 255 255 / 42%);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .td-home .td-hero > .td-brand-switch {
+    background: rgb(12 32 56 / 82%);
+    color: #f5faff;
+    border-color: rgb(255 255 255 / 42%);
+  }
+}

@@ -32,12 +32,11 @@ export default function Home() {
       <SelectedVehicleHeader />
     </header>
 
-    <div className="td-brand-switch">
-      <a href="/bmw-mini.html">BMW &amp; MINI Codierung <ArrowRight size={18} aria-hidden="true" /></a>
-    </div>
-
     <section className="td-hero" aria-labelledby="home-title">
       <HeroVehicleCarousel />
+      <a className="td-brand-switch" href="/bmw-mini.html" aria-label="Zur BMW und MINI Codierung">
+        BMW &amp; MINI <ArrowRight size={16} aria-hidden="true" />
+      </a>
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" loading="lazy" /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
         <h1 id="home-title" className="sr-only">Fahrzeugcodierung und Diagnose in Leipzig | TD Fahrzeugcodierung</h1>
