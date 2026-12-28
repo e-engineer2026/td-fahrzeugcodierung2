@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { CalendarCheck } from "lucide-react";
 import { openSelectedBooking } from "../lib/bookingShortcut";
 import { useEffect, useRef, useState } from "react";
 import { vehicles as catalog } from "../data/catalog";
@@ -106,15 +105,14 @@ export default function HeroVehicleCarousel() {
   return <div className="td-hero-picture" data-wall-scene={hasSelectedPhoto ? "selected" : String(active)} data-selected-model={selection?.model || ""} data-image-src={hasSelectedPhoto ? shownSrc : showDefault ? vehicles[active].src : ""}>
     <div className="td-snowfall" aria-hidden="true"><span className="td-snowfall-near" /><span className="td-snowfall-far" /></div>
     <div className="td-airplane-sky"><div className="td-airplane-flight">
-      <a className="td-airplane-banner td-santa-fabric-banner td-booking-pennant"
+      <a className="td-booking-pennant"
         href="#fahrzeugauswahl"
         aria-label="Bis 25 % auf Onlinebuchung – Termin buchen"
         onClick={event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           if (openSelectedBooking()) event.preventDefault();
         }}>
-        <CalendarCheck aria-hidden="true" size={16} />
-        <strong className="td-santa-discount-copy">Bis 25 % auf Onlinebuchung</strong>
+        <strong>Bis 25 % auf Onlinebuchung</strong>
       </a>
       <span className="td-airplane-rope" aria-hidden="true" />
       <span className="td-airplane-body" aria-hidden="true"><Image className="td-airplane" src="/airplane-banner-tow.webp" alt="" width={960} height={320} /><span className="td-airplane-propeller" /></span>

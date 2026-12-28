@@ -37,6 +37,11 @@ export default function Home() {
       <a className="td-brand-switch" href="/bmw-mini.html" aria-label="Zur BMW und MINI Codierung">
         BMW &amp; MINI <ArrowRight size={16} aria-hidden="true" />
       </a>
+      <a className="td-sfd-stamp" href="/sfd-freischaltung-leipzig" title="SFD2 bei ausgewählten Modellen – Voraussetzungen prüfen">
+        <b>SFD2-Fahrzeuge</b>
+        <span>ab Bj. 2024</span>
+        <strong>jetzt möglich</strong>
+      </a>
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" loading="lazy" /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
         <h1 id="home-title" className="sr-only">Fahrzeugcodierung und Diagnose in Leipzig | TD Fahrzeugcodierung</h1>
