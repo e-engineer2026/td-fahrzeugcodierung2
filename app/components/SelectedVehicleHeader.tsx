@@ -24,7 +24,8 @@ export default function SelectedVehicleHeader({initialSelection = null, changeHr
 
   const originalImage = vehicleHeroImage(selection);
   const side = ["Audi", "Volkswagen", "Škoda", "SEAT / CUPRA"].includes(selection.brand) ? sideProfiles[selection.model] : undefined;
-  const image = side ? { src: side, label: selection.model, alt: `${selection.brand} ${selection.model} als Modellillustration im Seitenprofil` } : originalImage;
+  const coloredThumbnail = originalImage?.src.startsWith("/vehicle-images/colorized/") ? originalImage.src.replace(/\.webp$/, "-thumb.webp") : null;
+  const image = coloredThumbnail && originalImage ? { ...originalImage, src: coloredThumbnail } : side ? { src: side, label: selection.model, alt: `${selection.brand} ${selection.model} als Modellillustration im Seitenprofil` } : originalImage;
   const brand = selection.brand === "SEAT / CUPRA" ? "" : selection.brand + " ";
   return <a href={changeHref} className="td-selected-vehicle" aria-label={`Gewähltes Fahrzeug: ${brand}${selection.model}${selection.year ? ` Baujahr ${selection.year}` : ""}. Fahrzeug ändern.`}>
     {image && <Image src={image.src} alt="" width={86} height={48} className="td-selected-vehicle-image" />}

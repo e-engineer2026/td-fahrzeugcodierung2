@@ -89,11 +89,11 @@ body .td-theme-options button[aria-pressed=true]{background:#1359c3;color:white}
 & body #konfigurator .td-coding-pdf button:disabled{background:#32435b!important;color:#c5d5e7!important;opacity:1}
 }}
 /* Follow the active logo, including when a saved vehicle is restored. */
-body .td-home:has(.td-makes button[aria-pressed=true] .td-make-name[data-make="Volkswagen"]){--selected-brand:light-dark(#074fa6,#80beff)}
-body .td-home:has(.td-makes button[aria-pressed=true] .td-make-name[data-make="Audi"]){--selected-brand:light-dark(#ac0039,#ff92ab)}
-body .td-home:has(.td-makes button[aria-pressed=true] .td-make-name[data-make="Škoda"]){--selected-brand:light-dark(#03613e,#69e6af)}
-body .td-home:has(.td-makes button[aria-pressed=true] .td-make-name[data-make="SEAT"]){--selected-brand:light-dark(#ac3506,#ff9e74)}
-body .td-home:has(.td-makes button[aria-pressed=true] .td-make-name[data-make="CUPRA"]){--selected-brand:light-dark(#794900,#f5c27e)}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Volkswagen"]){--selected-brand:light-dark(#074fa6,#80beff);--brand-solid:#155bc7}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Audi"]){--selected-brand:light-dark(#ac0039,#ff92ab);--brand-solid:#a91440}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Škoda"]){--selected-brand:light-dark(#03613e,#69e6af);--brand-solid:#087547}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="SEAT"]){--selected-brand:light-dark(#ac3506,#ff9e74);--brand-solid:#ad401b}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="CUPRA"]){--selected-brand:light-dark(#794900,#f5c27e);--brand-solid:#8b562b}
 .td-home .td-make-name{white-space:nowrap;color:inherit}
 body .td-home:has(.td-makes button[aria-pressed=true]) #fahrzeugauswahl{
   --accent-td:var(--selected-brand);
@@ -124,3 +124,93 @@ body .td-home #buchen:has(> #konfigurator[data-service-panel="none"]) + .td-appo
   body .td-home .td-finder .td-service-choices{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
   body .td-home .td-finder .td-service-choice{min-height:58px;padding-block:6px;gap:3px}
 }
+
+
+/* Brand theme lives at document level: the sticky mobile navigation is outside main.
+   The selected logo is the only source of truth (including URL/restored vehicles).
+   Preserve the neutral default when no brand is selected. */
+html:root:has(.td-home .td-makes button[aria-pressed=true]){
+  --brand-panel:color-mix(in srgb,var(--selected-brand) 12%,light-dark(#fff,#101924));
+  --brand-surface:color-mix(in srgb,var(--selected-brand) 5%,light-dark(#fff,#182230));
+  --brand-page:color-mix(in srgb,var(--selected-brand) 5%,light-dark(#f3f6fb,#0d1219));
+  --brand-inset:color-mix(in srgb,var(--selected-brand) 8%,light-dark(#f4f6f9,#101925));
+  --brand-edge:color-mix(in srgb,var(--selected-brand) 24%,light-dark(#dce5ef,#35455a));
+  --brand-active:color-mix(in srgb,var(--selected-brand) 19%,light-dark(#fff,#101925));
+  --accent-td:var(--selected-brand);
+  --td-blue:var(--brand-solid);
+  accent-color:var(--selected-brand);
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body,
+html:root:has(.td-home .td-makes button[aria-pressed=true]) .td-home{
+  background:var(--brand-page)!important;
+  --accent-td:var(--selected-brand);
+  --td-blue:var(--brand-solid);
+  --edge-td:var(--brand-edge);
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-header,.td-home .td-selected-vehicle,.td-home .td-mobile-navigation nav,.td-theme-options,.fixed:has(>.td-compact-links)){
+  background:var(--brand-surface)!important;
+  border-color:var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-finder,.td-home .td-growth-panel,.td-home .td-coding-header,.td-home .booking-flow div:has(>.td-coding-group-heading),.td-home .td-coding-group-body,.td-home .td-coding-item,.td-home .td-retrofit-card,.td-home .td-appointments-combined,.td-home .td-contact-compact,.td-home .td-home-inquiry,.td-home .td-footer,.td-home .td-basket,.td-home .td-cart-tier,dialog:has(#td-mobile-booking-title)){
+  background:var(--brand-surface)!important;
+  border-color:var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-showroom,.td-home .td-coding-group-heading,.td-home .td-finder .td-service-chooser,.td-home .td-retrofit-search,.td-home .td-mode,.td-home .td-contact-review-row,.td-home #termin-zahlung>div,.td-mobile-sum,.td-home .td-last,.td-home .td-group-mark,.td-home .td-basket h3 span,.td-home .td-appointment-slots li){
+  background:var(--brand-inset)!important;
+  border-color:var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-finder select,.td-home .td-inquiry-fields input:not([type=checkbox],[type=radio]),.td-home .td-inquiry-fields textarea){
+  border-color:var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-finder select:focus,.td-home .td-finder-fields label[data-current-step=true] select){
+  border-color:var(--selected-brand)!important;
+  box-shadow:0 0 0 2px var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-brand-title-row a,.td-home .td-brand-title-row,.td-home #finder-title,.td-home .td-coding-model,.td-home .td-coding-step,.td-home .td-config-steps li[aria-current=step],.td-home .td-growth-service-copy b,.td-home .td-growth-arrow,.td-home .td-growth-links a,.td-home .td-appointments h2 svg,.td-home .td-appointment-all,.td-home .td-coding-item>label>b,.td-home .td-coding-group-heading>span,.td-home .td-selected-price,.td-home .td-function-example>summary,.td-home .td-group-mark,.td-home .td-footer-more summary,.td-home .td-footer a,.td-home .td-remember,.td-home .td-finder .td-service-choice:enabled svg,.td-home .td-mobile-navigation nav a svg,.td-home .td-desktop-nav a[aria-current=page],.td-home .td-direct-email){
+  color:var(--selected-brand)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-config-steps li[aria-current=step] span,.td-home .td-cart-count,.td-home .td-mode button[aria-pressed=true],.td-home .td-button:not(.td-direct-whatsapp),.td-home .btn-primary,.td-home .td-growth-booking,.td-home .td-basket a,.td-compact-links>button:nth-child(3),.td-theme-options button[aria-pressed=true],.td-home .td-coding-pdf button){
+  background:var(--brand-solid)!important;
+  border-color:var(--brand-solid)!important;
+  color:#fff!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body .td-home .td-coding-pdf button:disabled{
+  background:var(--brand-inset)!important;color:inherit!important;border-color:var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-coding-item:has(input:checked),.td-home .td-service-choice:not(:disabled):hover,.td-home .td-makes button:hover,.td-home .td-makes button[aria-pressed=true],.td-home .td-service-choice[aria-pressed=true]:enabled,.td-home .td-direct-contact-links a:not(.td-direct-whatsapp)){
+  background:var(--brand-active)!important;
+  border-color:var(--selected-brand)!important;
+  color:var(--selected-brand)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body .td-home .td-coding-item:has(input:checked){
+  box-shadow:inset 3px 0 var(--selected-brand)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-makes button,.td-home .td-service-choice)[aria-pressed=true]:enabled :is(svg,strong,small,.td-make-name){
+  color:var(--selected-brand)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home .td-meter i,.mobile-meter i){
+  background:linear-gradient(90deg,var(--brand-solid),var(--selected-brand))!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body .td-home .td-growth-bar summary.td-growth-summary{
+  background:linear-gradient(115deg,#ffffff22,transparent 37%,#ffffff18),color-mix(in srgb,var(--brand-solid) 57%,#0a1422 43%)!important;
+  border-color:var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home,.td-compact-links,.td-mobile-sum,dialog:has(#td-mobile-booking-title)) :is(.text-blue-600,.text-blue-700,.text-blue-800,.text-blue-900):not(.text-white){
+  color:var(--selected-brand)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home,.td-mobile-sum,dialog:has(#td-mobile-booking-title)) :is(.bg-blue-50,.bg-blue-100){
+  background:var(--brand-panel)!important;border-color:var(--brand-edge)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home,dialog:has(#td-mobile-booking-title)) :is(.bg-blue-600,.bg-blue-700):not(:disabled){
+  background:var(--brand-solid)!important;color:#fff!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body :is(.td-home,.td-compact-links,dialog:has(#td-mobile-booking-title)) :focus-visible{
+  outline-color:var(--selected-brand)!important;
+}
+html:root:has(.td-home .td-makes button[aria-pressed=true]) body .td-home :is(input[type=checkbox],input[type=radio]){
+  accent-color:var(--selected-brand)!important;
+}
+
+/* The redundant manufacturer row is removed from the carousel; reclaim its sky space. */
+body .td-home .td-airplane-flight{top:12px}
+@media(max-width:600px){body .td-home .td-airplane-flight{top:8px}}

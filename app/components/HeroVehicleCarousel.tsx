@@ -14,9 +14,9 @@ const vehicles = [
 
 const sportVariants: Array<{ model: string; from: number; until: number; src: string; label: string }> = [
   { model: "A3 / S3 8V", from: 2017, until: 2020, src: "/vehicle-images/sport/audi-s3-8v-scene.webp", label: "Blauer Audi S3 8V" },
-  { model: "A4 / S4 B9", from: 2016, until: 2019, src: "/vehicle-images/sport/audi-s4-b9-scene.webp", label: "Grauer Audi S4 B9 Avant" },
+  { model: "A4 / S4 B9", from: 2016, until: 2019, src: "/vehicle-images/colorized/audi-s4-b9-sport.webp", label: "Blauer Audi S4 B9 Avant" },
   { model: "A5 / S5 F5", from: 2020, until: 2023, src: "/vehicle-images/sport/audi-rs5-f5-scene.webp", label: "Grüner Audi RS5 F5 Sportback" },
-  { model: "A6 / S6 C8", from: 2020, until: 2026, src: "/vehicle-images/sport/audi-rs6-c8-scene.webp", label: "Grauer Audi RS6 C8 Avant" },
+  { model: "A6 / S6 C8", from: 2020, until: 2026, src: "/vehicle-images/colorized/audi-rs6-c8-sport.webp", label: "Roter Audi RS6 C8 Avant" },
   { model: "A7 / S7 4K", from: 2020, until: 2026, src: "/vehicle-images/sport/audi-rs7-4k-scene.webp", label: "Roter Audi RS7 4K Sportback" },
   { model: "A8 D4 (4H)", from: 2014, until: 2017, src: "/vehicle-images/sport/audi-s8-d4-scene.webp", label: "Schwarzer Audi S8 D4" },
 ];
@@ -117,7 +117,6 @@ export default function HeroVehicleCarousel() {
       <span className="td-airplane-rope" aria-hidden="true" />
       <span className="td-airplane-body" aria-hidden="true"><Image className="td-airplane" src="/airplane-banner-tow.webp" alt="" width={960} height={320} /><span className="td-airplane-propeller" /></span>
     </div></div>
-    <div className="td-hero-brands" aria-label="Unterstützte Marken">{["Audi", "Volkswagen", "Škoda", "SEAT", "CUPRA", "BMW", "MINI"].map((brand) => { const visibleBrand = selection ? (selection.brand === "SEAT / CUPRA" ? (/cupra|formentor|born|tavascan|terramar/i.test(selection.model) ? "CUPRA" : "SEAT") : selection.brand) : vehicles[active].brand; return <span key={brand} className={brand === visibleBrand ? "is-active" : undefined}>{brand==="Volkswagen"?<><b className="sm:hidden">VW</b><b className="hidden sm:inline">Volkswagen</b></>:brand}</span>; })}</div>
     {vehicles.map((vehicle, index) => <div key={vehicle.src} className={`td-hero-slide${showDefault && active === index ? " is-active" : ""}`} aria-hidden={!showDefault || active !== index}>
       {(index === 0 || heroReady) && <Image src={vehicle.src} alt={vehicle.alt} fill unoptimized preload={index === 0} loading={index === 0 ? undefined : "eager"} sizes="100vw" onLoad={index === 0 ? () => setHeroReady(true) : undefined} onError={index === 0 ? () => { setHeroReady(true); setActive(1); } : undefined} />}
     </div>)}
