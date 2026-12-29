@@ -58,16 +58,18 @@ export default function Home() {
 
 
     <UpcomingAppointments />
-    <section className="td-container py-5" aria-labelledby="td-discover">
-      <h2 className="mb-3 text-xl font-bold" id="td-discover">Was passt zu deinem Fahrzeug?</h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="td-container py-3" aria-labelledby="td-discover">
+      <h2 className="mb-2 text-lg font-bold leading-tight" id="td-discover">Neue und beliebte Funktionen:</h2>
+      <div className="grid gap-2 lg:grid-cols-3">
         {[
-          ["/sfd-freischaltung-leipzig","SFD2-Codierung","Modelle und mögliche Anzeigen prüfen"],
-          ["/carplay-freischalten-leipzig","Apple CarPlay & Android Auto","Voraussetzungen für dein Fahrzeug prüfen"],
-          ["/codieranleitungen","PDF-Anleitungen","Anleitung nach Fahrzeug finden"],
-          ["/ratgeber","Ratgeber","Codierung und Nachrüstung verstehen"],
-          ["/anfahrt","Anfahrt nach Leipzig-Süd","Route zum Kundenparkplatz planen"]
-        ].map(([href,name,detail])=><Link key={href} href={href} prefetch={false} className="rounded-xl border border-slate-400/40 p-4 hover:underline"><strong>{name} →</strong><span className="mt-1 block text-sm">{detail}</span></Link>)}
+          ["/sfd-freischaltung-leipzig","Neu: SFD2 Codierung"],
+          ["/carplay-freischalten-leipzig","Apple CarPlay & Android Auto"],
+          ["/ratgeber","Ratgeber"]
+        ].map(([href,name])=>(
+          <Link key={href} href={href} prefetch={false} className="flex min-h-12 items-center justify-between gap-2 rounded-xl border border-slate-400/40 px-3 py-2 text-sm hover:underline">
+            <strong>{name}</strong><span aria-hidden="true">→</span>
+          </Link>
+        ))}
       </div>
     </section>
     <ContactBox homeReviewUrl={googleReview} homeProfileUrl={googleBusiness} />
