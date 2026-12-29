@@ -19,7 +19,7 @@ test("Topic filters only matching published entries and does not invent products
 });
 test("Topic and article URLs are unique and articles point to registered topics",()=>{
  const urls=[...seoTopics.map(t=>topicHref(t.slug)),...seoArticles.map(a=>articleHref(a.slug))];
- assert.equal(urls.length,19);
+ assert.equal(urls.length,20);
  assert.equal(new Set(urls).size,urls.length);
  for(const a of seoArticles)assert.ok(seoTopics.some(t=>t.slug===a.topic));
 });

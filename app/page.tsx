@@ -37,7 +37,7 @@ export default function Home() {
       <a className="td-sfd-stamp" href="/sfd-freischaltung-leipzig" title="SFD2 bei ausgewählten Modellen – Voraussetzungen prüfen">
         <b>SFD2-Fahrzeuge</b>
         <span>ab Bj. 2024</span>
-        <strong>jetzt möglich</strong>
+        <strong>Modell prüfen</strong>
       </a>
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" loading="lazy" /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">

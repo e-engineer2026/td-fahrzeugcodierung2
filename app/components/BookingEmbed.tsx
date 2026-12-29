@@ -92,7 +92,7 @@ function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> &
   }, [url, mode, service]);
 
   return <section data-booking-calendar="" tabIndex={-1} className="mt-4 scroll-mt-36 rounded-xl border border-blue-200 bg-white p-3 sm:p-4" aria-label="Online-Terminbuchung">
-    <div className="flex items-center justify-between gap-3"><h3 className="font-bold text-slate-900">Wunschtermin wählen</h3><button type="button" className="text-sm font-bold text-blue-700 underline" onClick={() => { if (!completed.current) trackAnalytics("booking_closed", { booking_mode: mode, service }); onClose(); }}>Schließen</button></div>
+    <div className="flex items-center justify-between gap-3"><h3 className="font-bold text-slate-900">Wunschtermin wählen</h3><button type="button" className="text-sm font-bold text-blue-700 underline" onClick={() => { if (!completed.current) trackAnalytics("booking_closed", { booking_mode: mode, service, calendar_status: status }); onClose(); }}>Schließen</button></div>
     {status === "loading" && <p role="status" className="mt-3 text-sm text-slate-600">Kalender wird geladen …</p>}
     {status === "failed" && <p role="alert" className="mt-3 text-sm text-slate-700">Kalender konnte nicht geladen werden. Nutze den alternativen Buchungslink unten.</p>}
     {status === "success" && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm font-bold text-emerald-900">Terminanfrage übermittelt. Bitte beachte die Bestätigung von Cal.com bzw. TD Fahrzeugcodierung.</p>}
