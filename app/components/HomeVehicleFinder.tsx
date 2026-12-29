@@ -138,6 +138,7 @@ export default function HomeVehicleFinder() {
         </div>
       </div>
     </div>
+    <details id="weitere-marken" className="td-extra-brands"><summary>Weitere Marken</summary><div><a href="/toyota.html">Toyota</a><a href="/ford.html">Ford</a><a href="/man.html">MAN</a><a href="/nissan.html">Nissan</a></div></details>
     <div className="td-finder-fields">
       <label data-current-step={Boolean(brand && !model)}><span>Modell / Generation</span><select required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
       <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Jahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
