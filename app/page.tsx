@@ -62,9 +62,8 @@ export default function Home() {
       <h2 className="mb-3 text-xl font-bold" id="td-discover">Was passt zu deinem Fahrzeug?</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[
-          ["/bmw-mini","BMW & MINI","Baureihen und Preise vergleichen"],
           ["/sfd-freischaltung-leipzig","SFD2-Codierung","Modelle und mögliche Anzeigen prüfen"],
-          ["/carplay-freischalten-leipzig","CarPlay","Voraussetzungen für dein Fahrzeug prüfen"],
+          ["/carplay-freischalten-leipzig","Apple CarPlay & Android Auto","Voraussetzungen für dein Fahrzeug prüfen"],
           ["/codieranleitungen","PDF-Anleitungen","Anleitung nach Fahrzeug finden"],
           ["/ratgeber","Ratgeber","Codierung und Nachrüstung verstehen"],
           ["/anfahrt","Anfahrt nach Leipzig-Süd","Route zum Kundenparkplatz planen"]
