@@ -1,5 +1,6 @@
 "use client";
 
+import BusinessRatingBadge from "./BusinessRatingBadge";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import ArrivalGuide from "./ArrivalGuide";
@@ -138,7 +139,7 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
           <a href={`tel:+${whatsappNumber}`} onClick={() => track("contact_clicked", { channel: "phone" })}><Phone aria-hidden="true"/>{phoneDisplay}</a>
           <a className="td-direct-email" href={`mailto:${email}`} onClick={() => track("contact_clicked", { channel: "email" })}><Mail aria-hidden="true"/>{email}</a>
         </div></div>
-        <div className="td-contact-compact-row td-contact-review-row"><div className="td-contact-compact-copy"><h2>Deine Erfahrung zählt.</h2><p>{homeProfileUrl ? <a className="td-review-profile" href={homeProfileUrl} target="_blank" rel="noopener noreferrer">Google-Bewertungen ansehen</a> : "Bewerte uns auf Google."}</p></div><div className="td-contact-compact-actions"><a href={homeReviewUrl} className="td-button" target="_blank" rel="noopener noreferrer">Google-Bewertung<ArrowRight aria-hidden="true" /></a></div></div>
+        <div className="td-contact-compact-row td-contact-review-row"><div className="td-contact-compact-copy"><h2>Deine Erfahrung zählt.</h2><p>{homeProfileUrl ? <BusinessRatingBadge detailed profileUrl={homeProfileUrl} /> : "Bewerte uns auf Google."}</p></div><div className="td-contact-compact-actions"><a href={homeReviewUrl} className="td-button" target="_blank" rel="noopener noreferrer">Google-Bewertung<ArrowRight aria-hidden="true" /></a></div></div>
         {showArrival && mode === "onsite" && <div className="td-direct-arrival" aria-live="polite"><ArrivalGuide compact /></div>}
       </div></section> : <div className="card p-4 sm:p-8">
         <div className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-700 text-white">

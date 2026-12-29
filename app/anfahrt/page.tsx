@@ -22,6 +22,12 @@ export default function ArrivalPage() {
         <Image src="/anfahrt-kunden.webp" alt="Satellitenkarte mit rotem Marker am Kundenparkplatz gegenüber der Schenkendorfstraße 33 und blauem Marker am privaten Wohnhaus" width={1024} height={1536} priority sizes="(max-width: 700px) 100vw, 768px" className="h-auto w-full" />
       </div>
       <p className="mt-4 text-sm leading-6 text-slate-600">Bitte fahre direkt zum roten Marker auf dem Parkplatz. Falls du unsicher bist, ruf kurz an: <a className="font-semibold text-blue-700 underline" href="tel:+4915563047044">01556 3047044</a>.</p>
+      <section className="mt-7 rounded-2xl border border-slate-400/40 p-5">
+        <h2 className="text-xl font-bold">Deine Route nach Leipzig-Süd</h2>
+        <p className="my-3">Wähle deinen Startort für die Route direkt zum Kundenparkplatz. Prüfe vor einer längeren Anfahrt die gewünschte Funktion und vereinbare einen Termin.</p>
+        <div className="grid gap-2 sm:grid-cols-2">{["Halle (Saale)","Markkleeberg","Schkeuditz","Delitzsch","Borna","Grimma","Merseburg","Altenburg"].map(city=><a key={city} className="rounded-lg border border-slate-400/40 p-3 font-semibold" href={"https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=51.323915%2C12.375662&origin="+encodeURIComponent(city+", Deutschland")}>Ab {city} ↗</a>)}</div>
+        <Link className="mt-5 inline-block underline" href="/fahrzeug-kompatibilitaetscheck">Kompatibilität prüfen</Link>
+      </section>
     </div>
   </main>;
 }

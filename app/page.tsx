@@ -41,7 +41,7 @@ export default function Home() {
       </a>
       <div className="td-leipzig-skyline" aria-hidden="true"><Image src="/leipzig-skyline.webp" alt="" fill sizes="100vw" loading="lazy" /></div>
       <div className="td-container td-hero-inner"><div className="td-hero-copy">
-        <h1 id="home-title" className="sr-only">Fahrzeugcodierung und Diagnose in Leipzig | TD Fahrzeugcodierung</h1>
+        <h1 id="home-title" className="sr-only">Fahrzeugcodierung und Diagnose in Leipzig für VW, Audi, Škoda, SEAT, CUPRA, BMW und MINI</h1>
         <div className="td-hero-actions">
           <a className="td-quiet-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />Frage per WhatsApp stellen</a>
         </div>
@@ -58,6 +58,19 @@ export default function Home() {
 
 
     <UpcomingAppointments />
+    <section className="td-container py-5" aria-labelledby="td-discover">
+      <h2 className="mb-3 text-xl font-bold" id="td-discover">Was passt zu deinem Fahrzeug?</h2>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          ["/bmw-mini","BMW & MINI","Baureihen und Preise vergleichen"],
+          ["/sfd-freischaltung-leipzig","SFD2-Codierung","Modelle und mögliche Anzeigen prüfen"],
+          ["/carplay-freischalten-leipzig","CarPlay","Voraussetzungen für dein Fahrzeug prüfen"],
+          ["/codieranleitungen","PDF-Anleitungen","Anleitung nach Fahrzeug finden"],
+          ["/ratgeber","Ratgeber","Codierung und Nachrüstung verstehen"],
+          ["/anfahrt","Anfahrt nach Leipzig-Süd","Route zum Kundenparkplatz planen"]
+        ].map(([href,name,detail])=><Link key={href} href={href} prefetch={false} className="rounded-xl border border-slate-400/40 p-4 hover:underline"><strong>{name} →</strong><span className="mt-1 block text-sm">{detail}</span></Link>)}
+      </div>
+    </section>
     <ContactBox homeReviewUrl={googleReview} homeProfileUrl={googleBusiness} />
 
     <section id="faq" className="td-container py-4" aria-label="Wissenswertes"><Link href="/wissenswertes" prefetch={false} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-blue-800"><span className="flex min-w-0 items-center gap-3"><span><strong className="block">Wissenswertes</strong><small className="block text-slate-600">Häufige Fragen und Antworten</small></span></span><ArrowRight size={18} className="shrink-0" aria-hidden="true"/></Link></section>

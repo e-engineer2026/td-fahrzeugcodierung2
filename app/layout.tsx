@@ -31,7 +31,7 @@ const structuredData = {
       url: siteUrl,
       logo: `${siteUrl}/td-logo-status.webp`,
       description:
-        "VAG Fahrzeugcodierung und Fahrzeugdiagnose für Volkswagen, Audi, SEAT, CUPRA und Škoda – persönlich in Leipzig-Süd oder per Remote.",
+        "Fahrzeugcodierung und Diagnose für Volkswagen, Audi, SEAT, CUPRA, Škoda, BMW und MINI in Leipzig-Süd.",
       telephone: "+4915563047044",
       email: "info@td-fahrzeugcodierung.de",
       sameAs: [googleMapsUrl],
@@ -63,7 +63,7 @@ const structuredData = {
     {
       "@type": "Service",
       "@id": `${siteUrl}/#vehicle-coding-service`,
-      name: "VAG Fahrzeugcodierung und Diagnose",
+      name: "Fahrzeugcodierung und Diagnose",
       serviceType: [
         "Fahrzeugcodierung",
         "Fahrzeugdiagnose",
@@ -82,11 +82,11 @@ const structuredData = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "VAG Codierung Leipzig & Remote | TD Fahrzeugcodierung",
+    default: "Fahrzeugcodierung Leipzig | VW, Audi, BMW & MINI | TD",
     template: "%s | TD Fahrzeugcodierung",
   },
   description:
-    "VAG Codierung und Fahrzeugdiagnose für VW, Audi, SEAT, CUPRA und Škoda in Leipzig-Süd oder per Remote. Preise direkt berechnen und Termin online buchen.",
+    "VW, Audi, Škoda, SEAT, CUPRA, BMW und MINI in Leipzig-Süd. Funktionen und Preise vergleichen, Termin anfragen oder VAG-Remote-Service wählen.",
   keywords: [
     "VAG Codierung Leipzig",
     "Fahrzeugcodierung Leipzig",
@@ -109,9 +109,9 @@ export const metadata: Metadata = {
     locale: "de_DE",
     url: siteUrl,
     siteName: "TD Fahrzeugcodierung",
-    title: "VAG Codierung Leipzig & Remote | TD Fahrzeugcodierung",
+    title: "Fahrzeugcodierung Leipzig | VW, Audi, BMW & MINI | TD",
     description:
-      "Codierung und Diagnose für VW, Audi, SEAT, CUPRA und Škoda – persönlich in Leipzig-Süd oder per Remote.",
+      "Codierung und Diagnose für VW, Audi, SEAT, CUPRA, Škoda, BMW und MINI in Leipzig-Süd.",
     images: [{ url: "/td-hero-chrome-v2.webp", alt: "TD Fahrzeugcodierung – Fahrzeugcodierung und Diagnose in Leipzig und per Remote" }],
   },
   twitter: { card: "summary_large_image", images: ["/td-hero-chrome-v2.webp"] },

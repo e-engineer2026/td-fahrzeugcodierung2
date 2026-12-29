@@ -1,3 +1,4 @@
+import {series} from "./lib/bmwModels";
 import type { MetadataRoute } from "next";
 import {growthServices,serviceHref,partnerHref} from "./lib/growthServices";
 import { seoVehicles, vehiclePath } from "./lib/vehicleSeo";
@@ -60,6 +61,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: base + "/gebrauchtwagencheck-markkleeberg" },
     { url: base + "/ahk-codierung-taucha" },
     { url: base + "/empfehlung" },
+    {url:base+"/bmw-mini.html"},
+    {url:base+"/bmw-mini"},
+    ...series.map(s=>({url:base+s.href})),
     ...vehiclePages,
     ...guidePages,
     { url: `${base}/anfahrt`, changeFrequency: "monthly", priority: 0.4 },

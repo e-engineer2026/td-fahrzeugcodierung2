@@ -74,7 +74,7 @@ dialog::backdrop{background:#030912b3}
 <p id="vehicleNote" hidden></p><label id="save" hidden><input type="checkbox" id="remember"> Fahrzeug auf diesem Gerät merken</label>
 <hr><h3 id="choices">Was möchtest du?</h3><div class="tiles" id="tiles"></div></section>
 <section hidden id="list"></section><aside hidden id="cart"></aside>
-<section><h3>Häufige Fragen</h3><details><summary>Welches System ist verbaut?</summary><p>CIC und NBT sind unterschiedliche BMW-Infotainmentsysteme. Bei einem Modellwechsel oder nach einer Nachrüstung reicht das Baujahr allein oft nicht aus. Schick uns bei Unsicherheit ein Foto vom iDrive-Hauptmenü.</p></details><hr><details><summary>Wie läuft der Termin ab?</summary><p>Du wählst deine Funktionen und schickst eine Terminanfrage. Nach Abstimmung setzen wir die Änderungen am Fahrzeug in Leipzig-Süd um.</p></details><hr><details><summary>Mein Modell fehlt. Was kann ich tun?</summary><p>Sende Modell, Baujahr und die gewünschte Änderung per WhatsApp. Die verfügbaren Funktionen hängen von den verbauten Steuergeräten ab.</p><a class="accent" href="https://wa.me/4915563047044?text=Hallo%2C%20ich%20habe%20eine%20Frage%20zu%20BMW%20oder%20MINI.">Modell anfragen →</a></details><hr><details><summary>Wie wird der Rabatt berechnet?</summary><p>Für Codierungen ab 50 € gelten 10 %, ab 100 € 15 %, ab 150 € 20 % und ab 200 € 25 %. Service, Diagnose und Live-Daten haben feste Preise.</p></details></section>
+<section><p><a href="/bmw-mini">Alle Baureihen und Preise vergleichen →</a></p><h3>Häufige Fragen</h3><details><summary>Welches System ist verbaut?</summary><p>CIC und NBT sind unterschiedliche BMW-Infotainmentsysteme. Bei einem Modellwechsel oder nach einer Nachrüstung reicht das Baujahr allein oft nicht aus. Schick uns bei Unsicherheit ein Foto vom iDrive-Hauptmenü.</p></details><hr><details><summary>Wie läuft der Termin ab?</summary><p>Du wählst deine Funktionen und schickst eine Terminanfrage. Nach Abstimmung setzen wir die Änderungen am Fahrzeug in Leipzig-Süd um.</p></details><hr><details><summary>Mein Modell fehlt. Was kann ich tun?</summary><p>Sende Modell, Baujahr und die gewünschte Änderung per WhatsApp. Die verfügbaren Funktionen hängen von den verbauten Steuergeräten ab.</p><a class="accent" href="https://wa.me/4915563047044?text=Hallo%2C%20ich%20habe%20eine%20Frage%20zu%20BMW%20oder%20MINI.">Modell anfragen →</a></details><hr><details><summary>Wie wird der Rabatt berechnet?</summary><p>Für Codierungen ab 50 € gelten 10 %, ab 100 € 15 %, ab 150 € 20 % und ab 200 € 25 %. Service, Diagnose und Live-Daten haben feste Preise.</p></details></section>
 </main><footer>Unabhängiger Anbieter<br><br><a href="https://td-fahrzeugcodierung.de/impressum">Impressum</a><a href="https://td-fahrzeugcodierung.de/datenschutz">Datenschutz</a><a href="https://td-fahrzeugcodierung.de/anfahrt">Anfahrt</a></footer>
 <nav><a id="wa" href="https://wa.me/4915563047044">WhatsApp</a><a href="tel:+4915563047044">Anrufen</a><a href="#vehicle" id="next">Termin</a><a href="https://td-fahrzeugcodierung.de/anfahrt">Standort</a></nav>
 <dialog id="info"><strong></strong><p></p><form method="dialog"><button>Schließen</button></form></dialog>
@@ -399,4 +399,13 @@ $('cart').innerHTML='<h2>Deine Auswahl</h2>'+[...chosen].map((i,j)=>'<div class=
 $('cart').querySelectorAll('button').forEach(el=>el.onclick=()=>{chosen.delete(+el.dataset.remove);render();sum()})
 }
 generations();
+const requestModel=new URLSearchParams(location.search);
+const requested=profiles.find(p=>['brand','series','gen','from'].every(k=>String(p[k])===requestModel.get(k)));
+if(requested){
+ make(requested.brand);
+ $('series').value=requested.series;
+ generations();
+ $('model').value=modelKey(requested);
+ years();
+}
 </script></html>

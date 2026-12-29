@@ -44,6 +44,13 @@ async function PublishedGuideList({initialBrand, initialModel, initialYear}: {in
       <GuideSelector key={JSON.stringify([initialBrand, initialModel, initialYear])} publishedCatalogSlugs={publishedPdfSlugs} initialBrand={initialBrand} initialModel={initialModel} initialYear={initialYear} />
     </section>
     <section className="container-x pb-5"><details className="rounded-xl border border-slate-400/30 p-4"><summary className="cursor-pointer font-semibold">Codieranleitungen nach Thema</summary><ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">{seoTopics.map(topic=><li key={topic.slug}><Link className="hover:underline" href={topicHref(topic.slug)}>{topic.title}</Link></li>)}</ul><Link className="mt-3 inline-block text-blue-700" href="/ratgeber">Technischer Ratgeber</Link></details></section>
+    {links.length > 0 && <section className="container-x pb-5">
+      <details className="rounded-xl border border-slate-400/40 p-4">
+        <summary className="cursor-pointer font-bold">Mehrere Anleitungen als Paket anfragen</summary>
+        <p className="my-3">Für PDF-Einzelartikel zu je 13,99 €. Bitte sende die gewünschten Titel und dein Fahrzeug. Du erhältst nach Prüfung ein separates Angebot. Im Einzelkauf wird kein Paketrabatt abgezogen.</p>
+        <div className="flex flex-wrap gap-2">{["3 PDFs · 34,99 €","5 PDFs · 49,99 €","MQB Assistenz · Lane Assist, Fernlichtassistent und VZE · 39,99 €"].map(pack=><a key={pack} className="rounded-lg border border-blue-500 p-3 font-semibold" href={"https://wa.me/4915563047044?text="+encodeURIComponent("Bitte prüfe das Paket "+pack+". Fahrzeug und gewünschte Anleitungen: ")}>{pack} anfragen ↗</a>)}</div>
+      </details>
+    </section>}
     {links.length > 0 && <section className="container-x pb-8" aria-label="Veröffentlichte PDF-Anleitungen">
       <details className="rounded-xl border border-slate-400/30 p-4">
         <summary className="cursor-pointer font-semibold">Alle verfügbaren PDF-Anleitungen ({links.length})</summary>

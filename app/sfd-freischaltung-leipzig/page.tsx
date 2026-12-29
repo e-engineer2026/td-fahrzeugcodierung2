@@ -1,3 +1,5 @@
+import {sfd2Profiles} from "../lib/sfd2Codings";
+import {seoVehicles,vehiclePath} from "../lib/vehicleSeo";
 import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
@@ -11,10 +13,14 @@ export default function Page() {
   return <SeoServicePage
     directBooking
     eyebrow="SFD1 · SFD2 · Leipzig"
-    title="SFD-Freischaltung in Leipzig"
+    title="SFD1-Freischaltung und SFD2-Codierung in Leipzig"
+    modelLinks={sfd2Profiles.flatMap(profile=>{
+      const vehicle=seoVehicles.find(v=>v.brand===profile.brand&&v.model===profile.model&&!v.diagnosticsOnly);
+      return vehicle?[{href:vehiclePath(vehicle),label:profile.variant+" ("+profile.from+"–"+profile.until+")"}]:[];
+    })}
     intro="Wähle Marke, Modell und Baujahr. Bei unterstützten SFD2-Varianten findest du die verfügbaren Funktionen für 15 €, 19 € oder 25 € in der Codierliste. Der Warenkorb zeigt dir den Gesamtpreis inklusive Rabatt. Anschließend buchst du deinen Termin direkt online."
     benefits={["SFD1 bei unterstützten Fahrzeugen", "Vor Ort in Leipzig-Süd", "Nur im Zusammenhang mit zulässigen Diagnose- und Codierarbeiten", "Festpreise für ausgewählte SFD2-Funktionen"]}
-    models={["VW Golf 8", "VW Passat B9", "Audi A3 8Y Facelift", "Škoda Kodiaq II", "Škoda Octavia IV", "Škoda Superb IV", "SEAT / CUPRA MQB evo"]}
+    models={sfd2Profiles.map(p=>p.variant)}
     detailsTitle="Wann ist eine SFD-Freischaltung notwendig?"
     details={[
       "SFD schützt bei neueren VAG-Fahrzeugen bestimmte Diagnose-, Anpassungs- und Codierzugriffe. Ob eine Freischaltung erforderlich ist, hängt vom Fahrzeug, Steuergerät und gewünschten Eingriff ab.",

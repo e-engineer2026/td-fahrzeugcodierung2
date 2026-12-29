@@ -49,6 +49,12 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   const [vehicleModel, setVehicleModel] = useState("");
   const [year, setYear] = useState(0);
   const [selected, setSelected] = useState<string[]>([]);
+  useEffect(()=>{
+    if(!integrated||!year) return;
+    const onLeave=()=>track("configurator_exit",{stage:selected.length?"functions_selected":"year_selected",mode});
+    window.addEventListener("pagehide",onLeave);
+    return ()=>window.removeEventListener("pagehide",onLeave);
+  },[integrated,year,selected.length,mode]);
   const [packageSelection,setPackageSelection]=useState<string[]>([]);
   const panel=useServicePanel();
   useEffect(()=>{if(!integrated)return;const clear=(event:Event)=>{const detail=(event as CustomEvent<HomeVehicleSelection>).detail;if(detail.year)return;setBrand("");setVehicleModel("");setYear(0);setSelected([]);};const changeMode=(event:Event)=>{const value=(event as CustomEvent<string>).detail;if(value==="onsite"||value==="remote")setMode(value);};window.addEventListener(homeVehiclePreviewEvent,clear);window.addEventListener(homeBookingModeEvent,changeMode);return()=>{window.removeEventListener(homeVehiclePreviewEvent,clear);window.removeEventListener(homeBookingModeEvent,changeMode);};},[integrated]);
