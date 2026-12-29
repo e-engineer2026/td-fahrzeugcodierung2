@@ -16,6 +16,7 @@ export type UnifiedCodingEntry = {
   sfd?: "Ja" | "Nein" | "Unklar";
   source: "vehicle" | "platform";
   reviewOnly?: boolean;
+  previousIds?: string[];
   included?: {id: string; name: string}[];
 };
 

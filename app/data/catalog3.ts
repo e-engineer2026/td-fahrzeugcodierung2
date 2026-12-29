@@ -173,7 +173,7 @@ export const vehicles:Vehicle[] = [
   {brand:"Audi",model:"A8 D5 (4N)",startYear:2017,endYear:2026,platform:"MLBevo"},
   {brand:"Audi",model:"Q5 8R",startYear:2008,endYear:2017,platform:"MLB",sourceUrl:`${A}/audi-q5-8r/`},
   {brand:"Audi",model:"Q5 FY",startYear:2017,endYear:2024,platform:"MLBevo",sourceUrl:`${A}/audi-q5-fy-n/`},
-  {brand:"Audi",model:"Q5 GU",startYear:2024,endYear:2026,platform:"MLBevo",sfd1From:2024,sourceUrl:`${A}/audi-q5-gu/`},
+  {brand:"Audi",model:"Q5 GU",startYear:2024,endYear:2026,platform:"PPC",sfd1From:2024,sourceUrl:`${A}/audi-q5-gu/`},
   {brand:"Audi",model:"Q7 4M",startYear:2015,endYear:2026,platform:"MLBevo",sourceUrl:`${A}/audi-q7-4m/`},
   {brand:"Audi",model:"Q7 4L",startYear:2005,endYear:2015,platform:"PL71",sourceUrl:`${A}/audi-q7-4l/`},
   {brand:"Audi",model:"Q8 4M",startYear:2018,endYear:2026,platform:"MLBevo",sourceUrl:`${A}/audi-q8-4m/`},

@@ -164,7 +164,7 @@ test('SFD2 offers are directly bookable only within each variant and year range'
       assert.equal(sfd2Profile(p.brand,p.model,year),p);
       const entries = entriesFor(p.model,year);
       assert.deepEqual(entries.flatMap(e=>(e.included??[e]).map(i=>[i.name,e.price])).sort(), p.options.map(id=>[sfd2Options[id].name,sfd2Options[id].price]).sort());
-      assert.ok(entries.every(e=>[15,19,25].includes(e.price) && !e.reviewOnly && !e.sfd && e.source==='vehicle'));
+      assert.ok(entries.every(e=>[15,19,25].includes(e.price) && Boolean(e.reviewOnly) === ["Touran 5T","A4 / S4 B9","Q5 FY"].includes(p.model) && !e.sfd && e.source==='vehicle'));
       assert.deepEqual(vehicleSpecificCodings(vehicle,year,false,true),[]);
       assert.deepEqual(vehicleSpecificCodings({...vehicle,diagnosticsOnly:true},year,false,false),[]);
     }
@@ -198,4 +198,18 @@ test("2024 facelift uses a single price for all MFA settings",()=>{
     assert.equal(mfa[0].price,15);
     assert.ok(mfa[0].included.length>=2);
   }
+});
+
+test("shared work IDs, hardware review and model-specific gaps",()=>{
+  const tc=entriesFor("T-Cross C1",2022);
+  for(const [pattern,id] of [[/Batterie anlernen/,"mqb-23"],[/Start.Stopp.*deaktivieren/,"mqb-224"]]){
+    const matches=tc.filter(e=>pattern.test(e.name));
+    assert.equal(matches.length,1);
+    assert.ok(matches[0].previousIds.includes(id));
+    assert.ok(matches[0].reviewOnly);
+  }
+  assert.equal(entriesFor("Golf 7 (5G)",2018).filter(e=>/^XDS/.test(e.name)).length,1);
+  assert.ok(entriesFor("A8 D4 (4H)",2015).some(e=>e.price===119 && e.reviewOnly && /8E/.test(e.hardware)));
+  assert.ok(entriesFor("SEAT Leon KL",2023).some(e=>e.price===35 && e.reviewOnly && /Wireless Full Link/.test(e.name)));
+  assert.equal(vehicles.find(v=>v.model==="Q5 GU").platform,"PPC");
 });

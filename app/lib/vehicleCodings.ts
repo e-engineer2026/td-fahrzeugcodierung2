@@ -173,7 +173,7 @@ function applyAudiVzeOffer(vehicle: Vehicle, entry: UnifiedCodingEntry): Unified
   return { ...entry, price: offer.price, requirements: mergePrerequisites(offer.hint, entry.requirements) };
 }
 
-export function vehicleSpecificCodings(
+function baseVehicleCodings(
   vehicle: Vehicle,
   year: number,
   isSfd1: boolean,
@@ -267,4 +267,80 @@ export function vehicleSpecificCodings(
     return [...entries, ...leonKlCodings()];
   }
   return entries;
+}
+
+// Same job, different source IDs. Keep saved links usable after consolidation.
+function workKey(name: string) {
+  if (/^Start[-/]Stopp.*deaktivieren/i.test(name)) return "start-stop";
+  if (/^XDS\b/i.test(name)) return "xds";
+  if (/^(Neue )?Batterie anlernen/i.test(name)) return "battery";
+  if (/^(ESC Sport \/ ASR Off Menü aktivieren|ESP - Verfügbare Modi ändern)/.test(name)) return "esc";
+  return undefined;
+}
+
+export function vehicleSpecificCodings(vehicle: Vehicle, year: number, isSfd1: boolean, requiresProtectionReview: boolean): UnifiedCodingEntry[] {
+  const entries = baseVehicleCodings(vehicle, year, isSfd1, requiresProtectionReview);
+  if (!entries.length || vehicle.diagnosticsOnly) return entries;
+  const model = vehicle.model;
+  if (year >= 2024) {
+    if (!["Touran 5T", "A4 / S4 B9", "Q5 FY"].includes(model)) return entries;
+    return entries.map(e => ({...e, reviewOnly: true, requirements: mergePrerequisites(
+      "Verfügbarkeit vorab anhand von Steuergerät und Softwarestand prüfen.", e.requirements)}));
+  }
+  if (model === "A8 D4 (4H)" && !entries.some(e => /Verkehrszeichenerkennung/.test(e.name))) {
+    entries.push(applyAudiVzeOffer(vehicle, {
+      id: "vehicle-a8-4h-vze", name: "Verkehrszeichenerkennung freischalten", uiGroup: "Assistenz",
+      source: "vehicle", price: 119, reviewOnly: true,
+      hardware: "Geeignete Frontkamera, Bildverarbeitung (8E), Kombiinstrument und Navigation erforderlich.",
+      requirements: "Teilenummer, Datenstand und Freigabe vorab prüfen. Hardwareumbau und Kalibrierung separat."
+    }));
+  }
+  if (model === "SEAT Leon KL" && year >= 2020 && !entries.some(e => /Wireless Full Link/.test(e.name))) {
+    entries.push({
+      id: "vehicle-full-link-kl", name: "Wireless Full Link – Apple CarPlay / Android Auto", uiGroup: "Infotainment",
+      source: "vehicle", price: 35, reviewOnly: true,
+      hardware: "Kompatibles MIB3 mit WLAN, freigeschaltetem Full Link und funktionierender USB-Verbindung erforderlich.",
+      requirements: "Unterstützung je Smartphone und Softwarestand prüfen. Keine Lizenz enthalten."
+    });
+  }
+  const jobs = new Map<string, UnifiedCodingEntry>();
+  const result: UnifiedCodingEntry[] = [];
+  for (const original of entries) {
+    const e = {...original};
+    const key = workKey(e.name);
+    const previous = key && jobs.get(key);
+    if (previous) {
+      previous.previousIds = [...(previous.previousIds ?? []), e.id];
+      previous.hardware = mergePrerequisites(previous.hardware, e.hardware);
+      previous.requirements = mergePrerequisites(previous.requirements, e.requirements);
+      previous.interfaceInfo = mergePrerequisites(previous.interfaceInfo, e.interfaceInfo);
+      previous.reviewOnly ||= e.reviewOnly;
+      if (e.sfd === "Ja") previous.sfd = "Ja";
+      continue;
+    }
+    if (key) jobs.set(key, e);
+    const check = (hint: string) => {
+      e.reviewOnly = true;
+      e.requirements = mergePrerequisites(hint, e.requirements);
+    };
+    if (key === "esc") check("ESC-Menü und verfügbare Modi gemeinsam prüfen. Nur freigegebene Einstellungen.");
+    if (key === "xds" && year < 2009) check("XDS-Unterstützung anhand der ABS-Teilenummer nachweisen.");
+    if (key === "start-stop" && year < 2009) check("Nur bei nachgewiesenem Start-Stopp-System ab Werk.");
+    if (year < 2011 && /Verkehrszeichenerkennung/.test(e.name)) check("Kamera und Bildverarbeitung der konkreten Modellversion prüfen.");
+    if (year < 2016 && /CarPlay Wireless/.test(e.name)) check("Gerätegeneration, WLAN und Lizenz prüfen, insbesondere bei nachgerüsteten Radios.");
+    if (/Dynamisches Fernlicht/.test(e.name)) check("DLA benötigt geeignete Scheinwerfer, Kamera und Lichtsteuergeräte. Vorab prüfen.");
+    if (/US-Standlicht|ACC Rechtsüberholsperre/.test(e.name)) check("Nur nach Prüfung der Funktion und Zulässigkeit für dieses Fahrzeug.");
+    if (vehicle.brand !== "Volkswagen" && e.name.startsWith("Discover Pro -")) {
+      e.name = "Navigation – Geschwindigkeitsbegrenzung aus Kartendaten anzeigen";
+      e.hardware = e.hardware?.replace(/Discover Pro/g, "Navigationssystem");
+      check("Kartendatenanzeige ohne kamerabasierte Verkehrszeichenerkennung.");
+    }
+    if (e.name === "Fehlerdiagnose Steuergeräte") e.requirements = "Fehlerspeicher auslesen und Fehlerbild vorbewerten. Für eine vertiefte Prüfung mit Messwerten das Diagnosepaket wählen.";
+    if (e.name === "Rückfahrkamera freischalten") e.requirements = mergePrerequisites("Für bereits verbaute Kameras. Bei Nachrüstung ist die Freischaltung enthalten.", e.requirements);
+    if (/^Coming Home .*aktivieren/.test(e.name)) e.requirements = mergePrerequisites("Erstaktivierung. Für Dauer und Auslöser einer aktiven Funktion die Einstellungen wählen.", e.requirements);
+    if (/^Auto-Lock/.test(e.name)) e.requirements = mergePrerequisites("Erstfreischaltung. Vorhandene Verriegelungsfunktionen über die Anpassung einstellen.", e.requirements);
+    if (/^Lenk.*kennlinie/.test(e.name)) e.requirements = mergePrerequisites("Variante passend zur Fahrprofilauswahl wählen.", e.requirements);
+    result.push(e);
+  }
+  return result;
 }
