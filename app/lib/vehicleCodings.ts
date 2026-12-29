@@ -157,6 +157,22 @@ function groupedSettings(options: OptionId[]): UnifiedCodingEntry[] {
   return result;
 }
 
+// Only price existing VZE activations. Equipment and approval checks still apply.
+const audiVzeOffers = new Map<string, { price: number; hint: string }>();
+for (const model of ["A4 / S4 B9", "A5 / S5 F5", "Q5 FY", "Q7 4M"]) {
+  audiVzeOffers.set(model, { price: 99, hint: "Kameraparametrierung inklusive." });
+}
+for (const model of ["A6 / S6 C7", "A7 / S7 4G", "A8 D4 (4H)"]) {
+  audiVzeOffers.set(model, { price: 119, hint: "Parametrierung der Bildverarbeitung inklusive." });
+}
+
+function applyAudiVzeOffer(vehicle: Vehicle, entry: UnifiedCodingEntry): UnifiedCodingEntry {
+  if (vehicle.brand !== "Audi" || entry.name !== "Verkehrszeichenerkennung freischalten") return entry;
+  const offer = audiVzeOffers.get(vehicle.model);
+  if (!offer) return entry;
+  return { ...entry, price: offer.price, requirements: mergePrerequisites(offer.hint, entry.requirements) };
+}
+
 export function vehicleSpecificCodings(
   vehicle: Vehicle,
   year: number,
@@ -196,7 +212,7 @@ export function vehicleSpecificCodings(
     source: "vehicle" as const,
   }));
   const source = codingSources.find((item) => item.platform === vehicle.platform);
-  if (!source) return curateCodingEntries(vehicleEntries.filter((entry) => yearAllowed(entry.name, year))).filter((entry) => yearAllowed(entry.name, year)).map((entry) => ({ ...entry, sfd: isSfd1 && entry.sfd === "Ja" ? "Ja" as const : undefined }));
+  if (!source) return curateCodingEntries(vehicleEntries.filter((entry) => yearAllowed(entry.name, year))).filter((entry) => yearAllowed(entry.name, year)).map((entry) => ({ ...applyAudiVzeOffer(vehicle, entry), sfd: isSfd1 && entry.sfd === "Ja" ? "Ja" as const : undefined }));
   // The Golf 8 source is not evidence that these newly added features work on
   // every MQB-evo vehicle. Only use that source for its reference model.
   const golf8Only = /aircare einstellung speichern|sitzheizung nach bestimmter zeit auf niedere stufe|umlufteinstellung speichern|lüfterstufen.*sanft|(?:ladedruckanzeige|drehmomentanzeige|motorleistung|getriebetemperaturanzeige).*aid/i;
@@ -246,7 +262,7 @@ export function vehicleSpecificCodings(
     byName.set(key, { ...preferred, hardware: mergePrerequisites(previous.hardware, entry.hardware), requirements: mergePrerequisites(previous.requirements, entry.requirements), sfd });
   }
   const entries = curateCodingEntries(Array.from(byName.values()).filter((entry) => yearAllowed(entry.name, year))).filter((entry) => yearAllowed(entry.name, year))
-    .map((entry) => ({ ...entry, sfd: isSfd1 && entry.sfd === "Ja" ? "Ja" as const : undefined }));
+    .map((entry) => ({ ...applyAudiVzeOffer(vehicle, entry), sfd: isSfd1 && entry.sfd === "Ja" ? "Ja" as const : undefined }));
   if (vehicle.platform === "MQBevo" && vehicle.brand === "SEAT / CUPRA" && vehicle.model === "SEAT Leon KL" && year >= 2020 && year <= 2023 && !vehicle.diagnosticsOnly) {
     return [...entries, ...leonKlCodings()];
   }
