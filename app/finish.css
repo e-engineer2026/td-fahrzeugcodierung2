@@ -1,0 +1,155 @@
+/* Homepage surfaces, with manual theme selection taking precedence over the OS. */
+:root {
+  --td-pane:rgba(255,255,255,.86); --td-ink:#132945; --td-line:#17395a1c;
+  --td-depth:0 6px 21px #102e5610,inset 0 1px #ffffff90;
+  --td-accent:var(--selected-brand,#155cbd); --td-symbol:#1c5fa6;
+  --td-mark:#172739; --td-surface:#fff;
+}
+:root[data-theme=dark] {
+  --td-pane:rgba(21,34,50,.92); --td-ink:#edf5ff; --td-line:#c1deff25;
+  --td-depth:0 8px 26px #0002,inset 0 1px #ffffff0d; --td-symbol:#90c4ff;
+  --td-mark:#eef5ff; --td-surface:#172537; --td-accent:var(--selected-brand,#90c4ff);
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) {
+    --td-pane:rgba(21,34,50,.92); --td-ink:#edf5ff; --td-line:#c1deff25;
+    --td-depth:0 8px 26px #0002,inset 0 1px #ffffff0d; --td-symbol:#90c4ff;
+    --td-mark:#eef5ff; --td-surface:#172537; --td-accent:var(--selected-brand,#90c4ff);
+    color-scheme:dark;
+  }
+}
+body .td-home,body:has(.td-home) :is(.td-glass-bar,.td-booking-dock){
+  font-family:Inter,"SF Pro Text","Segoe UI Variable",system-ui,sans-serif;
+  font-optical-sizing:auto;
+}
+body .td-home :is(button,input,select){font-family:inherit}
+body .td-home :is(h2,h3,#finder-title){letter-spacing:-.025em}
+body .td-home :is(.td-finder,.td-appointments-combined,.coding-list-section,#warenkorb){
+  border-color:var(--td-line)!important;box-shadow:var(--td-depth);border-radius:20px;
+}
+body .td-home #fahrzeugauswahl .td-finder{
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--td-accent) 9%,transparent),transparent 66%),var(--td-pane)!important;
+}
+body .td-home #fahrzeugauswahl .td-makes{gap:clamp(5px,1vw,12px);grid-template-columns:repeat(5,minmax(0,1fr))}
+body .td-home #fahrzeugauswahl .td-finder .td-makes :is(button,a){
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  height:clamp(76px,8vw,95px);gap:5px;padding:4px 1px;
+  background:linear-gradient(150deg,#ffffff10,transparent),var(--td-pane)!important;
+  border:1px solid var(--td-line)!important;color:var(--td-ink)!important;
+  box-shadow:var(--td-depth);border-radius:15px;transition:box-shadow .25s,transform .25s,background-color .25s;
+  font-size:clamp(10px,1.1vw,13px);font-weight:650;
+}
+body .td-home #fahrzeugauswahl .td-finder .td-makes :is(button,a):is(:hover,:focus-visible,[aria-pressed=true]){
+  border-color:var(--td-accent)!important;
+  box-shadow:0 0 0 1px var(--td-accent),0 4px 18px color-mix(in srgb,var(--td-accent) 23%,transparent)!important;
+}
+@media(hover:hover){.td-home .td-makes :is(button,a):hover{transform:translateY(-2px)}}
+.td-home #fahrzeugauswahl .td-makes .td-emblem{
+  display:block;width:clamp(32px,4vw,47px);height:clamp(30px,3.8vw,41px);color:var(--td-mark);
+}
+.td-home .td-duo{display:flex;align-items:center;justify-content:center;width:95%;gap:3%}
+.td-home #fahrzeugauswahl .td-duo .td-emblem{max-width:45%}
+.td-home #fahrzeugauswahl .td-makes .cupra{background:#b57250;mask:url(/cupra-mark.png) center/contain no-repeat}
+.td-home #fahrzeugauswahl .td-makes .toyota{color:#eb2739}
+.td-home #fahrzeugauswahl .td-makes .skoda{color:#11995f}
+.td-home #fahrzeugauswahl .td-makes .bmw{color:#157aca}
+.td-home #fahrzeugauswahl .td-makes .seat{color:#ed413e}
+.td-home #fahrzeugauswahl .td-makes :is(.volkswagen,.ford){color:light-dark(#003977,#80beff)}
+.td-home #fahrzeugauswahl .td-makes :is(.ford,.audi,.mini){transform:scale(1.16)}
+@media(max-width:359px){body .td-home #fahrzeugauswahl .td-makes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body .td-home #fahrzeugauswahl .td-finder-fields label select{
+  color:var(--td-ink)!important;background-color:var(--td-surface)!important;
+  border:1px solid var(--td-line)!important;border-radius:14px;min-height:50px;
+  padding-inline:12px 24px;font-size:16px;font-weight:600;box-shadow:var(--td-depth);
+  text-overflow:ellipsis;transition:box-shadow .22s,border-color .22s;
+}
+body .td-home #fahrzeugauswahl .td-finder-fields select:disabled{opacity:.62}
+body .td-home #fahrzeugauswahl .td-finder-fields label[data-current-step=true] select{
+  border-color:var(--td-accent)!important;
+}
+@media(max-width:520px){body .td-home #fahrzeugauswahl .td-finder-fields{grid-template-columns:minmax(0,1fr) 114px}}
+@media(max-width:395px){
+ body .td-home #fahrzeugauswahl .td-finder-fields{grid-template-columns:1fr}
+ body .td-home #fahrzeugauswahl .td-finder-fields>label:last-child{grid-area:2/1/3/2}
+}
+body .td-home #fahrzeugauswahl .td-config-steps{margin-bottom:16px}
+.td-home .td-config-steps li:not(:last-child){flex:1}
+.td-home .td-config-steps li:not(:last-child)::after{content:"";flex:1;height:2px;background:var(--td-line);border-radius:10px}
+.td-home .td-config-steps li[data-done=true]::after{background:var(--td-accent)}
+.td-home .td-config-steps li[data-done=true] span{background:#097b56;color:white;border:0}
+.td-home .td-hero .td-hero-picture .td-hero-slide{transition:opacity .76s cubic-bezier(.22,.62,.36,1)}
+.td-home .td-hero-slide::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 30%,#ffffff13 44%,transparent 55%),
+    radial-gradient(ellipse at 60% 72%,transparent 44%,#071c3633 100%),
+    linear-gradient(0deg,#07142144,transparent 18%);
+}
+.td-home .td-hero .td-hero-picture::after{
+  display:block;content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 60% 89%,color-mix(in srgb,var(--td-accent) 17%,transparent),transparent 65%);
+  mix-blend-mode:screen;
+}
+.td-home .td-reflection{
+  position:absolute;inset:0;transform:translateY(172%) scaleY(-1);pointer-events:none;
+  opacity:.22;filter:blur(2px);mask-image:linear-gradient(0deg,transparent 14%,#000 16%,transparent 28%);
+}
+body .td-home .td-hero > .td-sfd-stamp{
+  background:linear-gradient(145deg,#cb1833,#8e1227);color:white;
+  border:1px solid #fff9;border-radius:10px;box-shadow:0 6px 20px #3805113b,inset 0 0 0 3px #ffffff21;
+  font-family:inherit;transform:rotate(-5deg);padding:.6em .9em;
+}
+body .td-home .td-hero > .td-sfd-stamp:hover{background:#a41429}
+body .td-home .td-hero > .td-sfd-stamp::before{display:none}
+
+.td-home .td-symbol{color:var(--td-accent);flex:none;display:inline-block;vertical-align:middle;margin:2px 6px 2px 0}
+.td-home button[aria-pressed=true] .td-symbol{color:inherit}
+.td-home .td-chip-price{font-size:15px;white-space:nowrap}
+body .td-home #konfigurator .td-coding-item:has(.td-row-price){
+  border-radius:14px;padding:12px;border-color:var(--td-line);box-shadow:0 2px 8px #11284008;
+  transition:background-color .2s,box-shadow .2s;
+}
+body .td-home #konfigurator .td-coding-item:has(input:checked){box-shadow:inset 3px 0 var(--td-accent)}
+.td-home .td-coding-item .td-row-price{
+  font-size:clamp(18px,2vw,21px);line-height:1.25;white-space:nowrap;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;color:var(--td-accent)
+}
+.td-home .td-coding-item input:checked{animation:td-check .32s ease-out}
+.td-home .td-tag{display:inline-block;vertical-align:middle;font-size:10px;font-weight:750;line-height:1.5;
+  margin-right:6px;border-radius:20px;padding:1px 7px;background:color-mix(in srgb,var(--td-accent) 12%,transparent);color:var(--td-accent)}
+.td-home .td-info{margin-top:3px;font-size:13px;font-weight:400;line-height:1.5}
+.td-home .td-info summary{cursor:pointer;color:var(--td-accent);font-weight:600;min-height:26px;padding:3px 0}
+.td-home .td-info[open]>:not(summary){margin:7px 0;animation:td-enter .22s ease-out}
+.td-home .td-info[open] img{width:100%;height:auto;max-width:380px}
+.td-home .td-info p{margin:2px 0}
+@media(max-width:500px){
+ body .td-home #konfigurator .td-coding-item:has(.td-row-price)>div{gap:6px;display:grid;grid-template-columns:18px 18px minmax(0,1fr) auto}
+ body .td-home #konfigurator .td-coding-item:has(.td-row-price){padding:10px 8px}
+ body .td-home #konfigurator .td-coding-item:has(.td-info[open])>div>div{grid-column:3/5}
+ .td-home .td-coding-item:has(.td-info[open]) .td-row-price{grid-column:4;grid-row:2}
+}
+.td-home .td-appointment-slots li strong::before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:#12b873;box-shadow:0 0 0 3px #12b87322}
+body:has(.td-home) :is(.td-glass-bar,.td-booking-dock){
+  background:var(--td-pane)!important;color:var(--td-ink);backdrop-filter:blur(20px) saturate(135%);
+  border:1px solid var(--td-line);box-shadow:0 8px 36px #071a3633;border-radius:20px;
+}
+body:has(.td-home) .td-glass-bar{bottom:5px;left:6px;right:6px;max-width:550px;margin:auto}
+@media(min-width:768px){
+ body:has(.td-home) .td-booking-dock{
+   position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:65;
+   display:flex;align-items:center;gap:22px;padding:9px 10px 9px 23px;font-size:14px;
+   white-space:nowrap;font-weight:650;
+ }
+ .td-booking-dock strong{font-size:21px;font-variant-numeric:tabular-nums}
+ .td-booking-dock a:last-child{display:flex;align-items:center;gap:6px;background:var(--brand-solid,#155bc7);color:white;padding:13px 18px;border-radius:13px}
+ body:has(.td-home):has(.td-booking-dock){padding-bottom:100px}
+ html:has(.td-booking-dock){scroll-padding-bottom:104px}
+}
+body:has(.td-home) :is(.td-booking-dock strong,.td-mobile-sum strong,.td-cart-total){display:inline-block;animation:td-check .36s ease-out}
+@keyframes td-check{0%{transform:scale(.88);opacity:.6}55%{transform:scale(1.09)}100%{transform:scale(1);opacity:1}}
+@keyframes td-enter{from{transform:translateY(4px);opacity:.4}to{transform:none;opacity:1}}
+.td-home :is(.td-coding-group-body,.td-retrofit-open,.td-finder-fields){animation:td-enter .24s ease-out}
+@media(prefers-reduced-motion:reduce){
+ body .td-home :is(.td-makes *, .td-hero-slide, .td-hero-slide img, .td-coding-item *, .td-cart-total, .td-coding-group-body, .td-retrofit-open, .td-finder-fields),
+ body:has(.td-home) :is(.td-booking-dock strong,.td-mobile-sum strong){animation:none!important;transition:none!important}
+}

@@ -115,9 +115,17 @@ export default function MobileContactBar() {
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
+      {hasSelection && <div className="td-booking-dock hidden" aria-label="Buchungsübersicht" role="region">
+        <a href="#warenkorb">{selectionCount} {selectionCount===1?"Leistung":"Leistungen"}</a>
+        <strong key={summaryPrice} aria-live="polite">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong>
+        <a href="#termin-zahlung" onClick={event=>{
+          const picker=document.getElementById("terminart");
+          if(picker){event.preventDefault();picker.focus({preventScroll:true});picker.scrollIntoView({block:"center"});}
+        }}>Zur Buchung <ChevronRight size={16} aria-hidden="true"/></a>
+      </div>}
+      <div className="td-glass-bar fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
         {hasSelection && tierHint && <div className="td-meter mobile-meter"><i style={{width:progress+"%"}} /></div>}
-        {hasSelection && <a href="#warenkorb" className="td-mobile-sum mx-auto mb-1 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 break-words"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong>{tierHint&&<small className="block">{tierHint}</small>}</span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Warenkorb →</span></a>}
+        {hasSelection && <a href="#warenkorb" className="td-mobile-sum mx-auto mb-1 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 break-words"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong key={summaryPrice} className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong>{tierHint&&<small className="block">{tierHint}</small>}</span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Warenkorb →</span></a>}
         <div className="mx-auto grid max-w-lg td-compact-links grid-cols-4 gap-1.5">
           <a
             href={whatsappUrl}

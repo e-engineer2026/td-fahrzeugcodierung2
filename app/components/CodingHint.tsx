@@ -39,7 +39,7 @@ function points(value: string) {
     .map(part => part.trim()).filter(Boolean);
 }
 
-export default function CodingHint({entry, remote = true}: {entry: UnifiedCodingEntry; remote?: boolean}) {
+export default function CodingHint({entry, remote = true, inline = false}: {inline?: boolean; entry: UnifiedCodingEntry; remote?: boolean}) {
   const id = useId();
   const anchor = useRef<HTMLButtonElement>(null);
   const example = !entry.included && mayShowAssistExample(entry) ? getCodingExample(entry.name) : undefined;
@@ -52,6 +52,16 @@ export default function CodingHint({entry, remote = true}: {entry: UnifiedCoding
     ["Diagnosezugang", remote && entry.interfaceInfo],
     ["Preis", entry.sfd === "Ja" && "Für die Freischaltung fallen einmalig 10 € an."],
   ] as const;
+  if (inline) return <details className="td-info">
+    <summary>Details</summary>
+    {example && <Image src={`/function-examples/${example.image}.webp`} alt={example.alt} width={1200} height={800} loading="lazy" unoptimized className="rounded-lg" />}
+    {!rows.some(([,value])=>value) && <p>{entry.uiGroup} · {entry.name}</p>}
+    {rows.map(([label,value])=>value && <div key={label}>
+      <strong>{label}</strong>
+      {points(value).map((part,i)=><p key={i}>{part}</p>)}
+    </div>)}
+    <p>{remote?"Per Remote":"Vor Ort in Leipzig"} · {entry.price} €</p>
+  </details>;
   if (!rows.some(([,value]) => value)) return null;
   return <>
     <button type="button" ref={anchor} popoverTarget={id}

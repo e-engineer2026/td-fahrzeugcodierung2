@@ -1,5 +1,6 @@
 "use client";
 
+import MakeLogo from "./MakeLogo";
 import { vehicleSpecificCodings } from "../lib/vehicleCodings";
 import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
@@ -107,8 +108,23 @@ export default function HomeVehicleFinder() {
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
 
+  const [canProceed,setCanProceed] = useState(false);
+  useEffect(()=>{
+    const root=document.getElementById("konfigurator");
+    if(!root) return;
+    const sync=()=>setCanProceed(Number(root.dataset.selectionCount)>0 && Boolean(root.querySelector("#terminart")));
+    const observer=new MutationObserver(sync);
+    observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:["data-selection-count"]});
+    sync();
+    return ()=>observer.disconnect();
+  },[]);
+  const step = !ready ? 1 : canProceed ? 3 : 2;
   return <><div className="td-finder" role="group" aria-labelledby="finder-title">
-    <ol className="td-config-steps" aria-label="Schritte zur Leistungsauswahl"><li aria-current={!ready ? "step" : undefined}><span>1</span> Fahrzeug</li><li aria-current={ready ? "step" : undefined}><span>2</span> Leistung</li><li><span>3</span> Buchung</li></ol>
+    <ol className="td-config-steps" aria-label="Buchungsfortschritt">
+      {["Fahrzeug","Funktionen","Termin"].map((label,i)=><li key={label} aria-current={step===i+1?"step":undefined} data-done={step>i+1}>
+        <span aria-hidden="true">{step>i+1?"✓":i+1}</span>{label}
+      </li>)}
+    </ol>
     {!ready && last && <div className="td-last"><button type="button" onClick={()=>{
       setBrand(last.brand);setModel(last.model);setYear(last.year);setBadge(last.brand==="SEAT / CUPRA"?last.model.split(" ")[0]:"");
       if(panel==="none")selectServicePanel("coding");
@@ -124,39 +140,25 @@ export default function HomeVehicleFinder() {
             const next=i>=3?"SEAT / CUPRA":make;
             setBadge(i>=3?make:"");setBrand(next);setModel("");setYear(0);preview(next,"");
           }}>
-            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-              {i===0?<><circle cx="20" cy="13" r="11"/><path d="M15 4l5 8 5-8M10 9l6 12 4-7 4 7 6-12"/></>:i===1?[8,16,24,32].map(x=><circle key={x} cx={x} cy="13" r="7"/>):i===2?<><circle cx="20" cy="13" r="11"/><path d="M11 8l8 3-5-6 8 5-2-6q7 3 5 11h4l-3 3H15l2-3Z"/></>:i===3?<path fill="currentColor" stroke="none" d="M8 5Q8 2 15 2H27Q32 2 32 7H14L32 16V21L8 9ZM8 11L31 23H14Q8 23 8 18H24L8 15Z"/>:<path d="M5 4l15 5 15-5-10 10 5 7-10-9-10 9 5-7Z"/>}
-            </svg><span className="td-make-name" data-make={make}>{i===0?"VW":make}</span>
+            <MakeLogo name={(["volkswagen","audi","skoda","seat","cupra"] as const)[i]} /><span className="td-make-name" data-make={make}>{i===0?"VW":make}</span>
           </button>)}
           <a href="/bmw-mini.html" aria-label="BMW / MINI – zur Codierung">
-            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" aria-hidden="true">
-              <circle cx="20" cy="13" r="11" strokeWidth="1.7" />
-              <circle cx="20" cy="13" r="7.5" strokeWidth="1" />
-              <path fill="currentColor" stroke="none" d="M20 13h-7.5A7.5 7.5 0 0 1 20 5.5ZM20 13h7.5a7.5 7.5 0 0 1-7.5 7.5Z" />
-            </svg><span className="td-make-name" data-make="BMW">BMW / MINI</span>
+            <span className="td-duo"><MakeLogo name="bmw"/><MakeLogo name="mini"/></span><span className="td-make-name" data-make="BMW">BMW / MINI</span>
           </a>
           <a href="/toyota.html" aria-label="Toyota – zur Codierung">
-            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-              <ellipse cx="20" cy="13" rx="17" ry="11" /><ellipse cx="20" cy="13" rx="4.6" ry="10.6" /><ellipse cx="20" cy="7.5" rx="13.8" ry="5" />
-            </svg>
+            <MakeLogo name="toyota" />
             <span className="td-make-name" data-make="Toyota">Toyota</span>
           </a>
           <a href="/ford.html" aria-label="Ford – zur Codierung">
-            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-              <ellipse cx="20" cy="13" rx="19" ry="8.5" /><text x="20" y="17" textAnchor="middle" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic" fontWeight="bold" stroke="none" fill="currentColor">Ford</text>
-            </svg>
+            <MakeLogo name="ford" />
             <span className="td-make-name" data-make="Ford">Ford</span>
           </a>
           <a href="/man.html" aria-label="MAN – zur Codierung">
-            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-              <path d="M3 11Q20 -5 37 11" strokeWidth="2.6" /><path d="M4 23V13L9 19L14 13V23M16 23L20 13L24 23M17 20H23M27 23V13L35 23V13" strokeWidth="2.6" strokeLinejoin="bevel" />
-            </svg>
+            <MakeLogo name="man" />
             <span className="td-make-name" data-make="MAN">MAN</span>
           </a>
           <a href="/nissan.html" aria-label="Nissan – zur Codierung">
-            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-              <path d="M9 8a12 12 0 0 1 22 0M9 18a12 12 0 0 0 22 0M4 8h5m22 0h5M4 18h5m22 0h5" /><text x="20" y="16" textAnchor="middle" fontSize="8.5" fontFamily="Arial, sans-serif" fontWeight="bold" stroke="none" fill="currentColor">NISSAN</text>
-            </svg>
+            <MakeLogo name="nissan" />
             <span className="td-make-name" data-make="Nissan">Nissan</span>
           </a>
         </div>

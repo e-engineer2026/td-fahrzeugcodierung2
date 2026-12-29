@@ -119,12 +119,14 @@ export default function HeroVehicleCarousel() {
     </div></div>
     {vehicles.map((vehicle, index) => <div key={vehicle.src} className={`td-hero-slide${showDefault && active === index ? " is-active" : ""}`} aria-hidden={!showDefault || active !== index}>
       {(index === 0 || heroReady) && <Image src={vehicle.src} alt={vehicle.alt} fill unoptimized preload={index === 0} loading={index === 0 ? undefined : "eager"} sizes="100vw" onLoad={index === 0 ? () => setHeroReady(true) : undefined} onError={index === 0 ? () => { setHeroReady(true); setActive(1); } : undefined} />}
+      {(index === 0 || heroReady) && <div className="td-reflection" aria-hidden="true"><Image src={vehicle.src} alt="" fill unoptimized sizes="100vw" /></div>}
     </div>)}
     {photos.map((photo) => <div key={`selected-${photo.src}`} className={`td-hero-slide td-hero-model-photo${hasSelectedPhoto && shownSrc === photo.src ? " is-active" : ""}`} aria-hidden={!hasSelectedPhoto || shownSrc !== photo.src}>
       <Image src={photo.src} alt={photo.alt} fill unoptimized sizes="100vw" loading="eager" onLoad={() => {
         loadedSources.current.add(photo.src);
         if (wantedSrc.current === photo.src) setShownSrc(photo.src);
       }} onError={() => { failedSources.current.add(photo.src); if (wantedSrc.current === photo.src) { setFailedSrc(photo.src); setShownSrc(null); } }} />
+      {shownSrc===photo.src && <div className="td-reflection" aria-hidden="true"><Image src={photo.src} alt="" fill unoptimized sizes="100vw" /></div>}
     </div>)}
 
   </div>;

@@ -14,6 +14,7 @@ import UpcomingAppointments from "./components/UpcomingAppointments";
 import HeroVehicleCarousel from "./components/HeroVehicleCarousel";
 import VehicleSelectionBridge from "./components/VehicleSelectionBridge";
 import "./redesign.css";
+import "./finish.css";
 
 const whatsapp = "https://wa.me/4915563047044";
 const maps = "https://www.google.com/maps/search/?api=1&query=51.323915%2C12.375662";
@@ -67,7 +68,7 @@ export default function Home() {
           ["/ratgeber","Ratgeber"]
         ].map(([href,name])=>(
           <Link key={href} href={href} prefetch={false} className="flex min-h-12 items-center justify-between gap-2 rounded-xl border border-slate-400/40 px-3 py-2 text-sm hover:underline">
-            <strong>{name}</strong><span aria-hidden="true">→</span>
+            <strong>{name.startsWith("Neu: ") ? <><span className="td-tag">Neu</span>{name.slice(5)}</> : name}</strong><span aria-hidden="true">→</span>
           </Link>
         ))}
       </div>
