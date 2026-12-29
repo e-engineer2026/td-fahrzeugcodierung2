@@ -89,15 +89,15 @@ body .td-theme-options button[aria-pressed=true]{background:#1359c3;color:white}
 & body #konfigurator .td-coding-pdf button:disabled{background:#32435b!important;color:#c5d5e7!important;opacity:1}
 }}
 /* Follow the active logo, including when a saved vehicle is restored. */
-html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Volkswagen"]){--selected-brand:light-dark(#074fa6,#80beff);--brand-solid:#155bc7}
-html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Audi"]){--selected-brand:light-dark(#ac0039,#ff92ab);--brand-solid:#a91440}
-html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Škoda"]){--selected-brand:light-dark(#03613e,#69e6af);--brand-solid:#087547}
-html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="SEAT"]){--selected-brand:light-dark(#ac3506,#ff9e74);--brand-solid:#ad401b}
-html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="CUPRA"]){--selected-brand:light-dark(#794900,#f5c27e);--brand-solid:#8b562b}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Volkswagen"]){--brand-light:#074fa6;--brand-dark:#80beff;--brand-solid:#155bc7}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Audi"]){--brand-light:#ac0039;--brand-dark:#ff92ab;--brand-solid:#a91440}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="Škoda"]){--brand-light:#03613e;--brand-dark:#69e6af;--brand-solid:#087547}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="SEAT"]){--brand-light:#ac3506;--brand-dark:#ff9e74;--brand-solid:#ad401b}
+html:root:has(.td-home .td-makes button[aria-pressed=true] .td-make-name[data-make="CUPRA"]){--brand-light:#794900;--brand-dark:#f5c27e;--brand-solid:#8b562b}
 .td-home .td-make-name{white-space:nowrap;color:inherit}
 body .td-home:has(.td-makes button[aria-pressed=true]) #fahrzeugauswahl{
   --accent-td:var(--selected-brand);
-  --brand-panel:color-mix(in srgb,var(--selected-brand) 12%,light-dark(#fff,#101924));
+  --brand-panel:color-mix(in srgb,var(--selected-brand) 12%,var(--brand-base-panel));
   accent-color:var(--selected-brand);
 }
 body .td-home #fahrzeugauswahl .td-finder :is(.td-makes button,.td-service-choice)[aria-pressed=true]:enabled{
@@ -130,12 +130,19 @@ body .td-home #buchen:has(> #konfigurator[data-service-panel="none"]) + .td-appo
    The selected logo is the only source of truth (including URL/restored vehicles).
    Preserve the neutral default when no brand is selected. */
 html:root:has(.td-home .td-makes button[aria-pressed=true]){
-  --brand-panel:color-mix(in srgb,var(--selected-brand) 12%,light-dark(#fff,#101924));
-  --brand-surface:color-mix(in srgb,var(--selected-brand) 5%,light-dark(#fff,#182230));
-  --brand-page:color-mix(in srgb,var(--selected-brand) 5%,light-dark(#f3f6fb,#0d1219));
-  --brand-inset:color-mix(in srgb,var(--selected-brand) 8%,light-dark(#f4f6f9,#101925));
-  --brand-edge:color-mix(in srgb,var(--selected-brand) 24%,light-dark(#dce5ef,#35455a));
-  --brand-active:color-mix(in srgb,var(--selected-brand) 19%,light-dark(#fff,#101925));
+  --selected-brand:var(--brand-light);
+  --brand-base-panel:#fff;
+  --brand-base-surface:#fff;
+  --brand-base-page:#f3f6fb;
+  --brand-base-inset:#f4f6f9;
+  --brand-base-edge:#dce5ef;
+  --brand-base-active:#fff;
+  --brand-panel:color-mix(in srgb,var(--selected-brand) 12%,var(--brand-base-panel));
+  --brand-surface:color-mix(in srgb,var(--selected-brand) 5%,var(--brand-base-surface));
+  --brand-page:color-mix(in srgb,var(--selected-brand) 5%,var(--brand-base-page));
+  --brand-inset:color-mix(in srgb,var(--selected-brand) 8%,var(--brand-base-inset));
+  --brand-edge:color-mix(in srgb,var(--selected-brand) 24%,var(--brand-base-edge));
+  --brand-active:color-mix(in srgb,var(--selected-brand) 19%,var(--brand-base-active));
   --accent-td:var(--selected-brand);
   --td-blue:var(--brand-solid);
   accent-color:var(--selected-brand);
@@ -214,3 +221,25 @@ html:root:has(.td-home .td-makes button[aria-pressed=true]) body .td-home :is(in
 /* The redundant manufacturer row is removed from the carousel; reclaim its sky space. */
 body .td-home .td-airplane-flight{top:12px}
 @media(max-width:600px){body .td-home .td-airplane-flight{top:8px}}
+
+/* Explicit scheme variables survive CSS optimization, unlike light-dark() in custom properties. */
+html:root[data-theme=dark]:has(.td-home .td-makes button[aria-pressed=true]){
+  --selected-brand:var(--brand-dark);
+  --brand-base-panel:#101924;
+  --brand-base-surface:#182230;
+  --brand-base-page:#0d1219;
+  --brand-base-inset:#101925;
+  --brand-base-edge:#35455a;
+  --brand-base-active:#101925;
+}
+@media screen and (prefers-color-scheme:dark){
+  html:root:not([data-theme=light],[data-theme=dark]):has(.td-home .td-makes button[aria-pressed=true]){
+    --selected-brand:var(--brand-dark);
+  --brand-base-panel:#101924;
+  --brand-base-surface:#182230;
+  --brand-base-page:#0d1219;
+  --brand-base-inset:#101925;
+  --brand-base-edge:#35455a;
+  --brand-base-active:#101925;
+  }
+}
