@@ -88,3 +88,22 @@ body .td-theme-options button[aria-pressed=true]{background:#1359c3;color:white}
 & body #konfigurator .td-coding-pdf button{background:#155bc7!important;color:#fff!important;border-color:#3979d8!important}
 & body #konfigurator .td-coding-pdf button:disabled{background:#32435b!important;color:#c5d5e7!important;opacity:1}
 }}
+/* Vehicle finder: retain the selected button's white lettering. */
+.td-make-name[data-make="Volkswagen"]{--make-color:light-dark(#074fa6,#80beff)}
+.td-make-name[data-make="Audi"]{--make-color:light-dark(#ac0039,#ff92ab)}
+.td-make-name[data-make="Škoda"]{--make-color:light-dark(#03613e,#69e6af)}
+.td-make-name[data-make="SEAT"]{--make-color:light-dark(#ac3506,#ff9e74)}
+.td-make-name[data-make="CUPRA"]{--make-color:light-dark(#794900,#f5c27e)}
+.td-make-name[data-make="BMW"]{--make-color:light-dark(#006079,#72e1fa)}
+body .td-home .td-finder .td-makes :is(button,a):not([aria-pressed=true]) .td-make-name{
+  color:var(--make-color)!important;white-space:nowrap
+}
+body .td-home #buchen:has(> #konfigurator[data-service-panel="none"]:only-child){padding-block:0;margin-block:0;min-height:0}
+body .td-home #buchen:has(> #konfigurator[data-service-panel="none"]) + .td-appointments{margin-top:12px}
+@media(max-width:768px){
+  body .td-home .td-finder .td-showroom,body .td-home .td-finder .td-showroom #finder-title{margin-bottom:7px}
+  body .td-home .td-finder .td-finder-fields{margin-top:7px;gap:8px}
+  body .td-home .td-finder .td-service-chooser{padding-block:7px;margin-top:6px}
+  body .td-home .td-finder .td-service-choices{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body .td-home .td-finder .td-service-choice{min-height:58px;padding-block:6px;gap:3px}
+}

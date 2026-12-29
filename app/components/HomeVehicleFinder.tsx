@@ -3,8 +3,7 @@
 import { vehicleSpecificCodings } from "../lib/vehicleCodings";
 import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
-import { ArrowRight, BookOpen, ScanLine, PackageCheck, Settings2, Wrench } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, ScanLine, PackageCheck, Settings2, Wrench } from "lucide-react";
 import { vehicles } from "../data/catalog";
 import { serviceVehicleKey, setServiceVehicle, setServiceQuery, useServiceCart, useServicePanel, selectServicePanel, panelForHash } from "../lib/homeServiceCart";
 import { homeBookingModeEvent, homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
@@ -28,7 +27,6 @@ export default function HomeVehicleFinder() {
     ? vehicleSpecificCodings(vehicle,year,Boolean(vehicle.sfd1From && year>=vehicle.sfd1From && year<2024),false).length : 0,[vehicle,ready,year]);
   const makes = ["Volkswagen","Audi","Škoda","SEAT","CUPRA"];
   const active = brand==="SEAT / CUPRA" ? (badge || model.split(" ")[0]) : brand;
-  const query = { brand, model, year: String(year), mode };
   const cartKey = serviceVehicleKey(brand,model,year);
   const cart = useServiceCart(cartKey);
   useEffect(()=>{setServiceVehicle(cartKey)},[cartKey]);
@@ -128,14 +126,14 @@ export default function HomeVehicleFinder() {
           }}>
             <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
               {i===0?<><circle cx="20" cy="13" r="11"/><path d="M15 4l5 8 5-8M10 9l6 12 4-7 4 7 6-12"/></>:i===1?[8,16,24,32].map(x=><circle key={x} cx={x} cy="13" r="7"/>):i===2?<><circle cx="20" cy="13" r="11"/><path d="M11 8l8 3-5-6 8 5-2-6q7 3 5 11h4l-3 3H15l2-3Z"/></>:i===3?<path fill="currentColor" stroke="none" d="M8 5Q8 2 15 2H27Q32 2 32 7H14L32 16V21L8 9ZM8 11L31 23H14Q8 23 8 18H24L8 15Z"/>:<path d="M5 4l15 5 15-5-10 10 5 7-10-9-10 9 5-7Z"/>}
-            </svg>{i===0?"VW":make}
+            </svg><span className="td-make-name" data-make={make}>{i===0?"VW":make}</span>
           </button>)}
           <a href="/bmw-mini.html" aria-label="BMW / MINI – zur Codierung">
             <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" aria-hidden="true">
               <circle cx="20" cy="13" r="11" strokeWidth="1.7" />
               <circle cx="20" cy="13" r="7.5" strokeWidth="1" />
               <path fill="currentColor" stroke="none" d="M20 13h-7.5A7.5 7.5 0 0 1 20 5.5ZM20 13h7.5a7.5 7.5 0 0 1-7.5 7.5Z" />
-            </svg>BMW / MINI
+            </svg><span className="td-make-name" data-make="BMW">BMW / MINI</span>
           </a>
         </div>
       </div>
@@ -155,7 +153,6 @@ export default function HomeVehicleFinder() {
         <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Funktionen auswählen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={ready && panel==="service"} className="td-service-choice" onClick={()=>{selectServicePanel("service");window.history.replaceState(window.history.state,"","#service-diagnose");requestAnimationFrame(()=>document.getElementById("service-diagnose")?.scrollIntoView({block:"start"}));}}><ScanLine aria-hidden="true"/><span><strong>Service &amp; Diagnose</strong><small>Wartung &amp; Tests</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={ready && panel==="package"} className="td-service-choice" onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong><small>Feste Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        {ready ? <Link className="td-service-choice" href={{pathname:"/codieranleitungen",query}}><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></Link> : <button type="button" disabled className="td-service-choice"><BookOpen aria-hidden="true"/><span><strong>DIY-PDF</strong><small>Selbst codieren</small></span></button>}
       </div>
     </section>
 
