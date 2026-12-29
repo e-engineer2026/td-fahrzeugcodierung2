@@ -118,7 +118,7 @@ export default function HomeVehicleFinder() {
       <div>
         <strong id="finder-title">{model ? (brand==="SEAT / CUPRA" ? model : (brand==="Volkswagen"?"VW":brand)+" "+model) : "Marke wählen"}</strong>
         {ready && <p>{[year, vehicle?.platform==="MQBevo"?"MQB evo":vehicle?.platform, count ? count+" Codierungen" : "Diagnose & Kontakt"].filter(Boolean).join(" · ")}</p>}
-        <div className="td-makes" role="group" aria-label="Marke direkt wählen">
+        <div id="weitere-marken" className="td-makes" role="group" aria-label="Marke direkt wählen">
           {makes.map((make,i)=><button type="button" key={make} aria-pressed={active===make} onClick={()=>{
             if(active===make)return;
             const next=i>=3?"SEAT / CUPRA":make;
@@ -135,10 +135,33 @@ export default function HomeVehicleFinder() {
               <path fill="currentColor" stroke="none" d="M20 13h-7.5A7.5 7.5 0 0 1 20 5.5ZM20 13h7.5a7.5 7.5 0 0 1-7.5 7.5Z" />
             </svg><span className="td-make-name" data-make="BMW">BMW / MINI</span>
           </a>
+          <a href="/toyota.html" aria-label="Toyota – zur Codierung">
+            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <ellipse cx="20" cy="13" rx="17" ry="11" /><ellipse cx="20" cy="13" rx="4.6" ry="10.6" /><ellipse cx="20" cy="7.5" rx="13.8" ry="5" />
+            </svg>
+            <span className="td-make-name" data-make="Toyota">Toyota</span>
+          </a>
+          <a href="/ford.html" aria-label="Ford – zur Codierung">
+            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <ellipse cx="20" cy="13" rx="19" ry="8.5" /><text x="20" y="17" textAnchor="middle" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic" fontWeight="bold" stroke="none" fill="currentColor">Ford</text>
+            </svg>
+            <span className="td-make-name" data-make="Ford">Ford</span>
+          </a>
+          <a href="/man.html" aria-label="MAN – zur Codierung">
+            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <path d="M3 11Q20 -5 37 11" strokeWidth="2.6" /><path d="M4 23V13L9 19L14 13V23M16 23L20 13L24 23M17 20H23M27 23V13L35 23V13" strokeWidth="2.6" strokeLinejoin="bevel" />
+            </svg>
+            <span className="td-make-name" data-make="MAN">MAN</span>
+          </a>
+          <a href="/nissan.html" aria-label="Nissan – zur Codierung">
+            <svg viewBox="0 0 40 26" width="38" height="25" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <path d="M9 8a12 12 0 0 1 22 0M9 18a12 12 0 0 0 22 0M4 8h5m22 0h5M4 18h5m22 0h5" /><text x="20" y="16" textAnchor="middle" fontSize="8.5" fontFamily="Arial, sans-serif" fontWeight="bold" stroke="none" fill="currentColor">NISSAN</text>
+            </svg>
+            <span className="td-make-name" data-make="Nissan">Nissan</span>
+          </a>
         </div>
       </div>
     </div>
-    <details id="weitere-marken" className="td-extra-brands"><summary>Weitere Marken</summary><div><a href="/toyota.html">Toyota</a><a href="/ford.html">Ford</a><a href="/man.html">MAN</a><a href="/nissan.html">Nissan</a></div></details>
     <div className="td-finder-fields">
       <label data-current-step={Boolean(brand && !model)}><span>Modell / Generation</span><select required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
       <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Jahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
