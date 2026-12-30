@@ -65,6 +65,9 @@ export default function Home() {
         {[
           ["/sfd-freischaltung-leipzig","Neu: SFD2 Codierung"],
           ["/carplay-freischalten-leipzig","Apple CarPlay & Android Auto"],
+          [whatsapp + "?text=" + encodeURIComponent("Hallo, ist AppConnect im digitalen Cockpit bei meinem Fahrzeug möglich?"), "Neu: AppConnect (CarPlay/Android Auto) via DigitalDisplay"],
+          [whatsapp + "?text=" + encodeURIComponent("Hallo, ich interessiere mich für LED-Standlicht bei Tag. Ist das bei meinem Fahrzeug möglich?"), "Neu: LED-Standlicht bei Tag"],
+          [whatsapp + "?text=" + encodeURIComponent("Hallo, kann ich bei meinem Fahrzeug AppConnect über WLAN aktivieren lassen?"), "Neu: WiFi AppConnect aktivieren"],
           ["/ratgeber","Ratgeber"]
         ].map(([href,name])=>(
           <Link key={href} href={href} prefetch={false} className="flex min-h-12 items-center justify-between gap-2 rounded-xl border border-slate-400/40 px-3 py-2 text-sm hover:underline">
