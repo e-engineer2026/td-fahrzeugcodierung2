@@ -41,11 +41,14 @@ type Props = {
   url: string;
   mode: "onsite" | "remote";
   service: string;
+  prepayment?: React.ReactNode;
   onBook?: () => void;
 };
 
-function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> & { onClose: () => void }) {
+function InlineCalendar({ url, mode, service, prepayment, onClose }: Omit<Props, "onBook"> & { onClose: () => void }) {
   const container = useRef<HTMLDivElement>(null);
+  const [external, setExternal] = useState(false);
+  const [calPayment, setCalPayment] = useState(false);
   const completed = useRef(false);
   const externalUrl = new URL(url);
   externalUrl.searchParams.set("metadata[td_source]", "website");
@@ -78,6 +81,7 @@ function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> &
       api("on", { action: "bookingSuccessfulV2", callback: (event: CustomEvent) => {
         if (!active || completed.current) return;
         completed.current = true;
+        setCalPayment(event.detail?.data?.paymentRequired === true);
         setStatus("success");
         const paymentRequired = event.detail?.data?.paymentRequired === true;
         trackAnalytics("booking_success", { booking_mode: mode, service, payment_required: paymentRequired });
@@ -96,21 +100,30 @@ function InlineCalendar({ url, mode, service, onClose }: Omit<Props, "onBook"> &
     {status === "loading" && <p role="status" className="mt-3 text-sm text-slate-600">Kalender wird geladen …</p>}
     {status === "failed" && <p role="alert" className="mt-3 text-sm text-slate-700">Kalender konnte nicht geladen werden. Nutze den alternativen Buchungslink unten.</p>}
     {status === "success" && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm font-bold text-emerald-900">Terminanfrage übermittelt. Bitte beachte die Bestätigung von Cal.com bzw. TD Fahrzeugcodierung.</p>}
+    {prepayment && !calPayment && (status === "success" || external) && <div>{external && status !== "success" ? <details><summary className="cursor-pointer font-bold">Termin bei Cal.com gebucht? Weiter zur Vorauszahlung</summary>{prepayment}</details> : prepayment}</div>}
     <div ref={container} className="mt-2 w-full min-w-0 overflow-x-auto" />
-    {status !== "success" && <a href={externalUrl.toString()} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-semibold text-blue-700 underline" data-booking-fallback="true" onClick={() => trackAnalytics("booking_external_fallback", { booking_mode: mode, service })}>Alternativ: Buchung bei Cal.com öffnen</a>}
+    {status !== "success" && <a href={externalUrl.toString()} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-semibold text-blue-700 underline" data-booking-fallback="true" onClick={() => { setExternal(true); trackAnalytics("booking_external_fallback", { booking_mode: mode, service }); }}>Alternativ: Buchung bei Cal.com öffnen</a>}
   </section>;
 }
 
-export default function BookingEmbed({ url, mode, service, onBook }: Props) {
-  const [openUrl, setOpenUrl] = useState("");
-  const open = openUrl === url;
-  return <div className="mt-4">
-    <button type="button" data-booking-trigger="" aria-expanded={open} className="scroll-mt-36 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16365c] px-4 py-3 text-center font-bold text-white transition hover:bg-blue-900" onClick={() => {
-      if (open) return;
-      trackAnalytics("booking_start", { booking_mode: mode, service });
-      onBook?.();
-      setOpenUrl(url);
-    }}><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true"/>{mode === "onsite" ? "Termin buchen – Bezahlung vor Ort" : "Remote-Termin anfragen"}</button>
-    {open && <InlineCalendar key={url} url={url} mode={mode} service={service} onClose={() => setOpenUrl("")}/>}
+export default function BookingEmbed({ url, mode, service, onBook, prepayment }: Props) {
+  const [choice, setChoice] = useState<"onsite" | "advance" | null>(null);
+  const calendarUrl = new URL(url, "https://cal.com");
+  if (prepayment && choice) calendarUrl.searchParams.set("metadata[td_payment]", choice);
+  const button = (kind: "onsite" | "advance", label: string) => (
+    <button type="button" data-booking-trigger="" aria-expanded={choice === kind}
+      className="scroll-mt-36 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16365c] px-3 py-3 text-center font-bold text-white transition hover:bg-blue-900"
+      style={kind === "advance" ? {backgroundColor:"#0756b5"} : undefined}
+      onClick={() => {
+        if (choice === kind) return;
+        trackAnalytics("booking_start", { booking_mode: mode, service });
+        onBook?.();
+        setChoice(kind);
+      }}><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true"/>{label}</button>
+  );
+  return <div className="mt-4 grid min-w-0 gap-3">
+    {button("onsite", mode === "remote" ? "Remote-Termin anfragen" : "Termin buchen – Zahlung vor Ort")}
+    {prepayment && button("advance", "Termin buchen – Zahlung im Voraus")}
+    {choice && <InlineCalendar key={calendarUrl.href} url={calendarUrl.href} mode={mode} service={service} prepayment={choice === "advance" ? prepayment : undefined} onClose={() => setChoice(null)}/>}
   </div>;
 }
