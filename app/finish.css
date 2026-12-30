@@ -189,7 +189,8 @@ body .td-home .td-mode button[aria-pressed="true"] {
 
 @media(max-width:767px){
  body .td-home .td-hero .td-hero-picture{height:clamp(232px,67.2vw,352px)!important}
- body .td-home .td-hero>.td-sfd-stamp{bottom:54px;font-size:10px}
+ body .td-home .td-hero>.td-sfd-stamp{left:12px;bottom:20px;font-size:clamp(9px,2.55vw,11px)}
+ body .td-home .td-hero>.td-sfd-stamp.td-remote-stamp{left:12px;bottom:calc(20px + 5.7em)}
 }
 .td-edit-car{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--td-ui-ink);background:var(--td-ui-surface);border:1px solid var(--td-line);border-radius:14px}
 .td-edit-car{width:100%;padding:12px 16px;font-weight:750;margin:0 0 10px}
@@ -244,7 +245,8 @@ body .td-home :is(#konfigurator,#nachruestungen) details:is(.td-info,.td-extra)>
 body .td-home details.td-extra[open]::details-content{display:block;font-size:14px;line-height:1.45}
 
 body .td-home .td-hero > .td-remote-stamp{
- left:auto;right:clamp(14px,3vw,56px);transform:rotate(5deg);cursor:pointer;
+ right:auto;left:clamp(14px,3vw,56px);transform:rotate(-5deg);cursor:pointer;
+ bottom:calc(clamp(68px,6vw,98px) + 5.7em);
  color:#fff;background:linear-gradient(145deg,#1264c2,#073474);max-width:45%;
 }
 body .td-home .td-hero > .td-remote-stamp:hover{background:#08478e}
@@ -265,6 +267,6 @@ body .td-home .td-remote-dialog{margin:auto;padding:0;width:min(92vw,440px);max-
 .td-remote-dialog ul{list-style:disc;padding-left:20px;margin-top:6px}
 body .td-home .td-remote-dialog a{display:block;text-align:center;margin-top:18px;border-radius:12px;background:#0756b5;color:white!important;padding:12px;font-weight:700}
 @media(max-width:600px){
- body .td-home .td-hero>.td-remote-stamp{right:10px;font-size:clamp(8px,2.52vw,11px)}
+
  body .td-home .td-airplane-flight .td-remote-flight strong{font-size:11px}
 }
