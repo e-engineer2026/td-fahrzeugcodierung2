@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "Verkehrszeichenerkennung codieren Leipzig",
+  title:{absolute:"Verkehrszeichenerkennung codieren Leipzig | TD"},
   description: "Verkehrszeichenerkennung (VZE) für unterstützte VW, Audi, Škoda, SEAT und CUPRA in Leipzig codieren oder freischalten. Voraussetzungen und Termin prüfen.",
   alternates: { canonical: "/verkehrszeichenerkennung-codieren-leipzig" },
 };

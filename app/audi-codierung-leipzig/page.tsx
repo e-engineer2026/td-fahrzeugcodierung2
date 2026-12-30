@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "Audi Codierung Leipzig | A3, A4, A5, A6, Q5, Q6 & Q7",
+  title:{absolute:"Audi Codierung Leipzig | A3, A4, A5, A6, Q5, Q6 & Q7 | TD"},
   description: "Audi Codierung und Diagnose in Leipzig für A1, A3, A4, A5, A6, A7, Q3, Q5, Q6 e-tron, Q7, Q8 und TT. VCDS/VCP/ODIS sowie fahrzeugbezogene Vorprüfung.",
   alternates: { canonical: "/audi-codierung-leipzig" },
 };

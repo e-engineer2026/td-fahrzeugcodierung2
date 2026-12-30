@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: {absolute:"AHK codieren bei Taucha | Leipzig-Süd | TD"},
-  description: "Die Kupplung ist angebaut und der Elektrosatz ist angeschlossen? Ich prüfe vor deiner Fahrt aus Taucha, ob die Software-Inbetriebnahme in Leipzig-Süd möglich ist.",
+  description:"AHK nachgerüstet? Kläre vor der Fahrt aus Taucha, ob deine Anhängerkupplung und der Elektrosatz in Leipzig-Süd codiert werden können.",
   alternates: { canonical: "/ahk-codierung-taucha" },
 };
 

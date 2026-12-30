@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "VCP Codierung Leipzig | Parametrierung & VAG Diagnose",
+  title:{absolute:"VCP Codierung Leipzig | Parametrierung & VAG Diagnose | TD"},
   description: "VCP Codierung, Anpassung, Diagnose und je nach Steuergerät Parametrierung für VW, Audi, Škoda, SEAT und CUPRA in Leipzig oder per Remote.",
   keywords: [
     "VCP Codierung Leipzig",

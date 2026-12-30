@@ -3,7 +3,7 @@ import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
   title: "Assistenzsysteme codieren Leipzig",
-  description: "Assistenzsysteme bei VW, Audi, Škoda, SEAT und CUPRA in Leipzig codieren und anpassen: VZE, Lane Assist, Fernlichtassistent und weitere Funktionen nach technischer Prüfung.",
+  description:"Lane Assist, Fernlichtassistent und Verkehrszeichenerkennung in Leipzig prüfen und codieren lassen. Für VW, Audi, Škoda, SEAT und CUPRA.",
   alternates: { canonical: "/assistenzsysteme-codieren-leipzig" },
 };
 

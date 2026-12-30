@@ -8,7 +8,7 @@ export async function generateMetadata({params}:{params:Promise<{topic:string}>}
   const {topic:slug}=await params;
   const topic=seoTopics.find(item=>item.slug === slug);
   if(!topic) return {robots:{index:false}};
-  return {title:topic.title+" | PDF-Anleitungen",description:topic.description,alternates:{canonical:topicHref(topic.slug)},robots:{index:true,follow:true}};
+  return {title:{absolute:topic.title+" | PDF"},description:topic.description,alternates:{canonical:topicHref(topic.slug)},robots:{index:true,follow:true}};
 }
 export default async function TopicPage({params}:{params:Promise<{topic:string}>}){
   const {topic:slug}=await params;

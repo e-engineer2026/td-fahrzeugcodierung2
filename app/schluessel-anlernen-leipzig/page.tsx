@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "Schlüssel anlernen & Wegfahrsperre Leipzig | VAG",
+  title:{absolute:"Schlüssel anlernen & Wegfahrsperre Leipzig | VAG | TD"},
   description:
     "VAG-Schlüssel in Leipzig anlernen lassen: PIN/Login bei geeigneten älteren Fahrzeugen auslesen und Schlüssel anpassen. Machbarkeit und Preis vorab klären.",
   alternates: { canonical: "/schluessel-anlernen-leipzig" },

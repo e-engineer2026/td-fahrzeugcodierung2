@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "SFD1-Freischaltung und SFD2-Codierung in Leipzig",
+  title:{absolute:"SFD1-Freischaltung und SFD2-Codierung in Leipzig | TD"},
   description: "SFD2-Codierungen für ausgewählte VW, Audi, Škoda, SEAT und CUPRA in Leipzig. Funktionen für 15 €, 19 € oder 25 € auswählen und direkt buchen.",
   alternates: { canonical: "/sfd-freischaltung-leipzig" },
 };
