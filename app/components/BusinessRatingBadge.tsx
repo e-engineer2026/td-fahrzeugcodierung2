@@ -24,7 +24,7 @@ export default function BusinessRatingBadge({ profileUrl, detailed=false }: { pr
   if(detailed) return <a className="td-review-profile" href={profileUrl} target="_blank" rel="noopener noreferrer">{description}</a>;
   return (
     <a href={profileUrl} className="td-top-google-rating" target="_blank" rel="noopener noreferrer" aria-label={description} title={description}>
-      <Star aria-hidden="true" /><span><strong>{stars ?? "Google"}</strong></span>
+      <Star aria-hidden="true" />
     </a>
   );
 }

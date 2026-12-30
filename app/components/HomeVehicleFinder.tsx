@@ -165,8 +165,8 @@ export default function HomeVehicleFinder() {
       </div>
     </div>
     <div className="td-finder-fields">
-      <label data-current-step={Boolean(brand && !model)}><span>Modell / Generation</span><select required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
-      <label data-current-step={Boolean(model && !year)}><span>Baujahr</span><select id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Jahr wählen</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+      <label data-current-step={Boolean(brand && !model)}><select aria-label="Modell" required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
+      <label data-current-step={Boolean(model && !year)}><select aria-label="Baujahr" id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Baujahr</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
     </div>
     {ready && <label className="td-remember"><input type="checkbox" checked={last?.model===model && last.brand===brand && last.year===year} onChange={e=>{
       const v=e.target.checked?{brand,model,year}:null;
