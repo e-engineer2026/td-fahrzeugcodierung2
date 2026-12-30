@@ -92,6 +92,11 @@ export default function HomeVehicleFinder() {
   }
 
   const [editing,setEditing]=useState(false);
+  useEffect(()=>{
+    const editVehicle=()=>setEditing(true);
+    window.addEventListener("td-edit-vehicle",editVehicle);
+    return ()=>window.removeEventListener("td-edit-vehicle",editVehicle);
+  },[]);
   function guide(id:string){
     requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));
   }

@@ -5,6 +5,7 @@ import AccountMenu from "./components/AccountMenu";
 import BookingConfigurator from "./components/BookingConfigurator";
 import ContactBox from "./components/ContactBox";
 import BusinessRatingBadge from "./components/BusinessRatingBadge";
+import SelectedVehicleHeader from "./components/SelectedVehicleHeader";
 import HeaderBookingSummary from "./components/HeaderBookingSummary";
 
 import HomeMenu from "./components/HomeMenu";
@@ -30,6 +31,7 @@ export default function Home() {
         <div className="td-header-actions"><BusinessRatingBadge profileUrl={googleBusiness} /><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
 
+      <SelectedVehicleHeader />
     </header>
 
     <section className="td-hero" aria-labelledby="home-title">
