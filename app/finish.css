@@ -270,3 +270,11 @@ body .td-home .td-remote-dialog a{display:block;text-align:center;margin-top:18p
 
  body .td-home .td-airplane-flight .td-remote-flight strong{font-size:11px}
 }
+
+/* SFD2: Keep the original blue stamp and the aircraft path unchanged. */
+body .td-home .td-hero > .td-sfd-stamp:not(.td-remote-stamp){
+ bottom:calc(clamp(68px,6vw,98px) + 11.4em);
+}
+@media(max-width:767px){
+ body .td-home .td-hero > .td-sfd-stamp:not(.td-remote-stamp){bottom:calc(20px + 11.4em)}
+}
