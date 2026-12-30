@@ -89,7 +89,7 @@ async function download(f: Firm, title: string, j?: Job) {
             ...(stand
               ? []
               : [
-                  "Bei der Kaufprüfung lese ich erreichbare Steuergeräte aus, vergleiche verfügbare Kilometerangaben und dokumentiere die Lackstärken. Ein vollständiges mechanisches Gutachten ist separat erforderlich.",
+                  "Die Kaufprüfung umfasst einen Scan der erreichbaren Steuergeräte, den Abgleich verfügbarer Kilometerangaben und die Dokumentation der Lackschichtdicken. Ein vollständiges mechanisches Gutachten ist separat erforderlich.",
                   "",
                   "Für die Anfrage genügen Modell, Baujahr und der gewünschte Service. Ob eine Funktion verfügbar ist, hängt von Ausstattung und Software ab.",
                   "",
@@ -332,9 +332,9 @@ function Session() {
           </p>
         )}
         <label>
-          <input type="checkbox" required name="agree" /> Ich darf diese Daten
-          übermitteln und habe die{" "}
-          <a href="/datenschutz">Datenschutzhinweise</a> gelesen.
+          <input type="checkbox" required name="agree" /> Die Berechtigung zur
+          Datenübermittlung liegt vor. Die{" "}
+          <a href="/datenschutz">Datenschutzhinweise</a> wurden gelesen.
         </label>
         <button disabled={busy}>Unverbindlich anfragen</button>
       </form>
@@ -361,7 +361,10 @@ function Session() {
       )}
       {ref ? (
         done ? (
-          <section>Danke für Ihre Anfrage. Ich melde mich bei Ihnen.</section>
+          <section>
+            Vielen Dank für Ihre Anfrage. TD Fahrzeugcodierung meldet sich bei
+            Ihnen.
+          </section>
         ) : (
           request(ref, true)
         )

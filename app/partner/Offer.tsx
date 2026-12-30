@@ -30,7 +30,7 @@ const items = [
     icon: Activity,
     title: "Fahrzeugdiagnose",
     price: growthServices[3].price,
-    what: "Ich lese die erreichbaren Steuergeräte aus, bewerte Fehler und prüfe bei Bedarf Messwerte.",
+    what: "Die Diagnose umfasst das Auslesen der erreichbaren Steuergeräte, die Auswertung der Fehler und bei Bedarf eine Messwertprüfung.",
     need: "Warnmeldung, Zeitpunkt des Fehlers und bisherige Arbeiten.",
     limit:
       "Sie erhalten ein Diagnoseprotokoll und eine Empfehlung für die nächsten Prüfschritte. Mechanische Prüfungen sind separat nötig.",
@@ -40,7 +40,7 @@ const items = [
     icon: ClipboardCheck,
     title: "Kaufprüfung",
     price: inspectionPrice,
-    what: "Ich messe die Lackschichtdicke, lese den Fehlerspeicher aus und prüfe die Laufleistung auf Plausibilität.",
+    what: "Die Kaufprüfung umfasst eine Lackschichtdickenmessung, einen Fahrzeugscan und einen Plausibilitätscheck der Laufleistung.",
     need: "Modell, Baujahr, angezeigter Kilometerstand und Termin für die Besichtigung.",
     limit:
       "Für VW, Audi, Škoda, SEAT und CUPRA vor Ort. Das Protokoll enthält Messwerte und Hinweise auf mögliche Nachlackierungen. Der KM-Check ist eine Plausibilitätsprüfung. Ein mechanisches Gutachten ist nicht enthalten.",
@@ -50,7 +50,7 @@ const items = [
     icon: PlugZap,
     title: "Anhängerkupplung",
     price: growthServices[2].price,
-    what: "Ich binde die montierte Anhängerkupplung in die Fahrzeugelektronik ein und prüfe die Anhängererkennung.",
+    what: "Die montierte Anhängerkupplung wird in die Fahrzeugelektronik eingebunden. Anschließend folgt ein Funktionstest der Anhängererkennung.",
     need: "Teilenummer des Elektrosatzes und Angaben zum Einbau. Je nach Fahrzeug auch per Fernzugriff möglich.",
     limit:
       "Kupplung und passender Elektrosatz müssen bereits eingebaut sein. Bei SFD1 fallen bei Bedarf zusätzlich 10 € an. Für SFD2 ist diese Leistung nicht verfügbar.",
@@ -59,16 +59,16 @@ const items = [
     group: "Werkstatt",
     icon: Cpu,
     title: "Steuergeräte",
-    what: "Nach einem Austausch prüfe ich die Kompatibilität und übernehme je nach Gerät Codierung, Parametrierung oder Softwareupdate.",
+    what: "Nach einem Austausch prüft TD die Kompatibilität des Ersatzgeräts. Je nach Gerät folgen Codierung, Parametrierung oder ein Softwareupdate.",
     need: "Teilenummern von Alt- und Ersatzteil, Softwarestand und möglichst ein Autoscan ohne Kundendaten.",
     limit:
-      "Vor dem Termin klären wir, ob ein passender Datensatz oder eine Herstellerfreigabe erforderlich ist. Kein mechanischer Einbau.",
+      "TD klärt vor dem Termin, ob ein passender Datensatz oder eine Herstellerfreigabe nötig ist. Der mechanische Einbau ist nicht enthalten.",
   },
   {
     group: "Handel",
     icon: MonitorSmartphone,
     title: "CarPlay & Android Auto",
-    what: "Vor der Fahrzeugübergabe prüfe ich, ob sich die Smartphone-Anbindung aktivieren oder kabellos nutzen lässt.",
+    what: "Vor der Fahrzeugübergabe prüft TD, ob sich CarPlay oder Android Auto freischalten und kabellos nutzen lassen.",
     need: "Foto der Systeminformationen mit Teilenummer und Softwareversion sowie die gewünschte Verbindung.",
     limit:
       "Die Freischaltung hängt von Infotainment, Schnittstellen und vorhandenen Lizenzen ab. Eine kabelgebundene Funktion garantiert keine Funkverbindung.",
@@ -77,17 +77,17 @@ const items = [
     group: "Nachrüstung",
     icon: CarFront,
     title: "Kamera & Assistenz",
-    what: "Ich prüfe die Codierung einer eingebauten Rückfahrkamera oder die Voraussetzungen für Licht- und Fahrassistenten.",
+    what: "TD prüft die Codierung einer eingebauten Rückfahrkamera oder die Voraussetzungen für Licht- und Fahrassistenten.",
     need: "Gewünschte Funktion, Kamerateilenummer und gegebenenfalls Diagnoseauszug.",
     limit:
-      "Für Fernlichtassistent, Lane Assist und Verkehrszeichenerkennung prüfe ich Ausstattung und Freigaben einzeln. Einbau, Lizenzen und Kalibrierung sind nicht enthalten.",
+      "Für Fernlichtassistent, Lane Assist und Verkehrszeichenerkennung gelten jeweils eigene Anforderungen an Ausstattung und Freigaben. Einbau, Lizenzen und Kalibrierung sind nicht enthalten.",
   },
   {
     group: "Werkstatt",
     icon: BatteryCharging,
     title: "Batterie anlernen",
     price: workshopServices[2].price,
-    what: "Nach dem Wechsel registriere ich die neue 12-V-Batterie im Energiemanagement des Fahrzeugs.",
+    what: "Nach dem Wechsel wird die neue 12-V-Batterie mit den passenden Werten im Energiemanagement des Fahrzeugs registriert.",
     need: "Kapazität in Ah und Batterietyp, zum Beispiel AGM oder EFB. Ein Foto des Etiketts hilft.",
     limit:
       "Nur für Fahrzeuge mit entsprechender Batterieverwaltung. Die neue Batterie muss bereits eingebaut sein.",
@@ -96,7 +96,7 @@ const items = [
     group: "Handel",
     icon: KeyRound,
     title: "Fahrzeugschlüssel",
-    what: "Ich prüfe, ob sich der passende Ersatz- oder Zweitschlüssel an das Fahrzeug anlernen lässt.",
+    what: "TD prüft, ob der Ersatz- oder Zweitschlüssel zum Fahrzeug passt und sich anlernen lässt.",
     need: "Modell, Baujahr, Anzahl der vorhandenen Schlüssel und Angaben zum Ersatzschlüssel.",
     limit:
       "Zum Termin werden Fahrzeug und Berechtigungsnachweis benötigt. Schlüsselbeschaffung und Fräsen sind nicht enthalten.",
@@ -105,7 +105,7 @@ const items = [
     group: "Nachrüstung",
     icon: ShieldCheck,
     title: "Komfort, SFD1 & SFD2",
-    what: "Ich passe unterstützte Licht-, Spiegel- und Anzeigeoptionen an und prüfe bei SFD1 und SFD2 den verfügbaren Funktionsumfang.",
+    what: "Licht, Spiegel und Anzeigen lassen sich je nach Ausstattung individuell einstellen. Bei SFD1 und SFD2 prüft TD die gewünschte Funktion vorab.",
     need: "Konkreter Funktionswunsch, Modell, Baujahr und bekannte Ausstattung.",
     limit:
       "Auch bei SFD1 und SFD2 hängt die Diagnose oder Codierung vom Steuergerät und dessen Softwarestand ab. Die Prüfung gilt jeweils für die angefragte Funktion.",
@@ -115,7 +115,7 @@ const items = [
     icon: ScanLine,
     title: "Fehlerspeicher",
     price: workshopServices.find((i) => i.slug === "service-fault")!.price,
-    what: "Ich lese gespeicherte Fehler aus und lösche sie auf Wunsch nach Rücksprache.",
+    what: "Sie erhalten eine Übersicht der gespeicherten Fehler. Auf Wunsch löscht TD die Einträge nach Rücksprache.",
     need: "Aktuelle Anzeige im Fahrzeug und Anlass für das Auslesen.",
     limit:
       "Für die Ursachenanalyse mit Messwerten wählen Sie die Fahrzeugdiagnose für " +
@@ -127,7 +127,7 @@ const items = [
     icon: Radio,
     title: "MIB-Radio",
     price: growthServices[1].price,
-    what: "Nach einem fehlgeschlagenen Update prüfe ich, ob sich die Software des Infotainments wiederherstellen lässt.",
+    what: "Nach einem fehlgeschlagenen Update prüft TD, ob sich die Software des Infotainments wiederherstellen lässt.",
     need: "Teilenummer, Softwareversion und Fehlerbild, etwa Neustarts oder ein hängen gebliebenes Update.",
     limit:
       "Voraussetzung sind ein erreichbarer Wiederherstellungsmodus und passende Software. Hardware-Reparaturen sind ausgeschlossen.",
@@ -183,7 +183,7 @@ export function Catalog({ select }: { select?: (s: string) => void }) {
                       encodeURIComponent("Partneranfrage · " + title) +
                       "&body=" +
                       encodeURIComponent(
-                        "Guten Tag Herr Drechsler,\n\nich interessiere mich für " +
+                        "Guten Tag Herr Drechsler,\n\nbitte senden Sie ein Angebot für folgende Leistung – " +
                           title +
                           ".\n\nFahrzeug und Baujahr\n\nGewünschte Arbeit\n\nKontakt und Terminwunsch\n",
                       )
@@ -200,7 +200,7 @@ export function Catalog({ select }: { select?: (s: string) => void }) {
         Die Preise gelten je Fahrzeug und Leistung, zuzüglich vereinbarter
         Anfahrt. Bei Leistungen nach Aufwand erhalten Sie vorab ein Angebot. Für
         BMW und MINI sind ausgewählte Diagnose- und Komfortfunktionen verfügbar.
-        Den genauen Umfang bestätige ich anhand der Fahrzeugdaten.
+        TD bestätigt den genauen Leistungsumfang anhand der Fahrzeugdaten.
       </p>
     </div>
   );
@@ -243,9 +243,9 @@ export function Offer({ actions }: { actions: ReactNode }) {
             für Ihren Betrieb
           </h1>
           <p>
-            Ich übernehme Diagnose und Codierung nach dem Einbau. Für Händler
-            prüfe ich Gebrauchtwagen und schalte vor der Übergabe passende
-            Funktionen frei.
+            TD Fahrzeugcodierung unterstützt Werkstätten bei Diagnose und
+            Codierung nach dem Einbau. Händler erhalten Kaufprüfungen und
+            Freischaltungen vor der Fahrzeugübergabe.
           </p>
           <div className="tp-actions">{actions}</div>
         </div>
@@ -322,18 +322,18 @@ export function Offer({ actions }: { actions: ReactNode }) {
         {[
           [
             "Welche Leistungen sind per Fernzugriff möglich?",
-            "Für geeignete Fahrzeuge ist die Codierung einer bereits eingebauten Anhängerkupplung deutschlandweit möglich. Weitere Arbeiten prüfe ich einzeln. Für die Kaufprüfung mit Lackmessung muss das Fahrzeug vor Ort sein.",
+            "Für geeignete Fahrzeuge ist die Codierung einer bereits eingebauten Anhängerkupplung deutschlandweit möglich. Für weitere Arbeiten prüft TD die Eignung im Einzelfall. Für die Kaufprüfung mit Lackmessung muss das Fahrzeug vor Ort sein.",
           ],
           [
             "Welche Konditionen gelten für Partner?",
-            "Sie haben keine Mindestabnahme und keine Vertragsbindung. Es fallen keine laufenden Partnergebühren an. Partnertermine stimme ich bevorzugt ab. Ich werbe Ihre Kunden nicht aktiv ab. Für mehrere Fahrzeuge am selben Standort berechne ich die Anfahrt pro Termin nur einmal. Händlerpreise vereinbaren wir vorab als Alternative zur Provision.",
+            "Sie haben keine Mindestabnahme und keine Vertragsbindung. Es fallen keine laufenden Partnergebühren an. TD vergibt Partnertermine bevorzugt und wirbt Ihre Kunden nicht aktiv ab. Bei mehreren Fahrzeugen am selben Standort fällt die Anfahrt pro Termin nur einmal an. Individuelle Händlerpreise sind nach vorheriger Vereinbarung als Alternative zur Provision möglich.",
           ],
           [
             "Welche Partnerstufen gibt es?",
             "Pro Monat zählen abgeschlossene und bezahlte Aufträge. Business umfasst ab einem Auftrag QR-Code und Druckvorlagen. Plus ergänzt ab fünf Aufträgen telefonische Technikberatung. Premium bietet ab 15 Aufträgen nach Absprache feste Codierungstage und einen Auftritt unter Ihrer Marke. Die Provision beträgt in allen Stufen 20 %.",
           ],
           [
-            "Wie frage ich einen konkreten Auftrag an?",
+            "Welche Angaben braucht TD für einen Auftrag?",
             "Nennen Sie Modell, Baujahr, Funktionswunsch und bisherige Arbeiten. Bei Nachrüstungen hilft die Teilenummer. Über das Partnerportal können Sie Fotos und einen Autoscan ohne Kundendaten ergänzen. Express-Termine und feste Codierungstage sind nach Absprache möglich.",
           ],
         ].map(([q, a]) => (
