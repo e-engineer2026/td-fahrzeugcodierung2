@@ -1,5 +1,7 @@
 "use client";
 
+import { homeRetrofitsFor } from "../lib/homeRetrofitCatalog";
+import { growthServices, workshopServices } from "../lib/growthServices";
 import MakeLogo from "./MakeLogo";
 import { vehicleSpecificCodings } from "../lib/vehicleCodings";
 import { useEffect, useState, useMemo } from "react";
@@ -26,6 +28,10 @@ export default function HomeVehicleFinder() {
   const ready = Boolean(vehicle && years.includes(year));
   const count = useMemo(() => vehicle && ready && !vehicle.diagnosticsOnly
     ? vehicleSpecificCodings(vehicle,year,Boolean(vehicle.sfd1From && year>=vehicle.sfd1From && year<2024),false).length : 0,[vehicle,ready,year]);
+  const retrofitCount = useMemo(() => vehicle && ready ? homeRetrofitsFor(vehicle, year).length : 0, [vehicle, ready, year]);
+  const electricOnly = vehicle?.platform === "MEB" || vehicle?.platform === "PPE" || model === "e-tron GE";
+  const packageFits = (entry: {slug: string}) => !(electricOnly && entry.slug === "service-obd");
+  const countBadge = (amount: number) => ready && <b className="absolute right-2 top-1 rounded-full px-1.5 text-xs font-bold tabular-nums" style={{backgroundColor:"color-mix(in srgb, currentColor 12%, transparent)"}}>{amount}</b>;
   const makes = ["Volkswagen","Audi","Škoda","SEAT","CUPRA"];
   const active = brand==="SEAT / CUPRA" ? (badge || model.split(" ")[0]) : brand;
   const cartKey = serviceVehicleKey(brand,model,year);
@@ -175,10 +181,10 @@ export default function HomeVehicleFinder() {
     <section className="td-service-chooser" aria-labelledby="finder-service-title">
       <h3 id="finder-service-title">Was möchtest du?</h3>
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong><small>{ready && count ? count+" Codierungen" : "Funktionen & Preise"}</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong><small>Funktionen auswählen</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="service"} className="td-service-choice" onClick={()=>{selectServicePanel("service");window.history.replaceState(window.history.state,"","#service-diagnose");requestAnimationFrame(()=>document.getElementById("service-diagnose")?.scrollIntoView({block:"start"}));}}><ScanLine aria-hidden="true"/><span><strong>Service &amp; Diagnose</strong><small>Wartung &amp; Tests</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="package"} className="td-service-choice" onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong><small>Feste Preise</small></span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" style={{position:"relative"}} onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierung</strong>{countBadge(count)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" style={{position:"relative"}} onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstung</strong>{countBadge(retrofitCount)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="service"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("service");window.history.replaceState(window.history.state,"","#service-diagnose");requestAnimationFrame(()=>document.getElementById("service-diagnose")?.scrollIntoView({block:"start"}));}}><ScanLine aria-hidden="true"/><span><strong>Service &amp; Diagnose</strong>{countBadge(workshopServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="package"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong>{countBadge(growthServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
       </div>
     </section>
 
