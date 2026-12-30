@@ -166,3 +166,23 @@ body:has(.td-home) :is(.td-booking-dock strong,.td-mobile-sum strong,.td-cart-to
  body .td-home :is(.td-makes *, .td-hero-slide, .td-hero-slide img, .td-coding-item *, .td-cart-total, .td-coding-group-body, .td-retrofit-open, .td-finder-fields),
  body:has(.td-home) :is(.td-booking-dock strong,.td-mobile-sum strong){animation:none!important;transition:none!important}
 }
+
+/* Keep the appointment switch and remote instructions on matching theme surfaces. */
+body .td-home .td-mode,
+body .td-home .td-basket p.td-remote-note,
+body .td-home p.td-remote-note {
+  background:var(--td-ui-surface)!important;
+  color:var(--td-ui-ink)!important;
+}
+body .td-home p.td-remote-note {
+  border-left:3px solid var(--td-symbol)!important;
+  font-size:15px;
+  line-height:1.55;
+}
+body .td-home .td-mode button[aria-pressed="false"] {
+  color:var(--td-ui-ink)!important;
+}
+body .td-home .td-mode button[aria-pressed="true"] {
+  background:#155cbd!important;
+  color:#fff!important;
+}
