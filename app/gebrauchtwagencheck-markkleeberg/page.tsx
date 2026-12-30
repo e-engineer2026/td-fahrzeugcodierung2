@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Gebrauchtwagencheck für Käufer aus Markkleeberg | TD Fahrzeugcodierung",
+  title: {absolute:"Gebrauchtwagencheck für Käufer aus Markkleeberg | TD"},
   description: "Du besichtigst einen VW, Audi, Škoda, SEAT oder CUPRA in Markkleeberg? Plane die Prüfung in Leipzig-Süd vor der Unterschrift ein.",
   alternates: { canonical: "/gebrauchtwagencheck-markkleeberg" },
 };
@@ -24,6 +24,6 @@ export default function Page() {
         <p>Termine nach Absprache · Schenkendorfstraße 33, 04275 Leipzig</p>
         <Link className="text-blue-700 underline" href="/anfahrt">Anfahrt und Parkplatz gegenüber</Link>
       </article>
-    </main>
+    <section className="mx-auto max-w-3xl px-5 py-8"><h2 className="text-xl font-bold">So bereitest du die Anfrage vor</h2><p className="mt-3 leading-7">Frage den Verkäufer vor der Probefahrt, ob ein Diagnosegerät angeschlossen werden darf. Plane für Hinweg und Rückgabe genug Zeit ein. Notiere Auffälligkeiten wie Warnlampen beim Start oder Aussetzer während der Fahrt. Ein leerer Fehlerspeicher allein schließt mechanische Mängel nicht aus.</p></section></main>
   );
 }

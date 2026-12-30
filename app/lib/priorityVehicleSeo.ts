@@ -17,7 +17,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "vw/golf-8-cd-codierung": {
     label: "VW Golf 8 (CD)",
-    title: "VW Golf 8 (CD) Codierung Leipzig | SFD1, VAG Diagnose | TD",
+    title: "VW Golf 8 (CD) Codierliste & Preise | Leipzig",
     description: "VW Golf 8 (CD) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
     intro: "Für den Golf 8.5 kannst du zum Beispiel die Nachtankmenge oder die Öltemperatur einblenden lassen. Wähle dein Baujahr für die passende Codierliste mit Einzelpreisen.",
     focus: ["SFD1-relevante Anpassungen, soweit technisch möglich", "Assistenzsysteme bei passender Serienhardware", "Komfort- und Anzeigeanpassungen", "Diagnose und Prüfung von Steuergeräte-Konfigurationen"],
@@ -52,7 +52,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "skoda/octavia-3-5e-facelift-codierung": {
     label: "Škoda Octavia 3 Facelift (5E)",
-    title: "Škoda Octavia 3 Facelift – Codierliste & Preise Leipzig",
+    title: "Škoda Octavia 3 5E Facelift | Codierliste & Preise",
     description: "Codierungen für den Octavia 5E Facelift (2017–2020) mit Preisen und Voraussetzungen. Licht, Spiegel und Anzeigen auswählen und Termin in Leipzig anfragen.",
     intro: "Soll dein Licht nach dem Aussteigen noch den Weg beleuchten? Beim Octavia 5E Facelift (2017–2020) prüfen wir für Coming Home das Bordnetzsteuergerät und für die Automatik auch den Lichtsensor.",
     priceExample: "Coming Home / Leaving Home aktivieren",
@@ -81,8 +81,8 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "audi/a4-s4-b9-codierung": {
     label: "Audi A4 / S4 B9",
-    title: "Audi A4 B9 Codierliste – Preise & Termin in Leipzig",
-    description: "Audi A4 / S4 B9 in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
+    title: "Audi A4 B9 Codierungsliste | VCDS & Preise Leipzig",
+    description: "Audi A4 und S4 B9 codieren lassen. Prüfe Komfortfunktionen wie anklappbare Spiegel, vergleiche Preise und wähle einen Termin in Leipzig.",
     intro: "Sollen sich die Außenspiegel beim Verriegeln automatisch anklappen? Dafür braucht dein A4 oder S4 B9 elektrisch anklappbare Spiegel und passende Türsteuergeräte. Wähle dein Baujahr für die zugehörige Funktionsliste.",
     priceExample: "Außenspiegel automatisch anklappen",
     focus: ["Komfort- und Zentralverriegelungsfunktionen", "Licht- und Anzeigeanpassungen", "Assistenzfunktionen bei kompatibler Hardware", "Diagnose und Prüfung nach Nachrüstung oder Steuergerätetausch"],

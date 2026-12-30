@@ -1,3 +1,4 @@
+import {searchServices} from "./lib/searchServices";
 import {series} from "./lib/bmwModels";
 import type { MetadataRoute } from "next";
 import {growthServices,serviceHref,partnerHref} from "./lib/growthServices";
@@ -38,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/skoda-codierung-leipzig`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/seat-codierung-leipzig`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/cupra-codierung-leipzig`, changeFrequency: "monthly", priority: 0.85 },
+    ...searchServices.map(s=>({url:`${base}/codierung/${s.slug}`})),
     { url: `${base}/remote-fahrzeugcodierung`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/assistenzsysteme-codieren-leipzig`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/verkehrszeichenerkennung-codieren-leipzig`, changeFrequency: "monthly", priority: 0.85 },

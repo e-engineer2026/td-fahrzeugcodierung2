@@ -1,3 +1,4 @@
+import {remoteKey,searchServices} from "../../../lib/searchServices";
 import CodingHint from "../../../components/CodingHint";
 import { publishedGuideCatalog } from "../../../lib/publishedGuideCatalog";
 import { growthServices, serviceHref } from "../../../lib/growthServices";
@@ -137,6 +138,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const relatedPriority = Object.entries(prioritySeoByPath)
     .filter(([key]) => key !== seoKey && key.startsWith(`${params.brand}/`))
     .slice(0, 5);
+  const remotePage = vehicle.diagnosticsOnly ? undefined : searchServices.find(s=>s.brand===remoteKey(params.brand,params.model));
   const faq = priority
     ? [
         {
@@ -152,7 +154,8 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
           answer: profile ? "Wähle dein Baujahr und markiere alle gewünschten Funktionen. Im Warenkorb siehst du den Gesamtpreis mit Rabatt und kannst einen Termin buchen." : "Geprüft werden die tatsächlich verbauten Steuergeräte, der Softwarestand, die vorhandene Hardware und – sofern relevant – Schutzmechanismen wie SFD. Dadurch werden ungeeignete oder nicht unterstützte Anpassungen vorab ausgeschlossen.",
         },
       ]
-    : [];
+    : [{question:`Welche Ausführung des ${name} ist hier gemeint?`,answer:`Diese Übersicht umfasst die Plattform ${vehicle.platform}, Baujahre ${years}. Wähle im Konfigurator das Baujahr deines Fahrzeugs, um die Auswahl einzugrenzen.`},
+      {question:`Welche Leistungen gibt es für den ${name}?`,answer:vehicle.diagnosticsOnly?"Aktuell ist nur die Diagnose aufgeführt. Eine Codierliste ist für dieses Modell noch nicht verfügbar.": catalogs.length ? `Im Katalog findest du unter anderem ${catalogs.slice(0,3).map(c=>c.label).join(", ")}. Die tatsächliche Auswahl hängt von Ausstattung und Softwarestand ab.`:"Sende Modell, Baujahr und die gewünschte Funktion zur individuellen Prüfung."}];
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -302,10 +305,11 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
         </div>
       </section>
 
-      {priority && faq.length ? (
+      {faq.length ? (
         <section className="border-t border-blue-100 bg-white">
           <div className="container-x py-12 sm:py-16">
-            <h2 className="text-2xl font-black sm:text-3xl">Häufige Fragen zum {priority.label}</h2>
+            <h2 className="text-2xl font-black sm:text-3xl">Häufige Fragen zum {priority?.label ?? name}</h2>
+            {remotePage && <a className="inline-block py-3 font-bold underline" href={"/codierung/"+remotePage.slug}>{remotePage.title}</a>}
             <div className="mt-6 space-y-3">
               {faq.map((item) => <details key={item.question} className="rounded-2xl border border-slate-200 bg-white p-5"><summary className="cursor-pointer font-bold">{item.question}</summary><p className="mt-3 leading-7 text-slate-600">{item.answer}</p></details>)}
             </div>

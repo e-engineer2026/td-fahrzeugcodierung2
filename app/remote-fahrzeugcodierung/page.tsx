@@ -1,8 +1,9 @@
+import {serviceLinks} from "../lib/searchServices";
 import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
 
 export const metadata: Metadata = {
-  title: "Remote Fahrzeugcodierung VAG",
+  title: {absolute:"Remote-Codierung deutschlandweit | VW, Audi & Co. | TD"},
   description: "Remote Fahrzeugcodierung für VW, Audi, Škoda, SEAT und CUPRA. Voraussetzungen prüfen, Codierungen auswählen und Termin online konfigurieren.",
   alternates: { canonical: "/remote-fahrzeugcodierung" },
 };
@@ -20,6 +21,7 @@ export default function Page() {
       "Bei Remote-Aufträgen erfolgt die Zahlung gemäß Buchungsablauf zu 70 % vor Beginn und zu 30 % nach Durchführung der vereinbarten Codierung."
     ]}
     relatedLinks={[
+      ...serviceLinks.filter(link=>link.href.includes("/remote-")),
       { href: "/vcp-codierung-leipzig", label: "VCP Codierung Leipzig", description: "VCP für geeignete Codierungs-, Parametrierungs-, Diagnose- und Flash-Aufgaben." },
       { href: "/vcds-codierung-leipzig", label: "VCDS Codierung Leipzig", description: "VCDS für klassische VAG-Codierungen, Anpassungen und Diagnose." },
     ]}

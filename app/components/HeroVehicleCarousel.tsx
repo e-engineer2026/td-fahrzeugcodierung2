@@ -31,7 +31,14 @@ export default function HeroVehicleCarousel() {
   const remoteInfo=useRef<HTMLDialogElement>(null);
   const showRemote=()=>remoteInfo.current?.showModal();
   const [active, setActive] = useState(0);
+  const [secondReady, setSecondReady] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
+  useEffect(()=>{
+    if(!heroReady || secondReady) return;
+    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer=window.setTimeout(()=>{if(!motion.matches) setSecondReady(true)},1800);
+    return ()=>window.clearTimeout(timer);
+  },[heroReady,secondReady]);
   const [selection, setSelection] = useState<HomeVehicleSelection | null>(null);
   const [photos, setPhotos] = useState<VehicleHeroImage[]>([]);
   const [shownSrc, setShownSrc] = useState<string | null>(null);
@@ -123,8 +130,8 @@ export default function HeroVehicleCarousel() {
       <span className="td-airplane-body" aria-hidden="true"><Image className="td-airplane" src="/airplane-banner-tow.webp" alt="" width={960} height={320} /><span className="td-airplane-propeller" /></span>
     </div></div>
     {vehicles.map((vehicle, index) => <div key={vehicle.src} className={`td-hero-slide${showDefault && active === index ? " is-active" : ""}`} aria-hidden={!showDefault || active !== index}>
-      {(index === 0 || heroReady) && <Image src={vehicle.src} alt={vehicle.alt} fill unoptimized preload={index === 0} loading={index === 0 ? undefined : "eager"} sizes="100vw" onLoad={index === 0 ? () => setHeroReady(true) : undefined} onError={index === 0 ? () => { setHeroReady(true); setActive(1); } : undefined} />}
-      {(index === 0 || heroReady) && <div className="td-reflection" aria-hidden="true"><Image src={vehicle.src} alt="" fill unoptimized sizes="100vw" /></div>}
+      {(index === 0 || secondReady || active === index) && <Image src={vehicle.src} alt={vehicle.alt} fill unoptimized preload={index === 0} loading={index === 0 ? undefined : "lazy"} sizes="100vw" onLoad={index === 0 ? () => setHeroReady(true) : undefined} onError={index === 0 ? () => { setHeroReady(true); setActive(1); } : undefined} />}
+      {(index === 0 || secondReady || active === index) && <div className="td-reflection" aria-hidden="true"><Image src={vehicle.src} alt="" fill unoptimized sizes="100vw" /></div>}
     </div>)}
     {photos.map((photo) => <div key={`selected-${photo.src}`} className={`td-hero-slide td-hero-model-photo${hasSelectedPhoto && shownSrc === photo.src ? " is-active" : ""}`} aria-hidden={!hasSelectedPhoto || shownSrc !== photo.src}>
       <Image src={photo.src} alt={photo.alt} fill unoptimized sizes="100vw" loading="eager" onLoad={() => {

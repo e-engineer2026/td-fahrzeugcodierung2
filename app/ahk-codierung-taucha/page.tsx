@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Anhängerkupplung codieren für Fahrer aus Taucha | TD Fahrzeugcodierung",
+  title: {absolute:"AHK codieren bei Taucha | Leipzig-Süd | TD"},
   description: "Die Kupplung ist angebaut und der Elektrosatz ist angeschlossen? Ich prüfe vor deiner Fahrt aus Taucha, ob die Software-Inbetriebnahme in Leipzig-Süd möglich ist.",
   alternates: { canonical: "/ahk-codierung-taucha" },
 };
@@ -24,6 +24,6 @@ export default function Page() {
         <p>Termine nach Absprache · Schenkendorfstraße 33, 04275 Leipzig</p>
         <Link className="text-blue-700 underline" href="/anfahrt">Anfahrt und Parkplatz gegenüber</Link>
       </article>
-    </main>
+    <section className="mx-auto max-w-3xl px-5 py-8"><h2 className="text-xl font-bold">So bereitest du die Anfrage vor</h2><p className="mt-3 leading-7">Für die Terminplanung hilft die Artikelnummer des Elektrosatzes. Teile mit, ob das Anhängersteuergerät bereits angeschlossen ist und ob beim Anstecken eines Anhängers eine Fehlermeldung erscheint. Ein Foto der Einbauanleitung mit der Modellzuordnung erleichtert die Unterscheidung zwischen fahrzeugspezifischem und universellem Elektrosatz.</p></section></main>
   );
 }

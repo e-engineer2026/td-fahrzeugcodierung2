@@ -9,7 +9,7 @@ import { sfdDatesForVehicle } from "../lib/sfdProtection";
 import { vehicleBookingHref } from "../lib/homeVehicleSelection";
 
 export const metadata: Metadata = {
-  title: "Fahrzeug-Kompatibilitätscheck | TD Fahrzeugcodierung",
+  title: {absolute:"Fahrzeugcheck für Codierungen | Leipzig | TD"},
   description: "Codiermöglichkeiten, Hardwarevoraussetzungen und SFD-Hinweise für VW, Audi, Škoda, SEAT und CUPRA vorab prüfen.",
   alternates: { canonical: "/fahrzeug-kompatibilitaetscheck" },
 };
@@ -62,5 +62,5 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
         {!review&&!selected.diagnosticsOnly&&entries.some(e=>!e.reviewOnly)&&<Link href={vehicleBookingHref({brand:selected.brand,model:selected.model,year})} className="rounded-xl border border-blue-200 px-5 py-3 font-bold text-blue-700">{profile?"Funktionen wählen und Termin buchen":"Zum Fahrzeugkonfigurator"}</Link>}
       </div>
     </section>}
-  </main>;
+  <section className="mx-auto max-w-3xl px-5 py-8"><h2 className="text-xl font-bold">So bereitest du die Anfrage vor</h2><p className="mt-3 leading-7">Gib neben dem Modell die genaue Generation an. Eine Erstzulassung im Modellwechseljahr kann zu zwei verschiedenen Baureihen passen. Für Fragen zu CarPlay ist ein Foto der Systeminformationen hilfreich, bei einer Lichtfunktion ein Hinweis auf nachgerüstete Leuchten. Blende persönliche Daten auf den Bildern aus.</p></section></main>;
 }

@@ -1,3 +1,4 @@
+import {serviceLinks} from "./lib/searchServices";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -29,6 +30,8 @@ const structuredData = {
       "@id": `${siteUrl}/#business`,
       name: "TD Fahrzeugcodierung",
       url: siteUrl,
+      image: `${siteUrl}/td-logo-status.webp`,
+      hasOfferCatalog: {"@type":"OfferCatalog",name:"Fahrzeugleistungen",itemListElement:serviceLinks.map(link=>({"@type":"Offer",itemOffered:{"@type":"Service",name:link.label,url:siteUrl+link.href}}))},
       logo: `${siteUrl}/td-logo-status.webp`,
       description:
         "Fahrzeugcodierung und Diagnose für Volkswagen, Audi, SEAT, CUPRA, Škoda, BMW und MINI in Leipzig-Süd.",
