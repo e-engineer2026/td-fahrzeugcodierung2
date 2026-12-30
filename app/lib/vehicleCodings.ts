@@ -323,6 +323,10 @@ export function vehicleSpecificCodings(vehicle: Vehicle, year: number, isSfd1: b
       e.reviewOnly = true;
       e.requirements = mergePrerequisites(hint, e.requirements);
     };
+    if (key === "battery") {
+      e.price = 35;
+      e.requirements = mergePrerequisites("Nur für 12-V-Batterien mit Batteriemanagement. Anpassung von Kapazität und Batterietyp, soweit unterstützt.", e.requirements);
+    }
     if (key === "esc") check("ESC-Menü und verfügbare Modi gemeinsam prüfen. Nur freigegebene Einstellungen.");
     if (key === "xds" && year < 2009) check("XDS-Unterstützung anhand der ABS-Teilenummer nachweisen.");
     if (key === "start-stop" && year < 2009) check("Nur bei nachgewiesenem Start-Stopp-System ab Werk.");

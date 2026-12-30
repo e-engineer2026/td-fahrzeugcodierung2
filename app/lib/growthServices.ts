@@ -6,7 +6,7 @@ export const growthServices = [
 ] as const;
 export const workshopServices = [
  {slug:"service-reset",title:"Service- und Ölwechselanzeige zurücksetzen",price:15,description:"Nach durchgeführter Wartung oder einem Ölwechsel."},
- {slug:"service-battery",title:"Batterie anlernen",price:25,description:"Neue 12-V-Batterie nach dem Einbau registrieren."},
+ {slug:"service-battery",title:"Batterie anlernen",price:35,description:"Neue 12-V-Batterie registrieren. Kapazität und Batterietyp passen wir an, sofern das Fahrzeug dies unterstützt. Nur bei erforderlichem Anlernen."},
  {slug:"service-ecu",title:"Steuergeräteinformationen auslesen",price:15,description:"Teilenummern und Softwarestände ermitteln."},
  {slug:"service-obd",title:"Abgasbereitschaft prüfen (OBD)",price:19,description:"Bereitschaft der Abgasüberwachung auslesen. Ersetzt keine AU."},
  {slug:"service-acceleration",title:"Beschleunigung messen",price:25,description:"Zeitmessung auf geeigneter abgesperrter Strecke."},

@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const tabs=[['Codierung','Funktionen & Preise','M3 7h8m4 0h6M3 17h3m4 0h11M11 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],['Nachrüstung','Wunsch anfragen','M14 4a6 6 0 0 0-6 8l-6 6 4 4 6-6a6 6 0 0 0 8-7l-4 4-4-4 4-5Z'],['Diagnose','Diagnose anfragen','M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10M7 5l10 5']];
+const tabs=[['Codierung','Funktionen & Preise','M3 7h8m4 0h6M3 17h3m4 0h11M11 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],['Nachrüstung','Wunsch anfragen','M14 4a6 6 0 0 0-6 8l-6 6 4 4 6-6a6 6 0 0 0 8-7l-4 4-4-4 4-5Z'],['Service & Diagnose','Batterie und Diagnose','M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10M7 5l10 5']];
 
 let brand='',tab=0,chosen=new Set(),last;
 const key='td-'+profiles[0].brand+'-v1',money=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),wa=t=>'https://wa.me/4915563047044?text='+encodeURIComponent(t);
@@ -69,7 +69,15 @@ try{
 }catch{}
 lastButton();
 $('last').onclick=()=>{if(!last)return;make(last.brand);$('series').value=last.series;generations();$('model').value=last.model;years();$('year').value=last.year;reset();$('choices').scrollIntoView()};
-function needsCheck(){return false}
+const batteryId=items.length;
+const batteryNotes={
+ Ford:'Bei vorhandenem Batteriesensor setzen wir nach dem Wechsel das Batteriemanagement zurück.',
+ MAN:'Wir registrieren die neue Batterie und passen Kapazität und Typ an, soweit unterstützt.',
+ Nissan:'Bei geeigneten Varianten setzen wir nach dem Wechsel die gespeicherten Entladewerte zurück.',
+ Toyota:'Bei geeigneten Varianten initialisieren wir nach dem Wechsel die gespeicherten Stromwerte.'
+};
+items.push([2,'Batterie anlernen',35,batteryNotes[profiles[0].brand]+' Nur 12-V-Batterien. Keine Hochvoltarbeiten.','Service']);
+function needsCheck(i){return i===batteryId}
 function noteFor(i){return items[i][3]}
 function line(i){
  const [,title,price]=items[i],note=noteFor(i),name=title+(needsCheck(i)?' (auf Anfrage)':'');
@@ -86,7 +94,9 @@ function render(){
  $('list').hidden=!ready;
  if(!ready){$('list').innerHTML='';return}
  let html='<div class="eyebrow">'+car()+'</div><h2>'+tabs[tab][0]+'</h2>';
- if(tab===2){html+='<p>Diagnose für dein Fahrzeug individuell anfragen.</p><a class="btn" href="'+wa('Hallo, ich möchte für '+car()+' eine Diagnose anfragen.')+'">Diagnose anfragen →</a>'}else if(tab===1){
+ if(tab===2){
+  html+=line(batteryId)+'<p class="model-help">Nur bei erforderlichem Anlernen der 12-V-Batterie. Wir prüfen die Ausstattung vorab. 35 € nur bei Durchführung.</p>';
+  html+='<p>Diagnose für dein Fahrzeug individuell anfragen.</p><a class="btn" href="'+wa('Hallo, ich möchte für '+car()+' eine Diagnose anfragen.')+'">Diagnose anfragen →</a>'}else if(tab===1){
   html+='<p>Welche '+'Nachrüstung'+' interessiert dich?</p><a class="btn" href="'+wa('Hallo, ich suche für '+car()+' eine '+tabs[tab][0]+'. Mein Wunsch: ')+'">Per WhatsApp anfragen →</a>';
  }else{
   const ids=available(tab),groups=[...new Set(ids.map(i=>items[i][4]))];
@@ -99,7 +109,7 @@ function render(){
   html+='<p id="noResult" hidden>Keine passende Leistung gefunden. Probiere einen kürzeren Suchbegriff.</p>';
  }
  $('list').innerHTML=html;
- if($('filter'))$('filter').oninput=()=>{
+ if(tab!==2 && $('filter'))$('filter').oninput=()=>{
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   const q=norm($('filter').value);let hits=0;
   $('list').querySelectorAll('details').forEach((el,index)=>{

@@ -93,7 +93,7 @@ const tCrossCodings: Coding[] = [
   { id:"tcross-park-speed", name:"Abschaltgeschwindigkeit für PDC / Rückfahrkamera anpassen", price:20, category:"Standard-Codierungen", uiGroup:"Komfort", interfaceInfo:"VCDS / OBD11", hardware:"PDC und/oder Rückfahrkamera erforderlich.", sourceUrl:tCrossSource },
   { id:"tcross-rearlights-drl", name:"Heckleuchten zusammen mit Tagfahrlicht aktivieren", price:19, category:"Standard-Codierungen", uiGroup:"Licht", interfaceInfo:"VCDS / OBD11", sourceUrl:tCrossSource },
   { id:"tcross-refuel", name:"Nachtankmenge im Bordcomputer anzeigen", price:15, category:"Standard-Codierungen", uiGroup:"Infotainment", interfaceInfo:"VCDS / OBD11", hardware:"Kompatibles Kombiinstrument erforderlich.", sourceUrl:tCrossSource },
-  { id:"tcross-battery", name:"Neue Batterie anlernen / Batteriedaten anpassen", price:29, category:"Standard-Codierungen", uiGroup:"Diagnose", interfaceInfo:"VCDS / OBD11", hardware:"Batteriemanagement abhängig von Fahrzeugausstattung.", sourceUrl:tCrossSource },
+  { id:"tcross-battery", name:"Neue Batterie anlernen / Batteriedaten anpassen", price:35, category:"Standard-Codierungen", uiGroup:"Diagnose", interfaceInfo:"VCDS / OBD11", hardware:"Batteriemanagement abhängig von Fahrzeugausstattung.", sourceUrl:tCrossSource },
   { id:"tcross-mirror-light", name:"Außenbeleuchtung bei angeklappten Spiegeln beibehalten", price:20, category:"Standard-Codierungen", uiGroup:"Licht", interfaceInfo:"VCDS / OBD11", hardware:"Elektrisch anklappbare Spiegel und entsprechende Umfeld-/Spiegelleuchten erforderlich.", sourceUrl:tCrossSource },
   { id:"tcross-acc-1kmh", name:"ACC Bedienung in 1-km/h-Schritten anpassen", price:25, category:"Assistenzsysteme", uiGroup:"Assistenz", interfaceInfo:"VCDS / OBD11", hardware:"Kompatibles ACC-System muss vorhanden und funktionsfähig sein; 1-km/h-Bedienlogik abhängig von Lenkrad-/ACC-Steuergerät und Softwarestand.", sourceUrl:tCrossSource },
   { id:"tcross-vze", name:"Verkehrszeichenerkennung / Sign Assist aktivieren", price:59, category:"Assistenzsysteme", uiGroup:"Assistenz", interfaceInfo:"VCDS / OBD11", hardware:"Kompatible Frontkamera sowie unterstütztes Kombiinstrument/Infotainment erforderlich; Kamera muss korrekt eingebunden und kalibriert sein. Verfügbarkeit abhängig von Kamera-, Navigations-/Infotainment- und Softwarestand.", sourceUrl:tCrossSource },
@@ -164,6 +164,7 @@ const lowerEffort25Terms = [
 ];
 
 function adjustedPrice(coding: Coding): number {
+  if (coding.id === "tcross-battery") return coding.price;
   const reduced = reducedPriceByOriginal.get(coding.price) ?? coding.price;
   if (reduced !== 25) return reduced;
   const name = coding.name.toLocaleLowerCase("de");

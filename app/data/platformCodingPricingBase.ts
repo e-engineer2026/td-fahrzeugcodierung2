@@ -162,6 +162,7 @@ export function groupForPlatformCoding(name: string): PlatformCodingGroup {
 }
 
 export function priceForPlatformCoding(name: string): number {
+  if (/^(Neue )?Batterie anlernen/i.test(name)) return 35;
   const n = name.toLocaleLowerCase("de");
 
   // Sehr hoher Aufwand / mehrere Steuergeräte oder aufwendige Assistenzfunktion.
