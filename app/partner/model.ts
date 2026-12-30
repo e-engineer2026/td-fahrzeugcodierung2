@@ -34,6 +34,12 @@ export type Firm = {
   logo: string;
   interest: string;
   count: number;
+  scans: number;
+  links: number;
+  converted: number;
+  referred: number;
+  booked: number;
+  manual: boolean;
 };
 export type Job = {
   id: string;
@@ -52,6 +58,7 @@ export type Job = {
   files: string[];
   version: number;
   own: boolean;
+  channel: string;
   created: string;
 };
 export type View = {
@@ -61,3 +68,20 @@ export type View = {
   statements: { code: string; month: string; total: number }[];
 };
 export const services = "Volkswagen · Audi · Škoda · SEAT · CUPRA · BMW · MINI";
+export const cleanCode = (value: string) =>
+  value.trim().toLowerCase().replace(/^td-/, "");
+export const validCode = (value: string) =>
+  /^(?:[0-9a-f]{8}|[0-9a-f]{16})$/.test(value);
+export const visitId = (v: unknown) =>
+  typeof v === "string" &&
+  /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(v)
+    ? v
+    : null;
+export function conversion(booked: number, visits: number) {
+  return visits
+    ? (booked / visits).toLocaleString("de-DE", {
+        style: "percent",
+        maximumFractionDigits: 1,
+      })
+    : "–";
+}

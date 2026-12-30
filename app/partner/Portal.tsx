@@ -10,6 +10,9 @@ import {
   type View,
 } from "./model";
 import "./portal.css";
+import Push from "./Push";
+import { ReferralLanding } from "../components/Referral";
+import { conversion } from "./model";
 const url = "/api/partner",
   link = (code: string) => "https://td-fahrzeugcodierung.de/partner?p=" + code;
 const materials = [
@@ -41,7 +44,7 @@ async function download(f: Firm, title: string, j?: Job) {
     !j && !certificate
       ? await (
           await import("qrcode")
-        ).toDataURL(link(f.code), { width: 600, margin: 4 })
+        ).toDataURL(link(f.code) + "&src=qr", { width: 600, margin: 4 })
       : "";
   const lines = j
     ? [
@@ -215,6 +218,7 @@ function Session() {
       if (!r.ok) throw Error(v.error);
       key.current = "";
       if (action === "refer") setDone(true);
+      if (action === "create") form.reset();
       if (action === "job") {
         form.reset();
         setCopy(undefined);
@@ -243,6 +247,7 @@ function Session() {
             : "Neuen Auftrag anfragen"}
         </h2>
         <Hidden data={{ code, action: direct ? "refer" : "job" }} />
+        {direct && <ReferralLanding code={code} />}
         <input hidden tabIndex={-1} autoComplete="off" name="website" />
         {direct && (
           <label>
@@ -435,9 +440,72 @@ function Session() {
           )}
           {isSignedIn && view && (
             <>
+              {(admin || firm?.active) && (
+                <section>
+                  <h2>Benachrichtigungen</h2>
+                  <Push />
+                </section>
+              )}
+              {admin && (
+                <details>
+                  <summary>+ Partner ohne Registrierung anlegen</summary>
+                  <form onSubmit={send}>
+                    <Hidden data={{ action: "create" }} />
+                    <h2>Neuer Vermittlungspartner</h2>
+                    <label>
+                      Betrieb
+                      <input name="name" required maxLength={60} />
+                    </label>
+                    <label>
+                      Kontakt für TD
+                      <input name="contact" required maxLength={140} />
+                    </label>
+                    <p>
+                      Der Code ist sofort nutzbar. Es entsteht kein
+                      Benutzerkonto. Der Betrieb erhält keine automatische
+                      Einladung.
+                    </p>
+                    <button disabled={busy}>
+                      Partner anlegen und aktivieren
+                    </button>
+                  </form>
+                </details>
+              )}
               {view.firms.map((f) => (
                 <section key={f.code}>
                   <h2>{f.name}</h2>
+                  <p>
+                    <strong>TD-{f.code.toUpperCase()}</strong> ·{" "}
+                    {f.manual ? "ohne Partnerkonto" : "mit Partnerkonto"}
+                  </p>
+                  <div className="tdstats">
+                    {[
+                      ["QR-Aufrufe", f.scans],
+                      ["Linkaufrufe", f.links],
+                      ["Vermittlungen", f.referred],
+                      ["Gebucht", f.booked],
+                      ["QR-Buchungsquote", conversion(f.converted, f.scans)],
+                      ["Buchungsquote", conversion(f.booked, f.referred)],
+                    ].map(([label, num]) => (
+                      <div key={label}>
+                        <strong>{num}</strong>
+                        <br />
+                        {label}
+                      </div>
+                    ))}
+                  </div>
+                  <details>
+                    <summary>Wie wird gezählt?</summary>
+                    <p>
+                      Gesamter Zeitraum. QR-Aufrufe zählen Seitenaufrufe über
+                      neu erstellte Druckvorlagen. Alte QR-Codes zählen als
+                      Link. Pro QR-Aufruf zählt höchstens eine Buchung. Die
+                      allgemeine Quote bezieht sich auf alle Vermittlungen, ohne
+                      eigene Werkstattaufträge. Als gebucht zählen die Status
+                      Termin und Abgeschlossen. Kalenderangaben vor der
+                      Bestätigung prüfen.
+                    </p>
+                  </details>
                   <p>
                     {f.contact} · {f.interest}
                   </p>
@@ -466,6 +534,43 @@ function Session() {
                           : "Startphase"}
                       </p>
                       <a href={link(f.code)}>{link(f.code)}</a>
+                      <div>
+                        <button
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(
+                                "TD-" + f.code.toUpperCase(),
+                              );
+                              message("Empfehlungscode kopiert.");
+                            } catch {
+                              message(
+                                "Bitte den angezeigten Code markieren und kopieren.",
+                              );
+                            }
+                          }}
+                        >
+                          Code kopieren
+                        </button>
+                        <button
+                          onClick={async () => {
+                            try {
+                              const a = document.createElement("a");
+                              a.href = await (
+                                await import("qrcode")
+                              ).toDataURL(link(f.code) + "&src=qr", {
+                                width: 1200,
+                                margin: 4,
+                              });
+                              a.download = "TD-QR-" + f.code + ".png";
+                              a.click();
+                            } catch {
+                              message("QR-Code nicht verfügbar.");
+                            }
+                          }}
+                        >
+                          QR-Code als PNG ↓
+                        </button>
+                      </div>
                       <div>
                         {materials.map((t) => (
                           <button
@@ -505,7 +610,7 @@ function Session() {
                 return (
                   <section key={j.id}>
                     <small>
-                      {f.name} · {j.id.slice(0, 8)} ·{" "}
+                      {f.name} · {j.channel} · {j.id.slice(0, 8)} ·{" "}
                       {new Date(j.created).toLocaleDateString("de-DE")}
                     </small>
                     <h2>
