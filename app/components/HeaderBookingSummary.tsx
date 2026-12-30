@@ -33,7 +33,7 @@ export function HeaderBookingLink() {
     : count ? (count === 1 ? "Ausgewählte Leistung buchen" : "Ausgewählte Leistungen buchen")
     : "Termin buchen – Bezahlung vor Ort";
   return (
-    <a className="td-online-booking-link" href={count ? "#termin-zahlung" : "#fahrzeugauswahl"}
+    <a className="td-online-booking-link" href={count ? "#warenkorb" : "#fahrzeugauswahl"}
       onClick={event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         if (openSelectedBooking()) event.preventDefault();

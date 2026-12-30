@@ -116,7 +116,7 @@ export default function MobileContactBar() {
   return (
     <>
       {hasSelection && <div className="td-booking-dock hidden" aria-label="Buchungsübersicht" role="region">
-        <a href="#warenkorb">{selectionCount} {selectionCount===1?"Leistung":"Leistungen"}</a>
+        <div className="td-bar-track" title={tierHint}><i style={{width:progress+"%"}}/></div>        <a href="#warenkorb">{selectionCount} {selectionCount===1?"Leistung":"Leistungen"} · Warenkorb →</a>
         <strong key={summaryPrice} aria-live="polite">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong>
         <a href="#termin-zahlung" onClick={event=>{
           const picker=document.getElementById("terminart");
@@ -125,8 +125,8 @@ export default function MobileContactBar() {
       </div>}
       <div className="td-glass-bar fixed inset-x-0 bottom-0 z-[70] max-w-full border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur md:hidden">
         {hasSelection && tierHint && <div className="td-meter mobile-meter"><i style={{width:progress+"%"}} /></div>}
-        {hasSelection && <a href="#warenkorb" className="td-mobile-sum mx-auto mb-1 flex max-w-lg items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-800" aria-live="polite"><span className="min-w-0 break-words"><b>{selectionCount} {selectionCount === 1 ? "Leistung" : "Leistungen"}</b> · <strong key={summaryPrice} className="text-base tabular-nums">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong>{tierHint&&<small className="block">{tierHint}</small>}</span><span className="shrink-0 max-w-[48%] text-right font-bold text-blue-700">Warenkorb →</span></a>}
-        <div className="mx-auto grid max-w-lg td-compact-links grid-cols-4 gap-1.5">
+
+        <div data-cart={hasSelection} className="mx-auto grid max-w-lg td-compact-links grid-cols-4 gap-1.5">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -134,15 +134,15 @@ export default function MobileContactBar() {
             onClick={() => track(hasSelection ? "mobile_whatsapp_selection" : "mobile_whatsapp")}
             className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-700 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
-            <MessageCircle className="h-4 w-4" /> {hasSelection ? "Auswahl senden" : "WhatsApp"}
+            <MessageCircle className="h-4 w-4" /> WhatsApp
           </a>
-          <a
+          {hasSelection ? <a href="#warenkorb" className="td-cart-jump"><strong>{selectionCount} {selectionCount===1?"Leistung":"Leistungen"} · {summaryPrice.replace(/^.*Gesamt: /, "")}</strong><span>Warenkorb →</span></a> : <a
             href="tel:+4915563047044"
             onClick={() => track("mobile_phone")}
             className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-900 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
             <Phone className="h-4 w-4" /> Anrufen
-          </a>
+          </a>}
           <button
             type="button"
             aria-haspopup={hasSelection || directService ? undefined : "dialog"}
@@ -159,9 +159,9 @@ export default function MobileContactBar() {
             }}
             className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-600 px-1 text-[11px] leading-tight font-bold text-center text-white"
           >
-            <CalendarCheck className="h-4 w-4" aria-hidden="true" />{hasSelection ? (calendarUrl === "#termin-zahlung" ? "Terminart wählen" : "Auswahl prüfen") : "Termin buchen"}
+            <CalendarCheck className="h-4 w-4" aria-hidden="true" />Termin buchen
           </button>
-          <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[11px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>
+          {!hasSelection && <Link href="/anfahrt" onClick={() => track("mobile_location")} className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-slate-100 px-1 text-[11px] leading-tight font-bold text-center text-blue-800" aria-label="Standort und Anfahrt zum Kundenparkplatz"><MapPin className="h-4 w-4" aria-hidden="true" />Standort</Link>}
         </div>
       </div>
       <dialog ref={bookingDialog} aria-labelledby="td-mobile-booking-title" onClick={event => { if (event.target === event.currentTarget) bookingDialog.current?.close(); }} className="fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none max-h-[85dvh] overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/45">

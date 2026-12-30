@@ -53,7 +53,7 @@ export default function CodingHint({entry, remote = true, inline = false}: {inli
     ["Preis", entry.sfd === "Ja" && "Für die Freischaltung fallen einmalig 10 € an."],
   ] as const;
   if (inline) return <details className="td-info">
-    <summary>Details</summary>
+    <summary aria-label={"Hinweise zu "+entry.name}>*</summary>
     {example && <Image src={`/function-examples/${example.image}.webp`} alt={example.alt} width={1200} height={800} loading="lazy" unoptimized className="rounded-lg" />}
     {!rows.some(([,value])=>value) && <p>{entry.uiGroup} · {entry.name}</p>}
     {rows.map(([label,value])=>value && <div key={label}>

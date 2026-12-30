@@ -73,24 +73,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment, m
       <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 sm:p-5">
         {snapshot ? (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-black uppercase tracking-[.14em] text-blue-700">Deine Auswahl</div>
-                <div className="mt-1 font-black text-slate-950">{snapshot.count} Leistung(en) · {snapshot.vehicle}</div>
-              </div>
-              <a href="#konfigurator" className="text-sm font-bold text-blue-700 hover:underline">Auswahl ändern</a>
-            </div>
-            <div aria-live="polite" aria-atomic="true">{reachedRate > 0 && reachedRate === snapshot.rate && <div key={reachedRate} className="td-discount-celebration">{reachedRate} % Rabatt erreicht</div>}</div>
-            <div className="mt-4 grid gap-2 text-center min-[380px]:grid-cols-3">
-              <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Normalpreis</div><div className="td-cart-price mt-1 font-black">{snapshot.subtotal} €</div></div>
-              <div className="rounded-xl bg-white p-3"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-slate-500">Aktionsrabatt</div><div className="td-cart-price mt-1 font-black text-blue-700">−{snapshot.discount} €</div><div className="mt-1 text-xs text-slate-500">({snapshot.rate} %)</div></div>
-              <div className="rounded-xl bg-blue-600 p-3 text-white"><div className="flex min-h-[3rem] items-center justify-center text-xs leading-tight text-blue-100">{snapshot.hasRetrofits?"Richtpreis":snapshot.review?"Angebot":"Dein Preis"}</div><div key={snapshot.total} className="td-price-change td-cart-price td-cart-total mt-1 font-black">{snapshot.total} €</div></div>
-            </div>
-            {Boolean(snapshot.packageSubtotal)&&<p className="mt-2 text-sm text-slate-600">Pauschalleistungen: {snapshot.packageSubtotal?.toFixed(2).replace(".",",")} € · nicht rabattiert.</p>}
-            {(!snapshot.packageSubtotal || Boolean(snapshot.discountableSubtotal))&&<div className="mt-3 rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm leading-6 text-slate-600">
-              <div className="mt-1 font-semibold text-blue-700">{snapshot.nextTier ? `Noch ${snapshot.nextDifference} € bis ${snapshot.nextTier} € (${snapshot.nextTier === "50" ? 10 : snapshot.nextTier === "100" ? 15 : snapshot.nextTier === "150" ? 20 : 25} % Rabatt).` : "25 % Maximalrabatt erreicht."}</div>
-              <div className="td-discount-track" data-rate={snapshot.rate} role="progressbar" aria-label="Fortschritt zur nächsten Rabattstufe" aria-valuemin={0} aria-valuemax={Number(snapshot.nextTier || 200)} aria-valuenow={Math.min((snapshot.discountableSubtotal??Number(snapshot.subtotal.replace(/\./g, "").replace(",", "."))), Number(snapshot.nextTier || 200))}><div style={{ width: `${Math.min(100, (snapshot.discountableSubtotal??Number(snapshot.subtotal.replace(/\./g, "").replace(",", "."))) / Number(snapshot.nextTier || 200) * 100)}%` }} /></div><p className="mt-2">Gültig vom 04.10.2026 bis einschließlich 31.01.2027.</p>
-            </div>}
+            <a href="#finder-service-title" className="mb-3 inline-block text-sm font-semibold underline">Weitere Leistungen wählen</a>
             {modePicker}
             <BookingEmbed key={JSON.stringify([snapshot.mode,snapshot.review,snapshot.total,snapshot.codings,snapshot.vehicle])} prepayment={snapshot.mode==="onsite" && !snapshot.review ? <a href={`https://paypal.me/TiDrechsler/${snapshot.total.replace(/\./g, "").replace(",", ".")}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" aria-label={`Gesamtbetrag ${snapshot.total} € im Voraus per PayPal zahlen`} className="btn-primary mt-3 w-full text-center">Mit PayPal vorauszahlen · {snapshot.total} €</a> : undefined} url={snapshot.calUrl} mode={snapshot.mode} service="configurator" onBook={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} />
             {!snapshot.review && snapshot.mode==="remote" && <p className="mt-2 text-xs text-slate-600">Remote: 70 % vor Beginn nach Bestätigung, 30 % nach Durchführung.</p>}

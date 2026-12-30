@@ -28,19 +28,18 @@ export default function HomeRetrofitList({brand,model,year,initialQuery="",showS
  if(!selected)return null;
  return <section className="card td-retrofit-card">
   <div className="td-coding-step text-xs font-bold uppercase tracking-widest text-blue-600">2 · Nachrüstungen codieren</div>
-  <h3 className="td-coding-model font-black">{brand==="SEAT / CUPRA" ? model : brand+" "+model} · {year}</h3>
+
   {showSearch&&<ServiceSearchField value={query} onChange={value=>setServiceQuery(key,value)}/> }
-  <p className="td-retrofit-note">Keine Hardware-Nachrüstung, nur softwareseitige Inbetriebnahme.</p>
-  {review&&<p className="td-retrofit-warning">Technische Vorprüfung erforderlich. SFD2-geschützte Funktionen sind ausgeschlossen.</p>}
-  <div className="td-retrofit-group overflow-hidden rounded-xl border border-slate-200 bg-white">
-   <div className="td-coding-group-heading flex items-center justify-between font-bold">Nachrüstungen ({shown.length})</div>
+  <details className="td-extra"><summary aria-label="Hinweise zu Nachrüstungen">*</summary>Nur softwareseitige Inbetriebnahme, keine Hardware-Nachrüstung.{review&&" Technische Vorprüfung erforderlich. SFD2-geschützte Funktionen sind ausgeschlossen."}</details>
+  <details className="td-retrofit-group overflow-hidden rounded-xl border border-slate-200 bg-white">
+   <summary className="td-coding-group-heading flex items-center justify-between font-bold">Nachrüstungen ({shown.length})</summary>
    <div className="td-coding-group-body">
     {!shown.length&&<p className="p-3 text-xs text-slate-600">{entries.length?"Keine passende Nachrüstung gefunden.":"Keine belegte Nachrüst-Codierung für dieses Modell und Baujahr hinterlegt."}</p>}
     {shown.map(entry=><div key={entry.id} className="td-coding-item">
      <label className="flex items-start justify-between gap-2 cursor-pointer"><span className="flex min-w-0 flex-1 items-start"><input type="checkbox" checked={chosen.includes(entry.id)} onChange={()=>{if(!chosen.includes(entry.id))window.dispatchEvent(new Event("td-coding-added"));trackAnalytics(chosen.includes(entry.id)?"retrofit_deselected":"retrofit_selected",{coding:entry.title,price:entry.price});toggleRetrofit(key,entry.id)}}/><span className="font-bold">{entry.title}</span></span><b className="td-retrofit-price">{entry.price} €</b></label>
     </div>)}
    </div>
-  </div>
-  {chosenItems.length>0 && <div className="td-retrofit-request"><b>{chosenItems.length} {chosenItems.length===1?"Nachrüstung":"Nachrüstungen"} gewählt</b><a href="#warenkorb" className="td-button"><ShoppingCart aria-hidden="true"/>Warenkorb</a></div>}
+  </details>
+
  </section>;
 }
