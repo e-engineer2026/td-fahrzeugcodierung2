@@ -133,7 +133,7 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
   return (
     <div className={homeReviewUrl ? "td-home-contact" : "grid gap-4 sm:gap-6 lg:grid-cols-[.9fr_1.1fr]"}>
       {homeReviewUrl ? <section className="td-contact-intro td-contact-compact" aria-label="Beratung, Kontakt und Bewertung"><div className="td-container">
-        <div className="td-contact-compact-row"><div className="td-contact-compact-copy"><h2>Nicht sicher, was möglich ist?</h2><p>Ich helfe dir persönlich weiter.</p></div></div>
+        <div className="td-contact-compact-row"><div className="td-contact-compact-copy"><h2>Nicht sicher, was möglich ist?</h2></div></div>
         <div className="td-direct-contact"><h3>Direkt Kontakt aufnehmen</h3><div className="td-direct-contact-links">
           <a className="td-direct-whatsapp" href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`} target="_blank" rel="noreferrer" onClick={() => { track("contact_clicked", { channel: "whatsapp" }); if (mode === "onsite") setShowArrival(true); }}><MessageCircle aria-hidden="true"/>WhatsApp</a>
           <a href={`tel:+${whatsappNumber}`} onClick={() => track("contact_clicked", { channel: "phone" })}><Phone aria-hidden="true"/>{phoneDisplay}</a>
