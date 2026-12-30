@@ -189,8 +189,9 @@ body .td-home .td-mode button[aria-pressed="true"] {
 
 @media(max-width:767px){
  body .td-home .td-hero .td-hero-picture{height:clamp(232px,67.2vw,352px)!important}
- body .td-home .td-hero>.td-sfd-stamp{left:12px;bottom:20px;font-size:clamp(9px,2.55vw,11px)}
- body .td-home .td-hero>.td-sfd-stamp.td-remote-stamp{left:12px;bottom:calc(20px + 5.7em)}
+ body .td-home .td-hero>.td-sfd-stamp{left:12px;font-size:clamp(9px,2.55vw,11px)}
+ body .td-home .td-hero>.td-sfd-stamp:not(.td-remote-stamp){top:calc(10px + 5.7em);bottom:auto}
+ body .td-home .td-hero>.td-sfd-stamp.td-remote-stamp{left:12px;top:10px;bottom:auto}
 }
 .td-edit-car{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--td-ui-ink);background:var(--td-ui-surface);border:1px solid var(--td-line);border-radius:14px}
 .td-edit-car{width:100%;padding:12px 16px;font-weight:750;margin:0 0 10px}
@@ -246,8 +247,12 @@ body .td-home details.td-extra[open]::details-content{display:block;font-size:14
 
 body .td-home .td-hero > .td-remote-stamp{
  right:auto;left:clamp(14px,3vw,56px);transform:rotate(-5deg);cursor:pointer;
- bottom:calc(clamp(68px,6vw,98px) + 5.7em);
+ bottom:auto;
  color:#fff;background:linear-gradient(145deg,#1264c2,#073474);max-width:45%;
+}
+@media(min-width:768px){
+ body .td-home .td-hero > .td-remote-stamp{top:clamp(18px,3vw,48px);bottom:auto}
+ body .td-home .td-hero > .td-sfd-stamp:not(.td-remote-stamp){top:calc(clamp(18px,3vw,48px) + 5.7em);bottom:auto}
 }
 body .td-home .td-hero > .td-remote-stamp:hover{background:#08478e}
 body .td-home .td-airplane-flight .td-booking-pennant{pointer-events:auto;cursor:pointer}
