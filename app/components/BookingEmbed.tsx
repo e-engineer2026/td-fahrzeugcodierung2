@@ -111,7 +111,6 @@ export default function BookingEmbed({ url, mode, service, onBook }: Props) {
       onBook?.();
       setOpenUrl(url);
     }}><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true"/>{mode === "onsite" ? "Termin buchen – Bezahlung vor Ort" : "Remote-Termin anfragen"}</button>
-    {mode === "onsite" && <p className="mt-2 text-center text-xs leading-5 text-slate-600">Keine Vorauszahlung erforderlich. Termin nach persönlicher Bestätigung.</p>}
     {open && <InlineCalendar key={url} url={url} mode={mode} service={service} onClose={() => setOpenUrl("")}/>}
   </div>;
 }
