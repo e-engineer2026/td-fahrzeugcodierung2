@@ -98,3 +98,19 @@
 .tdp small {
   letter-spacing: 0.07em;
 }
+.tdp .tdstats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.tdp .tdstats div {
+  padding: 12px;
+  border-radius: 12px;
+  background: #edf5ff;
+  font-size: 14px;
+}
+.tdp .tdstats strong {
+  font-size: 23px;
+  color: #0b559d;
+  letter-spacing: -0.03em;
+}

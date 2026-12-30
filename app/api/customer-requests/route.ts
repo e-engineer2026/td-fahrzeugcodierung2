@@ -1,3 +1,6 @@
+import {partners} from '../../lib/partnerDb'
+import {alertReferral} from '../../lib/partnerPush'
+import {cleanCode,validCode,visitId} from '../../partner/model'
 import { auth } from "@clerk/nextjs/server";
 import { randomUUID } from "node:crypto";
 import { isGuideAdmin } from "../../lib/guideAdmin";
@@ -25,8 +28,8 @@ export async function GET(request:Request) {
 }
 export async function POST(request:Request) {
   if(!sameOrigin(request))return Response.json({error:"Unzulässige Anfrage."},{status:403,headers:privateHeaders});
-  let draft;
-  try {const body=await requestBody(request);if(body.website)return Response.json({error:"Anfrage abgelehnt."},{status:400});draft=parseRequest(body);}
+  let draft,code='',visit:string|null=null;
+  try {const body=await requestBody(request);if(body.website)return Response.json({error:"Anfrage abgelehnt."},{status:400});draft=parseRequest(body);code=cleanCode(String(body.partnerCode??''));visit=visitId(body.partnerVisit);}
   catch(error){return Response.json({error:error instanceof Error?error.message:"Eingaben prüfen."},{status:400,headers:privateHeaders});}
   try {
     const {userId}=await auth();
@@ -36,6 +39,21 @@ export async function POST(request:Request) {
     const id=randomUUID(),reference="TD-"+id.replaceAll("-","").slice(0,12).toUpperCase();
     // Administrator-entered records are not attached to the administrator's personal customer account.
     const owner=admin?null:userId;
+    if(code){
+      if(!validCode(code))return Response.json({error:'Empfehlungscode prüfen.'},{status:400})
+      await partners()
+      const [saved]=await sql`with saved as (
+       insert into td_customer_requests(id,reference,clerk_user_id,idempotency_key,name,email,phone,vehicle,year,mode,services,message,estimate_cents)
+       select ${id}::uuid,${reference},${owner},${draft.idempotencyKey}::uuid,${draft.name},${draft.email},${draft.phone},${draft.vehicle},${draft.year},${draft.mode},${JSON.stringify(draft.services)}::jsonb,${draft.message},${draft.estimateCents}
+       from td_firms where code=${code} and active on conflict(idempotency_key) do nothing returning id),
+       job as (insert into td_partner_jobs(id,code,own,vehicle,work,contact,files)
+       select id,${code},false,${draft.vehicle},${reference+' · '+draft.services.join(', ').slice(0,600)},'Siehe Kundenanfrage','{}' from saved returning id)
+       insert into td_partner_origins(job,visit,channel) select id,(select id from td_partner_visits where id=${visit} and code=${code} and created>now()-interval '30 days'),'Kundenanfrage' from job returning job`
+      if(saved)alertReferral(code,id)
+      const receipt=saved?reference:(await sql`select reference from td_customer_requests where idempotency_key=${draft.idempotencyKey}::uuid`)[0]?.reference
+      if(!receipt)return Response.json({error:'Empfehlungscode nicht aktiv. Bitte ändern oder entfernen.'},{status:400,headers:privateHeaders})
+      return Response.json({saved:true,reference:receipt,status:statusLabels.neu,accountLinked:Boolean(owner)},{status:201,headers:privateHeaders})
+    }
     const rows=await sql`INSERT INTO td_customer_requests(id,reference,clerk_user_id,idempotency_key,name,email,phone,vehicle,year,mode,services,message,estimate_cents)
       VALUES(${id},${reference},${owner},${draft.idempotencyKey},${draft.name},${draft.email},${draft.phone},${draft.vehicle},${draft.year},${draft.mode},${JSON.stringify(draft.services)}::jsonb,${draft.message},${draft.estimateCents})
       ON CONFLICT(idempotency_key) DO NOTHING RETURNING reference`;

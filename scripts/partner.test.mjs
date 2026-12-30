@@ -15,3 +15,12 @@ test("FIN ist optional, verbotene Buchstaben werden abgelehnt", () => {
   assert.ok(vinOK("") && vinOK("ABCDEFGH123456789"));
   assert.ok(!vinOK("ABCDEFGI123456789"));
 });
+import {cleanCode,validCode,conversion,visitId} from '../app/partner/model.ts'
+test('Empfehlungscodes, Aufrufe und Quoten',()=>{
+ assert.equal(cleanCode(' TD-FFAA8877 '),'ffaa8877')
+ assert.ok(validCode('91bc3a0c6d0f9abc')&&validCode('91bc3a0c'))
+ assert.equal(validCode('1'),false)
+ assert.equal(visitId('id'),null)
+ assert.equal(conversion(0,0),'–')
+ assert.match(conversion(1,4),/^25\s%$/)
+})

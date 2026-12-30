@@ -1,11 +1,13 @@
 "use client";
 import { useRef, useState } from "react";
+import {useReferral} from "./Referral";
 import Link from "next/link";
 
 export type RequestSelection={vehicle:string;year:string;mode:"onsite"|"remote";services:string[];estimateCents:number|null};
 export default function RequestComposer({selection,manual=false}:{selection?:RequestSelection;manual?:boolean}) {
   const [busy,setBusy]=useState(false),[error,setError]=useState("");
   const [saved,setSaved]=useState<{reference:string;accountLinked:boolean}|null>(null);
+  const {entry,field:referralField}=useReferral();
   const key=useRef("");
   async function submit(event:React.FormEvent<HTMLFormElement>) {
     event.preventDefault();if(busy)return;setBusy(true);setError("");
@@ -13,7 +15,7 @@ export default function RequestComposer({selection,manual=false}:{selection?:Req
     if(!key.current)key.current=crypto.randomUUID();
     try {
       const response=await fetch("/api/customer-requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        ...selection,name:data.get("name"),email:data.get("email"),phone:data.get("phone"),
+        ...selection,partnerCode:manual?"":entry.code,partnerVisit:entry.visit,name:data.get("name"),email:data.get("email"),phone:data.get("phone"),
         vehicle:selection?.vehicle??data.get("vehicle"),year:selection?.year??data.get("year"),mode:selection?.mode??data.get("mode"),
         services:selection?.services??[],estimateCents:selection?.estimateCents??null,message:data.get("message"),website:data.get("website"),
         consent:data.get("consent")==="on",idempotencyKey:key.current,
@@ -25,6 +27,7 @@ export default function RequestComposer({selection,manual=false}:{selection?:Req
   if(saved)return <div role="status" className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-slate-950"><p className="font-bold">Anfrage gespeichert · {saved.reference}</p><p className="mt-2">Noch kein verbindlicher Auftrag oder Termin. Wir prüfen deine Anfrage persönlich. Es wurde keine Nachricht automatisch versendet.</p>{saved.accountLinked?<Link href="/konto/anfragen" className="mt-3 inline-block font-bold text-blue-700 underline">Meine Vorgänge ansehen</Link>:<p className="mt-2">Die Rückmeldung erfolgt über die angegebenen Kontaktdaten. Gastanfragen werden nicht nachträglich automatisch einem Konto zugeordnet.</p>}<button type="button" className="mt-3 block font-bold text-blue-700 underline" onClick={()=>setSaved(null)}>Weitere Anfrage erfassen</button></div>;
   const field="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-950";
   return <form onSubmit={submit} className="mt-4 rounded-xl border border-blue-200 bg-white p-4 text-slate-950">
+    {!manual&&referralField}
     <h3 className="text-lg font-bold">{manual?"Anfrage manuell erfassen":"Auswahl als Anfrage speichern"}</h3>
     {selection&&<><p className="mt-2">{selection.vehicle} · {selection.year} · {selection.mode==="remote"?"Remote":"Leipzig-Süd"}</p><ul className="mt-2 list-inside list-disc">{selection.services.map(s=><li key={s}>{s}</li>)}</ul></>}
     <p className="mt-2 text-sm">Ohne Anmeldung speichern wir eine Gastanfrage.</p>
