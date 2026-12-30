@@ -154,7 +154,8 @@ export default function HomeVehicleFinder() {
       <span>{brand==="SEAT / CUPRA"?"":brand+" "}{model.replace(/\s*\([^()]+\)$/,"")} · {year}</span>
       <Pencil size={18} aria-label="Fahrzeug ändern"/>
     </button>}
-    {(!ready || editing) && <><div className="td-showroom">
+    {/* Keep the pressed make in the DOM so the site theme survives collapsing the picker. */}
+    <div className="td-showroom" style={ready && !editing ? {display:"none"} : undefined}>
       <div>
 
         <div id="weitere-marken" className="td-makes" role="group" aria-label="Marke direkt wählen">
@@ -187,11 +188,10 @@ export default function HomeVehicleFinder() {
         </div>
       </div>
     </div>
-    <div className="td-finder-fields">
+    {(!ready || editing) && <div className="td-finder-fields">
       <label data-current-step={Boolean(brand && !model)}><select id="td-model" aria-label="Modell" required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value);if(e.target.value)guide("finder-year"); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
       <label data-current-step={Boolean(model && !year)}><select aria-label="Baujahr" id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Baujahr</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-    </div>
-    </>}
+    </div>}
     <section className="td-service-chooser" id="finder-service-title" aria-label="Leistungen">
       <div className="td-service-choices">
         <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" style={{position:"relative"}} onClick={() => { if (!ready) return; selectServicePanel("coding"); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierungen</strong>{countBadge(count)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
