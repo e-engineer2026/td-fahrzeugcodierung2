@@ -69,7 +69,7 @@ export default function HeaderBookingSummary() {
 
   return (
     <a
-      href={count ? "#termin-zahlung" : "#konfigurator"}
+      href={count ? "#warenkorb" : "#konfigurator"}
       className="td-header-icon td-cart-icon"
       aria-label={`${count} Leistungen gewählt, Auswahl öffnen`}
     >

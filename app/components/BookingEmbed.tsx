@@ -41,6 +41,7 @@ type Props = {
   url: string;
   mode: "onsite" | "remote";
   service: string;
+  totalLabel?: string;
   prepayment?: React.ReactNode;
   onBook?: () => void;
 };
@@ -106,12 +107,12 @@ function InlineCalendar({ url, mode, service, prepayment, onClose }: Omit<Props,
   </section>;
 }
 
-export default function BookingEmbed({ url, mode, service, onBook, prepayment }: Props) {
+export default function BookingEmbed({ url, mode, service, onBook, prepayment, totalLabel }: Props) {
   const [choice, setChoice] = useState<"onsite" | "advance" | null>(null);
   const calendarUrl = new URL(url, "https://cal.com");
   if (prepayment && choice) calendarUrl.searchParams.set("metadata[td_payment]", choice);
   const button = (kind: "onsite" | "advance", label: string) => (
-    <button type="button" data-booking-trigger="" aria-expanded={choice === kind}
+    <button type="button" data-booking-trigger="" data-payment-kind={kind} aria-expanded={choice === kind}
       className="scroll-mt-36 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16365c] px-3 py-3 text-center font-bold text-white transition hover:bg-blue-900"
       style={kind === "advance" ? {backgroundColor:"#0756b5"} : undefined}
       onClick={() => {
@@ -119,7 +120,7 @@ export default function BookingEmbed({ url, mode, service, onBook, prepayment }:
         trackAnalytics("booking_start", { booking_mode: mode, service });
         onBook?.();
         setChoice(kind);
-      }}><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true"/>{label}</button>
+      }}><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true"/><span>{label}{totalLabel && <strong className="block text-lg leading-6 tabular-nums">{totalLabel}</strong>}</span></button>
   );
   return <div className="mt-4 grid min-w-0 gap-3">
     {button("onsite", mode === "remote" ? "Remote-Termin anfragen" : "Termin buchen – Zahlung vor Ort")}

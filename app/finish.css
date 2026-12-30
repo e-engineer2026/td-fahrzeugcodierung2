@@ -204,6 +204,21 @@ body .td-home .td-mode button[aria-pressed="true"] {
 .td-home .td-contact-fold{border-block:1px solid var(--td-line);margin-block:14px}
 .td-home summary{cursor:pointer}
 .td-home #finder-service-title,.td-home #terminart{scroll-margin-top:100px}
-.td-home #warenkorb:not(:has(details[open])){display:none}
+body .td-home #konfigurator #warenkorb{display:block!important;background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important;border:1px solid var(--td-symbol);border-radius:16px}
+body .td-home #warenkorb summary{display:flex;flex-wrap:wrap;justify-content:flex-start;line-height:1.35;color:var(--td-ui-ink)!important}
+body .td-home #warenkorb .td-cart-amount{margin-left:auto;font-variant-numeric:tabular-nums}
+body .td-home #warenkorb :is(.td-cart-amount,.td-selected-price,button,a){color:var(--td-symbol)!important}
+body .td-home #termin-zahlung [data-booking-trigger]{background:#16365c!important;color:white!important;white-space:normal;line-height:1.35}
+body .td-home #termin-zahlung [data-payment-kind=advance]{background:#0756b5!important}
+body .td-home #termin-zahlung [data-booking-trigger] :is(span,strong,svg){color:white!important}
+body .td-home #termin-zahlung [data-booking-trigger]:hover{background:#113f80!important}
+body .td-home #termin-zahlung [data-booking-trigger][aria-expanded=true]{outline:2px solid var(--td-symbol);outline-offset:2px}
+body:has(.td-home) .td-glass-bar .td-compact-links[data-cart=true] .td-cart-jump,body:has(.td-home) .td-booking-dock{background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important;border:1px solid var(--td-symbol)}
+body:has(.td-home) .td-cart-jump :is(strong,span),body:has(.td-home) .td-booking-dock :is(a[href="#warenkorb"],strong){color:var(--td-ui-ink)!important}
+body:has(.td-home) .td-booking-dock a:last-child,body:has(.td-home) .td-glass-bar .td-compact-links[data-cart=true]>button{background:#0756b5!important;color:#fff!important}
+body .td-home #termin-zahlung>div,body .td-home #terminart h3,body .td-home #termin-zahlung a[href="#finder-service-title"]{background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important}
+body .td-home .td-service-chooser .td-service-choice:enabled:not([aria-pressed=true]){background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important}
+body .td-home .td-service-chooser .td-service-choice:enabled:not([aria-pressed=true]) :is(strong,b){color:var(--td-ui-ink)!important}
+body .td-home #warenkorb summary svg{flex-shrink:0}
 .td-home #warenkorb details{scroll-margin-top:100px}
 @media(prefers-reduced-motion:no-preference){html:has(.td-home){scroll-behavior:smooth}}
