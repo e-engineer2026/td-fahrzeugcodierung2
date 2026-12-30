@@ -270,3 +270,17 @@ body .td-home .td-remote-dialog a{display:block;text-align:center;margin-top:18p
 
  body .td-home .td-airplane-flight .td-remote-flight strong{font-size:11px}
 }
+
+/* Place both hero stamps at the lower image edge, clear of the aircraft. */
+body .td-home .td-hero > .td-sfd-stamp{
+ bottom:clamp(12px,1.4vw,24px);
+}
+body .td-home .td-hero > .td-sfd-stamp.td-remote-stamp{
+ left:calc(clamp(14px,3vw,56px) + 13em);
+ right:auto;
+ bottom:clamp(12px,1.4vw,24px);
+}
+@media(max-width:767px){
+ body .td-home .td-hero > .td-sfd-stamp:not(.td-remote-stamp){bottom:9px}
+ body .td-home .td-hero > .td-sfd-stamp.td-remote-stamp{left:auto;right:12px;bottom:9px}
+}
