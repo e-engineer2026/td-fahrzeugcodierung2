@@ -44,7 +44,6 @@ function euro(value: number) { return value.toFixed(2).replace(".", ","); }
 function nextTier(value: number) { return value < 50 ? 50 : value < 100 ? 100 : value < 150 ? 150 : value < 200 ? 200 : null; }
 
 export default function BookingConfigurator({ integrated = false }: { integrated?: boolean }) {
-  const [selectionRequest, setSelectionRequest] = useState(0);
   const [mode, setMode] = useState<"remote" | "onsite">("onsite");
   const [brand, setBrand] = useState("");
   const [vehicleModel, setVehicleModel] = useState("");
@@ -94,8 +93,6 @@ export default function BookingConfigurator({ integrated = false }: { integrated
         setExpandedGroups([]);
         
       }
-      if ((event as CustomEvent<HomeVehicleSelection>).detail?.scrollToBooking === false) setSelectionRequest(0);
-      else setSelectionRequest((request) => request + 1);
       track("vehicle_selected", { brand: vehicle.brand, model: vehicle.model, platform: vehicle.platform });
       if (selection.year) track("vehicle_year_selected", { model: vehicle.model, year: selection.year });
     };
@@ -115,16 +112,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
     window.dispatchEvent(new CustomEvent(homeVehicleUpdatedEvent, { detail }));
   }, [integrated, brand, vehicleModel, year, mode]);
 
-  useEffect(() => {
-    if (!selectionRequest) return;
-    if (!year) {
-      document.getElementById("fahrzeugauswahl")?.scrollIntoView({ block: "start" });
-      document.getElementById("finder-year")?.focus({ preventScroll: true });
-      return;
-    }
-    document.getElementById("buchen")?.focus({ preventScroll: true });
-    document.getElementById("buchen")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-  }, [selectionRequest, year]);
+
 
   const models = brand ? vehicles.filter((vehicle) => vehicle.brand === brand).sort((a, b) => a.model.localeCompare(b.model, "de", { numeric: true, sensitivity: "base" })) : [];
   const selectedVehicle = vehicles.find((vehicle) => vehicle.brand === brand && vehicle.model === vehicleModel);

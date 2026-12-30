@@ -55,11 +55,7 @@ export default function HomeVehicleFinder() {
     };
     window.addEventListener(homeBookingModeEvent, syncMode);
     window.addEventListener(homeVehicleUpdatedEvent, synchronize);
-    try {
-      if (window.location.hash === "#buchen" && !window.location.search && !window.sessionStorage.getItem("td_vehicle_prefill")) {
-        document.getElementById("fahrzeugauswahl")?.scrollIntoView({ block: "start" });
-      }
-    } catch { /* The form remains usable when browser storage is disabled. */ }
+
     return () => { window.removeEventListener(homeVehicleUpdatedEvent, synchronize); window.removeEventListener(homeBookingModeEvent, syncMode); };
   }, []);
 
@@ -73,18 +69,20 @@ export default function HomeVehicleFinder() {
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);
 
-  useEffect(() => {
-    if(!ready && (panel==="service"||panel==="package")){
-      document.getElementById("fahrzeugauswahl")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-      return;
-    }
-    if(panel==="service"&&window.location.hash==="#service-diagnose"){document.getElementById("service-diagnose")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});return;}
-    if(panel==="package"&&window.location.hash==="#pauschalleistungen"){document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});return;}
-    if (!retrofitOpen) return;
-    if (window.location.hash === "#nachruestungen") {
-      document.getElementById(ready ? "nachruestungen" : "fahrzeugauswahl")?.scrollIntoView({ block: "start" });
-    }
-  }, [retrofitOpen, ready, panel]);
+  // Only an explicit navigation link may move the viewport after a panel change.
+  useEffect(()=>{
+    const followLink=(event:MouseEvent)=>{
+      if(event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      const href=event.target instanceof Element ? event.target.closest("a")?.getAttribute("href") : null;
+      if(href!=="#nachruestungen")return;
+      event.preventDefault();
+      selectServicePanel("retrofit");
+      window.history.replaceState(window.history.state,"",href);
+      requestAnimationFrame(()=>document.getElementById(ready ? "nachruestungen" : "fahrzeugauswahl")?.scrollIntoView({block:"start"}));
+    };
+    document.addEventListener("click",followLink);
+    return ()=>document.removeEventListener("click",followLink);
+  },[ready]);
 
   function openRetrofits() {
     selectServicePanel("retrofit");
@@ -97,9 +95,7 @@ export default function HomeVehicleFinder() {
     window.addEventListener("td-edit-vehicle",editVehicle);
     return ()=>window.removeEventListener("td-edit-vehicle",editVehicle);
   },[]);
-  function guide(id:string){
-    requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));
-  }
+
   useEffect(()=>{
     if(!ready || !vehicle)return;
     try{
@@ -115,15 +111,13 @@ export default function HomeVehicleFinder() {
       if(v && Number.isInteger(v.year)&&vehicles.some(x=>x.brand===v.brand&&x.model===v.model&&v.year>=x.startYear&&v.year<=x.endYear))setLast(v);
     } catch {}
   },[]);
-  function showServices(){ setEditing(false);
-    requestAnimationFrame(()=>document.getElementById("finder-service-title")?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));
-  }
+
   function selectYear(nextYear: number) {
     setYear(nextYear);
     preview(brand, model, nextYear);
     if (!vehicle || !years.includes(nextYear)) return;
     if (panel === "none") selectServicePanel("coding");
-    showServices();
+    setEditing(false);
     const detail: HomeVehicleSelection = { brand, model, year: nextYear, mode, scrollToBooking: false };
     window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail }));
   }
@@ -148,9 +142,9 @@ export default function HomeVehicleFinder() {
     {!ready && last && <div className="td-last"><button type="button" onClick={()=>{
       setBrand(last.brand);setModel(last.model);setYear(last.year);setBadge(last.brand==="SEAT / CUPRA"?last.model.split(" ")[0]:"");
       if(panel==="none")selectServicePanel("coding");
-      window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent,{detail:{...last,mode,scrollToBooking:false}}));showServices();
+      window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent,{detail:{...last,mode,scrollToBooking:false}}));setEditing(false);
     }}>Zuletzt gewählt · {last.model} · {last.year} →</button><button type="button" aria-label="Gespeichertes Fahrzeug entfernen" onClick={()=>{setLast(null);try{localStorage.removeItem("td_last_vehicle")}catch{}}}>×</button></div>}
-    {ready && <button type="button" className="td-edit-car" aria-expanded={editing} onClick={()=>{setEditing(!editing);if(!editing)guide("weitere-marken")}}>
+    {ready && <button type="button" className="td-edit-car" aria-expanded={editing} onClick={()=>{setEditing(!editing);}}>
       <span>{brand==="SEAT / CUPRA"?"":brand+" "}{model.replace(/\s*\([^()]+\)$/,"")} · {year}</span>
       <Pencil size={18} aria-label="Fahrzeug ändern"/>
     </button>}
@@ -162,7 +156,7 @@ export default function HomeVehicleFinder() {
           {makes.map((make,i)=><button type="button" key={make} aria-pressed={active===make} onClick={()=>{
             if(active===make)return;
             const next=i>=3?"SEAT / CUPRA":make;
-            setBadge(i>=3?make:"");setBrand(next);setModel("");setYear(0);preview(next,"");guide("td-model");
+            setBadge(i>=3?make:"");setBrand(next);setModel("");setYear(0);preview(next,"");
           }}>
             <MakeLogo name={(["volkswagen","audi","skoda","seat","cupra"] as const)[i]} /><span className="td-make-name" data-make={make}>{i===0?"VW":make}</span>
           </button>)}
@@ -189,15 +183,15 @@ export default function HomeVehicleFinder() {
       </div>
     </div>
     {(!ready || editing) && <div className="td-finder-fields">
-      <label data-current-step={Boolean(brand && !model)}><select id="td-model" aria-label="Modell" required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value);if(e.target.value)guide("finder-year"); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
+      <label data-current-step={Boolean(brand && !model)}><select id="td-model" aria-label="Modell" required disabled={!brand} value={model} onChange={(e) => { setModel(e.target.value); setYear(0); preview(brand, e.target.value); }}><option value="">Modell wählen</option>{models.map((item) => <option key={item.model} value={item.model}>{item.model}</option>)}</select></label>
       <label data-current-step={Boolean(model && !year)}><select aria-label="Baujahr" id="finder-year" required disabled={!vehicle} value={year || ""} onChange={(e) => selectYear(Number(e.target.value))}><option value="">Baujahr</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
     </div>}
     <section className="td-service-chooser" id="finder-service-title" aria-label="Leistungen">
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" style={{position:"relative"}} onClick={() => { if (!ready) return; selectServicePanel("coding"); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierungen</strong>{countBadge(count)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" style={{position:"relative"}} onClick={() => { if (!ready) return; selectServicePanel("coding"); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: false } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierungen</strong>{countBadge(count)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" style={{position:"relative"}} onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong>{countBadge(retrofitCount)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="service"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("service");window.history.replaceState(window.history.state,"","#service-diagnose");requestAnimationFrame(()=>document.getElementById("service-diagnose")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}><ScanLine aria-hidden="true"/><span><strong>Service &amp; Diagnose</strong>{countBadge(workshopServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="package"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong>{countBadge(growthServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="service"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("service");window.history.replaceState(window.history.state,"","#service-diagnose");}}><ScanLine aria-hidden="true"/><span><strong>Service &amp; Diagnose</strong>{countBadge(workshopServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="package"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong>{countBadge(growthServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
       </div>
     </section>
 
