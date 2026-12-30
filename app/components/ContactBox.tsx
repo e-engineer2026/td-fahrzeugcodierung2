@@ -184,7 +184,9 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
         {showArrival && mode === "onsite" && <div className="mt-4" aria-live="polite"><ArrivalGuide compact /></div>}
       </div>}
 
-      <form id={homeReviewUrl ? "kontakt" : undefined} onSubmit={submit} className={homeReviewUrl ? "card td-home-inquiry td-container p-4 sm:p-8" : "card p-4 sm:p-8"} aria-busy={status === "sending"}>
+      <details key={homeReviewUrl?"home":"other"} open={homeReviewUrl?undefined:true} className={homeReviewUrl?"td-container td-contact-fold":"contents"} id={homeReviewUrl?"kontakt":undefined}>
+      <summary className={homeReviewUrl?"cursor-pointer font-bold py-4":"hidden"}>Kontaktformular</summary>
+      <form onSubmit={submit} className={homeReviewUrl ? "card td-home-inquiry td-container p-4 sm:p-8" : "card p-4 sm:p-8"} aria-busy={status === "sending"}>
         <h3 className="text-xl font-black sm:text-2xl">Codierung prüfen lassen</h3>
         <fieldset disabled={status === "sending"} className="td-inquiry-fields mt-5 grid min-w-0 gap-3 sm:mt-6 sm:gap-4">
           <label className="td-inquiry-full"><span className="mb-1.5 block text-sm font-semibold">Name</span><input name="name" value={name} onChange={e => setName(e.target.value)} placeholder="Vor- und Nachname" autoComplete="name" required /></label>
@@ -228,7 +230,7 @@ export default function ContactBox({ homeReviewUrl, homeProfileUrl }: { homeRevi
             Per WhatsApp senden
           </a>
         </div>
-      </form>
+      </form></details>
     </div>
   );
 }

@@ -115,24 +115,24 @@ header a[aria-label^="TD Fahrzeugcodierung"] > span {
   display: none;
 }
 
-#buchen :is(button, a):has(.lucide-calendar-days) > span:first-of-type {
+#buchen :is(button, a):not([data-payment-kind]):has(.lucide-calendar-days) > span:first-of-type {
   font-size: 0;
   line-height: 0;
   text-align: center;
 }
 
-#buchen :is(button, a):has(.lucide-calendar-days) > span:first-of-type::before,
-#buchen :is(button, a):has(.lucide-calendar-days) > span:first-of-type::after {
+#buchen :is(button, a):not([data-payment-kind]):has(.lucide-calendar-days) > span:first-of-type::before,
+#buchen :is(button, a):not([data-payment-kind]):has(.lucide-calendar-days) > span:first-of-type::after {
   display: block;
   font-size: 1rem;
   line-height: 1.25rem;
 }
 
-#buchen :is(button, a):has(.lucide-calendar-days) > span:first-of-type::before {
+#buchen :is(button, a):not([data-payment-kind]):has(.lucide-calendar-days) > span:first-of-type::before {
   content: "Termin online";
 }
 
-#buchen :is(button, a):has(.lucide-calendar-days) > span:first-of-type::after {
+#buchen :is(button, a):not([data-payment-kind]):has(.lucide-calendar-days) > span:first-of-type::after {
   content: "vereinbaren";
 }
 

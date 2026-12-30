@@ -116,7 +116,7 @@ export default function MobileContactBar() {
   return (
     <>
       {hasSelection && <div className="td-booking-dock hidden" aria-label="Buchungsübersicht" role="region">
-        <a href="#warenkorb">{selectionCount} {selectionCount===1?"Leistung":"Leistungen"}</a>
+        <div className="td-bar-track" title={tierHint}><i style={{width:progress+"%"}}/></div>        <a href="#warenkorb">{selectionCount} {selectionCount===1?"Leistung":"Leistungen"} · Warenkorb →</a>
         <strong key={summaryPrice} aria-live="polite">{summaryPrice.replace(/^.*Gesamt: /, "")}</strong>
         <a href="#termin-zahlung" onClick={event=>{
           const picker=document.getElementById("terminart");

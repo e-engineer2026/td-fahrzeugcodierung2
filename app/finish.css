@@ -186,3 +186,85 @@ body .td-home .td-mode button[aria-pressed="true"] {
   background:#155cbd!important;
   color:#fff!important;
 }
+
+@media(max-width:767px){
+ body .td-home .td-hero .td-hero-picture{height:clamp(232px,67.2vw,352px)!important}
+ body .td-home .td-hero>.td-sfd-stamp{bottom:54px;font-size:10px}
+}
+.td-edit-car{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--td-ui-ink);background:var(--td-ui-surface);border:1px solid var(--td-line);border-radius:14px}
+.td-edit-car{width:100%;padding:12px 16px;font-weight:750;margin:0 0 10px}
+.td-edit-car svg{color:var(--td-symbol)}
+.td-bar-track{position:absolute;top:0;left:2%;width:96%;height:3px;overflow:hidden;border-radius:4px;background:#8195b530}
+.td-bar-track i{display:block;height:100%;background:#359aff}
+.td-home .td-extra summary,.td-home details.td-info>summary{cursor:pointer;list-style:none;color:var(--td-symbol)!important;font-size:21px!important;font-weight:800;min-width:32px;min-height:32px}
+.td-home details.td-info>summary::before,.td-home details.td-info>summary::after{content:none!important}
+.td-home .td-extra,.td-home .td-contact-fold{color:var(--td-ui-ink)}
+.td-home .td-contact-fold{border-block:1px solid var(--td-line);margin-block:14px}
+.td-home summary{cursor:pointer}
+.td-home #finder-service-title,.td-home #terminart{scroll-margin-top:100px}
+body .td-home #konfigurator #warenkorb{display:block!important;background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important;border:1px solid var(--td-symbol);border-radius:16px}
+body .td-home #warenkorb summary{display:flex;flex-wrap:wrap;justify-content:flex-start;line-height:1.35;color:var(--td-ui-ink)!important}
+body .td-home #warenkorb .td-cart-amount{margin-left:auto;font-variant-numeric:tabular-nums}
+body .td-home #warenkorb :is(.td-cart-amount,.td-selected-price,button,a){color:var(--td-symbol)!important}
+body .td-home #termin-zahlung [data-booking-trigger]{background:#16365c!important;color:white!important;white-space:normal;line-height:1.35}
+body .td-home #termin-zahlung [data-payment-kind=advance]{background:#0756b5!important}
+body .td-home #termin-zahlung [data-booking-trigger] :is(span,strong,svg){color:white!important}
+body .td-home #termin-zahlung [data-booking-trigger]:hover{background:#113f80!important}
+body .td-home #termin-zahlung [data-booking-trigger][aria-expanded=true]{outline:2px solid var(--td-symbol);outline-offset:2px}
+body:has(.td-home) .td-booking-dock{background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important;border:1px solid var(--td-symbol)}
+body:has(.td-home) .td-booking-dock :is(a[href="#warenkorb"],strong){color:var(--td-ui-ink)!important}
+body:has(.td-home) .td-booking-dock a:last-child,body:has(.td-home) .td-glass-bar .td-compact-links>button{background:#0756b5!important;color:#fff!important}
+body .td-home #termin-zahlung>div,body .td-home #terminart h3,body .td-home #termin-zahlung a[href="#finder-service-title"]{background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important}
+body .td-home .td-service-chooser .td-service-choice:enabled:not([aria-pressed=true]){background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important}
+body .td-home .td-service-chooser .td-service-choice:enabled:not([aria-pressed=true]) :is(strong,b){color:var(--td-ui-ink)!important}
+body .td-home #warenkorb summary svg{flex-shrink:0}
+.td-home #warenkorb details{scroll-margin-top:100px}
+@media(prefers-reduced-motion:no-preference){html:has(.td-home){scroll-behavior:smooth}}
+
+body .td-home #fahrzeugauswahl #finder-service-title button.td-service-choice[aria-pressed=true]:enabled{
+ background:var(--brand-solid,#1556ae)!important;
+ background:color-mix(in srgb,var(--brand-solid,#1556ae) 80%,#091e38)!important;
+ color:#fff!important;border-color:var(--td-symbol)!important;
+}
+body .td-home #fahrzeugauswahl #finder-service-title button.td-service-choice[aria-pressed=true]:enabled :is(strong,b,span,svg){color:white!important}
+body:has(.td-home) .td-glass-bar a.td-mobile-sum{background:var(--td-ui-surface)!important;border:1px solid var(--td-symbol)}
+body:has(.td-home) .td-glass-bar a.td-mobile-sum :is(span,b,strong,small){color:var(--td-ui-ink)!important}
+body:has(.td-home) .td-glass-bar a.td-mobile-sum>span:last-child{color:var(--td-symbol)!important}
+@media(max-width:767px){body:has(.td-home) .td-glass-bar .td-compact-links{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html:has(.td-mobile-sum){scroll-padding-bottom:155px}
+body:has(.td-home):has(.td-mobile-sum){padding-bottom:155px}}
+
+body .td-home #konfigurator .td-coding-item label[for^="coding-"]:not(.td-row-price),
+body .td-home #konfigurator label[for^="package-"]{display:inline!important}
+body .td-home :is(#konfigurator,#nachruestungen) details:is(.td-info,.td-extra){display:inline!important;margin:0;padding:0}
+body .td-home :is(#konfigurator,#nachruestungen) details:is(.td-info,.td-extra)>summary{
+ display:inline-block!important;vertical-align:baseline;line-height:1;min-width:24px;min-height:0;margin:0;padding:0 4px;position:relative
+}
+body .td-home :is(#konfigurator,#nachruestungen) details:is(.td-info,.td-extra)>summary::after{content:"";position:absolute;inset:-3px 0}
+body .td-home details.td-extra[open]::details-content{display:block;font-size:14px;line-height:1.45}
+
+body .td-home .td-hero > .td-remote-stamp{
+ left:auto;right:clamp(14px,3vw,56px);transform:rotate(5deg);cursor:pointer;
+ color:#fff;background:linear-gradient(145deg,#1264c2,#073474);max-width:45%;
+}
+body .td-home .td-hero > .td-remote-stamp:hover{background:#08478e}
+body .td-home .td-airplane-flight .td-booking-pennant{pointer-events:auto;cursor:pointer}
+body .td-home .td-airplane-flight .td-remote-flight{
+ background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px),linear-gradient(90deg,#02163455,transparent 20%,#85b9fb44 40%,#031f4844 65%,transparent),linear-gradient(#074581,#0855ae 40%,#062c64);
+ background-size:auto,90px 100%,auto;color:white;border:0
+}
+.td-remote-flight strong{text-shadow:0 1px 1px #021d47}
+body .td-home .td-remote-dialog{margin:auto;padding:0;width:min(92vw,440px);max-height:85dvh;overflow:auto;border:1px solid var(--td-line);border-radius:20px;background:var(--td-ui-surface);color:var(--td-ui-ink);text-align:left}
+.td-remote-dialog::backdrop{background:#041323b8}
+.td-remote-dialog>div{padding:22px;font-size:15px;line-height:1.45}
+.td-remote-dialog form{float:right}
+.td-remote-dialog button{width:42px;height:42px;font-size:26px;cursor:pointer}
+.td-remote-dialog h2{font-size:21px;font-weight:800;line-height:1.25}
+.td-remote-dialog h3,.td-remote-dialog p{margin-top:12px}
+.td-remote-dialog h3{font-weight:750}
+.td-remote-dialog ul{list-style:disc;padding-left:20px;margin-top:6px}
+body .td-home .td-remote-dialog a{display:block;text-align:center;margin-top:18px;border-radius:12px;background:#0756b5;color:white!important;padding:12px;font-weight:700}
+@media(max-width:600px){
+ body .td-home .td-hero>.td-remote-stamp{right:10px;font-size:clamp(8px,2.52vw,11px)}
+ body .td-home .td-airplane-flight .td-remote-flight strong{font-size:11px}
+}

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import GrowthOffers from "./components/GrowthOffers";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, LockKeyhole, Mail, MapPin, MessageCircle } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
@@ -7,7 +6,7 @@ import BookingConfigurator from "./components/BookingConfigurator";
 import ContactBox from "./components/ContactBox";
 import BusinessRatingBadge from "./components/BusinessRatingBadge";
 import HeaderBookingSummary from "./components/HeaderBookingSummary";
-import SelectedVehicleHeader from "./components/SelectedVehicleHeader";
+
 import HomeMenu from "./components/HomeMenu";
 import HomeVehicleFinder from "./components/HomeVehicleFinder";
 import UpcomingAppointments from "./components/UpcomingAppointments";
@@ -17,7 +16,7 @@ import "./redesign.css";
 import "./finish.css";
 
 const whatsapp = "https://wa.me/4915563047044";
-const maps = "https://www.google.com/maps/search/?api=1&query=51.323915%2C12.375662";
+
 const googleBusiness = "https://www.google.com/maps/search/?api=1&query=TD-Fahrzeugcodierung&query_place_id=ChIJbx46otT5pkcRX9IqdbeMmdU";
 const googleReview = "https://search.google.com/local/writereview?placeid=ChIJbx46otT5pkcRX9IqdbeMmdU";
 export default function Home() {
@@ -30,7 +29,7 @@ export default function Home() {
         <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><Link href="/wissenswertes" prefetch={false}>Wissenswertes</Link><a href="#kontakt">Kontakt</a></nav>
         <div className="td-header-actions"><BusinessRatingBadge profileUrl={googleBusiness} /><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
-      <SelectedVehicleHeader />
+
     </header>
 
     <section className="td-hero" aria-labelledby="home-title">
@@ -50,7 +49,6 @@ export default function Home() {
     </section>
 
 
-    <GrowthOffers googleBusiness={googleBusiness} />
     <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
 
     <section id="buchen" className="td-container td-booking-area" aria-label="Fahrzeugcodierungen auswählen" tabIndex={-1}>
@@ -78,13 +76,13 @@ export default function Home() {
     </section>
     <ContactBox homeReviewUrl={googleReview} homeProfileUrl={googleBusiness} />
 
-    <section id="faq" className="td-container py-4" aria-label="Wissenswertes"><Link href="/wissenswertes" prefetch={false} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-blue-800"><span className="flex min-w-0 items-center gap-3"><span><strong className="block">Wissenswertes</strong><small className="block text-slate-600">Häufige Fragen und Antworten</small></span></span><ArrowRight size={18} className="shrink-0" aria-hidden="true"/></Link></section>
+    <section id="faq" className="td-container py-4" aria-label="Wissenswertes"><Link href="/wissenswertes" prefetch={false} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-blue-800"><span className="flex min-w-0 items-center gap-3"><span><strong className="block">Häufige Fragen &amp; Wissenswertes</strong></span></span><ArrowRight size={18} className="shrink-0" aria-hidden="true"/></Link></section>
 
     <footer className="td-footer">
       <div className="td-container">
         <div className="td-footer-main">
           <Link href="/" className="td-brand" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="68px" /><span>Fahrzeugcodierung</span></Link>
-          <a href={maps} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" />Kundenparkplatz gegenüber · Schenkendorfstraße 33</a>
+
         </div>
         <details className="td-footer-more">
           <summary>Kontakt &amp; weitere Links <ChevronDown aria-hidden="true" size={18} /></summary>

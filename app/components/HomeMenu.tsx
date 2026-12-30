@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Moon, Sun, Monitor, BookOpen, House, CircleHelp, Mail, Menu, ShieldCheck, SlidersHorizontal, UserRound, Wrench, X } from "lucide-react";
+import { Phone, MapPin, Moon, Sun, Monitor, BookOpen, House, CircleHelp, Mail, Menu, ShieldCheck, SlidersHorizontal, UserRound, Wrench, X } from "lucide-react";
 import Link from "next/link";
 
 export default function HomeMenu() {
@@ -46,6 +46,8 @@ export default function HomeMenu() {
 
       <Link href="/fahrzeuge"><SlidersHorizontal aria-hidden="true"/>Fahrzeuge &amp; Preise</Link>
       <a href="#kontakt"><Mail aria-hidden="true"/>Kontakt</a>
+      <a href="tel:+4915563047044"><Phone aria-hidden="true"/>Anrufen</a>
+      <Link href="/anfahrt"><MapPin aria-hidden="true"/>Standort</Link>
       <Link href="/sign-in?redirect_url=%2Fkonto"><UserRound aria-hidden="true"/>Mein Konto / Anmelden</Link>
     </nav>}
   </div></>;
