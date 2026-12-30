@@ -6,9 +6,6 @@ export default function ArrivalGuide({ compact = false }: { compact?: boolean })
   return (
     <div className={compact ? "rounded-2xl border border-blue-200 bg-blue-50 p-4" : "rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"}>
       <h3 className="text-lg font-black text-slate-950">{compact ? "Anfahrt zum Vor-Ort-Termin" : "Vor-Ort-Termin: Kundenparkplatz"}</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-700">
-        Bitte auf dem Parkplatz gegenüber der Schenkendorfstraße 33 parken. Der rote Marker zeigt den Kundenparkplatz. Das Wohnhaus mit dem blauen Marker ist privat – bitte dort nicht klingeln.
-      </p>
       <a href={customerParkingMaps} target="_blank" rel="noreferrer" className="mt-3 inline-flex rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-800">
         Kundenparkplatz in Google Maps öffnen
       </a>
