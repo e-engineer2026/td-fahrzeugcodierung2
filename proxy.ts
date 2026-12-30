@@ -12,6 +12,8 @@ export const config = {
     "/konto/:path*",
     "/sign-in/:path*",
     "/sign-up/:path*",
+    "/api/partner/:path*",
+    "/partner/:path*",
     "/api/account/:path*",
     "/api/saved-vehicles/:path*",
     "/api/customer-requests/:path*",

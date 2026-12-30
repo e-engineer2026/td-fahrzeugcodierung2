@@ -1,0 +1,100 @@
+.tdp {
+  max-width: 860px;
+  margin: auto;
+  padding: 20px 16px 120px;
+  font: 16px/1.6 system-ui;
+  color: #192f45;
+  background: #eff4f9;
+  overflow-wrap: anywhere;
+  min-height: 100vh;
+}
+.tdp header,
+.tdp aside {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: #102842;
+  color: white;
+  border-radius: 16px;
+}
+.tdp :is(section, form, footer) {
+  background: white;
+  color: #192f45;
+  padding: clamp(16px, 4vw, 36px);
+  margin: 16px 0;
+  border-radius: 16px;
+  border: 1px solid #dce5ef;
+}
+.tdp .intro {
+  background: linear-gradient(115deg, #102842, #154574);
+  color: white;
+}
+.tdp h1 {
+  font-size: clamp(26px, 5vw, 43px);
+  max-width: 630px;
+  line-height: 1.13;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  margin: 16px 0;
+}
+.tdp h2 {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.tdp p,
+.tdp label,
+.tdp summary {
+  display: block;
+  margin: 14px 0;
+  white-space: pre-line;
+}
+.tdp a,
+.tdp summary {
+  color: #095fac;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tdp button {
+  background: #0b559d;
+  color: white;
+  border-radius: 9px;
+  padding: 10px 15px;
+  margin: 6px 6px 6px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tdp .intro button {
+  background: white;
+  color: #103452;
+}
+.tdp button:disabled {
+  opacity: 0.55;
+}
+.tdp
+  :is(
+    input:not([type="checkbox"], [type="hidden"], [hidden]),
+    select,
+    textarea
+  ) {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #9aafc3;
+  border-radius: 7px;
+  background: white;
+  color: #102842;
+}
+.tdp textarea {
+  min-height: 115px;
+}
+.tdp aside {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  background: #16456d;
+}
+.tdp small {
+  letter-spacing: 0.07em;
+}

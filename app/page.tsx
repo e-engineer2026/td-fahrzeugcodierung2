@@ -111,7 +111,7 @@ export default function Home() {
         </details>
         <div className="td-footer-bottom">
           <span>© 2026 TD Fahrzeugcodierung</span>
-          <nav aria-label="Rechtliche Informationen"><Link href="/impressum">Impressum</Link><Link href="/bildnachweise">Bildnachweise</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/widerruf">Widerruf</Link><Link href="/agb">AGB</Link></nav>
+          <nav aria-label="Rechtliche Informationen"><Link href="/partner">Werkstattpartner</Link><Link href="/impressum">Impressum</Link><Link href="/bildnachweise">Bildnachweise</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/widerruf">Widerruf</Link><Link href="/agb">AGB</Link></nav>
         </div>
       </div>
     </footer>
