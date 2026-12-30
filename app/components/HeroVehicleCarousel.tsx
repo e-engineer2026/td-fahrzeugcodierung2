@@ -27,6 +27,9 @@ function sportImage(choice: HomeVehicleSelection | null): VehicleHeroImage | nul
 }
 
 export default function HeroVehicleCarousel() {
+  const [remoteFlight,setRemoteFlight]=useState(false);
+  const remoteInfo=useRef<HTMLDialogElement>(null);
+  const showRemote=()=>remoteInfo.current?.showModal();
   const [active, setActive] = useState(0);
   const [heroReady, setHeroReady] = useState(false);
   const [selection, setSelection] = useState<HomeVehicleSelection | null>(null);
@@ -102,10 +105,12 @@ export default function HeroVehicleCarousel() {
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", schedule); preference.removeEventListener("change", schedule); };
   }, [requested?.src, sport?.src]);
 
-  return <div className="td-hero-picture" data-wall-scene={hasSelectedPhoto ? "selected" : String(active)} data-selected-model={selection?.model || ""} data-image-src={hasSelectedPhoto ? shownSrc : showDefault ? vehicles[active].src : ""}>
+  return <><div className="td-hero-picture" data-wall-scene={hasSelectedPhoto ? "selected" : String(active)} data-selected-model={selection?.model || ""} data-image-src={hasSelectedPhoto ? shownSrc : showDefault ? vehicles[active].src : ""}>
     <div className="td-snowfall" aria-hidden="true"><span className="td-snowfall-near" /><span className="td-snowfall-far" /></div>
-    <div className="td-airplane-sky"><div className="td-airplane-flight">
-      <a className="td-booking-pennant"
+    <div className="td-airplane-sky"><div className="td-airplane-flight" onAnimationIteration={event=>{
+      if(event.target===event.currentTarget && event.animationName==="td-airplane-cross")setRemoteFlight(value=>!value);
+    }}>
+      {remoteFlight ? <button className="td-booking-pennant td-remote-flight" type="button" aria-haspopup="dialog" onClick={showRemote}><strong>Remote-Codierung deutschlandweit</strong></button> : <a className="td-booking-pennant"
         href="#fahrzeugauswahl"
         aria-label="Bis 25 % auf Onlinebuchung – Termin buchen"
         onClick={event => {
@@ -113,7 +118,7 @@ export default function HeroVehicleCarousel() {
           if (openSelectedBooking()) event.preventDefault();
         }}>
         <strong>Bis 25 % auf Onlinebuchung</strong>
-      </a>
+      </a>}
       <span className="td-airplane-rope" aria-hidden="true" />
       <span className="td-airplane-body" aria-hidden="true"><Image className="td-airplane" src="/airplane-banner-tow.webp" alt="" width={960} height={320} /><span className="td-airplane-propeller" /></span>
     </div></div>
@@ -129,5 +134,20 @@ export default function HeroVehicleCarousel() {
       {shownSrc===photo.src && <div className="td-reflection" aria-hidden="true"><Image src={photo.src} alt="" fill unoptimized sizes="100vw" /></div>}
     </div>)}
 
-  </div>;
+  </div>
+  {!selection?.model && <button type="button" className="td-sfd-stamp td-remote-stamp" aria-haspopup="dialog" onClick={showRemote}>
+    <b>Remote-Codierung</b><span>Deutschlandweit</span><strong>Bequem von zu Hause</strong>
+  </button>}
+  <dialog ref={remoteInfo} className="td-remote-dialog" aria-labelledby="td-remote-title" onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}>
+    <div>
+      <form method="dialog"><button aria-label="Schließen" type="submit">×</button></form>
+      <h2 id="td-remote-title">Remote-Codierung deutschlandweit</h2>
+      <p>Ich verbinde mich zum Termin mit deinem Windows-Laptop und codiere dein Fahrzeug aus Leipzig.</p>
+      <h3>Das brauchst du am Fahrzeug</h3>
+      <ul><li>Ein kompatibles Diagnoseinterface</li><li>Windows-PC oder Laptop mit stabiler Internetverbindung</li><li>Die vereinbarte Fernwartungssoftware</li></ul>
+      <p>Welche Funktionen möglich sind und welche Stromversorgung du brauchst, klären wir vorab.</p>
+      <p>Wähle dein Fahrzeug und die Leistungen aus. Unter „Terminart“ klickst du auf „Per Remote“.</p>
+      <a href="#fahrzeugauswahl" onClick={()=>remoteInfo.current?.close()}>Zur Fahrzeugauswahl →</a>
+    </div>
+  </dialog></>;
 }
