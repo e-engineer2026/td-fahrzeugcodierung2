@@ -3,6 +3,10 @@
     {
       "path": "/api/seo/indexnow",
       "schedule": "15 5 * * *"
+    },
+    {
+      "path": "/api/partner-month",
+      "schedule": "25 4 * * *"
     }
   ]
 }
