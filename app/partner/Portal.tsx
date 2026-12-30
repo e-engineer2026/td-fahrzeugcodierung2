@@ -10,6 +10,7 @@ import {
   type View,
 } from "./model";
 import "./portal.css";
+import { Offer, PartnerHead, Catalog } from "./Offer";
 import Push from "./Push";
 import { ReferralLanding } from "../components/Referral";
 import { conversion } from "./model";
@@ -238,6 +239,26 @@ function Session() {
   }
   const firm = view?.firms[0],
     admin = view?.admin;
+  function addService(title: string) {
+    const area = document.querySelector<HTMLTextAreaElement>(
+      '#td-new textarea[name="work"]',
+    );
+    if (!area) return;
+    if (!area.value.split("\n").includes(title)) {
+      const updated = [area.value, title].filter(Boolean).join("\n");
+      if (updated.length > 700) {
+        message("Bitte den Auftrag auf 700 Zeichen kürzen.");
+        return;
+      }
+      area.value = updated;
+    }
+    area
+      .closest("form")
+      ?.querySelectorAll("details.tp-tools")
+      .forEach((el) => el.removeAttribute("open"));
+    area.focus({ preventScroll: true });
+    area.scrollIntoView({ block: "center" });
+  }
   function request(code: string, direct: boolean) {
     return (
       <form id="td-new" key={copy?.id || "new"} onSubmit={send}>
@@ -247,7 +268,15 @@ function Session() {
             : "Neuen Auftrag anfragen"}
         </h2>
         <Hidden data={{ code, action: direct ? "refer" : "job" }} />
-        {direct && <ReferralLanding code={code} />}
+        {direct && (
+          <>
+            <ReferralLanding code={code} />
+            <details className="tp-tools">
+              <summary>Leistung auswählen</summary>
+              <Catalog select={addService} />
+            </details>
+          </>
+        )}
         <input hidden tabIndex={-1} autoComplete="off" name="website" />
         {direct && (
           <label>
@@ -313,16 +342,18 @@ function Session() {
   }
   return (
     <main className="tdp">
-      <header>
-        <a href="/">
-          <img
-            src="/td-logo-status.webp"
-            alt="TD Fahrzeugcodierung"
-            width="92"
-          />
-        </a>{" "}
-        Leipzig-Süd <UserButton />
-      </header>
+      <PartnerHead
+        nav={!ref && !admin && !firm}
+        account={
+          isSignedIn ? (
+            <UserButton />
+          ) : !ref && isLoaded ? (
+            <SignInButton mode="modal">
+              <button>Anmelden</button>
+            </SignInButton>
+          ) : null
+        }
+      />
       {msg && (
         <aside role="status">
           {msg} <button onClick={() => message("")}>OK</button>
@@ -336,83 +367,45 @@ function Session() {
         )
       ) : (
         <>
-          <section className="intro">
-            <small>TD FAHRZEUGCODIERUNG / PARTNER</small>
-            <h1>
-              {admin
-                ? "Partnerverwaltung"
-                : firm
-                  ? firm.name
-                  : "Technische Unterstützung für Ihren Kfz-Betrieb"}
-            </h1>
-            {!firm && !admin && (
+          {admin || firm ? (
+            <section className="intro">
+              <div className="tp-kicker">TD · Partnerportal</div>
+              <h1>{admin ? "Partnerverwaltung" : firm?.name}</h1>
               <p>
-                Sie haben eine Anhängerkupplung eingebaut oder ein Steuergerät
-                ersetzt? Ich prüfe die passende Codierung und komme nach
-                Absprache in Ihre Werkstatt.
+                20 % Provision auf abgeschlossene und bezahlte Dienstleistungen.
+                Anfahrt bis 20 km ab Leipzig-Süd für 2 € je einfachem Kilometer,
+                einmal pro Sammeltermin und ohne Provision.
               </p>
-            )}
-            <p>
-              20 % Provision auf abgeschlossene und bezahlte Dienstleistungen.
-              Für die Anfahrt berechne ich einmalig 2 € je einfachem
-              Entfernungskilometer bis 20 km ab Leipzig-Süd. Die Anfahrt bleibt
-              provisionsfrei.
-            </p>
-            {!isSignedIn && isLoaded && (
-              <>
-                <SignUpButton mode="modal">
-                  <button>Partner werden</button>
-                </SignUpButton>{" "}
-                <SignInButton mode="modal">
-                  <button>Anmelden</button>
-                </SignInButton>
-              </>
-            )}
-          </section>
-          {!firm && !admin && (
-            <section>
-              <h2>Was ich für Sie übernehme</h2>
-              <p>{services}</p>
-              <p>
-                Je nach Modell und Ausstattung biete ich Diagnose und Codierung
-                bei SFD1 und SFD2, Parametrierung, Schlüsselanlernen, CarPlay
-                und Android Auto an. Zur Kaufprüfung gehören
-                Lackschichtdickenmessung und KM-Check auf Plausibilität.
-              </p>
-              <p>
-                Keine Mindestabnahme, keine laufenden Partnergebühren und keine
-                Vertragsbindung. Ich stimme Termine bevorzugt mit Ihnen ab und
-                werbe Ihre Kunden nicht aktiv ab.
-              </p>
-              <p>
-                Gern zeige ich Ihnen die Möglichkeiten bei einem kostenlosen
-                Kennenlerntermin an einem passenden Fahrzeug. Express-Service
-                und feste Codierungstage vereinbaren wir nach Verfügbarkeit.
-              </p>
-              <details>
-                <summary>Partnerstufen und Sonderkonditionen</summary>
-                {plans.map((p, i) => (
-                  <p key={p}>
-                    {p} pro Monat ·{" "}
-                    {
-                      [
-                        "QR-Code und Druckvorlagen",
-                        "zusätzlich telefonische Technikberatung",
-                        "zusätzlich feste Codierungstage und Auftritt unter Ihrer Marke nach Absprache",
-                      ][i]
-                    }
-                  </p>
-                ))}
-                <p>
-                  Für Sammeltermine am selben Ort fällt die Anfahrt nur einmal
-                  an. Händlerpreise vereinbaren wir alternativ zur Vermittlung
-                  vorab separat.
-                </p>
-              </details>
+              <a href="#vorgaenge">Zu den Vorgängen ↓</a>
             </section>
+          ) : (
+            <Offer
+              actions={
+                <>
+                  {isSignedIn ? (
+                    <a href="#betrieb">Betrieb anmelden</a>
+                  ) : isLoaded ? (
+                    <SignUpButton mode="modal">
+                      <button>Partner werden</button>
+                    </SignUpButton>
+                  ) : null}
+                  <a className="tp-secondary" href="#partnerleistungen">
+                    Leistungen ansehen ↓
+                  </a>
+                </>
+              }
+            />
+          )}
+          {(admin || firm) && (
+            <details className="tp-tools">
+              <summary>Leistungen und Voraussetzungen</summary>
+              <Catalog
+                select={!admin && firm?.active ? addService : undefined}
+              />
+            </details>
           )}
           {isSignedIn && view && !firm && !admin && (
-            <form onSubmit={send}>
+            <form id="betrieb" onSubmit={send}>
               <h2>Betrieb anmelden</h2>
               <Hidden data={{ action: "register" }} />
               <label>
@@ -603,7 +596,7 @@ function Session() {
                 </section>
               ))}
               {!admin && firm?.active && request(firm.code, false)}
-              <h2>Vorgänge · Aktualisierung alle 30 Sekunden</h2>
+              <h2 id="vorgaenge">Vorgänge · Aktualisierung alle 30 Sekunden</h2>
               {view.jobs.length === 0 && <p>Keine sichtbaren Aufträge.</p>}
               {view.jobs.map((j) => {
                 const f = view.firms.find((x) => x.code === j.code)!;
