@@ -73,7 +73,7 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment, m
       <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 sm:p-5">
         {snapshot ? (
           <>
-            <a href="#finder-service-title" className="mb-3 inline-block text-sm font-semibold underline">Weitere Leistungen wählen</a>
+
             {modePicker}
             <BookingEmbed totalLabel={`${snapshot.hasRetrofits ? "Richtpreis" : snapshot.review ? "Angebot" : "Gesamt"} · ${snapshot.total} €`} key={JSON.stringify([snapshot.mode,snapshot.review,snapshot.total,snapshot.codings,snapshot.vehicle])} prepayment={snapshot.mode==="onsite" && !snapshot.review ? <a href={`https://paypal.me/TiDrechsler/${snapshot.total.replace(/\./g, "").replace(",", ".")}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" aria-label={`Gesamtbetrag ${snapshot.total} € im Voraus per PayPal zahlen`} className="btn-primary mt-3 w-full text-center">Mit PayPal vorauszahlen · {snapshot.total} €</a> : undefined} url={snapshot.calUrl} mode={snapshot.mode} service="configurator" onBook={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} />
             {!snapshot.review && snapshot.mode==="remote" && <p className="mt-2 text-xs text-slate-600">Remote: 70 % vor Beginn nach Bestätigung, 30 % nach Durchführung.</p>}

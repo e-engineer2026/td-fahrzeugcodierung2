@@ -5,6 +5,7 @@ export const growthServices = [
  {slug:"fahrzeugdiagnose-leipzig",title:"Fahrzeugdiagnose und Fehlerspeicher",price:39,description:"Fehlerspeicher auslesen und elektronische Fehler an unterstützten VAG-Fahrzeugen eingrenzen.",details:["Auto-Scan der erreichbaren Steuergeräte und Bewertung des Fehlerbilds.","Messwerte nach Bedarf prüfen und sinnvolle weitere Diagnoseschritte besprechen.","Eine elektronische Diagnose ersetzt keine mechanische Untersuchung."],mode:"Vor Ort in Leipzig-Süd"}
 ] as const;
 export const workshopServices = [
+ {slug:"service-vim",title:"Video in Motion (VIM)",price:49,description:"Nur bei kompatiblem Infotainmentsystem. Die Teilenummer findest du unter Einstellungen → Systeminformationen. Während der Fahrt ausschließlich für Mitfahrer. Keine Nutzung durch den Fahrer."},
  {slug:"service-reset",title:"Service- und Ölwechselanzeige zurücksetzen",price:15,description:"Nach durchgeführter Wartung oder einem Ölwechsel."},
  {slug:"service-battery",title:"Batterie anlernen",price:35,description:"Neue 12-V-Batterie registrieren. Kapazität und Batterietyp passen wir an, sofern das Fahrzeug dies unterstützt. Nur bei erforderlichem Anlernen."},
  {slug:"service-ecu",title:"Steuergeräteinformationen auslesen",price:15,description:"Teilenummern und Softwarestände ermitteln."},
@@ -24,6 +25,7 @@ export function packageAvailable(slug:string,mode:"onsite"|"remote"){return mode
 export function packageConflicts(slug:string,names:readonly string[]){
  if (["service-fault", "fahrzeugdiagnose-leipzig", "gebrauchtwagen-kaufpruefung-leipzig"].includes(slug)
      && names.some(n => /^(Fehlerdiagnose Steuergeräte|Gebrauchtwagen-Kaufprüfung|Fahrzeugdiagnose und Fehlerspeicher|Fehlerspeicher auslesen und löschen)/i.test(n))) return true;
+ if(slug==="service-vim")return names.some(n=>/video in motion|\bvim\b|videofreischaltung/i.test(n));
  if(slug==="service-battery")return names.some(n=>/batterie.*(anlern|registr|anpass)/i.test(n));
  if(slug==="service-reset")return names.some(n=>/(service|ölwechsel).*(reset|zurücksetz)/i.test(n));
  if(slug==="service-fault")return names.some(n=>/fehlerspeicher|fahrzeugdiagnose|komplettdiagnose/i.test(n));

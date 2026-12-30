@@ -20,7 +20,7 @@ export default function HomeRetrofitList({brand,model,year}:Props){
 
  if(!selected)return null;
  return <section className="card td-retrofit-card">
-  <div className="td-coding-step text-xs font-bold uppercase tracking-widest text-blue-600">2 · Nachrüstungen codieren</div>
+  <div className="td-coding-step text-xs font-bold uppercase tracking-widest text-blue-600" style={{display:"inline"}}>2 · Nachrüstungen codieren</div>
 
   <details className="td-extra"><summary aria-label="Hinweise zu Nachrüstungen">*</summary>Nur softwareseitige Inbetriebnahme, keine Hardware-Nachrüstung.{review&&" Technische Vorprüfung erforderlich. SFD2-geschützte Funktionen sind ausgeschlossen."}</details>
   <details className="td-retrofit-group overflow-hidden rounded-xl border border-slate-200 bg-white">

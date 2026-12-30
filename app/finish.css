@@ -233,3 +233,12 @@ body:has(.td-home) .td-glass-bar a.td-mobile-sum>span:last-child{color:var(--td-
 @media(max-width:767px){body:has(.td-home) .td-glass-bar .td-compact-links{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 html:has(.td-mobile-sum){scroll-padding-bottom:155px}
 body:has(.td-home):has(.td-mobile-sum){padding-bottom:155px}}
+
+body .td-home #konfigurator .td-coding-item label[for^="coding-"]:not(.td-row-price),
+body .td-home #konfigurator label[for^="package-"]{display:inline!important}
+body .td-home :is(#konfigurator,#nachruestungen) details:is(.td-info,.td-extra){display:inline!important;margin:0;padding:0}
+body .td-home :is(#konfigurator,#nachruestungen) details:is(.td-info,.td-extra)>summary{
+ display:inline-block!important;vertical-align:baseline;line-height:1;min-width:24px;min-height:0;margin:0;padding:0 4px;position:relative
+}
+body .td-home :is(#konfigurator,#nachruestungen) details:is(.td-info,.td-extra)>summary::after{content:"";position:absolute;inset:-3px 0}
+body .td-home details.td-extra[open]::details-content{display:block;font-size:14px;line-height:1.45}
