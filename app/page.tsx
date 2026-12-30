@@ -1,5 +1,4 @@
 import Image from "next/image";
-import GrowthOffers from "./components/GrowthOffers";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, LockKeyhole, Mail, MapPin, MessageCircle } from "lucide-react";
 import AccountMenu from "./components/AccountMenu";
@@ -50,7 +49,6 @@ export default function Home() {
     </section>
 
 
-    <GrowthOffers googleBusiness={googleBusiness} />
     <section id="fahrzeugauswahl" className="td-container td-finder-wrap" aria-label="Zum Fahrzeugkonfigurator"><HomeVehicleFinder /></section>
 
     <section id="buchen" className="td-container td-booking-area" aria-label="Fahrzeugcodierungen auswählen" tabIndex={-1}>
