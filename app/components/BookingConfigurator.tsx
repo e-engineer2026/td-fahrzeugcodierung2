@@ -140,10 +140,6 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   useEffect(()=>{setExpandedGroups([])},[available]);
   useEffect(()=>{
     if(!integrated)return;
-    const jump=()=>{requestAnimationFrame(()=>{
-      if(Number(document.getElementById("konfigurator")?.dataset.selectionCount)!==1)return;
-      document.getElementById("terminart")?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-    })};
     const cart=()=>{
       const details=document.querySelector<HTMLDetailsElement>("#warenkorb details");
       if(details){details.open=true;details.querySelector("summary")?.focus({preventScroll:true});details.scrollIntoView({block:"start"});}
@@ -151,8 +147,8 @@ export default function BookingConfigurator({ integrated = false }: { integrated
     const click=(e:MouseEvent)=>{if(e.target instanceof Element && e.target.closest('a[href="#warenkorb"]')){e.preventDefault();cart()}};
     if(location.hash==="#warenkorb")cart();
     document.addEventListener("click",click);
-    window.addEventListener("td-coding-added",jump);
-    return ()=>{document.removeEventListener("click",click);window.removeEventListener("td-coding-added",jump)};
+
+    return ()=>{document.removeEventListener("click",click)};
   },[integrated]);
 
   const cartKey=serviceVehicleKey(brand,vehicleModel,year);

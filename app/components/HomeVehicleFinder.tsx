@@ -8,7 +8,7 @@ import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { Pencil, ArrowRight, ScanLine, PackageCheck, Settings2, Wrench } from "lucide-react";
 import { vehicles } from "../data/catalog";
-import { serviceVehicleKey, setServiceVehicle, setServiceQuery, useServiceCart, useServicePanel, selectServicePanel, panelForHash } from "../lib/homeServiceCart";
+import { serviceVehicleKey, setServiceVehicle, useServicePanel, selectServicePanel, panelForHash } from "../lib/homeServiceCart";
 import { homeBookingModeEvent, homeVehiclePreviewEvent, homeVehicleSelectedEvent, homeVehicleUpdatedEvent, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
 
 const HomeRetrofitList = dynamic(() => import("./HomeRetrofitList"), { loading: () => <p className="td-retrofit-loading">Nachrüstungen werden geladen …</p> });
@@ -16,7 +16,6 @@ const HomeRetrofitList = dynamic(() => import("./HomeRetrofitList"), { loading: 
 export default function HomeVehicleFinder() {
   const panel=useServicePanel();
   const retrofitOpen=panel==="retrofit";
-  const [retrofitQuery, setRetrofitQuery] = useState("");
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState(0);
@@ -35,7 +34,6 @@ export default function HomeVehicleFinder() {
   const makes = ["Volkswagen","Audi","Škoda","SEAT","CUPRA"];
   const active = brand==="SEAT / CUPRA" ? (badge || model.split(" ")[0]) : brand;
   const cartKey = serviceVehicleKey(brand,model,year);
-  const cart = useServiceCart(cartKey);
   useEffect(()=>{setServiceVehicle(cartKey)},[cartKey]);
 
   function preview(nextBrand: string, nextModel: string, nextYear = 0) {
@@ -69,7 +67,6 @@ export default function HomeVehicleFinder() {
     const syncHash = () => {
       const next=panelForHash(window.location.hash);
       if(next)selectServicePanel(next);
-      if(next==="retrofit")setRetrofitQuery(new URLSearchParams(window.location.search).get("q") || "");
     };
     syncHash();
     window.addEventListener("hashchange", syncHash);
@@ -192,7 +189,7 @@ export default function HomeVehicleFinder() {
     </>}
     <section className="td-service-chooser" id="finder-service-title" aria-label="Leistungen">
       <div className="td-service-choices">
-        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" style={{position:"relative"}} onClick={() => { if (!ready) return; selectServicePanel("coding"); setServiceQuery(cartKey,""); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierungen</strong>{countBadge(count)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
+        <button type="button" disabled={!ready} aria-pressed={ready && panel==="coding"} className="td-service-choice" style={{position:"relative"}} onClick={() => { if (!ready) return; selectServicePanel("coding"); window.history.replaceState(window.history.state, "", "#buchen"); window.dispatchEvent(new CustomEvent(homeVehicleSelectedEvent, { detail: { brand, model, year, mode, scrollToBooking: true } })); }}><Settings2 aria-hidden="true"/><span><strong>Codierungen</strong>{countBadge(count)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={retrofitOpen && ready} className="td-service-choice" style={{position:"relative"}} onClick={openRetrofits}><Wrench aria-hidden="true"/><span><strong>Nachrüstungen</strong>{countBadge(retrofitCount)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={ready && panel==="service"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("service");window.history.replaceState(window.history.state,"","#service-diagnose");requestAnimationFrame(()=>document.getElementById("service-diagnose")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}><ScanLine aria-hidden="true"/><span><strong>Service &amp; Diagnose</strong>{countBadge(workshopServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
         <button type="button" disabled={!ready} aria-pressed={ready && panel==="package"} className="td-service-choice" style={{position:"relative"}} onClick={()=>{selectServicePanel("package");window.history.replaceState(window.history.state,"","#pauschalleistungen");requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}><PackageCheck aria-hidden="true"/><span><strong>Pauschalleistungen</strong>{countBadge(growthServices.filter(packageFits).length)}</span><ArrowRight className="td-choice-arrow" aria-hidden="true"/></button>
@@ -200,6 +197,6 @@ export default function HomeVehicleFinder() {
     </section>
 
   </div>
-    {retrofitOpen && ready && <section id="nachruestungen" className={`td-retrofit-open booking-flow ${cart.query.trim()?"td-search-active":""}`} aria-label="Nachrüstungen auswählen"><HomeRetrofitList key={JSON.stringify([brand,model,year])} brand={brand} model={model} year={year} mode={mode} initialQuery={retrofitQuery} /></section>}
+    {retrofitOpen && ready && <section id="nachruestungen" className="td-retrofit-open booking-flow" aria-label="Nachrüstungen auswählen"><HomeRetrofitList key={JSON.stringify([brand,model,year])} brand={brand} model={model} year={year} mode={mode} /></section>}
   </>;
 }

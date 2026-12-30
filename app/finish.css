@@ -190,10 +190,8 @@ body .td-home .td-mode button[aria-pressed="true"] {
 @media(max-width:767px){
  body .td-home .td-hero .td-hero-picture{height:clamp(232px,67.2vw,352px)!important}
  body .td-home .td-hero>.td-sfd-stamp{bottom:54px;font-size:10px}
- body:has(.td-home) .td-glass-bar .td-compact-links[data-cart=true]{grid-template-columns:1fr 1.4fr 1fr!important}
 }
-.td-cart-jump,.td-edit-car{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--td-ui-ink);background:var(--td-ui-surface);border:1px solid var(--td-line);border-radius:14px}
-.td-cart-jump{flex-direction:column;justify-content:center;gap:2px;font-size:12px;font-weight:650;text-align:center;padding:5px}
+.td-edit-car{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--td-ui-ink);background:var(--td-ui-surface);border:1px solid var(--td-line);border-radius:14px}
 .td-edit-car{width:100%;padding:12px 16px;font-weight:750;margin:0 0 10px}
 .td-edit-car svg{color:var(--td-symbol)}
 .td-bar-track{position:absolute;top:0;left:2%;width:96%;height:3px;overflow:hidden;border-radius:4px;background:#8195b530}
@@ -213,12 +211,25 @@ body .td-home #termin-zahlung [data-payment-kind=advance]{background:#0756b5!imp
 body .td-home #termin-zahlung [data-booking-trigger] :is(span,strong,svg){color:white!important}
 body .td-home #termin-zahlung [data-booking-trigger]:hover{background:#113f80!important}
 body .td-home #termin-zahlung [data-booking-trigger][aria-expanded=true]{outline:2px solid var(--td-symbol);outline-offset:2px}
-body:has(.td-home) .td-glass-bar .td-compact-links[data-cart=true] .td-cart-jump,body:has(.td-home) .td-booking-dock{background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important;border:1px solid var(--td-symbol)}
-body:has(.td-home) .td-cart-jump :is(strong,span),body:has(.td-home) .td-booking-dock :is(a[href="#warenkorb"],strong){color:var(--td-ui-ink)!important}
-body:has(.td-home) .td-booking-dock a:last-child,body:has(.td-home) .td-glass-bar .td-compact-links[data-cart=true]>button{background:#0756b5!important;color:#fff!important}
+body:has(.td-home) .td-booking-dock{background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important;border:1px solid var(--td-symbol)}
+body:has(.td-home) .td-booking-dock :is(a[href="#warenkorb"],strong){color:var(--td-ui-ink)!important}
+body:has(.td-home) .td-booking-dock a:last-child,body:has(.td-home) .td-glass-bar .td-compact-links>button{background:#0756b5!important;color:#fff!important}
 body .td-home #termin-zahlung>div,body .td-home #terminart h3,body .td-home #termin-zahlung a[href="#finder-service-title"]{background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important}
 body .td-home .td-service-chooser .td-service-choice:enabled:not([aria-pressed=true]){background:var(--td-ui-surface)!important;color:var(--td-ui-ink)!important}
 body .td-home .td-service-chooser .td-service-choice:enabled:not([aria-pressed=true]) :is(strong,b){color:var(--td-ui-ink)!important}
 body .td-home #warenkorb summary svg{flex-shrink:0}
 .td-home #warenkorb details{scroll-margin-top:100px}
 @media(prefers-reduced-motion:no-preference){html:has(.td-home){scroll-behavior:smooth}}
+
+body .td-home #fahrzeugauswahl #finder-service-title button.td-service-choice[aria-pressed=true]:enabled{
+ background:var(--brand-solid,#1556ae)!important;
+ background:color-mix(in srgb,var(--brand-solid,#1556ae) 80%,#091e38)!important;
+ color:#fff!important;border-color:var(--td-symbol)!important;
+}
+body .td-home #fahrzeugauswahl #finder-service-title button.td-service-choice[aria-pressed=true]:enabled :is(strong,b,span,svg){color:white!important}
+body:has(.td-home) .td-glass-bar a.td-mobile-sum{background:var(--td-ui-surface)!important;border:1px solid var(--td-symbol)}
+body:has(.td-home) .td-glass-bar a.td-mobile-sum :is(span,b,strong,small){color:var(--td-ui-ink)!important}
+body:has(.td-home) .td-glass-bar a.td-mobile-sum>span:last-child{color:var(--td-symbol)!important}
+@media(max-width:767px){body:has(.td-home) .td-glass-bar .td-compact-links{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html:has(.td-mobile-sum){scroll-padding-bottom:155px}
+body:has(.td-home):has(.td-mobile-sum){padding-bottom:155px}}

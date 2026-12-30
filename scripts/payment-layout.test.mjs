@@ -14,7 +14,8 @@ test("onsite offers two booking choices with optional PayPal after calendar sele
   assert.equal((c.match(/paypal\.me\/TiDrechsler\/\$\{snapshot\.total/g)||[]).length,1);assert.match(c,/!snapshot.review && snapshot.mode === "remote"/);assert.match(c,/snapshot.prepay.toFixed/);assert.match(c,/snapshot.finalpay.toFixed/);});
 test("compact booking uses a single total per viewport and expandable cart",()=>{
  const bar=read("app/components/MobileContactBar.tsx");
- assert.match(bar,/td-cart-jump/);
+ assert.match(bar,/td-mobile-sum/);
+ assert.match(bar,/grid-cols-4/);
  assert.match(bar,/td-booking-dock/);
  assert.match(bar,/td-bar-track/);
  assert.equal((bar.match(/<strong[^>]*>[^<]*summaryPrice/g)||[]).length,2);
