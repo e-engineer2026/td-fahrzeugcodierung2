@@ -10,4 +10,12 @@ test("onsite offers two booking choices with optional PayPal after calendar sele
   assert.ok(embed.includes('!calPayment && (status === "success" || external)'));
   assert.match(c,/Mit PayPal vorauszahlen/);
   assert.equal((c.match(/paypal\.me\/TiDrechsler\/\$\{snapshot\.total/g)||[]).length,1);assert.match(c,/!snapshot.review && snapshot.mode === "remote"/);assert.match(c,/snapshot.prepay.toFixed/);assert.match(c,/snapshot.finalpay.toFixed/);});
-test("price hierarchy is explicit and total remains larger",()=>{const c=read("app/components/ConfiguratorLiveActions.tsx");assert.match(c,/td-cart-price mt-1 font-black/);assert.match(c,/td-cart-price td-cart-total/);assert.match(read("app/redesign.css"),/td-cart-total\{font-size:clamp\(22px/);});
+test("compact booking uses a single total per viewport and expandable cart",()=>{
+ const bar=read("app/components/MobileContactBar.tsx");
+ assert.match(bar,/td-cart-jump/);
+ assert.match(bar,/td-booking-dock/);
+ assert.match(bar,/td-bar-track/);
+ assert.equal((bar.match(/<strong[^>]*>[^<]*summaryPrice/g)||[]).length,2);
+ assert.doesNotMatch(read("app/components/ConfiguratorLiveActions.tsx"),/td-cart-price|Deine Auswahl/);
+ assert.match(read("app/components/BookingConfigurator.tsx"),/id="warenkorb".*<details/);
+});
