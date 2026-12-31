@@ -29,8 +29,8 @@ export default function Home() {
     <header className="td-header">
       <div className="td-container td-header-inner">
         <div className="td-brand td-header-brand"><Link href="/" className="td-logo-shine" aria-label="TD Fahrzeugcodierung – Startseite"><Image src="/td-logo-status.webp" alt="TD" width={225} height={80} sizes="(max-width: 600px) 68px, 94px" priority /></Link><span className="td-brand-text"><span className="td-brand-title-row"><Link href="/">Fahrzeugcodierung</Link></span><span className="td-brand-location">Leipzig-Süd</span></span></div>
-        <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><Link href="/wissenswertes" prefetch={false}>Wissenswertes</Link><BusinessMenu /><a href="#kontakt">Kontakt</a></nav>
-        <div className="td-header-actions"><BusinessRatingBadge profileUrl={googleBusiness} /><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
+        <nav className="td-desktop-nav" aria-label="Hauptnavigation"><Link href="/" aria-current="page">Startseite</Link><Link href="/codieranleitungen" className="inline-flex items-center gap-1.5"><LockKeyhole size={17} aria-hidden="true" />PDF-Anleitungen</Link><Link href="/fahrzeug-kompatibilitaetscheck">Kompatibilitätscheck</Link><Link href="/wissenswertes" prefetch={false}>Wissenswertes</Link><a href="#kontakt">Kontakt</a></nav>
+        <div className="td-header-actions"><BusinessRatingBadge profileUrl={googleBusiness} /><BusinessMenu /><AccountMenu /><HeaderBookingSummary /><a className="td-whatsapp-outline" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a><HomeMenu /></div>
       </div>
 
       <SelectedVehicleHeader />
@@ -120,7 +120,7 @@ export default function Home() {
         </details>
         <div className="td-footer-bottom">
           <span>© 2026 TD Fahrzeugcodierung</span>
-          <nav aria-label="Rechtliche Informationen"><Link href="/partner">Werkstattpartner</Link><Link href="/impressum">Impressum</Link><Link href="/bildnachweise">Bildnachweise</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/widerruf">Widerruf</Link><Link href="/agb">AGB</Link></nav>
+          <nav aria-label="Rechtliche Informationen"><Link href="/partner">Unternehmenspartner</Link><Link href="/impressum">Impressum</Link><Link href="/bildnachweise">Bildnachweise</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/widerruf">Widerruf</Link><Link href="/agb">AGB</Link></nav>
         </div>
       </div>
     </footer>

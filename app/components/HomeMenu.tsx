@@ -44,8 +44,8 @@ export default function HomeMenu() {
       <a href="/partner/werkstatt">Werkstätten</a>
       <a href="/partner/autohaendler">Autohändler</a>
       <a href="/partner/geschaeftskunden">Geschäftskunden</a>
-      </details>
       <Link href="/partner/login"><UserRound aria-hidden="true"/>Partner-Login</Link>
+      </details>
       <Link href="/codieranleitungen"><BookOpen aria-hidden="true"/>PDF-Anleitungen</Link>
       <Link href="/wissenswertes" prefetch={false}><CircleHelp aria-hidden="true"/>Wissenswertes</Link>
       <Link href="/fahrzeug-kompatibilitaetscheck"><ShieldCheck aria-hidden="true"/>Fahrzeug-Kompatibilitätscheck</Link>

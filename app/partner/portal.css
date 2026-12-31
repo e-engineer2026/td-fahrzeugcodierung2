@@ -861,3 +861,20 @@ html body main.tdp .tp-calc input[type=range]{display:block;width:100%;height:44
 .tdp #bereiche a:is(:hover,:focus-visible,[aria-current="page"]){background:#103b64;color:white}
 .tdp .tp-tabs{flex-wrap:wrap}
 .tdp .tp-tabs button{white-space:normal}
+
+/* The commission link includes both the amount and its description. */
+.tdp .tp-facts .tp-fee-link {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  gap: 5px;
+}
+.tdp .tp-facts .tp-fee-link span { margin-top: 0; }
+.tdp .tp-facts .tp-fee-link strong { margin-top: 2px; }
+.tdp .tp-facts .tp-fee-link b { font-size:clamp(21px, 5.9vw, 27px); }
+@media (max-width: 700px) {
+  .tdp .tp-facts {margin-bottom:20px}
+  .tdp .tp-facts > div:first-child {display:block}
+}
