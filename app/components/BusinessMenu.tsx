@@ -24,7 +24,7 @@ export default function BusinessMenu() {
       }
     }}>
       <summary className="td-header-icon" aria-label="Unternehmenspartner" title="Unternehmenspartner">
-        <span><Handshake aria-hidden="true" /></span>
+        <span><Building2 aria-hidden="true" /></span>
       </summary>
       <nav aria-label="Unternehmenspartner">
         <a href="/partner"><Handshake aria-hidden="true"/>Unternehmenspartner<ArrowRight aria-hidden="true"/></a>
