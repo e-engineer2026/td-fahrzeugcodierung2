@@ -221,6 +221,7 @@ export function PartnerHead({
       {nav && (
         <nav>
           <a href="#partnerleistungen">Leistungen</a>
+          <a href="#provision">Provision</a>
           <a href="#konditionen">Konditionen</a>
         </nav>
       )}
@@ -232,7 +233,7 @@ function Commission(){
   const [count,setCount]=useState(15);
   const [value,setValue]=useState(85);
   const monthly=count*value*20; // 20 percent of whole euros in cents
-  return <div className="tp-calc">
+  return <div className="tp-calc" id="provision" tabIndex={-1}>
     <div className="tp-kicker">Unverbindliches Beispiel</div>
     <h3>Ihre Vermittlungsprovision</h3>
     <label>Aufträge pro Monat <b>{count}</b>
@@ -268,8 +269,11 @@ export function Offer({ actions, initial, heading="Fahrzeugelektronik für Ihren
       </div>
       <div className="tp-facts">
         <div>
-          <b>20 %</b>
-          <span>Provision auf bezahlte, abgeschlossene Vermittlungen ohne Anfahrt</span>
+          <a className="tp-fee-link" href="#provision">
+            <b>20 % Provision</b>
+            <span>Auf vermittelte, abgeschlossene und bezahlte Leistungen ohne Anfahrt</span>
+            <strong>Provision berechnen ↓</strong>
+          </a>
         </div>
         <div>
           <b>20 km</b>
