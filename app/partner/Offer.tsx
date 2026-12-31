@@ -133,28 +133,29 @@ const items = [
       "Voraussetzung sind ein erreichbarer Wiederherstellungsmodus und passende Software. Hardware-Reparaturen sind ausgeschlossen.",
   },
 ];
-export function Catalog({ select }: { select?: (s: string) => void }) {
-  const [group, change] = useState("Alle");
+export function Catalog({ select, initial="Alle" }: { initial?:string; select?: (s: string) => void }) {
+  const [group, change] = useState(initial);
   return (
     <div id="partnerleistungen" className="tp-catalog">
       <div className="tp-kicker">Leistungskatalog</div>
-      <h2>Was braucht Ihr Fahrzeug?</h2>
+      <h2>Welche Leistung braucht Ihr Betrieb?</h2>
       <p className="tp-sub">{services}</p>
       <div className="tp-tabs" role="group" aria-label="Leistungen filtern">
-        {["Alle", "Werkstatt", "Handel", "Nachrüstung"].map((g) => (
+        {["Alle", "Werkstatt", "Handel", "Geschäftskunden", "Nachrüstung"].map((g) => (
           <button
             type="button"
             aria-pressed={group === g}
             key={g}
             onClick={() => change(g)}
           >
-            {g}
+            {g === "Handel" ? "Autohändler" : g === "Werkstatt" ? "Werkstätten" : g}
           </button>
         ))}
       </div>
       <div className="tp-grid">
         {items
-          .filter((i) => group === "Alle" || i.group === group)
+          .filter((i) => group === "Alle" || i.group === group ||
+            (group === "Geschäftskunden" && ["Fahrzeugdiagnose","Batterie anlernen","Fahrzeugschlüssel","CarPlay & Android Auto","Fehlerspeicher"].includes(i.title)))
           .map(({ icon: Icon, title, price, what, need, limit }) => (
             <article key={title}>
               <div className="tp-row">
@@ -221,6 +222,7 @@ export function PartnerHead({
       {nav && (
         <nav>
           <a href="#partnerleistungen">Leistungen</a>
+          <a href="#provision">Provision</a>
           <a href="#konditionen">Konditionen</a>
         </nav>
       )}
@@ -228,32 +230,51 @@ export function PartnerHead({
     </header>
   );
 }
-export function Offer({ actions }: { actions: ReactNode }) {
+function Commission(){
+  const [count,setCount]=useState(15);
+  const [value,setValue]=useState(85);
+  const monthly=count*value*20; // 20 percent of whole euros in cents
+  return <div className="tp-calc" id="provision" tabIndex={-1}>
+    <div className="tp-kicker">Unverbindliches Beispiel</div>
+    <h3>Ihre Vermittlungsprovision</h3>
+    <label>Aufträge pro Monat <b>{count}</b>
+      <input type="range" min="0" max="50" value={count} onChange={e=>setCount(e.target.valueAsNumber)}/>
+    </label>
+    <label>Ø Auftragswert ohne Anfahrt <b>{value} €</b>
+      <input type="range" min="10" max="500" step="1" value={value} aria-valuetext={value+" Euro"} onChange={e=>setValue(e.target.valueAsNumber)}/>
+    </label>
+    <dl aria-live="polite" aria-atomic="true">
+      <div><dt>Pro Monat</dt><dd>{money(monthly)}</dd></div>
+      <div><dt>Pro Jahr</dt><dd>{money(monthly*12)}</dd></div>
+    </dl>
+    <p>20 % auf vermittelte, abgeschlossene und bezahlte Dienstleistungen. Die Jahresrechnung setzt zwölf gleich starke Monate voraus.</p>
+  </div>
+}
+
+export function Offer({ actions, initial, heading="Fahrzeugelektronik für Ihren Betrieb", intro="TD übernimmt Diagnose, Codierung und Kaufprüfung bei Ihnen vor Ort. Ihre Kunden behalten mit Ihrem Betrieb den vertrauten Ansprechpartner." }: { actions: ReactNode; initial?:string; heading?:string; intro?:string }) {
   return (
     <>
       <div className="tp-hero">
         <img src="/hero-s6-winter.webp" alt="" fetchPriority="high" />
         <div className="tp-copy">
           <div className="tp-kicker">
-            <MapPin size={15} /> Leipzig-Süd · Werkstattpartner
+            <MapPin size={15} /> Leipzig-Süd · Unternehmenspartner
           </div>
-          <h1>
-            Fahrzeugcodierung
-            <br />
-            für Ihren Betrieb
-          </h1>
-          <p>
-            TD Fahrzeugcodierung unterstützt Werkstätten bei Diagnose und
-            Codierung nach dem Einbau. Händler erhalten Kaufprüfungen und
-            Freischaltungen vor der Fahrzeugübergabe.
-          </p>
-          <div className="tp-actions">{actions}</div>
+          <h1>{heading}</h1>
+          <p>{intro}</p>
+          <div className="tp-actions">
+            <a href="#kennenlernen">Kostenloses Kennenlernen</a>
+            {actions}
+          </div>
         </div>
       </div>
       <div className="tp-facts">
         <div>
-          <b>20 %</b>
-          <span>Provision auf abgeschlossene und bezahlte Leistungen</span>
+          <a className="tp-fee-link" href="#provision">
+            <b>20 % Provision</b>
+            <span>Auf vermittelte, abgeschlossene und bezahlte Leistungen ohne Anfahrt</span>
+            <strong>Provision berechnen ↓</strong>
+          </a>
         </div>
         <div>
           <b>20 km</b>
@@ -264,7 +285,28 @@ export function Offer({ actions }: { actions: ReactNode }) {
           <span>Einfache Entfernung, einmal pro Sammeltermin</span>
         </div>
       </div>
-      <Catalog />
+      <nav className="tp-audience" id="bereiche" aria-label="Unternehmenspartner">
+        <a href="/partner/werkstatt" aria-current={initial==="Werkstatt"?"page":undefined}><strong>Werkstätten →</strong><span>Diagnose, Steuergeräte und Nachrüstungen</span></a>
+        <a href="/partner/autohaendler" aria-current={initial==="Handel"?"page":undefined}><strong>Autohändler →</strong><span>Kaufprüfung, Lackdicke und Kilometerstand</span></a>
+        <a href="/partner/geschaeftskunden" aria-current={initial==="Geschäftskunden"?"page":undefined}><strong>Geschäftskunden →</strong><span>Firmenwagen, Fuhrparks und Sammeltermine</span></a>
+      </nav>
+      <div className="tp-benefits">
+        <span><ShieldCheck/>Kundenschutz ohne Abwerbung</span>
+        <span>Keine laufenden Gebühren</span>
+        <span>Keine Mindestabnahme</span>
+      </div>
+      <div className="tp-contact" id="kennenlernen">
+        <div><h2>Kostenlos kennenlernen</h2>
+          <p>Timo Drechsler · 01556 3047044</p>
+          <p>Ohne Registrierung. Nennen Sie bitte Ihren Betrieb und einen Wunschtermin.</p>
+        </div>
+        <div>
+          <a href={"mailto:info@td-fahrzeugcodierung.de?subject="+encodeURIComponent("Kostenloses Kennenlernen im Betrieb")+"&body="+encodeURIComponent("Guten Tag Herr Drechsler,\n\nbitte melden Sie sich für einen kostenlosen Kennenlerntermin.\nBetrieb und Ort: \nTelefon: \nWunschtermin: ")}>Rückruf per E-Mail anfragen ↗</a>
+          <a href={"https://wa.me/4915563047044?text="+encodeURIComponent("Guten Tag Herr Drechsler, wann wäre ein kostenloses Kennenlernen möglich? Betrieb und Ort: ")}>WhatsApp öffnen ↗</a>
+          <a href="tel:+4915563047044">Direkt anrufen</a>
+        </div>
+      </div>
+      <Catalog initial={initial} />
       <div id="konditionen" className="tp-terms">
         <div>
           <div className="tp-kicker">Zusammenarbeit</div>
@@ -295,27 +337,7 @@ export function Offer({ actions }: { actions: ReactNode }) {
             </li>
           </ol>
         </div>
-        <div className="tp-calc">
-          <div className="tp-kicker">Beispielrechnung</div>
-          <h3>Kaufprüfung vor Ort</h3>
-          <dl>
-            {[
-              ["Kaufprüfung", money(inspectionPrice * 100)],
-              ["Anfahrt · 10 km", money(2000)],
-              ["Kundenrechnung", money(inspectionPrice * 100 + 2000)],
-              ["Ihre Provision · 20 %", money(inspectionPrice * 20)],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>
-            Nur der Preis der Dienstleistung zählt für die Provision. Die
-            Anfahrt bleibt außen vor.
-          </p>
-        </div>
+        <Commission />
       </div>
       <div className="tp-faq">
         <h2>Häufige Fragen</h2>
@@ -362,3 +384,4 @@ export function Offer({ actions }: { actions: ReactNode }) {
     </>
   );
 }
+

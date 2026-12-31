@@ -1,7 +1,7 @@
 import {searchServices} from "./lib/searchServices";
 import {series} from "./lib/bmwModels";
 import type { MetadataRoute } from "next";
-import {growthServices,serviceHref,partnerHref} from "./lib/growthServices";
+import {growthServices,serviceHref} from "./lib/growthServices";
 import { seoVehicles, vehiclePath } from "./lib/vehicleSeo";
 import {seoTopics,topicHref} from "./lib/seoTopics";
 import {seoArticles,articleHref} from "./lib/seoArticles";
@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...seoTopics.map(topic=>({url:base+topicHref(topic.slug)})),
     ...seoArticles.map(article=>({url:base+articleHref(article.slug)})),
     ...growthServices.map(service=>({url:base+serviceHref(service.slug)})),
-    {url:base+partnerHref},
+    {url:base+"/partner"}, {url:base+"/partner/werkstatt"}, {url:base+"/partner/autohaendler"}, {url:base+"/partner/geschaeftskunden"},
     { url: base + "/gebrauchtwagencheck-markkleeberg" },
     { url: base + "/ahk-codierung-taucha" },
     { url: base + "/empfehlung" },

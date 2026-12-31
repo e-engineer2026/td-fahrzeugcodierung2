@@ -39,6 +39,13 @@ export default function HomeMenu() {
     {open && <nav id="home-mobile-menu" aria-label="Mobile Navigation" onClick={() => setOpen(false)}>
       {picker}
       <Link href="/"><House aria-hidden="true"/>Startseite</Link>
+      <details className="td-mobile-partners">
+        <summary onClick={e=>e.stopPropagation()}>Unternehmenspartner</summary>
+      <a href="/partner/werkstatt">Werkstätten</a>
+      <a href="/partner/autohaendler">Autohändler</a>
+      <a href="/partner/geschaeftskunden">Geschäftskunden</a>
+      </details>
+      <Link href="/partner/login"><UserRound aria-hidden="true"/>Partner-Login</Link>
       <Link href="/codieranleitungen"><BookOpen aria-hidden="true"/>PDF-Anleitungen</Link>
       <Link href="/wissenswertes" prefetch={false}><CircleHelp aria-hidden="true"/>Wissenswertes</Link>
       <Link href="/fahrzeug-kompatibilitaetscheck"><ShieldCheck aria-hidden="true"/>Fahrzeug-Kompatibilitätscheck</Link>

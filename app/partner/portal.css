@@ -829,3 +829,35 @@ html body main.tdp :is(input, textarea)::placeholder {
   color: var(--hint);
   opacity: 1;
 }
+
+.tdp :is(.tp-benefits,.tp-audience,.tp-contact){display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:22px 0}
+.tdp .tp-benefits span{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:650;color:var(--navy)}
+.tdp .tp-contact{background:#0d3155;color:white;padding:clamp(18px,3vw,32px);border-radius:18px;scroll-margin-top:24px}
+.tdp .tp-contact>div:first-child{flex:1 1 340px}
+.tdp .tp-contact :is(h2,p,a),.tdp .tp-calc :is(label,h3,dt,dd){color:white}
+.tdp .tp-contact p{max-width:48ch;margin-top:8px;color:#dfedff}
+.tdp .tp-contact a,.tdp .tp-audience a{display:block;padding:11px 14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.tdp .tp-contact a:first-child,.tdp .tp-audience a{background:#deefff;color:#07335d;border-radius:10px}
+.tdp .tp-audience a{flex:1 1 250px;text-align:center}
+.tdp .tp-calc label{display:block;margin:12px 0;font-weight:500}
+.tdp .tp-calc label b{display:inline-block;color:#a9dfff;margin-left:6px}
+html body main.tdp .tp-calc input[type=range]{display:block;width:100%;height:44px;padding:0;margin:0;accent-color:#7dcaff;cursor:pointer;background:transparent;border:0}
+.tdp .tp-calc dl div{flex-wrap:wrap}
+.tdp .tp-calc dd{margin:0}
+.tdp .tp-actions{gap:12px}
+.tdp .tp-copy h1{hyphens:auto}
+
+.tdp .tp-facts .tp-fee-link { display:flex; flex-direction:column; color:var(--link,#0654a4); text-decoration:none; border-radius:8px }
+.tdp .tp-fee-link strong { margin-top:6px; font-size:14px; text-decoration:underline; text-underline-offset:3px }
+.tdp .tp-fee-link:hover strong { text-decoration-thickness:2px }
+.tdp #provision { scroll-margin-top:24px }
+.tdp #provision:target { outline:3px solid #399ce9; outline-offset:4px }
+.tdp .tp-head nav { flex-wrap:wrap; justify-content:center }
+.tdp .tp-head nav a { padding:5px }
+
+.tdp #bereiche{scroll-margin-top:24px;align-items:stretch}
+.tdp #bereiche a{display:flex;flex-direction:column;justify-content:center;text-decoration:none;padding:17px;border:1px solid #a9cbea}
+.tdp #bereiche span{margin-top:5px;font-weight:450;font-size:14px}
+.tdp #bereiche a:is(:hover,:focus-visible,[aria-current="page"]){background:#103b64;color:white}
+.tdp .tp-tabs{flex-wrap:wrap}
+.tdp .tp-tabs button{white-space:normal}
