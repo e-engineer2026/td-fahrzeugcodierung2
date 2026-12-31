@@ -39,6 +39,10 @@ export default function HomeMenu() {
     {open && <nav id="home-mobile-menu" aria-label="Mobile Navigation" onClick={() => setOpen(false)}>
       {picker}
       <Link href="/"><House aria-hidden="true"/>Startseite</Link>
+      <Link href="/partner"><House aria-hidden="true"/>Geschäftskunden</Link>
+      <Link href="/partner/werkstatt"><Wrench aria-hidden="true"/>Werkstätten &amp; Nachrüster</Link>
+      <Link href="/partner/autohaendler"><SlidersHorizontal aria-hidden="true"/>Autohändler</Link>
+      <Link href="/partner/login"><UserRound aria-hidden="true"/>Partner-Login</Link>
       <Link href="/codieranleitungen"><BookOpen aria-hidden="true"/>PDF-Anleitungen</Link>
       <Link href="/wissenswertes" prefetch={false}><CircleHelp aria-hidden="true"/>Wissenswertes</Link>
       <Link href="/fahrzeug-kompatibilitaetscheck"><ShieldCheck aria-hidden="true"/>Fahrzeug-Kompatibilitätscheck</Link>

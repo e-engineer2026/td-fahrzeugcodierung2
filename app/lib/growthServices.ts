@@ -17,7 +17,7 @@ export const workshopServices = [
 export const bookablePackages = [...growthServices,...workshopServices];
 export const inspectionPrice = growthServices[0].price;
 export const serviceHref=(slug:string)=>"/leistungen/"+slug;
-export const partnerHref="/werkstatt-partner";
+export const partnerHref="/partner/werkstatt";
 export function serviceWhatsApp(title:string){return "https://wa.me/4915563047044?text="+encodeURIComponent("Hallo, ich interessiere mich für "+title+". Fahrzeug / Baujahr: ");}
 
 // Fixed-price packages are not subject to the coding discount ladder.
