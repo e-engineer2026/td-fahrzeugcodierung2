@@ -103,6 +103,10 @@ export default function Home() {
             </a>
             <nav className="td-footer-services" aria-label="Leistungen und Marken">
               <Link href="/fahrzeuge">Fahrzeuge &amp; Preise</Link>
+              <Link href="/ahk-codierung-taucha">AHK-Codierung für Taucha</Link>
+              <Link href="/gebrauchtwagencheck-markkleeberg">Gebrauchtwagencheck für Markkleeberg</Link>
+              <Link href="/empfehlung">Mit Empfehlung buchen</Link>
+              <Link href="/codieranleitungen/vze-modelle">VZE-Anleitungen nach Modell</Link>
               <Link href="/fahrzeugcodierung-leipzig">Fahrzeugcodierung Leipzig</Link>
               <Link href="/vw-codierung-leipzig">VW</Link>
               <Link href="/audi-codierung-leipzig">Audi</Link>

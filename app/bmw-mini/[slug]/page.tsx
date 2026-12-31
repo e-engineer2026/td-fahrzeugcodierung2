@@ -13,7 +13,7 @@ async function resolve({params}:Props){
 export async function generateMetadata(props:Props){
   const s=await resolve(props);
   const generations=[...new Set(s.rows.map(p=>p.gen))].join(", ");
-  return {title:s.title+" Codierung & Diagnose Leipzig",description:s.title+" in Leipzig-Süd · "+generations+". Funktionen und Einzelpreise nach Generation vergleichen und Termin anfragen.",alternates:{canonical:s.href},openGraph:{title:s.title+" in Leipzig",url:s.href}};
+  return {title:{absolute:s.title+" Codierung & Diagnose Leipzig | TD"},description:s.title+" in Leipzig-Süd · "+generations+". Funktionen und Einzelpreise nach Generation vergleichen und Termin anfragen.",alternates:{canonical:s.href},openGraph:{title:s.title+" in Leipzig",url:s.href}};
 }
 export default async function Page(props:Props){
   const s=await resolve(props);

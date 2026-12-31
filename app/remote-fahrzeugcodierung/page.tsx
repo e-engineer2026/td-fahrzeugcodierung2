@@ -12,7 +12,7 @@ export default function Page() {
   return <SeoServicePage
     eyebrow="Deutschlandweit per Remote"
     title="Remote Fahrzeugcodierung für VW, Audi, Škoda, SEAT & CUPRA"
-    intro="Viele Codierungen und Anpassungen können nach technischer Vorprüfung auch ohne Vor-Ort-Termin durchgeführt werden. Dafür brauchst du ein kompatibles Diagnoseinterface, einen Windows-PC oder Laptop, eine stabile Internetverbindung und die vereinbarte Remote-Software."
+    intro="Viele Codierungen und Anpassungen können bei geeigneter Ausstattung auch ohne Vor-Ort-Termin durchgeführt werden. Dafür brauchst du ein kompatibles Diagnoseinterface, einen Windows-PC oder Laptop, eine stabile Internetverbindung und die vereinbarte Remote-Software."
     benefits={["Deutschlandweit möglich", "Eigenes kompatibles Diagnoseinterface", "Windows-PC/Laptop und stabile Verbindung", "Vorabprüfung von Fahrzeug und Funktion"]}
     detailsTitle="Was du für die Remote-Codierung brauchst"
     details={[

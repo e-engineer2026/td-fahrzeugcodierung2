@@ -43,7 +43,7 @@ export default function Page() {
       { question: "Sind alle aufgeführten VW-Funktionen garantiert möglich?", answer: "Nein. Entscheidend sind Baujahr, Plattform, Steuergeräte, Softwarestand und vorhandene Hardware. Die Machbarkeit wird deshalb vor der Durchführung geprüft." },
       { question: "Kann bei Golf 7 oder Passat B8 mit VCDS codiert werden?", answer: "Viele Anpassungen dieser MQB-Fahrzeuge lassen sich mit VCDS durchführen. Einzelne Funktionen erfordern je nach Steuergerät andere Werkzeuge oder zusätzliche Voraussetzungen." },
       { question: "Was ist bei Golf 8 oder Passat B9 zu beachten?", answer: "Neuere MQB-evo-Fahrzeuge verfügen häufiger über geschützte Anpassungen und neuere Sicherheitsmechanismen. SFD1 kann bei geeigneten Anpassungen berücksichtigt werden. Bei unterstützten SFD2-Modellen findest du die Funktionen mit Einzelpreisen direkt in der Codierliste." },
-      { question: "Kann ich eine VW-Codierung anfragen, die nicht auf der Website steht?", answer: "Ja. Sende Modell, Baujahr und die gewünschte Funktion. Wenn möglich, hilft zusätzlich ein VCDS-Autoscan bei der technischen Vorprüfung." }
+      { question: "Kann ich eine VW-Codierung anfragen, die nicht auf der Website steht?", answer: "Ja. Sende Modell, Baujahr und die gewünschte Funktion. Wenn möglich, hilft zusätzlich ein VCDS-Autoscan bei der technischen Prüfung." }
     ]}
   />;
 }

@@ -21,7 +21,7 @@ export default function Page() {
       "Für unterstützte CUPRA-Modelle sind verfügbare Codierungen und Preise direkt über die Fahrzeugübersicht und den Konfigurator einsehbar."
     ]}
     relatedLinks={[
-      { href: "/fahrzeuge/seat-cupra/cupra-tavascan-kx-codierung", label: "CUPRA Tavascan (KX)", description: "MEB-Diagnose, Softwarestand und technische Vorprüfung für den CUPRA Tavascan." },
+      { href: "/fahrzeuge/seat-cupra/cupra-tavascan-kx-codierung", label: "CUPRA Tavascan (KX)", description: "MEB-Diagnose, Softwarestand und technische Prüfung für den CUPRA Tavascan." },
       { href: "/fahrzeuge/seat-cupra/cupra-formentor-km-codierung", label: "CUPRA Formentor (KM)", description: "Codierungen, SFD1-Hinweise und Diagnose für den CUPRA Formentor." },
       { href: "/fahrzeuge/seat-cupra/cupra-born-k11-codierung", label: "CUPRA Born (K11)", description: "MEB-Codierung und Diagnose für den CUPRA Born." },
       { href: "/assistenzsysteme-codieren-leipzig", label: "CUPRA Assistenzsysteme", description: "Assistenzfunktionen nur bei vorhandener kompatibler Hardware prüfen." },

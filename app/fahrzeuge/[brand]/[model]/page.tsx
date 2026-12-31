@@ -115,7 +115,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
   const profile = vehicle.diagnosticsOnly ? undefined : sfd2Profiles.find(p => p.brand === vehicle.brand && p.model === vehicle.model);
   const contactHref = "/#kontakt";
   const mainActionHref = reviewFirst ? contactHref : vehicleBookingHref(vehicle);
-  const reviewActionLabel = "Diagnose oder Vorprüfung anfragen";
+  const reviewActionLabel = "Diagnose oder Beratung anfragen";
   const years = vehicle.endYear >= 2026 ? `ab ${vehicle.startYear}` : `${vehicle.startYear}–${vehicle.endYear}`;
   const url = `${BASE}/fahrzeuge/${params.brand}/${params.model}`;
   const landing = params.model.startsWith("cupra-")
@@ -250,7 +250,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
           <div>
             <div className="max-w-3xl">
               <div className="text-xs font-bold uppercase tracking-[.16em] text-blue-600">{vehicle.diagnosticsOnly || reviewFirst ? "Verfügbare Leistungen" : "Codiermöglichkeiten"}</div>
-              <h2 className="mt-2 text-3xl font-black">{reviewFirst ? "Diagnose und technische Vorprüfung" : vehicle.diagnosticsOnly ? `Diagnose für ${name}` : `Funktionen für ${name}`}</h2>
+              <h2 className="mt-2 text-3xl font-black">{reviewFirst ? "Diagnose und technische Prüfung" : vehicle.diagnosticsOnly ? `Diagnose für ${name}` : `Funktionen für ${name}`}</h2>
               <p className="mt-3 leading-7 text-slate-600">{vehicle.diagnosticsOnly
                 ? "Für diese Baureihe ist derzeit die Fehlerdiagnose hinterlegt. Codierungen werden erst ergänzt, wenn passende Funktionen für Plattform und Steuergeräte verifiziert sind."
                 : reviewFirst
@@ -282,7 +282,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
 
             <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
               <h2 className="text-2xl font-black">Technische Voraussetzungen beim {name}</h2>
-              {reviewFirst ? <p className="mt-3 leading-7 text-slate-600">Für die Vorprüfung sind Modelljahr, Ausstattung, verbaute Steuergeräte und deren Softwarestand wichtig. Der Auto-Scan hilft uns, den tatsächlichen SFD-Schutz zu prüfen.</p> : <>
+              {reviewFirst ? <p className="mt-3 leading-7 text-slate-600">Für die Prüfung sind Modelljahr, Ausstattung, verbaute Steuergeräte und deren Softwarestand wichtig. Der Auto-Scan hilft uns, den tatsächlichen SFD-Schutz zu prüfen.</p> : <>
               <p className="mt-3 leading-7 text-slate-600">Der {name} gehört zur Plattform {vehicle.platform} und wurde {years} angeboten. Für die {vehicle.diagnosticsOnly ? "Diagnose" : "Codierungen"} sind die tatsächlich verbauten Steuergeräte, der Softwarestand und die vorhandene Hardware maßgeblich. Die nötigen Hardwarevoraussetzungen stehen bei den jeweiligen Funktionen.</p>
               <p className="mt-3 leading-7 text-slate-600">Je nach gewünschter Funktion erfolgt die Umsetzung über Codierung, Anpassung oder Grundeinstellung. Für Remote-Termine brauchst du ein geeignetes Diagnoseinterface und eine stabile Internetverbindung.</p>
               </>}

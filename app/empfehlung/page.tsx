@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Auf Empfehlung bei TD Fahrzeugcodierung | TD Fahrzeugcodierung",
+  title: "Auf Empfehlung buchen",
   description: "Du hast diesen Link bekommen? Wähle eine Leistung oder beschreibe mir direkt, was an deinem Fahrzeug gemacht werden soll.",
   alternates: { canonical: "/empfehlung" },
 };

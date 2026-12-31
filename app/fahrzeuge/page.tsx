@@ -25,7 +25,7 @@ const highlightedModels = [
     href: "/fahrzeuge/audi/q6-e-tron-gf-codierung",
     label: "Audi Q6 e-tron (GF)",
     meta: "PPE · ab 2024",
-    note: "Diagnose & technische Vorprüfung",
+    note: "Diagnose & technische Prüfung",
   },
   {
     href: "/fahrzeuge/skoda/kodiaq-ii-ps-codierung",

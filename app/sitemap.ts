@@ -71,6 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {url:base+"/bmw-mini"},
     ...series.map(s=>({url:base+s.href})),
     ...vehiclePages,
+    { url: base + "/codieranleitungen/vze-modelle" },
     ...guidePages,
     { url: `${base}/anfahrt`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/impressum`, changeFrequency: "yearly", priority: 0.2 },

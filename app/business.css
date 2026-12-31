@@ -83,3 +83,23 @@ body .td-home .td-header .td-desktop-nav>a{display:none}
 
 .td-home .td-header .td-header-inner {margin-left:auto;margin-right:auto}
 @media(max-width:600px){.td-home .td-header .td-header-actions .td-theme-desktop{display:none}}
+
+/* Keep the contact action legible over the hero photo in both themes. */
+body main.td-home .td-hero .td-hero-actions > a.td-quiet-link {
+  color: #fff !important;
+  background: #056044 !important;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 44px;
+  box-shadow: 0 2px 8px #0005;
+}
+body main.td-home .td-hero .td-hero-actions > a.td-quiet-link:hover {
+  background: #034633 !important;
+}
+@media (max-width: 767px) {
+  html:has(.td-glass-bar) { scroll-padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
+  body .td-analytics-panel { padding: 12px; }
+  body .td-analytics-panel p { margin-top: 4px; line-height: 1.35; }
+  body .td-analytics-panel button { min-width: 0; white-space: normal; font-size: 14px; padding: 8px 4px; min-height: 44px; }
+}

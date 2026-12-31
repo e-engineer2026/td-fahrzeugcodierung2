@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = findVzeDraft(slug);
   if (!product) return { robots: { index: false } };
   return {
-    title: `Verkehrszeichenerkennung (VZE) ${product.name} | PDF-Anleitung`,
+    title: { absolute: `VZE codieren · ${product.name} | PDF von TD` },
     description: `PDF-Codieranleitung zur Verkehrszeichenerkennung für ${product.name}: Voraussetzungen, Codierung und Funktionsprüfung.`,
     alternates: { canonical: `/codieranleitungen/vze-modelle/${encodeURIComponent(product.slug)}` },
     robots: { index: true, follow: true },

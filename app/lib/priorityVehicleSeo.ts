@@ -76,7 +76,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
     label: "Škoda Enyaq (5A)",
     title: "Škoda Enyaq Codierung Leipzig | SFD, Diagnose & Anpassungen | TD",
     description: "Škoda Enyaq Codierung in Leipzig: moderne VAG-Elektronik, SFD-relevante Anpassungen, Assistenzfunktionen und Diagnose. Machbarkeit vorab prüfen.",
-    intro: "Beim Škoda Enyaq (5A) sind Softwarestand, Steuergerätearchitektur und Schutzmechanismen besonders relevant. Anpassungen werden deshalb nur nach gezielter technischer Vorprüfung angeboten.",
+    intro: "Beim Škoda Enyaq (5A) sind Softwarestand, Steuergerätearchitektur und Schutzmechanismen besonders relevant. Anpassungen werden deshalb nur nach gezielter technischer Prüfung angeboten.",
     focus: ["SFD-relevante Anpassungen nur bei technischer Freigabe", "Anzeige- und Komfortfunktionen", "Assistenzfunktionen bei vorhandener kompatibler Hardware", "Diagnose und Steuergeräteprüfung"],
   },
   "audi/a4-s4-b9-codierung": {
@@ -117,7 +117,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "audi/e-tron-ge-codierung": {
     label: "Audi e-tron (GE)",
-    title: "Audi e-tron GE Codierung Leipzig | SFD, VAG Diagnose & Anpassungen | TD",
+    title: "Audi e-tron GE Codierung & Diagnose Leipzig | TD",
     description: "Audi e-tron GE Codierung in Leipzig: moderne Steuergeräte, SFD-relevante Anpassungen, Komfort, Assistenzsysteme und Diagnose. Vorab technisch prüfen.",
     intro: "Beim Audi e-tron (GE) sind Softwarestand, Steuergerätegeneration und Schutzmechanismen entscheidend. Deshalb werden Codierungen und Anpassungen vor der Durchführung fahrzeugbezogen geprüft.",
     focus: ["SFD- und softwarestandsabhängige Anpassungen prüfen", "Komfort- und Anzeigeoptionen", "Assistenzsysteme nur bei kompatibler Hardware", "Diagnose und Prüfung der Steuergeräte-Konfiguration"],
@@ -195,8 +195,8 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "seat-cupra/cupra-tavascan-kx-codierung": {
     label: "CUPRA Tavascan (KX)",
     title: "CUPRA Tavascan (KX) Codierung & Diagnose Leipzig | TD",
-    description: "CUPRA Tavascan KX in Leipzig: MEB-Diagnose, Steuergeräte- und Softwareprüfung sowie technische Vorprüfung von Codierwünschen. SFD2-geschützte Änderungen ausgeschlossen.",
-    intro: "Der CUPRA Tavascan (KX) nutzt die MEB-Elektronik einer neuen Fahrzeuggeneration. Deshalb stehen Diagnose, Softwarestand und die Prüfung der konkreten Steuergeräte-Konfiguration im Vordergrund. Codierwünsche werden nur nach technischer Vorprüfung bewertet; SFD2-geschützte Änderungen werden nicht angeboten.",
+    description: "CUPRA Tavascan KX in Leipzig: MEB-Diagnose, Steuergeräte- und Softwareprüfung sowie technische Bewertung von Codierwünschen. SFD2-geschützte Änderungen ausgeschlossen.",
+    intro: "Der CUPRA Tavascan (KX) nutzt die MEB-Elektronik einer neuen Fahrzeuggeneration. Deshalb stehen Diagnose, Softwarestand und die Prüfung der konkreten Steuergeräte-Konfiguration im Vordergrund. Wir prüfen Codierwünsche anhand der Fahrzeugdaten; SFD2-geschützte Änderungen werden nicht angeboten.",
     focus: ["MEB-Steuergeräte und Fehlerspeicher prüfen", "Softwarestand und Fahrzeugkonfiguration erfassen", "Codierwünsche technisch vorprüfen", "Keine SFD2-geschützten Änderungen"],
   },
 
