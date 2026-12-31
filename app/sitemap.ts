@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...seoTopics.map(topic=>({url:base+topicHref(topic.slug)})),
     ...seoArticles.map(article=>({url:base+articleHref(article.slug)})),
     ...growthServices.map(service=>({url:base+serviceHref(service.slug)})),
-    {url:base+"/partner"}, {url:base+"/partner/werkstatt"}, {url:base+"/partner/autohaendler"},
+    {url:base+"/partner"}, {url:base+"/partner/werkstatt"}, {url:base+"/partner/autohaendler"}, {url:base+"/partner/geschaeftskunden"},
     { url: base + "/gebrauchtwagencheck-markkleeberg" },
     { url: base + "/ahk-codierung-taucha" },
     { url: base + "/empfehlung" },

@@ -854,3 +854,10 @@ html body main.tdp .tp-calc input[type=range]{display:block;width:100%;height:44
 .tdp #provision:target { outline:3px solid #399ce9; outline-offset:4px }
 .tdp .tp-head nav { flex-wrap:wrap; justify-content:center }
 .tdp .tp-head nav a { padding:5px }
+
+.tdp #bereiche{scroll-margin-top:24px;align-items:stretch}
+.tdp #bereiche a{display:flex;flex-direction:column;justify-content:center;text-decoration:none;padding:17px;border:1px solid #a9cbea}
+.tdp #bereiche span{margin-top:5px;font-weight:450;font-size:14px}
+.tdp #bereiche a:is(:hover,:focus-visible,[aria-current="page"]){background:#103b64;color:white}
+.tdp .tp-tabs{flex-wrap:wrap}
+.tdp .tp-tabs button{white-space:normal}

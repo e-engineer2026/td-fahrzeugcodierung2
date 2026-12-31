@@ -79,10 +79,10 @@ export default function Home() {
       </div>
     </section>
     <section className="td-container td-biz-card">
-      <h2>Für Werkstätten und Autohändler</h2>
+      <h2>Unternehmenspartner</h2>
       <p>TD übernimmt Diagnose, Codierung und Kaufprüfung direkt in Ihrem Betrieb in Leipzig und Umgebung.</p>
       <strong>20 % Vermittlungsprovision · Keine laufenden Gebühren</strong>
-      <div><a href="/partner">Partner werden →</a><a href="/partner/login">Partner-Login</a></div>
+      <div><a href="/partner#bereiche">Bereich auswählen →</a><a href="/partner/login">Partner-Login</a></div>
     </section>
     <ContactBox homeReviewUrl={googleReview} homeProfileUrl={googleBusiness} />
 
@@ -108,7 +108,7 @@ export default function Home() {
               <Link href="/skoda-codierung-leipzig">Škoda</Link>
               <Link href="/seat-codierung-leipzig">SEAT</Link>
               <Link href="/cupra-codierung-leipzig">CUPRA</Link>
-              <Link href="/partner">Geschäftskunden</Link>
+              <Link href="/partner#bereiche">Unternehmenspartner</Link>
               <Link href="/ratgeber">Ratgeber</Link>
               <Link href="/vcds-codierung-leipzig">VCDS</Link>
               <Link href="/vcp-codierung-leipzig">VCP</Link>

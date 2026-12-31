@@ -141,20 +141,21 @@ export function Catalog({ select, initial="Alle" }: { initial?:string; select?: 
       <h2>Welche Leistung braucht Ihr Betrieb?</h2>
       <p className="tp-sub">{services}</p>
       <div className="tp-tabs" role="group" aria-label="Leistungen filtern">
-        {["Alle", "Werkstatt", "Handel", "Nachrüstung"].map((g) => (
+        {["Alle", "Werkstatt", "Handel", "Geschäftskunden", "Nachrüstung"].map((g) => (
           <button
             type="button"
             aria-pressed={group === g}
             key={g}
             onClick={() => change(g)}
           >
-            {g}
+            {g === "Handel" ? "Autohändler" : g === "Werkstatt" ? "Werkstätten" : g}
           </button>
         ))}
       </div>
       <div className="tp-grid">
         {items
-          .filter((i) => group === "Alle" || i.group === group)
+          .filter((i) => group === "Alle" || i.group === group ||
+            (group === "Geschäftskunden" && ["Fahrzeugdiagnose","Batterie anlernen","Fahrzeugschlüssel","CarPlay & Android Auto","Fehlerspeicher"].includes(i.title)))
           .map(({ icon: Icon, title, price, what, need, limit }) => (
             <article key={title}>
               <div className="tp-row">
@@ -257,7 +258,7 @@ export function Offer({ actions, initial, heading="Fahrzeugelektronik für Ihren
         <img src="/hero-s6-winter.webp" alt="" fetchPriority="high" />
         <div className="tp-copy">
           <div className="tp-kicker">
-            <MapPin size={15} /> Leipzig-Süd · Geschäftskunden
+            <MapPin size={15} /> Leipzig-Süd · Unternehmenspartner
           </div>
           <h1>{heading}</h1>
           <p>{intro}</p>
@@ -284,6 +285,11 @@ export function Offer({ actions, initial, heading="Fahrzeugelektronik für Ihren
           <span>Einfache Entfernung, einmal pro Sammeltermin</span>
         </div>
       </div>
+      <nav className="tp-audience" id="bereiche" aria-label="Unternehmenspartner">
+        <a href="/partner/werkstatt" aria-current={initial==="Werkstatt"?"page":undefined}><strong>Werkstätten →</strong><span>Diagnose, Steuergeräte und Nachrüstungen</span></a>
+        <a href="/partner/autohaendler" aria-current={initial==="Handel"?"page":undefined}><strong>Autohändler →</strong><span>Kaufprüfung, Lackdicke und Kilometerstand</span></a>
+        <a href="/partner/geschaeftskunden" aria-current={initial==="Geschäftskunden"?"page":undefined}><strong>Geschäftskunden →</strong><span>Firmenwagen, Fuhrparks und Sammeltermine</span></a>
+      </nav>
       <div className="tp-benefits">
         <span><ShieldCheck/>Kundenschutz ohne Abwerbung</span>
         <span>Keine laufenden Gebühren</span>
@@ -300,10 +306,6 @@ export function Offer({ actions, initial, heading="Fahrzeugelektronik für Ihren
           <a href="tel:+4915563047044">Direkt anrufen</a>
         </div>
       </div>
-      <nav className="tp-audience" aria-label="Geschäftsbereiche">
-        <a href="/partner/werkstatt">Werkstätten und Nachrüster →</a>
-        <a href="/partner/autohaendler">Autohändler →</a>
-      </nav>
       <Catalog initial={initial} />
       <div id="konditionen" className="tp-terms">
         <div>
