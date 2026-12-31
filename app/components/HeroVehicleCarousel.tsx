@@ -5,25 +5,43 @@ import { openSelectedBooking } from "../lib/bookingShortcut";
 import { useEffect, useRef, useState } from "react";
 import { vehicles as catalog } from "../data/catalog";
 import { homeVehiclePreviewEvent, homeVehicleUpdatedEvent, resolveHomeVehicleSelection, type HomeVehicleSelection } from "../lib/homeVehicleSelection";
-import { vehicleHeroImage, type VehicleHeroImage } from "../lib/vehicleHero";
+import { vehicleHeroImage } from "../lib/vehicleHero";
 
 const vehicles = [
-  { src: "/hero-s6-winter.webp", brand: "Audi", label: "Audi S6 C8", alt: "Blauer Audi S6 C8 Avant mit S6-Emblem, TD-Schriftzug und eingeschalteten Scheinwerfern" },
-  { src: "/hero-rs6-winter.webp", brand: "Audi", label: "Audi RS 6 C8", alt: "Roter Audi RS 6 Avant mit TD-Schriftzug vor winterlichen Bäumen" },
+  { src: "/hero-s6-winter.webp", brand: "Audi", label: "Audi S6 C8", alt: "Audi S6 C8 Avant mit S6-Emblem, TD-Schriftzug und eingeschalteten Scheinwerfern" },
+  { src: "/hero-rs6-winter.webp", brand: "Audi", label: "Audi RS 6 C8", alt: "Audi RS 6 Avant mit TD-Schriftzug vor winterlichen Bäumen" },
 ];
 
-const sportVariants: Array<{ model: string; from: number; until: number; src: string; label: string }> = [
-  { model: "A3 / S3 8V", from: 2017, until: 2020, src: "/vehicle-images/sport/audi-s3-8v-scene.webp", label: "Blauer Audi S3 8V" },
-  { model: "A4 / S4 B9", from: 2016, until: 2019, src: "/vehicle-images/colorized/audi-s4-b9-sport.webp", label: "Blauer Audi S4 B9 Avant" },
-  { model: "A5 / S5 F5", from: 2020, until: 2023, src: "/vehicle-images/sport/audi-rs5-f5-scene.webp", label: "Grüner Audi RS5 F5 Sportback" },
-  { model: "A6 / S6 C8", from: 2020, until: 2026, src: "/vehicle-images/colorized/audi-rs6-c8-sport.webp", label: "Roter Audi RS6 C8 Avant" },
-  { model: "A7 / S7 4K", from: 2020, until: 2026, src: "/vehicle-images/sport/audi-rs7-4k-scene.webp", label: "Roter Audi RS7 4K Sportback" },
-  { model: "A8 D4 (4H)", from: 2014, until: 2017, src: "/vehicle-images/sport/audi-s8-d4-scene.webp", label: "Schwarzer Audi S8 D4" },
-];
-function sportImage(choice: HomeVehicleSelection | null): VehicleHeroImage | null {
-  if (!choice || choice.brand !== "Audi" || !choice.year) return null;
-  const match = sportVariants.find((item) => item.model === choice.model && choice.year >= item.from && choice.year <= item.until);
-  return match ? { src: match.src, label: match.label, alt: `${match.label} als beispielhafte Modellillustration` } : null;
+const examples: Record<string,string> = {
+  Volkswagen:"Golf 8 (CD)", Audi:"A4 / S4 B9", "Škoda":"Octavia 3 5E",
+  SEAT:"SEAT Leon 5F", CUPRA:"CUPRA Ateca KH7"
+};
+
+// The catalogue scenes place the car on the right. Keep neutral highlights,
+// tyres and shadows by transferring chroma while retaining tonal detail.
+function paint(data: Uint8ClampedArray, width:number, height:number, hex:string) {
+  const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  const low=Math.min(...rgb), span=Math.max(...rgb)-low;
+  if(!span)return;
+  const [red,green,blue]=rgb.map(c=>(c-low)/span);
+  const clamp=(n:number)=>Math.min(1,Math.max(0,n));
+  for(let y=Math.floor(height*.19);y<height*.91;y++){
+    const v=y/height;
+    const edge=clamp((v-.19)*16)*clamp((.91-v)*20);
+    for(let x=Math.floor(width*.24);x<width*.99;x++){
+      const i=(y*width+x)*4, r=data[i],g=data[i+1],b=data[i+2];
+      const min=Math.min(r,g,b), max=Math.max(r,g,b), diff=max-min;
+      if(diff<10)continue;
+      const weight=edge*clamp((x/width-.24)*12)*clamp((diff-10)/26)*clamp((diff/max-.14)*6);
+      if(!weight)continue;
+      const strength=span/(span+low);
+      const base=min+diff*(1-strength)*.5;
+      const chroma=diff*strength;
+      data[i]=r+(base+red*chroma-r)*weight;
+      data[i+1]=g+(base+green*chroma-g)*weight;
+      data[i+2]=b+(base+blue*chroma-b)*weight;
+    }
+  }
 }
 
 export default function HeroVehicleCarousel() {
@@ -40,40 +58,69 @@ export default function HeroVehicleCarousel() {
     return ()=>window.clearTimeout(timer);
   },[heroReady,secondReady]);
   const [selection, setSelection] = useState<HomeVehicleSelection | null>(null);
-  const [photos, setPhotos] = useState<VehicleHeroImage[]>([]);
-  const [shownSrc, setShownSrc] = useState<string | null>(null);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const wantedSrc = useRef<string | null>(null);
-  const loadedSources = useRef(new Set<string>());
-  const failedSources = useRef(new Set<string>());
-  const requested = vehicleHeroImage(selection);
-  const sport = sportImage(selection);
-  // Keep the last loaded vehicle visible until the newly requested image is ready.
-  const hasSelectedPhoto = Boolean(shownSrc && photos.some((photo) => photo.src === shownSrc));
-  const showDefault = !hasSelectedPhoto && (!selection || Boolean(requested && failedSrc !== requested.src));
+  const [make,setMake]=useState("");
+  const [accent,setAccent]=useState("");
+  const [photo,setPhoto]=useState<{src:string;url:string;alt:string}|null>(null);
+  const shownSrc=photo?.src;
+  const hasSelectedPhoto=Boolean(photo);
+  const showDefault=!photo;
+  useEffect(()=>{
+    const sync=()=>{
+      const pressed=document.querySelector<HTMLElement>('.td-home .td-makes button[aria-pressed=true] [data-make]');
+      setMake(pressed?.dataset.make || "");
+      setAccent(getComputedStyle(document.documentElement).getPropertyValue("--selected-brand").trim());
+    };
+    const observer=new MutationObserver(sync);
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    const picker=document.querySelector(".td-home .td-makes");
+    if(picker)observer.observe(picker,{attributes:true,subtree:true,attributeFilter:["aria-pressed"]});
+    const media=window.matchMedia("(prefers-color-scheme: dark)");
+    media.addEventListener("change",sync);
+    sync();
+    const update=(event:Event)=>setSelection(resolveHomeVehicleSelection((event as CustomEvent<unknown>).detail,catalog));
+    window.addEventListener(homeVehiclePreviewEvent,update);
+    window.addEventListener(homeVehicleUpdatedEvent,update);
+    return ()=>{
+      observer.disconnect();
+      media.removeEventListener("change",sync);
+      window.removeEventListener(homeVehiclePreviewEvent,update);
+      window.removeEventListener(homeVehicleUpdatedEvent,update);
+    };
+  },[]);
+  const brand=make==="SEAT"||make==="CUPRA"?"SEAT / CUPRA":make;
+  const requested=vehicleHeroImage(selection || (make ? {brand,model:examples[make]} : null));
+  useEffect(()=>{
+    if(!requested){setPhoto(null);return;}
+    const source=new window.Image();
+    const {src,label}=requested;
+    let cancelled=false;
+    source.onload=()=>{
+      if(cancelled)return;
+      let url=src;
+      if(/^#[0-9a-f]{6}$/i.test(accent)){
+        try {
+          const canvas=document.createElement("canvas");
+          const w=canvas.width=Math.min(1920,source.naturalWidth);
+          const h=canvas.height=Math.round(source.naturalHeight*w/source.naturalWidth);
+          const ctx=canvas.getContext("2d");
+          if(ctx){
+            ctx.drawImage(source,0,0,w,h);
+            const frame=ctx.getImageData(0,0,w,h);
+            paint(frame.data,w,h,accent);
+            ctx.putImageData(frame,0,0);
+            url=canvas.toDataURL("image/webp",.94);
+          }
+        } catch { /* Keep the original image when canvas access is unavailable. */ }
+      }
+      setPhoto({src,url,alt:label+" · Modellabbildung"});
+    };
+    source.onerror=()=>{if(!cancelled)setPhoto(null)};
+    source.src=src;
+    return ()=>{cancelled=true;};
+  },[requested?.src,requested?.label,accent]);
 
   useEffect(() => {
-    const synchronize = (event: Event) => {
-      const choice = resolveHomeVehicleSelection((event as CustomEvent<unknown>).detail, catalog);
-      const image = vehicleHeroImage(choice);
-      const variant = image ? sportImage(choice) : null;
-      wantedSrc.current = image?.src ?? null;
-      setSelection(choice);
-      setFailedSrc(image && failedSources.current.has(image.src) ? image.src : null);
-      if (!image) { if (choice?.year) setShownSrc(null); return; }
-      setPhotos((previous) => { const next = [...previous]; for (const photo of [image, variant]) if (photo && !next.some((item) => item.src === photo.src)) next.push(photo); return next; });
-      if (loadedSources.current.has(image.src)) setShownSrc(image.src);
-    };
-    window.addEventListener(homeVehiclePreviewEvent, synchronize);
-    window.addEventListener(homeVehicleUpdatedEvent, synchronize);
-    return () => {
-      window.removeEventListener(homeVehiclePreviewEvent, synchronize);
-      window.removeEventListener(homeVehicleUpdatedEvent, synchronize);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!heroReady || selection || shownSrc) return;
+    if (!heroReady || make || selection || shownSrc) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
     const schedule = () => {
@@ -88,29 +135,7 @@ export default function HeroVehicleCarousel() {
       document.removeEventListener("visibilitychange", schedule);
       preference.removeEventListener("change", schedule);
     };
-  }, [active, selection, shownSrc, heroReady]);
-
-  useEffect(() => {
-    if (!requested || !sport) return;
-    const mainSrc = requested.src;
-    const sportSrc = sport.src;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: number | undefined;
-    const schedule = () => {
-      window.clearInterval(timer);
-      if (!document.hidden && !preference.matches) timer = window.setInterval(() => {
-        setShownSrc((current) => {
-          if (current === mainSrc && loadedSources.current.has(sportSrc) && !failedSources.current.has(sportSrc)) return sportSrc;
-          if (current === sportSrc && loadedSources.current.has(mainSrc)) return mainSrc;
-          return current;
-        });
-      }, 5000);
-    };
-    schedule();
-    document.addEventListener("visibilitychange", schedule);
-    preference.addEventListener("change", schedule);
-    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", schedule); preference.removeEventListener("change", schedule); };
-  }, [requested?.src, sport?.src]);
+  }, [active, make, selection, shownSrc, heroReady]);
 
   return <><div className="td-hero-picture" data-wall-scene={hasSelectedPhoto ? "selected" : String(active)} data-selected-model={selection?.model || ""} data-image-src={hasSelectedPhoto ? shownSrc : showDefault ? vehicles[active].src : ""}>
     <div className="td-snowfall" aria-hidden="true"><span className="td-snowfall-near" /><span className="td-snowfall-far" /></div>
@@ -133,13 +158,10 @@ export default function HeroVehicleCarousel() {
       {(index === 0 || secondReady || active === index) && <Image src={vehicle.src} alt={vehicle.alt} fill unoptimized preload={index === 0} loading={index === 0 ? undefined : "lazy"} sizes="100vw" onLoad={index === 0 ? () => setHeroReady(true) : undefined} onError={index === 0 ? () => { setHeroReady(true); setActive(1); } : undefined} />}
       {(index === 0 || secondReady || active === index) && <div className="td-reflection" aria-hidden="true"><Image src={vehicle.src} alt="" fill unoptimized sizes="100vw" /></div>}
     </div>)}
-    {photos.map((photo) => <div key={`selected-${photo.src}`} className={`td-hero-slide td-hero-model-photo${hasSelectedPhoto && shownSrc === photo.src ? " is-active" : ""}`} aria-hidden={!hasSelectedPhoto || shownSrc !== photo.src}>
-      <Image src={photo.src} alt={photo.alt} fill unoptimized sizes="100vw" loading="eager" onLoad={() => {
-        loadedSources.current.add(photo.src);
-        if (wantedSrc.current === photo.src) setShownSrc(photo.src);
-      }} onError={() => { failedSources.current.add(photo.src); if (wantedSrc.current === photo.src) { setFailedSrc(photo.src); setShownSrc(null); } }} />
-      {shownSrc===photo.src && <div className="td-reflection" aria-hidden="true"><Image src={photo.src} alt="" fill unoptimized sizes="100vw" /></div>}
-    </div>)}
+    {photo && <div key={photo.src} className="td-hero-slide td-hero-model-photo is-active">
+      <Image src={photo.url} alt={photo.alt} fill unoptimized sizes="100vw" loading="eager" />
+      <div className="td-reflection" aria-hidden="true"><Image src={photo.url} alt="" fill unoptimized sizes="100vw" /></div>
+    </div>}
 
   </div>
   {!selection?.model && <button type="button" className="td-sfd-stamp td-remote-stamp" aria-haspopup="dialog" onClick={showRemote}>
