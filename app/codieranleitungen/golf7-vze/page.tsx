@@ -12,7 +12,7 @@ import { readGuidePdf } from "../../lib/guideDocuments";
 import { notFound } from "next/navigation";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Golf 7 Verkehrszeichenerkennung · PDF-Dokument | TD Fahrzeugcodierung",
+  title: "Golf 7 Verkehrszeichenerkennung · PDF",
   description: "Technische Prüfunterlagen für Verkehrszeichenerkennung (VZE) am VW Golf 7 / 7.5.",
   alternates: { canonical: "/codieranleitungen/golf7-vze" },
   robots: { index: true, follow: true },
