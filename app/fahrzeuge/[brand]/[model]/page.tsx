@@ -123,6 +123,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
     : brandLanding(vehicle.brand);
   const guides = vehicle.diagnosticsOnly ? [] : await vehicleGuides(params.brand, params.model);
   const livePrices=await readLivePrices().catch(()=>null);
+  const diagnosisPrice=livePrices?pricePackages(growthServices,livePrices).find(service=>service.slug==="fahrzeugdiagnose-leipzig")?.price:undefined;
   const exampleYear = Math.min(vehicle.endYear, 2023);
   const serviceCodings = reviewFirst || !livePrices ? [] : priceCodings(vehicleSpecificCodings(vehicle, exampleYear, Boolean(vehicle.sfd1From && exampleYear >= vehicle.sfd1From), false),livePrices).filter((coding) => coding.id !== "vehicle-diagnose");
   const catalogs = [
@@ -258,7 +259,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
                     ? "Wähle dein Baujahr und die passenden Funktionen im Konfigurator. Dort siehst du die Einzelpreise und den Gesamtpreis inklusive Rabatt und kannst deinen Termin direkt buchen."
                     : "Die Beispiele gelten für unterstützte Ausstattungen bis Baujahr 2023. Wähle dein genaues Baujahr im Konfigurator. Die angezeigten Hardwarevoraussetzungen sind zu beachten. Preise gelten je ausgewählter Funktion. Mehrere Codierungen werden auf der Hauptseite automatisch nach der aktuellen Rabattstaffel zusammengefasst."}</p>
             </div>
-            {vehicle.diagnosticsOnly && <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 leading-7 text-slate-700">Fehlerspeicher auslesen und Steuergeräte prüfen: <strong>39 €</strong>. Für den Audi Q6 e-tron (PPE) sind noch keine Codierungen zur Auswahl freigegeben.</div>}
+            {vehicle.diagnosticsOnly && <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 leading-7 text-slate-700">Fehlerspeicher auslesen und Steuergeräte prüfen{diagnosisPrice!==undefined?<>: <strong>{diagnosisPrice} €</strong></>:" – Preis derzeit nicht verfügbar"}. Für den Audi Q6 e-tron (PPE) sind noch keine Codierungen zur Auswahl freigegeben.</div>}
             {catalogs.map(({label, entries}) => <div key={label} className="mt-8 space-y-9">
               {label && <h3 className="text-2xl font-black">{label}</h3>}
               {codingGroups.map((group) => {
@@ -289,7 +290,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
 
             <div className="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:p-6">
               <h3 className="text-xl font-black">{reviewFirst ? "Fehlerdiagnose" : "Fehlerdiagnose ebenfalls möglich"}</h3>
-              <p className="mt-2 leading-7 text-slate-700">Steuergeräte auslesen, Fehlerspeicher prüfen und das Fehlerbild vorbewerten – aktuell für 39 €.</p>
+              <p className="mt-2 leading-7 text-slate-700">Steuergeräte auslesen, Fehlerspeicher prüfen und das Fehlerbild vorbewerten{diagnosisPrice!==undefined?" – aktuell für "+diagnosisPrice+" €":""}.</p>
             </div>
           </div>
 

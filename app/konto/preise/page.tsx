@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {notFound} from "next/navigation";
+import {notFound,redirect} from "next/navigation";
+import {auth} from "@clerk/nextjs/server";
 import {isGuideAdmin} from "../../lib/guideAdmin";
 import {adminPriceCatalog} from "../../lib/livePriceCatalog";
 import {priceRecords} from "../../lib/livePriceDb";
@@ -10,6 +11,8 @@ export const dynamic="force-dynamic";
 export const maxDuration=120;
 export const metadata:Metadata={title:"Interne Preisverwaltung",robots:{index:false,follow:false,noarchive:true}};
 export default async function PriceManagement(){
+  const {userId}=await auth();
+  if(!userId)redirect("/sign-in?redirect_url=%2Fkonto%2Fpreise");
   if(!(await isGuideAdmin()))notFound();
   const production=process.env.VERCEL_ENV==="production";
   const records=await priceRecords().catch(()=>null);

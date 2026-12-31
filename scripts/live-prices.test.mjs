@@ -58,3 +58,5 @@ test("generated catalog covers real prices and all manufacturer catalogs",()=>{
   assert.ok(rows.some(r=>r.name==="Ambientebeleuchtung – Farben erweitern bis zu 10"&&r.base===29));
   assert.ok(rows.some(r=>r.name==="Schlüssel anlernen – VW Polo 9N"));
 });
+
+test("vehicle pages do not contain outdated hardcoded diagnosis prices",()=>{const page=read("app/fahrzeuge/[brand]/[model]/page.tsx");assert.doesNotMatch(page,/39\s?€/);assert.ok(page.includes("diagnosisPrice"));});
