@@ -67,7 +67,7 @@ dialog::backdrop{background:#030912b3}
 </style>
 <header><div class="inner"><a class="logo" href="#"><img src="td-logo-status.webp" alt="TD"><div>Fahrzeugcodierung<small>BMW & MINI · Leipzig-Süd</small></div></a><a id="bag" class="btn" style="margin:0" aria-label="Warenkorb" href="#vehicle">Auswahl · 0</a></div></header>
 <div class="hero"><div class="eyebrow">Fahrzeugcodierung · Leipzig</div><h1>BMW & MINI<br> <span>Codierung.</span></h1><p>Licht, Komfort und Anzeigen individuell einstellen.</p></div>
-<main><details class="glass"><summary>Service &amp; Diagnose <small>Diagnose · 39 €</small></summary><p>Fahrzeugdiagnose mit Auswertung · 39 €</p><p>Weitere Leistungen und Preise findest du nach Auswahl deines Fahrzeugs.</p><a class="accent" href="#vehicle">Fahrzeug auswählen →</a></details>
+<main><details class="glass"><summary>Service &amp; Diagnose <small>Diagnose · <span data-td-diagnose-price>Preis wird geladen</span></small></summary><p>Fahrzeugdiagnose mit Auswertung · <span data-td-diagnose-price>Preis wird geladen</span></p><p>Weitere Leistungen und Preise findest du nach Auswahl deines Fahrzeugs.</p><a class="accent" href="#vehicle">Fahrzeug auswählen →</a></details>
 <section id="vehicle"><div class="steps"><b class="active"><span>1</span>Fahrzeug</b><i></i><b><span>2</span>Leistung</b><i></i><b><span>3</span>Termin</b></div>
 <button hidden id="last"></button><h2>Wähle deine Marke</h2><div class="grid"><button id="bmw" aria-pressed="false"><i class="round"></i>BMW</button><button id="mini" aria-pressed="false"><i class="wings"></i>MINI</button></div>
 <div class="fields"><label>Modellreihe<select disabled id="series"><option value="">Modell wählen</option></select></label><label>Generation / System<select disabled id="model"><option value="">Generation wählen</option></select></label><label>Baujahr<select id="year" disabled><option value="">Jahr …</option></select></label></div>
@@ -337,6 +337,37 @@ try{
 }catch{}
 lastButton();
 $('last').onclick=()=>{if(!last)return;make(last.brand);$('series').value=last.series;generations();$('model').value=last.model;years();$('year').value=last.year;reset();$('choices').scrollIntoView()};
+// Keep published prices and enquiry totals in sync with the central administration.
+const priceCatalog="BMW / MINI";
+const basePrices=items.map(entry=>[...entry]);
+let pricingReady=false,pricingError=false;
+let priceRequest;
+async function refreshPrices(){
+ if(priceRequest)priceRequest.abort();
+ const current=new AbortController();priceRequest=current;
+ try{
+  const response=await fetch('/api/service-prices',{cache:'no-store',signal:current.signal});
+  if(!response.ok)throw Error('prices unavailable');
+  const data=await response.json();
+  if(!data.prices||typeof data.prices!=='object'||Array.isArray(data.prices))throw Error('invalid prices');
+  if(current.signal.aborted)return;
+  let changed=!pricingReady;
+  basePrices.forEach((base,i)=>{
+   const key=JSON.stringify(['brand',priceCatalog,base[1],base[2],base[4]]);
+   const value=Object.prototype.hasOwnProperty.call(data.prices,key)?data.prices[key]:null;
+   const price=Number.isInteger(value)&&value>=1&&value<=9999?value:base[2];
+   if(items[i][2]!==price){items[i][2]=price;changed=true}
+  });
+  pricingReady=true;pricingError=false;
+  document.querySelectorAll('[data-td-diagnose-price]').forEach(el=>{el.textContent=items.find(entry=>entry[1]==='Fahrzeugdiagnose mit Auswertung')[2]+' €'});
+  if(changed){render();sum()}
+ }catch{
+  if(current.signal.aborted)return;
+  pricingReady=false;pricingError=true;
+  document.querySelectorAll('[data-td-diagnose-price]').forEach(el=>{el.textContent='Preis derzeit nicht verfügbar'});
+  render();sum();
+ }
+}
 function needsCheck(i){return profile()?.check?.includes(i) || (profile()?.series==='i3' && i===87)}
 function noteFor(i){
  const extra=profile()?.series==='i3' && i===87 ? 'Nur bei Fahrzeugen mit Range Extender.' : needsCheck(i) ? 'Verfügbarkeit vorab am Fahrzeug prüfen. Preis nur bei Durchführung.' : '';
@@ -356,6 +387,7 @@ function render(){
  [...$('tiles').children].forEach((el,i)=>el.onclick=()=>{tab=i;render();$('list').scrollIntoView()});
  $('list').hidden=!ready;
  if(!ready){$('list').innerHTML='';return}
+ if(!pricingReady){$('list').innerHTML='<p role="status">'+(pricingError?'Preise derzeit nicht verfügbar. Bitte Seite neu laden.':'Aktuelle Preise werden geladen …')+'</p>';return}
  let html='<div class="eyebrow">'+car()+'</div><h2>'+tabs[tab][0]+'</h2>';
  if(tab===1||tab===3){
   html+='<p>Welche '+(tab===1?'Nachrüstung':'Anleitung')+' interessiert dich?</p><a class="btn" href="'+wa('Hallo, ich suche für '+car()+' eine '+tabs[tab][0]+'. Mein Wunsch: ')+'">Per WhatsApp anfragen →</a>';
@@ -389,6 +421,7 @@ $('list').querySelectorAll('[data-note]').forEach(el=>el.onclick=()=>{const x=it
 $('list').querySelectorAll('input').forEach(el=>el.onchange=()=>{const i=+el.dataset.item;if(!Number.isInteger(i))return;if(el.checked){chosen.add(i)}else chosen.delete(i);sum()})
 }
 function sum(){
+ if(!pricingReady){$('cart').hidden=true;$('cart').innerHTML='';$('bag').textContent='Auswahl';$('bag').href=$('next').href='#vehicle';$('next').textContent='Termin';$('wa').href=wa('Hallo, ich möchte einen Termin anfragen. '+($('year').value?car():priceCatalog));return;}
 let raw=0,extra=0,lines=[];for(const i of chosen){const x=items[i];if(x[0])extra+=x[2];else raw+=x[2];lines.push(x[1]+(needsCheck(i)?' (auf Anfrage)':'')+' · '+x[2]+' €')}
 const goal=[50,100,150,200].find(n=>raw<n),rate=raw<50?0:raw<100?10:raw<150?15:raw<200?20:25,total=([...chosen].some(needsCheck)?'Richtpreis ':'')+money(extra+raw*(1-rate/100)),n=chosen.size;
 document.querySelectorAll('.steps b').forEach((el,i)=>el.classList.toggle('active',i===(n?2:$('year').value?1:0)));
@@ -408,4 +441,5 @@ if(requested){
  $('model').value=modelKey(requested);
  years();
 }
+refreshPrices();window.addEventListener('focus',refreshPrices);window.setInterval(refreshPrices,30000);
 </script></html>

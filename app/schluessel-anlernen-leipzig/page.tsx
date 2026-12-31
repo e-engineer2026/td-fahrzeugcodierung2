@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
+import {readLivePrices} from "../lib/livePriceDb";
+import {manualPriceOffers,manualPriceKey,livePrice} from "../lib/livePriceKeys";
+export const dynamic="force-dynamic";
 
 export const metadata: Metadata = {
   title:{absolute:"Schlüssel anlernen & Wegfahrsperre Leipzig | VAG | TD"},
@@ -8,7 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/schluessel-anlernen-leipzig" },
 };
 
-export default function Page() {
+export default async function Page() {
+  const prices=await readLivePrices().catch(()=>null);
+  const [pin,key]=manualPriceOffers.map(item=>livePrice(prices??{},manualPriceKey(item.slug),item.price));
   return (
     <SeoServicePage
       eyebrow="Wegfahrsperre · Leipzig-Süd"
@@ -25,7 +30,7 @@ export default function Page() {
       detailsTitle="PIN auslesen und Schlüssel anlernen"
       details={[
         "Bei geeigneten älteren VAG-Fahrzeugen kann zunächst der PIN/Login der Wegfahrsperre ausgelesen und anschließend ein kompatibler Transponderschlüssel angelernt werden. Die Möglichkeiten hängen von Modell, Baujahr und Wegfahrsperren-Generation ab; bei späteren oder geschützten Systemen ist das Auslesen nicht immer möglich.",
-        "Als Preisbeispiel für einen VW Polo 9N: PIN/Login auslesen 19 €, Schlüssel anlernen 29 €. Wenn beides erforderlich ist, beträgt der Gesamtpreis 48 €. Für andere Fahrzeuge klären wir den Aufwand vorab anhand der Fahrzeugdaten.",
+        prices?`Als Preisbeispiel für einen VW Polo 9N: PIN/Login auslesen ${pin} €, Schlüssel anlernen ${key} €. Wenn beides erforderlich ist, beträgt der Gesamtpreis ${pin+key} €. Für andere Fahrzeuge klären wir den Aufwand vorab anhand der Fahrzeugdaten.`:"Aktuelle Preise bitte anhand der Fahrzeugdaten anfragen.",
         "Bitte bring alle vorhandenen Fahrzeugschlüssel und den anzulernenden, zum Fahrzeug passenden Schlüssel mit. Je nach Wegfahrsperren-System müssen vorhandene Schlüssel beim Anlernvorgang erneut berücksichtigt werden. Die Funkfernbedienung für die Zentralverriegelung ist eine separate Funktion und nicht automatisch im Wegfahrsperren-Anlernen enthalten.",
         "Für eine Vorprüfung benötigen wir Marke, Modell, Baujahr und – wenn bekannt – die Wegfahrsperren-Generation. Eine FIN kannst du zur genaueren Zuordnung ebenfalls mitsenden. Der Termin findet nach Vereinbarung in Leipzig-Süd statt."
       ]}
@@ -41,7 +46,7 @@ export default function Page() {
         },
         {
           question: "Was kostet das Anlernen eines Schlüssels?",
-          answer: "Beim VW Polo 9N kostet das PIN/Login-Auslesen 19 € und das Anlernen des Schlüssels 29 €. Für andere Fahrzeuge stimmen wir den Preis nach Prüfung der Fahrzeugdaten ab.",
+          answer: prices?`Beim VW Polo 9N kostet das PIN/Login-Auslesen ${pin} € und das Anlernen des Schlüssels ${key} €. Für andere Fahrzeuge stimmen wir den Preis nach Prüfung der Fahrzeugdaten ab.`:"Aktuelle Preise bitte anhand der Fahrzeugdaten anfragen.",
         },
         {
           question: "Muss ich alle Schlüssel mitbringen?",

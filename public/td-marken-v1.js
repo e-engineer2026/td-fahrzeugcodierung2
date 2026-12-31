@@ -77,6 +77,37 @@ const batteryNotes={
  Toyota:'Bei geeigneten Varianten initialisieren wir nach dem Wechsel die gespeicherten Stromwerte.'
 };
 items.push([2,'Batterie anlernen',35,batteryNotes[profiles[0].brand]+' Nur 12-V-Batterien. Keine Hochvoltarbeiten.','Service']);
+// Keep published prices and enquiry totals in sync with the central administration.
+const priceCatalog=profiles[0].brand;
+const basePrices=items.map(entry=>[...entry]);
+let pricingReady=false,pricingError=false;
+let priceRequest;
+async function refreshPrices(){
+ if(priceRequest)priceRequest.abort();
+ const current=new AbortController();priceRequest=current;
+ try{
+  const response=await fetch('/api/service-prices',{cache:'no-store',signal:current.signal});
+  if(!response.ok)throw Error('prices unavailable');
+  const data=await response.json();
+  if(!data.prices||typeof data.prices!=='object'||Array.isArray(data.prices))throw Error('invalid prices');
+  if(current.signal.aborted)return;
+  let changed=!pricingReady;
+  basePrices.forEach((base,i)=>{
+   const key=JSON.stringify(['brand',priceCatalog,base[1],base[2],base[4]]);
+   const value=Object.prototype.hasOwnProperty.call(data.prices,key)?data.prices[key]:null;
+   const price=Number.isInteger(value)&&value>=1&&value<=9999?value:base[2];
+   if(items[i][2]!==price){items[i][2]=price;changed=true}
+  });
+  pricingReady=true;pricingError=false;
+  
+  if(changed){render();sum()}
+ }catch{
+  if(current.signal.aborted)return;
+  pricingReady=false;pricingError=true;
+  
+  render();sum();
+ }
+}
 function needsCheck(i){return i===batteryId}
 function noteFor(i){return items[i][3]}
 function line(i){
@@ -93,9 +124,10 @@ function render(){
  [...$('tiles').children].forEach((el,i)=>el.onclick=()=>{tab=i;render();$('list').scrollIntoView()});
  $('list').hidden=!ready;
  if(!ready){$('list').innerHTML='';return}
+ if(!pricingReady){$('list').innerHTML='<p role="status">'+(pricingError?'Preise derzeit nicht verfügbar. Bitte Seite neu laden.':'Aktuelle Preise werden geladen …')+'</p>';return}
  let html='<div class="eyebrow">'+car()+'</div><h2>'+tabs[tab][0]+'</h2>';
  if(tab===2){
-  html+=line(batteryId)+'<p class="model-help">Nur bei erforderlichem Anlernen der 12-V-Batterie. Wir prüfen die Ausstattung vorab. 35 € nur bei Durchführung.</p>';
+  html+=line(batteryId)+'<p class="model-help">Nur bei erforderlichem Anlernen der 12-V-Batterie. Wir prüfen die Ausstattung vorab. '+items[batteryId][2]+' € nur bei Durchführung.</p>';
   html+='<p>Diagnose für dein Fahrzeug individuell anfragen.</p><a class="btn" href="'+wa('Hallo, ich möchte für '+car()+' eine Diagnose anfragen.')+'">Diagnose anfragen →</a>'}else if(tab===1){
   html+='<p>Welche '+'Nachrüstung'+' interessiert dich?</p><a class="btn" href="'+wa('Hallo, ich suche für '+car()+' eine '+tabs[tab][0]+'. Mein Wunsch: ')+'">Per WhatsApp anfragen →</a>';
  }else{
@@ -128,6 +160,7 @@ $('list').querySelectorAll('[data-note]').forEach(el=>el.onclick=()=>{const x=it
 $('list').querySelectorAll('input').forEach(el=>el.onchange=()=>{const i=+el.dataset.item;if(!Number.isInteger(i))return;if(el.checked){chosen.add(i)}else chosen.delete(i);sum()})
 }
 function sum(){
+ if(!pricingReady){$('cart').hidden=true;$('cart').innerHTML='';$('bag').textContent='Auswahl';$('bag').href=$('next').href='#vehicle';$('next').textContent='Termin';$('wa').href=wa('Hallo, ich möchte einen Termin anfragen. '+($('year').value?car():priceCatalog));return;}
 let raw=0,extra=0,lines=[];for(const i of chosen){const x=items[i];if(x[0])extra+=x[2];else raw+=x[2];lines.push(x[1]+(needsCheck(i)?' (auf Anfrage)':'')+' · '+x[2]+' €')}
 const goal=[50,100,150,200].find(n=>raw<n),rate=raw<50?0:raw<100?10:raw<150?15:raw<200?20:25,total=([...chosen].some(needsCheck)?'Richtpreis ':'')+money(extra+raw*(1-rate/100)),n=chosen.size;
 document.querySelectorAll('.steps b').forEach((el,i)=>el.classList.toggle('active',i===(n?2:$('year').value?1:0)));
@@ -148,3 +181,5 @@ if(requested){
  $('model').value=modelKey(requested);
  years();
 }
+
+refreshPrices();window.addEventListener('focus',refreshPrices);window.setInterval(refreshPrices,30000);

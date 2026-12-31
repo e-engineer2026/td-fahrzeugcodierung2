@@ -47,7 +47,7 @@ test("Service search snippets match fixed-price services and link to real articl
  }
  assert.equal(new Set(Object.values(serviceSeo).map(seo=>seo.title)).size,growthServices.length);
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
- assert.match(read("app/leistungen/[slug]/page.tsx"),/price:s.price,priceCurrency:"EUR"/);
+ assert.match(read("app/leistungen/[slug]/page.tsx"),/price,priceCurrency:"EUR"/);
  assert.match(read("app/ratgeber/[slug]/page.tsx"),/serviceSeo\[s\.slug\]\.article===slug/);
  assert.match(read("app/sitemap.ts"),/\$\{base\}\/anfahrt/);
 });

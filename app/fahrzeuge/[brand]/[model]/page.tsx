@@ -2,6 +2,8 @@ import {remoteKey,searchServices} from "../../../lib/searchServices";
 import CodingHint from "../../../components/CodingHint";
 import { publishedGuideCatalog } from "../../../lib/publishedGuideCatalog";
 import { growthServices, serviceHref } from "../../../lib/growthServices";
+import { readLivePrices } from "../../../lib/livePriceDb";
+import { priceCodings,pricePackages } from "../../../lib/livePriceKeys";
 
 import { sfd2Profiles } from "../../../lib/sfd2Codings";
 import { vehicleBookingHref } from "../../../lib/homeVehicleSelection";
@@ -15,7 +17,7 @@ import { codingGroups } from "../../../data/catalog";
 import { priorityVehicleSeoByPath as prioritySeoByPath } from "../../../lib/priorityVehicleSeo";
 import { findVehicleBySlugs, seoVehicles, vehicleBrandSlug, vehicleModelSlug } from "../../../lib/vehicleSeo";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 // Exact platform matches only. Keep facelift, brand and generation boundaries.
 const catalogAliases: Record<string, string> = {
@@ -120,12 +122,13 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
     ? {href:"/cupra-codierung-leipzig",label:"CUPRA Codierung Leipzig"}
     : brandLanding(vehicle.brand);
   const guides = vehicle.diagnosticsOnly ? [] : await vehicleGuides(params.brand, params.model);
+  const livePrices=await readLivePrices().catch(()=>null);
   const exampleYear = Math.min(vehicle.endYear, 2023);
-  const serviceCodings = reviewFirst ? [] : vehicleSpecificCodings(vehicle, exampleYear, Boolean(vehicle.sfd1From && exampleYear >= vehicle.sfd1From), false).filter((coding) => coding.id !== "vehicle-diagnose");
+  const serviceCodings = reviewFirst || !livePrices ? [] : priceCodings(vehicleSpecificCodings(vehicle, exampleYear, Boolean(vehicle.sfd1From && exampleYear >= vehicle.sfd1From), false),livePrices).filter((coding) => coding.id !== "vehicle-diagnose");
   const catalogs = [
     ...(profile ? [{
       label: profile.variant + " · " + (profile.from === profile.until ? profile.from : profile.from + "–" + profile.until),
-      entries: vehicleSpecificCodings(vehicle, profile.from, false, false),
+      entries: livePrices?priceCodings(vehicleSpecificCodings(vehicle, profile.from, false, false),livePrices):[],
     }] : []),
     {label: profile ? "Beispiele bis Baujahr " + exampleYear : "", entries: serviceCodings},
   ].filter(catalog => catalog.entries.length);
@@ -321,9 +324,9 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
         <div className="container-x py-10">
           <h2 className="text-2xl font-black">Diagnose und Kaufprüfung für {name} in Leipzig-Süd</h2>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
-            {growthServices.filter(service => service.slug === "fahrzeugdiagnose-leipzig" || service.slug === "gebrauchtwagen-kaufpruefung-leipzig").map(service =>
+            {pricePackages(growthServices,livePrices??{}).filter(service => service.slug === "fahrzeugdiagnose-leipzig" || service.slug === "gebrauchtwagen-kaufpruefung-leipzig").map(service =>
               <Link key={service.slug} href={serviceHref(service.slug)} className="rounded-xl border border-blue-100 bg-slate-50 p-4 hover:border-blue-400">
-                <strong className="text-blue-800">{service.title} · {service.price} €</strong>
+                <strong className="text-blue-800">{service.title}{livePrices? " · "+service.price+" €":""}</strong>
                 <span className="mt-1 block text-slate-700">{service.slug === "fahrzeugdiagnose-leipzig"
                   ? "Eine Warnmeldung im Display? Lass den Fehlerspeicher auslesen und die Einträge einordnen."
                   : "Vor dem Kauf zusätzlich den Kilometerstand auf Plausibilität und die Lackschichtdicke prüfen lassen."}</span>

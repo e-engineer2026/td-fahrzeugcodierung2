@@ -1,4 +1,6 @@
 "use client";
+import { useLivePrices } from "../lib/useLivePrices";
+import { priceRetrofits } from "../lib/livePriceKeys";
 import { serviceVehicleKey, useServiceCart, toggleRetrofit } from "../lib/homeServiceCart";
 import { trackAnalytics } from "../lib/analytics";
 import { vehicles } from "../data/catalog";
@@ -8,6 +10,7 @@ import { needsProtectionReview } from "../lib/vehicleCodings";
 
 type Props = {brand:string;model:string;year:number;mode:"onsite"|"remote";initialQuery?:string;showSearch?:boolean};
 export default function HomeRetrofitList({brand,model,year}:Props){
+ const priceState=useLivePrices();
  const key=serviceVehicleKey(brand,model,year);
  const cart=useServiceCart(key);
  const chosen=cart.retrofits;
@@ -15,10 +18,11 @@ export default function HomeRetrofitList({brand,model,year}:Props){
  const dates=selected?sfdDatesForVehicle({vehicleBrand:selected.brand,vehicleModel:selected.model,sfd1From:selected.sfd1From}):{};
  const possibleSfd2=!!dates.sfd2&&year>=Number(dates.sfd2.match(/\d{4}$/)?.[0]);
  const review=!!selected&&(needsProtectionReview(year)||possibleSfd2);
- const entries=selected?homeRetrofitsFor(selected,year):[];
+ const entries=selected?priceRetrofits(homeRetrofitsFor(selected,year),priceState.prices??{}):[];
  const shown=entries;
 
  if(!selected)return null;
+ if(!priceState.prices)return <p role="status" className="card p-4">{priceState.error?"Preise derzeit nicht verfügbar. Bitte Seite neu laden.":"Aktuelle Preise werden geladen …"}</p>;
  return <section className="card td-retrofit-card">
   <div className="td-coding-step text-xs font-bold uppercase tracking-widest text-blue-600" style={{display:"inline"}}>2 · Nachrüstungen codieren</div>
 

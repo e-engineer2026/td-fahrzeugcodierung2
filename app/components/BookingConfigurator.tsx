@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useLivePrices } from "../lib/useLivePrices";
+import { priceCodings, priceRetrofits, pricePackages } from "../lib/livePriceKeys";
 import CodingSymbol from "./CodingSymbol";
 import CodingHint from "./CodingHint";
 import { Armchair, Lightbulb, Monitor, ShieldCheck, SlidersHorizontal, Gauge, ScanLine, ShoppingBag, ArrowRight } from "lucide-react";
@@ -44,6 +46,7 @@ function euro(value: number) { return value.toFixed(2).replace(".", ","); }
 function nextTier(value: number) { return value < 50 ? 50 : value < 100 ? 100 : value < 150 ? 150 : value < 200 ? 200 : null; }
 
 export default function BookingConfigurator({ integrated = false }: { integrated?: boolean }) {
+  const priceState=useLivePrices();
   const [mode, setMode] = useState<"remote" | "onsite">("onsite");
   const [brand, setBrand] = useState("");
   const [vehicleModel, setVehicleModel] = useState("");
@@ -124,7 +127,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   const codingVehicle = profile
     ? (brand === "SEAT / CUPRA" ? profile.variant : `${brand} ${profile.variant}`)
     : brand === "SEAT / CUPRA" ? vehicleModel : `${brand} ${vehicleModel}`;
-  const available = useMemo<UnifiedCodingEntry[]>(() => { if (!selectedVehicle || !year) return []; return vehicleSpecificCodings(selectedVehicle, year, isSfd1, requiresProtectionReview); }, [isSfd1, requiresProtectionReview, selectedVehicle, year]);
+  const available = useMemo<UnifiedCodingEntry[]>(() => { if (!selectedVehicle || !year) return []; return priceCodings(vehicleSpecificCodings(selectedVehicle, year, isSfd1, requiresProtectionReview),priceState.prices??{}); }, [isSfd1, requiresProtectionReview, selectedVehicle, year,priceState.prices]);
   useEffect(()=>{setExpandedGroups([])},[available]);
   useEffect(()=>{
     if(!integrated)return;
@@ -141,7 +144,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
 
   const cartKey=serviceVehicleKey(brand,vehicleModel,year);
   const cart=useServiceCart(cartKey);
-  const retrofitEntries=useMemo(()=>integrated&&selectedVehicle&&year?homeRetrofitsFor(selectedVehicle,year):[],[integrated,selectedVehicle,year]);
+  const retrofitEntries=useMemo(()=>integrated&&selectedVehicle&&year?priceRetrofits(homeRetrofitsFor(selectedVehicle,year),priceState.prices??{}):[],[integrated,selectedVehicle,year,priceState.prices]);
   const chosenRetrofits=retrofitEntries.filter(entry=>cart.retrofits.includes(entry.id));
   const electricOnly = selectedVehicle?.platform === "MEB" || selectedVehicle?.platform === "PPE" || vehicleModel === "e-tron GE";
   const packageFits = (slug:string) => !(electricOnly && slug === "service-obd");
@@ -160,7 +163,8 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   const selectedEntries = available.filter((entry) => selected.includes(entry.id) && !(cameraIncluded && entry.id===cameraId));
   // Unverified platform references are selectable for review, not confirmed purchases.
   const workshop=panel==="service";
-  const chosenPackages=bookablePackages.filter(entry=>packageSelection.includes(entry.slug)&&!(hitchIncluded && entry.slug==="anhaengerkupplung-codieren-leipzig")&&packageFits(entry.slug)&&packageAvailable(entry.slug,mode));
+  const pricedPackages=useMemo(()=>pricePackages(bookablePackages,priceState.prices??{}),[priceState.prices]);
+  const chosenPackages=pricedPackages.filter(entry=>packageSelection.includes(entry.slug)&&!(hitchIncluded && entry.slug==="anhaengerkupplung-codieren-leipzig")&&packageFits(entry.slug)&&packageAvailable(entry.slug,mode));
   const blockedCoding = (entry:UnifiedCodingEntry) => {
     if (cameraIncluded && entry.id===cameraId) return "In der Kamera-Nachrüstung enthalten.";
     if (chosenPackages.some(p=>packageConflicts(p.slug,[entry.name]))) return "Bereits im gewählten Paket berücksichtigt.";
@@ -189,7 +193,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   const requestVehicle=catalogVehicleReady?(selectedEntries.length ? codingVehicle : `${brand} ${vehicleModel}`):"";
   const requestYear=catalogVehicleReady?String(year):"";
   const displayVehicle=requestVehicle+(requestYear?" · "+requestYear:"");
-  const bookingDisabled = (!catalogVehicleReady) || serviceCount === 0 || packageDuplicate || (requiresProtectionReview && selectedEntries.length>0 && !selectedEntries.some(entry=>entry.reviewOnly) && chosenRetrofits.length===0);
+  const bookingDisabled = (!priceState.prices) || (!catalogVehicleReady) || serviceCount === 0 || packageDuplicate || (requiresProtectionReview && selectedEntries.length>0 && !selectedEntries.some(entry=>entry.reviewOnly) && chosenRetrofits.length===0);
   const paypalUrl = `https://paypal.me/TiDrechsler/${prepay.toFixed(2)}EUR`;
   const popular = useMemo(() => { const result: UnifiedCodingEntry[] = []; for (const term of popularTerms) { const hit = available.find((entry) => !entry.reviewOnly && entry.name.toLocaleLowerCase("de").includes(term) && !result.some((item) => item.id === entry.id)); if (hit) result.push(hit); if (result.length >= 4) break; } return result; }, [available]);
 
@@ -213,6 +217,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
   const openBooking = (save: boolean) => { if (save) savePendingBooking(); track("booking_opened", { mode, codings: serviceCount, total: Number(total.toFixed(2)), model: selectedVehicle?.model ?? "" }); };
   useEffect(()=>{setPackageSelection([])},[brand,vehicleModel,year]);
   if(integrated && !catalogVehicleReady) return <div id="konfigurator" data-integrated="true" data-service-panel="none" />;
+  if(!priceState.prices) return <section id="konfigurator" className="card p-4" role="status">{priceState.error?"Preise derzeit nicht verfügbar. Bitte Seite neu laden oder Kontakt aufnehmen.":"Aktuelle Preise werden geladen …"}</section>;
   return <div id="konfigurator" data-integrated={integrated} data-service-panel={integrated?panel:"coding"} className="booking-flow scroll-mt-14 space-y-3 sm:scroll-mt-16 sm:space-y-6" data-codings={JSON.stringify(allNames)} data-contact-vehicle={catalogVehicleReady?requestVehicle:""} data-contact-year={catalogVehicleReady?requestYear:""} data-booking-mode={mode} data-cal-url={calUrl} data-selection-count={serviceCount} data-retrofit-review={needsRetrofitReview?"true":"false"} data-has-retrofits={chosenRetrofits.length>0?"true":"false"} data-progress={discountableSubtotal} data-subtotal={euro(subtotal)} data-discount={euro(discount)} data-total={euro(total)} data-sfd-fee={euro(sfdFee)} data-discount-rate={Math.round(rate * 100)} data-next-tier={upcomingTier ?? ""} data-next-difference={upcomingTier ? euro(upcomingTier - discountableSubtotal) : ""} data-vehicle={catalogVehicleReady?displayVehicle:""}>
     {!integrated && <><section className="card p-4 sm:p-6"><div className="text-xs font-bold uppercase tracking-[.16em] text-blue-600 sm:text-sm">1 · Terminart</div><div className="mt-3 grid gap-2 sm:gap-3 md:grid-cols-2"><button type="button" onClick={() => changeMode("onsite")} className={`min-h-[104px] rounded-2xl border p-3 text-left transition sm:min-h-[116px] sm:p-4 ${mode === "onsite" ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white"}`}><MapPin className="h-6 w-6 text-blue-600 sm:h-7 sm:w-7" /><b className="mt-2 block">Vor Ort in Leipzig-Süd</b><span className="mt-1 block text-sm leading-5 text-slate-600">Schenkendorfstraße 33, 04275 Leipzig</span></button><button type="button" onClick={() => changeMode("remote")} className={`min-h-[104px] rounded-2xl border p-3 text-left transition sm:min-h-[116px] sm:p-4 ${mode === "remote" ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white"}`}><Laptop className="h-6 w-6 text-blue-600 sm:h-7 sm:w-7" /><b className="mt-2 block">Remote-Codierung</b><span className="mt-1 block text-sm leading-5 text-slate-600">Mit eigenem Diagnoseinterface, PC/Laptop, stabiler Internetverbindung und vereinbarter Remote-Software.</span></button></div>{mode === "remote" && <div className="mt-3 rounded-2xl border border-blue-100 bg-blue-50 p-3 text-sm leading-6 text-slate-700 sm:p-4"><b>Voraussetzungen für Remote:</b> Eigenes kompatibles Diagnoseinterface (z. B. VCP, VCDS oder OBD11), stabile Internetverbindung, Windows-PC/Laptop am Fahrzeug und vereinbarte Remote-Software. Je nach Funktion kann ein bestimmtes Interface oder eine bestimmte Softwareversion erforderlich sein.
         <div className="mt-4 border-t border-blue-200 pt-4"><b className="text-slate-900">So läuft die Remote-Codierung ab</b><ol className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -229,7 +234,7 @@ export default function BookingConfigurator({ integrated = false }: { integrated
     </section>}
     {integrated && panel==="coding" && selectedVehicle && year > 0 && <SaveVehicleCard brand={brand} model={vehicleModel} year={year} codings={selectedEntries.map((entry) => entry.name)} />}
     
-    {integrated&&(panel==="package"||workshop)&&<section id={workshop?"service-diagnose":"pauschalleistungen"} className="card p-4 sm:p-6 scroll-mt-24" aria-labelledby="package-title"><h3 id="package-title" className="font-black text-lg">{workshop?"Service & Diagnose":"Pauschalleistungen"}</h3><div className="mt-3 divide-y divide-slate-200">{(workshop?workshopServices:growthServices).filter(entry=>packageFits(entry.slug)).map(entry=>{const allowed=packageAvailable(entry.slug,mode);const checked=chosenPackages.some(x=>x.slug===entry.slug);const conflict=packageConflicts(entry.slug,[...selectedEntries.map(x=>x.name),...chosenRetrofits.map(x=>x.title),...chosenPackages.filter(p=>p.slug!==entry.slug).map(p=>p.title)]);return <div key={entry.slug} className="flex items-start gap-3 py-3"><input id={"package-"+entry.slug} type="checkbox" className="mt-1" checked={checked} disabled={!allowed||(!checked&&conflict)} onChange={()=>{if(!checked)window.dispatchEvent(new Event("td-coding-added"));setPackageSelection(old=>old.includes(entry.slug)?old.filter(x=>x!==entry.slug):[...old,entry.slug]);track(checked?"package_deselected":"package_selected",{service:entry.slug,price:entry.price});}}/><div className="min-w-0 flex-1"><label htmlFor={"package-"+entry.slug} className="cursor-pointer font-bold">{entry.title}</label><details className="td-extra"><summary aria-label={"Hinweise zu "+entry.title}>*</summary>{entry.description} {!workshop&&<Link href={"/leistungen/"+entry.slug} className="ml-7 text-xs font-semibold text-blue-700 underline">Details</Link>}</details>{!allowed&&<small className="block text-slate-600">Nur vor Ort bzw. nach gesonderter Abstimmung.</small>}{conflict&&<small className="block text-amber-800">Bereits über eine andere Leistung abgedeckt.</small>}</div><b className="td-selected-price whitespace-nowrap">{entry.price} €</b></div>})}</div>
+    {integrated&&(panel==="package"||workshop)&&<section id={workshop?"service-diagnose":"pauschalleistungen"} className="card p-4 sm:p-6 scroll-mt-24" aria-labelledby="package-title"><h3 id="package-title" className="font-black text-lg">{workshop?"Service & Diagnose":"Pauschalleistungen"}</h3><div className="mt-3 divide-y divide-slate-200">{pricePackages<typeof bookablePackages[number]>(workshop?workshopServices:growthServices,priceState.prices??{}).filter(entry=>packageFits(entry.slug)).map(entry=>{const allowed=packageAvailable(entry.slug,mode);const checked=chosenPackages.some(x=>x.slug===entry.slug);const conflict=packageConflicts(entry.slug,[...selectedEntries.map(x=>x.name),...chosenRetrofits.map(x=>x.title),...chosenPackages.filter(p=>p.slug!==entry.slug).map(p=>p.title)]);return <div key={entry.slug} className="flex items-start gap-3 py-3"><input id={"package-"+entry.slug} type="checkbox" className="mt-1" checked={checked} disabled={!allowed||(!checked&&conflict)} onChange={()=>{if(!checked)window.dispatchEvent(new Event("td-coding-added"));setPackageSelection(old=>old.includes(entry.slug)?old.filter(x=>x!==entry.slug):[...old,entry.slug]);track(checked?"package_deselected":"package_selected",{service:entry.slug,price:entry.price});}}/><div className="min-w-0 flex-1"><label htmlFor={"package-"+entry.slug} className="cursor-pointer font-bold">{entry.title}</label><details className="td-extra"><summary aria-label={"Hinweise zu "+entry.title}>*</summary>{entry.description} {!workshop&&<Link href={"/leistungen/"+entry.slug} className="ml-7 text-xs font-semibold text-blue-700 underline">Details</Link>}</details>{!allowed&&<small className="block text-slate-600">Nur vor Ort bzw. nach gesonderter Abstimmung.</small>}{conflict&&<small className="block text-amber-800">Bereits über eine andere Leistung abgedeckt.</small>}</div><b className="td-selected-price whitespace-nowrap">{entry.price} €</b></div>})}</div>
     </section>}
     {serviceCount>0&&<section id="warenkorb" className="card p-3 scroll-mt-36" aria-label="Gemeinsamer Warenkorb"><details className="group/cart"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-black [&::-webkit-details-marker]:hidden"><span>Warenkorb · {serviceCount} {serviceCount===1?"Leistung":"Leistungen"}</span><b className="td-cart-amount">{chosenRetrofits.length?"Richtpreis ":needsRetrofitReview?"Angebot ":""}{euro(total)} €</b><ChevronDown aria-hidden="true" className="size-5 shrink-0 transition-transform group-open/cart:rotate-180" /></summary>
 

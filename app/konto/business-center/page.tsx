@@ -43,6 +43,7 @@ async function shopSummary() {
 }
 
 const areas = [
+  { title: "Preisverwaltung", icon: CreditCard, description: "Codierungen, Nachrüstungen, Service & Diagnose und Pauschalleistungen zentral bepreisen, suchen und als CSV exportieren.", href: "/konto/preise", action: "Preisliste bearbeiten", status: "Interne Verwaltung" },
   { title: "TD-Wissenszentrale", icon: FileText, description: "Private technische Wissensseite zu Codierungen, Steuergeräten, Infotainment und Flash/Software. Separater Zugang; keine automatische Datensynchronisation.", href: "https://td-codierwissen.technik-lpz.chatgpt.site/", action: "TD-Wissenszentrale öffnen", status: "Externer interner Zugang" },
   { title: "Nachrüstungsfreigaben", icon: CarFront, description: "Fahrzeugbezogene Tests dokumentieren, Pauschalpreis und SFD1-Zuschlag festlegen und einzelne Aufträge freigeben.", href: "/konto/nachruestungsfreigaben", action: "Prüfaufträge öffnen", status: "Interne Verwaltung" },
   { title: "Anfragen & Angebote", icon: Users, description: "Fahrzeug, Machbarkeit, Angebot, persönlicher Termin und Zahlungsstatus in einem Vorgang. Sichere Angebotslinks und Kundenkonto-Anzeige.", href: "/konto/anfragen-verwaltung", action: "Anfragenverwaltung öffnen", status: "Interne Verwaltung" },

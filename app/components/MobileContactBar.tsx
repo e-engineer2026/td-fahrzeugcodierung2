@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CalendarCheck, ChevronRight, MapPin, MessageCircle, Phone, PackageCheck, Stethoscope, Wrench, X } from "lucide-react";
-import { inspectionPrice } from "../lib/growthServices";
+import { growthServices } from "../lib/growthServices";
+import { useLivePrices } from "../lib/useLivePrices";
+import { pricePackages } from "../lib/livePriceKeys";
 import Link from "next/link";
 
 import { openSelectedBooking } from "../lib/bookingShortcut";
@@ -11,6 +13,10 @@ import { trackAnalytics } from "../lib/analytics";
 function track(channel: string) { trackAnalytics("contact_clicked", { channel }); }
 
 export default function MobileContactBar() {
+  const priceState=useLivePrices();
+  const prices=priceState.prices?pricePackages(growthServices,priceState.prices):[];
+  const inspectionPrice=prices.find(s=>s.slug==="gebrauchtwagen-kaufpruefung-leipzig")?.price;
+  const diagnosisPrice=prices.find(s=>s.slug==="fahrzeugdiagnose-leipzig")?.price;
   const bookingDialog = useRef<HTMLDialogElement>(null);
   const [directService, setDirectService] = useState(false);
   const [hasSelection, setHasSelection] = useState(false);
@@ -184,9 +190,9 @@ export default function MobileContactBar() {
           </a>
           <a href={hasPackageSelection?"#termin-zahlung":"/#pauschalleistungen"} onClick={event=>{track("mobile_package_booking");bookingDialog.current?.close();if(!hasPackageSelection&&window.location.pathname==="/"){event.preventDefault();window.location.hash="pauschalleistungen";requestAnimationFrame(()=>document.getElementById("pauschalleistungen")?.scrollIntoView({block:"start"}));}}} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Pauschalleistungen</strong><small className="block text-xs text-slate-600">{hasPackageSelection?"Ausgewählte Pauschalleistungen anfragen":"Kaufprüfung, Radio, AHK und Diagnose"}</small></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
           <a href="/leistungen/fahrzeugdiagnose-leipzig#direktbuchung" onClick={() => { track("mobile_diagnosis_booking"); bookingDialog.current?.close(); }} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800">
-            <Stethoscope className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Diagnose</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">39 €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <Stethoscope className="h-6 w-6 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Diagnose</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">{diagnosisPrice===undefined?"":diagnosisPrice+" €"}</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </a>
-          <a href="/leistungen/gebrauchtwagen-kaufpruefung-leipzig#direktbuchung" onClick={() => bookingDialog.current?.close()} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Kaufprüfung</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">{inspectionPrice} €</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
+          <a href="/leistungen/gebrauchtwagen-kaufpruefung-leipzig#direktbuchung" onClick={() => bookingDialog.current?.close()} className="flex min-h-16 items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 text-blue-800"><PackageCheck className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1"><strong className="block text-sm">Termin für Kaufprüfung</strong><small className="block text-xs text-slate-600">Vor Ort in Leipzig-Süd</small></span><strong className="shrink-0 text-lg">{inspectionPrice===undefined?"":inspectionPrice+" €"}</strong><ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true"/></a>
         </div>
       </dialog>
       <div className={hasSelection ? "h-32 md:hidden" : "h-20 md:hidden"} aria-hidden="true" />

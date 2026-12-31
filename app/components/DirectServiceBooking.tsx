@@ -1,9 +1,14 @@
+"use client";
+import { useLivePrices } from "../lib/useLivePrices";
+import { pricePackages } from "../lib/livePriceKeys";
 import Link from "next/link";
 import BookingEmbed from "./BookingEmbed";
 import { growthServices } from "../lib/growthServices";
 
 export default function DirectServiceBooking({ slug }: { slug?: string }) {
-  const services = growthServices.filter(s => (s.slug === "gebrauchtwagen-kaufpruefung-leipzig" || s.slug === "fahrzeugdiagnose-leipzig") && (!slug || s.slug === slug));
+  const priceState=useLivePrices();
+  if(!priceState.prices) return <p role="status">{priceState.error?"Preise derzeit nicht verfügbar. Bitte Kontakt aufnehmen.":"Aktuelle Preise werden geladen …"}</p>;
+  const services = pricePackages(growthServices,priceState.prices).filter(s => (s.slug === "gebrauchtwagen-kaufpruefung-leipzig" || s.slug === "fahrzeugdiagnose-leipzig") && (!slug || s.slug === slug));
   return <section id="direktbuchung" className={slug ? "mt-5" : "td-container my-4 scroll-mt-24"} aria-label="Direkte Terminbuchung">
     {!slug && <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-black text-slate-900">Direkt einen Termin buchen</h2><Link href="/#fahrzeugauswahl" className="text-sm font-bold text-blue-700 underline">Codierungen auswählen →</Link></div>}
     <div className={slug ? "" : "grid gap-3 md:grid-cols-2"}>

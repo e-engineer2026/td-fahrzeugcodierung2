@@ -1,7 +1,10 @@
 import {serviceLinks} from "../lib/searchServices";
 import type { Metadata } from "next";
 import SeoServicePage from "../components/SeoServicePage";
-import { inspectionPrice } from "../lib/growthServices";
+import { growthServices } from "../lib/growthServices";
+import {readLivePrices} from "../lib/livePriceDb";
+import {pricePackages} from "../lib/livePriceKeys";
+export const dynamic="force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: "Fahrzeugcodierung Leipzig – Funktionen, Preise & Termine" },
@@ -10,7 +13,10 @@ export const metadata: Metadata = {
   openGraph: { type:"website", locale:"de_DE", siteName:"TD Fahrzeugcodierung", url:"/fahrzeugcodierung-leipzig", title:"Fahrzeugcodierung Leipzig – Funktionen, Preise & Termine", description:"VW, Audi, Škoda, SEAT oder CUPRA in Leipzig-Süd codieren lassen. Wähle dein Modell, sieh die Einzelpreise und frage deinen Wunschtermin an.", images:[{url:"/td-hero-chrome-v2.webp"}] },
 };
 
-export default function Page() {
+export default async function Page() {
+  const prices=await readLivePrices().catch(()=>null);
+  const list=prices?pricePackages(growthServices,prices):[];
+  const priceLabel=(slug:string)=>{const entry=list.find(s=>s.slug===slug);return entry?" – "+entry.price+" €":""};
   return <SeoServicePage
     directBooking
     eyebrow="Leipzig-Süd"
@@ -34,10 +40,10 @@ export default function Page() {
     ]}
     relatedLinks={[
       ...serviceLinks.filter(link=>!link.href.includes("/remote-")),
-      { href: "/leistungen/gebrauchtwagen-kaufpruefung-leipzig", label: `Gebrauchtwagen-Kaufprüfung Leipzig – ${inspectionPrice} €`, description: "Auto-Scan, Kilometerstand-Plausibilität und Lackdickenmessung vor dem Kauf." },
-      { href: "/leistungen/fahrzeugdiagnose-leipzig", label: "Fahrzeugdiagnose Leipzig – 39 €", description: "Fehlerspeicher auslesen, Fehlerbild bewerten und weitere Diagnoseschritte planen." },
-      { href: "/leistungen/anhaengerkupplung-codieren-leipzig", label: "Anhängerkupplung codieren – 69 €", description: "Software-Inbetriebnahme einer bereits eingebauten Anhängerkupplung." },
-      { href: "/leistungen/mib-radio-software-wiederherstellung", label: "MIB-Radio Software wiederherstellen – 69 €", description: "Geeignete VAG-Infotainmentsysteme nach einem fehlgeschlagenen Update prüfen." },
+      { href: "/leistungen/gebrauchtwagen-kaufpruefung-leipzig", label: "Gebrauchtwagen-Kaufprüfung Leipzig"+priceLabel("gebrauchtwagen-kaufpruefung-leipzig"), description: "Auto-Scan, Kilometerstand-Plausibilität und Lackdickenmessung vor dem Kauf." },
+      { href: "/leistungen/fahrzeugdiagnose-leipzig", label: "Fahrzeugdiagnose Leipzig"+priceLabel("fahrzeugdiagnose-leipzig"), description: "Fehlerspeicher auslesen, Fehlerbild bewerten und weitere Diagnoseschritte planen." },
+      { href: "/leistungen/anhaengerkupplung-codieren-leipzig", label: "Anhängerkupplung codieren"+priceLabel("anhaengerkupplung-codieren-leipzig"), description: "Software-Inbetriebnahme einer bereits eingebauten Anhängerkupplung." },
+      { href: "/leistungen/mib-radio-software-wiederherstellung", label: "MIB-Radio Software wiederherstellen"+priceLabel("mib-radio-software-wiederherstellung"), description: "Geeignete VAG-Infotainmentsysteme nach einem fehlgeschlagenen Update prüfen." },
       { href: "/vw-codierung-leipzig", label: "VW Codierung Leipzig", description: "Codierungen und Diagnose für Golf 5 bis 8, Passat, Tiguan, Polo, T-Roc und weitere VW-Modelle." },
       { href: "/audi-codierung-leipzig", label: "Audi Codierung Leipzig", description: "Audi-spezifische Codierungen, Anpassungen und Diagnose für A1, A3, A4, A5, A6, A7 und Q-Modelle." },
       { href: "/skoda-codierung-leipzig", label: "Škoda Codierung Leipzig", description: "Codierungen für Octavia 3 und 4, Superb, Fabia, Kodiaq, Karoq, Enyaq und weitere Baureihen." },

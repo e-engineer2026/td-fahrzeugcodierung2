@@ -1,3 +1,6 @@
+"use client";
+import {useLivePrices} from "../lib/useLivePrices";
+import {pricePackages} from "../lib/livePriceKeys";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -11,6 +14,8 @@ const visuals = [
 ] as const;
 
 export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
+  const priceState=useLivePrices();
+  const services=pricePackages(growthServices,priceState.prices??{});
   return <section className="td-container td-growth-bar" aria-label="Pauschalleistungen für alle Fahrzeuge">
     <details className="td-growth-disclosure">
       <summary className="td-growth-summary">
@@ -19,11 +24,11 @@ export default function GrowthOffers({googleBusiness}:{googleBusiness:string}){
       </summary>
       <div className="td-growth-panel">
         <ul className="td-growth-list">
-          {growthServices.map((service,index)=>{
+          {services.map((service,index)=>{
             const {title,hint}=visuals[index];
             return <li key={service.slug}><Link className="td-growth-service" href={serviceHref(service.slug)}>
               <span className="td-growth-image" data-motif={index}><Image src="/service-thumbnails.webp" alt="" width={224} height={172} loading="lazy" unoptimized className="td-growth-motifs"/></span>
-              <span className="td-growth-service-copy"><strong>{title}</strong><small>{hint}</small><b>{service.price} €</b></span>
+              <span className="td-growth-service-copy"><strong>{title}</strong><small>{hint}</small><b>{priceState.prices?service.price+" €":" "}</b></span>
               <ArrowRight size={16} className="td-growth-arrow" aria-hidden="true"/>
             </Link></li>;
           })}

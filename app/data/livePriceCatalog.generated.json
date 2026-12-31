@@ -1,0 +1,4722 @@
+[
+  {
+    "key": "[\"coding\",\"ACC Abstandseinstellung anpassen\",19]",
+    "kind": "coding",
+    "name": "ACC Abstandseinstellung anpassen",
+    "group": "Assistenz",
+    "base": 19,
+    "count": 9,
+    "example": "Audi A3 / S3 8V · 2012"
+  },
+  {
+    "key": "[\"coding\",\"ACC Rechtsüberholsperre anpassen\",19]",
+    "kind": "coding",
+    "name": "ACC Rechtsüberholsperre anpassen",
+    "group": "Assistenz",
+    "base": 19,
+    "count": 27,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"ACC Schritteinstellung auf 1 km/h ändern\",25]",
+    "kind": "coding",
+    "name": "ACC Schritteinstellung auf 1 km/h ändern",
+    "group": "Assistenz",
+    "base": 25,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Adaptive Spurführung aktivieren (bis 2023)\",29]",
+    "kind": "coding",
+    "name": "Adaptive Spurführung aktivieren (bis 2023)",
+    "group": "Assistenz",
+    "base": 29,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Auto Hold anpassen\",19]",
+    "kind": "coding",
+    "name": "Auto Hold anpassen",
+    "group": "Assistenz",
+    "base": 19,
+    "count": 34,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Berganfahrassistent anpassen\",25]",
+    "kind": "coding",
+    "name": "Berganfahrassistent anpassen",
+    "group": "Assistenz",
+    "base": 25,
+    "count": 61,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Bestätigungston beim Einschalten der Einparkhilfe\",15]",
+    "kind": "coding",
+    "name": "Bestätigungston beim Einschalten der Einparkhilfe",
+    "group": "Assistenz",
+    "base": 15,
+    "count": 6,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Dynamisches Fernlicht / DLA freischalten\",75]",
+    "kind": "coding",
+    "name": "Dynamisches Fernlicht / DLA freischalten",
+    "group": "Assistenz",
+    "base": 75,
+    "count": 26,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Einparkhilfe – Töne und Lautstärke\",15]",
+    "kind": "coding",
+    "name": "Einparkhilfe – Töne und Lautstärke",
+    "group": "Assistenz",
+    "base": 15,
+    "count": 12,
+    "example": "Volkswagen Polo AW · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Fernlichtassistent – letzte Einstellung speichern\",19]",
+    "kind": "coding",
+    "name": "Fernlichtassistent – letzte Einstellung speichern",
+    "group": "Assistenz",
+    "base": 19,
+    "count": 9,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Fernlichtassistent freischalten\",55]",
+    "kind": "coding",
+    "name": "Fernlichtassistent freischalten",
+    "group": "Assistenz",
+    "base": 55,
+    "count": 42,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Front Assist Vorwarnung anpassen\",19]",
+    "kind": "coding",
+    "name": "Front Assist Vorwarnung anpassen",
+    "group": "Assistenz",
+    "base": 19,
+    "count": 27,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Gespannstabilisierung aktivieren\",25]",
+    "kind": "coding",
+    "name": "Gespannstabilisierung aktivieren",
+    "group": "Assistenz",
+    "base": 25,
+    "count": 4,
+    "example": "Škoda Kodiaq NS · 2016"
+  },
+  {
+    "key": "[\"coding\",\"Lane Assist – Einstellungen anpassen\",19]",
+    "kind": "coding",
+    "name": "Lane Assist – Einstellungen anpassen",
+    "group": "Assistenz",
+    "base": 19,
+    "count": 49,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Lane Assist – Freischaltung\",65]",
+    "kind": "coding",
+    "name": "Lane Assist – Freischaltung",
+    "group": "Assistenz",
+    "base": 65,
+    "count": 40,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Rückfahrkamera freischalten\",45]",
+    "kind": "coding",
+    "name": "Rückfahrkamera freischalten",
+    "group": "Assistenz",
+    "base": 45,
+    "count": 42,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Rückfahrkamera über Parktaste anzeigen\",25]",
+    "kind": "coding",
+    "name": "Rückfahrkamera über Parktaste anzeigen",
+    "group": "Assistenz",
+    "base": 25,
+    "count": 1,
+    "example": "Volkswagen Golf 7 (5G) · 2012"
+  },
+  {
+    "key": "[\"coding\",\"Spurhalteassistent / Spurverlassenwarnung – Einschaltzustand anpassen (bis 2023)\",29]",
+    "kind": "coding",
+    "name": "Spurhalteassistent / Spurverlassenwarnung – Einschaltzustand anpassen (bis 2023)",
+    "group": "Assistenz",
+    "base": 29,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Verkehrszeichenerkennung (VZE / Sign Assist) aktivieren\",49]",
+    "kind": "coding",
+    "name": "Verkehrszeichenerkennung (VZE / Sign Assist) aktivieren",
+    "group": "Assistenz",
+    "base": 49,
+    "count": 1,
+    "example": "Volkswagen Golf 7 (5G) · 2012"
+  },
+  {
+    "key": "[\"coding\",\"Verkehrszeichenerkennung freischalten\",55]",
+    "kind": "coding",
+    "name": "Verkehrszeichenerkennung freischalten",
+    "group": "Assistenz",
+    "base": 55,
+    "count": 34,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Verkehrszeichenerkennung freischalten\",99]",
+    "kind": "coding",
+    "name": "Verkehrszeichenerkennung freischalten",
+    "group": "Assistenz",
+    "base": 99,
+    "count": 4,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Verkehrszeichenerkennung freischalten\",119]",
+    "kind": "coding",
+    "name": "Verkehrszeichenerkennung freischalten",
+    "group": "Assistenz",
+    "base": 119,
+    "count": 3,
+    "example": "Audi A6 / S6 C7 · 2011"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Analoge Geschwindigkeitsanzeige\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Analoge Geschwindigkeitsanzeige",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 49,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Anzeigedauer von Meldungen\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Anzeigedauer von Meldungen",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Beleuchtung des Kombiinstruments\",19,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Beleuchtung des Kombiinstruments",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 19,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Datum und Uhrzeit im Cockpit\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Datum und Uhrzeit im Cockpit",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 29,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Digitale Geschwindigkeit\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Digitale Geschwindigkeit",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 49,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Drehmomentverteilung im Cockpit\",25,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Drehmomentverteilung im Cockpit",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 25,
+    "count": 2,
+    "example": "BMW X5 / X5M E70"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Einheit der digitalen Geschwindigkeit\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Einheit der digitalen Geschwindigkeit",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 4,
+    "example": "BMW 5er / M5 E60/E61 Facelift"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Einheiten der Sportanzeigen\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Einheiten der Sportanzeigen",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Leeransicht im Bordcomputer\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Leeransicht im Bordcomputer",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 36,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"M Drive im iDrive-Menü\",25,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "M Drive im iDrive-Menü",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 25,
+    "count": 4,
+    "example": "BMW 5er / M5 E60/E61 Facelift"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Momentanverbrauch im Bordcomputer\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Momentanverbrauch im Bordcomputer",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 4,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Navigationspfeile im Hauptmenü\",19,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Navigationspfeile im Hauptmenü",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 19,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Reifendruck und Reifentemperatur\",25,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Reifendruck und Reifentemperatur",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 25,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Schaltempfehlung und Ganganzeige\",19,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Schaltempfehlung und Ganganzeige",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 19,
+    "count": 14,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Sportanzeigen für Leistung und Drehmoment\",25,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Sportanzeigen für Leistung und Drehmoment",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 25,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Tankreserve und Restreichweitenwarnung\",19,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Tankreserve und Restreichweitenwarnung",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 19,
+    "count": 49,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Tankstopp-Vorschlag in der Navigation\",19,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Tankstopp-Vorschlag in der Navigation",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 19,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Temperatureinheit\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Temperatureinheit",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 2,
+    "example": "BMW 5er / M5 E60/E61 Facelift"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Tempomat-Anzeige\",15,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Tempomat-Anzeige",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 15,
+    "count": 49,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Uhr über GPS stellen\",19,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "Uhr über GPS stellen",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 19,
+    "count": 29,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"USB-Videowiedergabe im Stand\",29,\"Cockpit & Navigation\"]",
+    "kind": "coding",
+    "name": "USB-Videowiedergabe im Stand",
+    "group": "BMW / MINI · Cockpit & Navigation",
+    "base": 29,
+    "count": 7,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · CIC"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Gebläseintensität der Klimaautomatik\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Gebläseintensität der Klimaautomatik",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 17,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Gebläsestufe und AUTO-Anzeige\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Gebläsestufe und AUTO-Anzeige",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 6,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Heckwischer beim Rückwärtsfahren\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Heckwischer beim Rückwärtsfahren",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 15,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Heckwischer und Nachwischen\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Heckwischer und Nachwischen",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 33,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Klimakompressor im Automatikbetrieb\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Klimakompressor im Automatikbetrieb",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 18,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Klimastatus im Schlüsselprofil\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Klimastatus im Schlüsselprofil",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 2,
+    "example": "BMW 3er / M3 E90/E91/E92/E93"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Laufzeit der Zusatzheizung\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Laufzeit der Zusatzheizung",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 3,
+    "example": "BMW 3er / M3 E90/E91/E92/E93"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Nachwischen der Frontscheibe\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Nachwischen der Frontscheibe",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 22,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Regen- und Lichtsensor\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Regen- und Lichtsensor",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 36,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Scheinwerferreinigung\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Scheinwerferreinigung",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 26,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Umlufteinstellung speichern\",19,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Umlufteinstellung speichern",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 19,
+    "count": 4,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Wischintervall im Stand\",15,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Wischintervall im Stand",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 15,
+    "count": 33,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Wischzyklus nach Zündung aus beenden\",15,\"Klima & Wischer\"]",
+    "kind": "coding",
+    "name": "Wischzyklus nach Zündung aus beenden",
+    "group": "BMW / MINI · Klima & Wischer",
+    "base": 15,
+    "count": 17,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Abbiegelicht\",25,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Abbiegelicht",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 25,
+    "count": 22,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Abschaltzeit des Parklichts\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Abschaltzeit des Parklichts",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 15,
+    "count": 17,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Coming Home\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 19,
+    "count": 37,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Fernlichtassistent im Automatikmodus\",25,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Fernlichtassistent im Automatikmodus",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 25,
+    "count": 9,
+    "example": "BMW 5er / M5 F07/F10/F11/F18 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Innenbeleuchtung beim Entriegeln\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenbeleuchtung beim Entriegeln",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 15,
+    "count": 4,
+    "example": "BMW 5er / M5 E60/E61 Facelift"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Komfortblinken\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Komfortblinken",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 15,
+    "count": 17,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Leaving Home\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Leaving Home",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 19,
+    "count": 32,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Leuchten für das Begrüßungslicht\",25,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Leuchten für das Begrüßungslicht",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 25,
+    "count": 37,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Lichtautomatik\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Lichtautomatik",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 19,
+    "count": 6,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Lichtsensor im Bordmenü einstellen\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Lichtsensor im Bordmenü einstellen",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 19,
+    "count": 4,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Sanftes Einschalten des Innenlichts\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Sanftes Einschalten des Innenlichts",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 19,
+    "count": 17,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Tagfahrlicht und Schlüsselprofil\",25,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Tagfahrlicht und Schlüsselprofil",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 25,
+    "count": 37,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Umfeldlicht beim Rückwärtsfahren\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Umfeldlicht beim Rückwärtsfahren",
+    "group": "BMW / MINI · Licht & Sicht",
+    "base": 19,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Abschaltschwelle der Rückfahrkamera\",19,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "Abschaltschwelle der Rückfahrkamera",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 19,
+    "count": 14,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Abschaltschwelle der Rundumsichtkamera\",19,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "Abschaltschwelle der Rundumsichtkamera",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 19,
+    "count": 14,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Automatischer Gurtbringer\",19,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "Automatischer Gurtbringer",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 19,
+    "count": 17,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Einparkhilfe beim Rückwärtsfahren\",19,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "Einparkhilfe beim Rückwärtsfahren",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 19,
+    "count": 26,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Lenkrad-Einstiegshilfe\",25,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "Lenkrad-Einstiegshilfe",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 25,
+    "count": 12,
+    "example": "BMW 5er / M5 F07/F10/F11/F18 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"PDC-Abschaltabstand\",19,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "PDC-Abschaltabstand",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 19,
+    "count": 8,
+    "example": "BMW 5er / M5 F07/F10/F11/F18 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"PDC-Ton und Lautstärke\",19,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "PDC-Ton und Lautstärke",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 19,
+    "count": 8,
+    "example": "BMW 5er / M5 F07/F10/F11/F18 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Start-Stopp-Einstellungen\",25,\"Parken & Komfort\"]",
+    "kind": "coding",
+    "name": "Start-Stopp-Einstellungen",
+    "group": "BMW / MINI · Parken & Komfort",
+    "base": 25,
+    "count": 46,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Außenspiegel automatisch abblenden\",19,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Außenspiegel automatisch abblenden",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 19,
+    "count": 16,
+    "example": "BMW 3er / M3 E90/E91/E92/E93"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Außenspiegelheizung\",19,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Außenspiegelheizung",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 19,
+    "count": 16,
+    "example": "BMW 3er / M3 E90/E91/E92/E93"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Automatisches Spiegelanklappen\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Automatisches Spiegelanklappen",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Bordsteinautomatik\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Bordsteinautomatik",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 17,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Fenster oder Dach per Funkschlüssel\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Fenster oder Dach per Funkschlüssel",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 38,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Fensterabsenkung beim Coupé\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Fensterabsenkung beim Coupé",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 2,
+    "example": "BMW 5er / M5 E60/E61 Facelift"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Fensterheber mit einem Tastendruck\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Fensterheber mit einem Tastendruck",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 19,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Fensterheber nach Zündungswechsel\",19,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Fensterheber nach Zündungswechsel",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 19,
+    "count": 29,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Innenspiegel automatisch abblenden\",19,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Innenspiegel automatisch abblenden",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 19,
+    "count": 4,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Komfortbedienung am Türschloss\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Komfortbedienung am Türschloss",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Komfortschließen am Türgriff\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Komfortschließen am Türgriff",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 38,
+    "example": "BMW 1er / 1er M Coupé F20/F21 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Regenschließen des Schiebedachs\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Regenschließen des Schiebedachs",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 4,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Schiebedach-Komfortbedienung\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Schiebedach-Komfortbedienung",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Spiegelkomfort nach Geschwindigkeit\",25,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Spiegelkomfort nach Geschwindigkeit",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 25,
+    "count": 32,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Verzögerung der Komfortöffnung oder -schließung\",19,\"Spiegel, Fenster & Dach\"]",
+    "kind": "coding",
+    "name": "Verzögerung der Komfortöffnung oder -schließung",
+    "group": "BMW / MINI · Spiegel, Fenster & Dach",
+    "base": 19,
+    "count": 32,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Akustische Schließbestätigung\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Akustische Schließbestätigung",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 6,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Automatische Entriegelung\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Entriegelung",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 32,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Automatische Türverriegelung\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Türverriegelung",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 32,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Blinkbestätigung\",15,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Blinkbestätigung",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 15,
+    "count": 29,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Frosthinweis beim Start\",15,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Frosthinweis beim Start",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 15,
+    "count": 20,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Kofferraum per Funkschlüssel öffnen\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Kofferraum per Funkschlüssel öffnen",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 4,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Komfortzugang einstellen\",25,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Komfortzugang einstellen",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 25,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Schlüsselauswurf beim Abstellen\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Schlüsselauswurf beim Abstellen",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Schlüsselerinnerung\",15,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Schlüsselerinnerung",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 15,
+    "count": 9,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Selektive Türentriegelung\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Selektive Türentriegelung",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Tankklappe entriegeln\",15,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Tankklappe entriegeln",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 15,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Wiederverriegelung\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Wiederverriegelung",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 32,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Zündung beim Türöffnen ausschalten\",19,\"Verriegelung & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Zündung beim Türöffnen ausschalten",
+    "group": "BMW / MINI · Verriegelung & Schlüssel",
+    "base": 19,
+    "count": 23,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"coding\",\"Batterie anlernen nach Wechsel\",35]",
+    "kind": "coding",
+    "name": "Batterie anlernen nach Wechsel",
+    "group": "Diagnose",
+    "base": 35,
+    "count": 26,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Fehlerdiagnose Steuergeräte\",35]",
+    "kind": "coding",
+    "name": "Fehlerdiagnose Steuergeräte",
+    "group": "Diagnose",
+    "base": 35,
+    "count": 91,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Neue Batterie anlernen / Batteriedaten anpassen\",35]",
+    "kind": "coding",
+    "name": "Neue Batterie anlernen / Batteriedaten anpassen",
+    "group": "Diagnose",
+    "base": 35,
+    "count": 1,
+    "example": "Volkswagen T-Cross C1 · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Serviceintervall (Vorwarnung) anpassen\",19]",
+    "kind": "coding",
+    "name": "Serviceintervall (Vorwarnung) anpassen",
+    "group": "Diagnose",
+    "base": 19,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Tankanzeige - Justierung/Kalibrierung\",55]",
+    "kind": "coding",
+    "name": "Tankanzeige - Justierung/Kalibrierung",
+    "group": "Diagnose",
+    "base": 55,
+    "count": 27,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Abblendlicht - Automatische Aktivierung als Dauerfahrlicht ab Geschwindigkeit\",25]",
+    "kind": "coding",
+    "name": "Abblendlicht - Automatische Aktivierung als Dauerfahrlicht ab Geschwindigkeit",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 25,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Audi Drive Select aktivieren\",35]",
+    "kind": "coding",
+    "name": "Audi Drive Select aktivieren",
+    "group": "Fahrdynamik",
+    "base": 35,
+    "count": 8,
+    "example": "Volkswagen Touareg 7P · 2010"
+  },
+  {
+    "key": "[\"coding\",\"Audi Drive Select in der Lenkhilfe aktivieren\",35]",
+    "kind": "coding",
+    "name": "Audi Drive Select in der Lenkhilfe aktivieren",
+    "group": "Fahrdynamik",
+    "base": 35,
+    "count": 1,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Bremsscheibentrocknung anpassen\",19]",
+    "kind": "coding",
+    "name": "Bremsscheibentrocknung anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 52,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Discover Pro - Geschwindigkeitsbegrenzung aus Kartendaten anzeigen\",25]",
+    "kind": "coding",
+    "name": "Discover Pro - Geschwindigkeitsbegrenzung aus Kartendaten anzeigen",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 8,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Einparkhilfe - Abschaltgeschwindigkeit ändern\",19]",
+    "kind": "coding",
+    "name": "Einparkhilfe - Abschaltgeschwindigkeit ändern",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 27,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Einparkhilfe - Abschaltgeschwindigkeit anpassen\",19]",
+    "kind": "coding",
+    "name": "Einparkhilfe - Abschaltgeschwindigkeit anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 8,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"ESC Sport / ASR Off Menü aktivieren\",19]",
+    "kind": "coding",
+    "name": "ESC Sport / ASR Off Menü aktivieren",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 35,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"ESC-Einstellung anpassen\",19]",
+    "kind": "coding",
+    "name": "ESC-Einstellung anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Fahrprofilauswahl aktivieren\",35]",
+    "kind": "coding",
+    "name": "Fahrprofilauswahl aktivieren",
+    "group": "Fahrdynamik",
+    "base": 35,
+    "count": 34,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Fahrprofilauswahl in der Lenkhilfe aktivieren\",35]",
+    "kind": "coding",
+    "name": "Fahrprofilauswahl in der Lenkhilfe aktivieren",
+    "group": "Fahrdynamik",
+    "base": 35,
+    "count": 4,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"Frontscheibenwischer - Parken, wenn Zündung ausgeschaltet wird (Octavia III 5E)\",25]",
+    "kind": "coding",
+    "name": "Frontscheibenwischer - Parken, wenn Zündung ausgeschaltet wird (Octavia III 5E)",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 2,
+    "example": "Škoda Octavia 3 5E · 2012"
+  },
+  {
+    "key": "[\"coding\",\"Gaspedalkennlinie / Ansprechverhalten anpassen\",25]",
+    "kind": "coding",
+    "name": "Gaspedalkennlinie / Ansprechverhalten anpassen",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 1,
+    "example": "Volkswagen T-Cross C1 · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Klimaanlage - Entkopplung von der Fahrprofilauswahl\",35]",
+    "kind": "coding",
+    "name": "Klimaanlage - Entkopplung von der Fahrprofilauswahl",
+    "group": "Fahrdynamik",
+    "base": 35,
+    "count": 1,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Lenkkennlinie ändern ohne Fahrprofilauswahl\",35]",
+    "kind": "coding",
+    "name": "Lenkkennlinie ändern ohne Fahrprofilauswahl",
+    "group": "Fahrdynamik",
+    "base": 35,
+    "count": 25,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Lenkungskennlinie / Lenkunterstützung anpassen\",19]",
+    "kind": "coding",
+    "name": "Lenkungskennlinie / Lenkunterstützung anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 1,
+    "example": "Volkswagen T-Cross C1 · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Lenkungskennlinie anpassen\",19]",
+    "kind": "coding",
+    "name": "Lenkungskennlinie anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 4,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"Lenkunterstützung bei Fahrprofilwechsel direkt anpassen (statt inkrementeller Änderung)\",19]",
+    "kind": "coding",
+    "name": "Lenkunterstützung bei Fahrprofilwechsel direkt anpassen (statt inkrementeller Änderung)",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 5,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"MFA - Fahrprofil beim Wechsel kurz anzeigen\",25]",
+    "kind": "coding",
+    "name": "MFA - Fahrprofil beim Wechsel kurz anzeigen",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 25,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Navigation – Geschwindigkeitsbegrenzung aus Kartendaten anzeigen\",25]",
+    "kind": "coding",
+    "name": "Navigation – Geschwindigkeitsbegrenzung aus Kartendaten anzeigen",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 17,
+    "example": "Audi A1 GB · 2018"
+  },
+  {
+    "key": "[\"coding\",\"Soundaktor Lautstärke anpassen\",19]",
+    "kind": "coding",
+    "name": "Soundaktor Lautstärke anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 23,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"Start-Stopp deaktivieren\",25]",
+    "kind": "coding",
+    "name": "Start-Stopp deaktivieren",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 74,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Start-Stopp deaktivieren / Verhalten anpassen\",25]",
+    "kind": "coding",
+    "name": "Start-Stopp deaktivieren / Verhalten anpassen",
+    "group": "Fahrdynamik",
+    "base": 25,
+    "count": 1,
+    "example": "Volkswagen T-Cross C1 · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Tasterbeleuchtung (Fahrprofil, ASR, ESP) Helligkeit anpassen\",19]",
+    "kind": "coding",
+    "name": "Tasterbeleuchtung (Fahrprofil, ASR, ESP) Helligkeit anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 4,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"XDS / elektronische Differenzialsperre anpassen\",19]",
+    "kind": "coding",
+    "name": "XDS / elektronische Differenzialsperre anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 1,
+    "example": "Volkswagen Caddy III / IV (2K / SA) · 2003"
+  },
+  {
+    "key": "[\"coding\",\"XDS Stärke anpassen\",19]",
+    "kind": "coding",
+    "name": "XDS Stärke anpassen",
+    "group": "Fahrdynamik",
+    "base": 19,
+    "count": 59,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Allradanzeige\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Allradanzeige",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 19,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Anzeigeeinheiten anpassen\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Anzeigeeinheiten anpassen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 18,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Beschleunigung anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Beschleunigung anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Design des digitalen Cockpits\",25,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Design des digitalen Cockpits",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 25,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Digitaltacho und Eco Coach\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Digitaltacho und Eco Coach",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 18,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Drehmoment anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Drehmoment anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Durchschnittsgeschwindigkeit anzeigen\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Durchschnittsgeschwindigkeit anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 19,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"G-Meter anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "G-Meter anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Getriebetemperatur anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Getriebetemperatur anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Kompassanzeige\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Kompassanzeige",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Ladedruck anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Ladedruck anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Motorleistung anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Motorleistung anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Nachtankmenge im Bordcomputer\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Nachtankmenge im Bordcomputer",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Öltemperatur anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Öltemperatur anzeigen",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Sprache des Kombiinstruments\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Sprache des Kombiinstruments",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 20,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Startlogo im Kombiinstrument\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Startlogo im Kombiinstrument",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Uhrzeit- und Datumsformat\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Uhrzeit- und Datumsformat",
+    "group": "Ford · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 16,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Komfortöffnen am Türschloss\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortöffnen am Türschloss",
+    "group": "Ford · Fenster & Heckklappe",
+    "base": 15,
+    "count": 1,
+    "example": "Ford Edge 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Komfortöffnen per Fernbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortöffnen per Fernbedienung",
+    "group": "Ford · Fenster & Heckklappe",
+    "base": 19,
+    "count": 13,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Komfortschließen am Türschloss\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortschließen am Türschloss",
+    "group": "Ford · Fenster & Heckklappe",
+    "base": 19,
+    "count": 1,
+    "example": "Ford Edge 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Komfortschließen per Fernbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortschließen per Fernbedienung",
+    "group": "Ford · Fenster & Heckklappe",
+    "base": 19,
+    "count": 18,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Coming Home – Leuchtdauer\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home – Leuchtdauer",
+    "group": "Ford · Licht & Sicht",
+    "base": 15,
+    "count": 27,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Heckwischer beim Rückwärtsfahren\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Heckwischer beim Rückwärtsfahren",
+    "group": "Ford · Licht & Sicht",
+    "base": 15,
+    "count": 26,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Helligkeit der Umfeldbeleuchtung auf der Fahrerseite\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Helligkeit der Umfeldbeleuchtung auf der Fahrerseite",
+    "group": "Ford · Licht & Sicht",
+    "base": 15,
+    "count": 7,
+    "example": "Ford Explorer 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Komfortblinken – Anzahl der Blinksignale\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Komfortblinken – Anzahl der Blinksignale",
+    "group": "Ford · Licht & Sicht",
+    "base": 15,
+    "count": 2,
+    "example": "Ford Mustang 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Leaving Home\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Leaving Home",
+    "group": "Ford · Licht & Sicht",
+    "base": 15,
+    "count": 7,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Nachwischen nach Scheibenreinigung\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Nachwischen nach Scheibenreinigung",
+    "group": "Ford · Licht & Sicht",
+    "base": 15,
+    "count": 26,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Tagfahrlicht mit Rückleuchten\",25,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Tagfahrlicht mit Rückleuchten",
+    "group": "Ford · Licht & Sicht",
+    "base": 25,
+    "count": 27,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Wischerverzögerung nach Waschvorgang\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Wischerverzögerung nach Waschvorgang",
+    "group": "Ford · Licht & Sicht",
+    "base": 15,
+    "count": 14,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Darstellung des Lautstärkereglers\",15,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Darstellung des Lautstärkereglers",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 15,
+    "count": 21,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Infotainment-Design\",25,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Infotainment-Design",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 25,
+    "count": 21,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Klimamenü im Navigationsdisplay\",25,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Klimamenü im Navigationsdisplay",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 25,
+    "count": 27,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Radio-Nachlauf nach Zündung aus\",15,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Radio-Nachlauf nach Zündung aus",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 15,
+    "count": 23,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Startlogo im Infotainment\",19,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Startlogo im Infotainment",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 19,
+    "count": 21,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Symbolstil im Infotainment\",19,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Symbolstil im Infotainment",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 19,
+    "count": 21,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Tempolimit im Navigationsdisplay\",19,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Tempolimit im Navigationsdisplay",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 19,
+    "count": 21,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Verkehrsmeldungen über TMC\",15,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Verkehrsmeldungen über TMC",
+    "group": "Ford · Multimedia & Navigation",
+    "base": 15,
+    "count": 23,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Assistenzmenü im Infotainment\",19,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Assistenzmenü im Infotainment",
+    "group": "Ford · Parken & Assistenz",
+    "base": 19,
+    "count": 25,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Spiegelabsenkung beim Rückwärtsfahren\",25,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Spiegelabsenkung beim Rückwärtsfahren",
+    "group": "Ford · Parken & Assistenz",
+    "base": 25,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Annäherungserkennung mit Keyless\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Annäherungserkennung mit Keyless",
+    "group": "Ford · Türen & Schlüssel",
+    "base": 15,
+    "count": 24,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Automatische Entriegelung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Entriegelung",
+    "group": "Ford · Türen & Schlüssel",
+    "base": 19,
+    "count": 12,
+    "example": "Ford EcoSport 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Automatische Verriegelung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Verriegelung",
+    "group": "Ford · Türen & Schlüssel",
+    "base": 19,
+    "count": 25,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Automatische Wiederverriegelung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Wiederverriegelung",
+    "group": "Ford · Türen & Schlüssel",
+    "base": 15,
+    "count": 25,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Automatisches Spiegelanklappen\",25,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatisches Spiegelanklappen",
+    "group": "Ford · Türen & Schlüssel",
+    "base": 25,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Entriegeln in Parkstellung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Entriegeln in Parkstellung",
+    "group": "Ford · Türen & Schlüssel",
+    "base": 15,
+    "count": 1,
+    "example": "Ford Tourneo Connect 3. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Wartezeit bis zur Wiederverriegelung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Wartezeit bis zur Wiederverriegelung",
+    "group": "Ford · Türen & Schlüssel",
+    "base": 15,
+    "count": 18,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"coding\",\"Android Auto / Smartphone-Integration anpassen\",35]",
+    "kind": "coding",
+    "name": "Android Auto / Smartphone-Integration anpassen",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 7,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Android Auto Wireless aktivieren\",35]",
+    "kind": "coding",
+    "name": "Android Auto Wireless aktivieren",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "Audi e-tron GE · 2018"
+  },
+  {
+    "key": "[\"coding\",\"Apple CarPlay Wireless aktivieren\",35]",
+    "kind": "coding",
+    "name": "Apple CarPlay Wireless aktivieren",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 46,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Begrüßungssound aktivieren\",15]",
+    "kind": "coding",
+    "name": "Begrüßungssound aktivieren",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 36,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Bluetooth / Zweites Telefon anpassen\",15]",
+    "kind": "coding",
+    "name": "Bluetooth / Zweites Telefon anpassen",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 35,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Cockpit-Anzeigen\",19]",
+    "kind": "coding",
+    "name": "Cockpit-Anzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 4,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Cockpit-Design auswählen\",25]",
+    "kind": "coding",
+    "name": "Cockpit-Design auswählen",
+    "group": "Infotainment",
+    "base": 25,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Datumsformat\",15]",
+    "kind": "coding",
+    "name": "Datumsformat",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Digital Cockpit – CUPRA-Design\",35]",
+    "kind": "coding",
+    "name": "Digital Cockpit – CUPRA-Design",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 2,
+    "example": "SEAT / CUPRA SEAT Leon 5F · 2018"
+  },
+  {
+    "key": "[\"coding\",\"Digital Cockpit – CUPRA-Design anpassen\",35]",
+    "kind": "coding",
+    "name": "Digital Cockpit – CUPRA-Design anpassen",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "SEAT / CUPRA CUPRA Ateca KH7 · 2018"
+  },
+  {
+    "key": "[\"coding\",\"Digital Cockpit – zusätzliche Fahrdaten anzeigen\",19]",
+    "kind": "coding",
+    "name": "Digital Cockpit – zusätzliche Fahrdaten anzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Digital-Cockpit-Design anpassen\",35]",
+    "kind": "coding",
+    "name": "Digital-Cockpit-Design anpassen",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 4,
+    "example": "Volkswagen Passat B8 (3G) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Digitale Geschwindigkeit im Bordcomputer\",15]",
+    "kind": "coding",
+    "name": "Digitale Geschwindigkeit im Bordcomputer",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 10,
+    "example": "Volkswagen Polo AW · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Drehmoment anzeigen\",19]",
+    "kind": "coding",
+    "name": "Drehmoment anzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Einheit der Geschwindigkeitsanzeige\",15]",
+    "kind": "coding",
+    "name": "Einheit der Geschwindigkeitsanzeige",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Einheit für den Kraftstoffverbrauch\",15]",
+    "kind": "coding",
+    "name": "Einheit für den Kraftstoffverbrauch",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Einheit für Druckangaben\",15]",
+    "kind": "coding",
+    "name": "Einheit für Druckangaben",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Entfernungseinheit\",15]",
+    "kind": "coding",
+    "name": "Entfernungseinheit",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"G-Meter im Cockpit\",19]",
+    "kind": "coding",
+    "name": "G-Meter im Cockpit",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Ganganzeige / Fahrdatenanzeige anpassen\",15]",
+    "kind": "coding",
+    "name": "Ganganzeige / Fahrdatenanzeige anpassen",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 9,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Getriebetemperatur anzeigen\",19]",
+    "kind": "coding",
+    "name": "Getriebetemperatur anzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Green / Hidden / Developer Menu freischalten\",19]",
+    "kind": "coding",
+    "name": "Green / Hidden / Developer Menu freischalten",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 57,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"GTI-/R-Tacho-Ansichten\",35]",
+    "kind": "coding",
+    "name": "GTI-/R-Tacho-Ansichten",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"GTI-/R-Tacho-Design\",35]",
+    "kind": "coding",
+    "name": "GTI-/R-Tacho-Design",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 2,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Infotainment Startlogo / Bootanimation anpassen\",19]",
+    "kind": "coding",
+    "name": "Infotainment Startlogo / Bootanimation anpassen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 20,
+    "example": "Volkswagen Touareg 7L · 2002"
+  },
+  {
+    "key": "[\"coding\",\"Kombiinstrument Zeigertest aktivieren\",15]",
+    "kind": "coding",
+    "name": "Kombiinstrument Zeigertest aktivieren",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 35,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Kombiinstrument Zusatzanzeigen aktivieren\",15]",
+    "kind": "coding",
+    "name": "Kombiinstrument Zusatzanzeigen aktivieren",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 10,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Kompass für die Navigation\",19]",
+    "kind": "coding",
+    "name": "Kompass für die Navigation",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Ladedruck anzeigen\",19]",
+    "kind": "coding",
+    "name": "Ladedruck anzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Laptimer / Rundenzähler aktivieren\",19]",
+    "kind": "coding",
+    "name": "Laptimer / Rundenzähler aktivieren",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 71,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"MFA-Anpassung\",15]",
+    "kind": "coding",
+    "name": "MFA-Anpassung",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 8,
+    "example": "Volkswagen Golf 8 (CD) · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Motorleistung anzeigen\",19]",
+    "kind": "coding",
+    "name": "Motorleistung anzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Nachtankmenge im Bordcomputer\",15]",
+    "kind": "coding",
+    "name": "Nachtankmenge im Bordcomputer",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Navigations- / Kartendarstellung anpassen\",19]",
+    "kind": "coding",
+    "name": "Navigations- / Kartendarstellung anpassen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 10,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Offroad- / Zusatzanzeigen aktivieren\",19]",
+    "kind": "coding",
+    "name": "Offroad- / Zusatzanzeigen aktivieren",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 44,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Öltemperatur anzeigen\",19]",
+    "kind": "coding",
+    "name": "Öltemperatur anzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"R-Tacho-Design\",35]",
+    "kind": "coding",
+    "name": "R-Tacho-Design",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "Volkswagen Tiguan II (AD/BW) · 2016"
+  },
+  {
+    "key": "[\"coding\",\"Radiofunktionen anpassen\",15]",
+    "kind": "coding",
+    "name": "Radiofunktionen anpassen",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 30,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Rundenzeit im Cockpit\",19]",
+    "kind": "coding",
+    "name": "Rundenzeit im Cockpit",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 6,
+    "example": "Volkswagen T-Roc A11 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Smartphone-Navigation im Active Info Display\",49]",
+    "kind": "coding",
+    "name": "Smartphone-Navigation im Active Info Display",
+    "group": "Infotainment",
+    "base": 49,
+    "count": 18,
+    "example": "Volkswagen Golf 7 (5G) · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Sport- und Motoranzeigen\",19]",
+    "kind": "coding",
+    "name": "Sport- und Motoranzeigen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 9,
+    "example": "Volkswagen Golf 8 (CD) · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Sprache im Kombiinstrument\",15]",
+    "kind": "coding",
+    "name": "Sprache im Kombiinstrument",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 6,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Startlogo im Infotainment\",19]",
+    "kind": "coding",
+    "name": "Startlogo im Infotainment",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Startlogo im Kombiinstrument\",19]",
+    "kind": "coding",
+    "name": "Startlogo im Kombiinstrument",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 14,
+    "example": "Volkswagen Golf 8 (CD) · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Telefon / Freisprecheinrichtung anpassen\",15]",
+    "kind": "coding",
+    "name": "Telefon / Freisprecheinrichtung anpassen",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 6,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Telefonansicht im Cockpit\",19]",
+    "kind": "coding",
+    "name": "Telefonansicht im Cockpit",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 2,
+    "example": "Audi A7 / S7 4K · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Temperatureinheit\",15]",
+    "kind": "coding",
+    "name": "Temperatureinheit",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Uhrzeit im 12- oder 24-Stunden-Format\",15]",
+    "kind": "coding",
+    "name": "Uhrzeit im 12- oder 24-Stunden-Format",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Virtual Cockpit – S-/RS-Skalenoptik\",35]",
+    "kind": "coding",
+    "name": "Virtual Cockpit – S-/RS-Skalenoptik",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 2,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Virtual Cockpit – SQ5-Skalenoptik\",35]",
+    "kind": "coding",
+    "name": "Virtual Cockpit – SQ5-Skalenoptik",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "Audi Q5 FY · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Virtual Cockpit – Tacho-Design anpassen\",35]",
+    "kind": "coding",
+    "name": "Virtual Cockpit – Tacho-Design anpassen",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "Škoda Octavia 3 5E Facelift · 2018"
+  },
+  {
+    "key": "[\"coding\",\"Virtual Cockpit – vRS-Ansichten\",35]",
+    "kind": "coding",
+    "name": "Virtual Cockpit – vRS-Ansichten",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "Škoda Octavia 4 NX · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Virtual Cockpit – vRS-Design\",35]",
+    "kind": "coding",
+    "name": "Virtual Cockpit – vRS-Design",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 2,
+    "example": "Škoda Superb 3V · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Virtual Cockpit – zusätzliche Sportansichten\",35]",
+    "kind": "coding",
+    "name": "Virtual Cockpit – zusätzliche Sportansichten",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "Audi A3 / S3 8Y · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Virtual Cockpit / Tacho Darstellung anpassen\",19]",
+    "kind": "coding",
+    "name": "Virtual Cockpit / Tacho Darstellung anpassen",
+    "group": "Infotainment",
+    "base": 19,
+    "count": 40,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Volumeneinheit\",15]",
+    "kind": "coding",
+    "name": "Volumeneinheit",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Wireless Full Link – Apple CarPlay / Android Auto\",35]",
+    "kind": "coding",
+    "name": "Wireless Full Link – Apple CarPlay / Android Auto",
+    "group": "Infotainment",
+    "base": 35,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"WLAN / Media-Streaming aktivieren\",25]",
+    "kind": "coding",
+    "name": "WLAN / Media-Streaming aktivieren",
+    "group": "Infotainment",
+    "base": 25,
+    "count": 25,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Zeigertest beim Start\",15]",
+    "kind": "coding",
+    "name": "Zeigertest beim Start",
+    "group": "Infotainment",
+    "base": 15,
+    "count": 17,
+    "example": "Volkswagen Polo AW · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Zweites Telefon per Bluetooth aktivieren\",25]",
+    "kind": "coding",
+    "name": "Zweites Telefon per Bluetooth aktivieren",
+    "group": "Infotainment",
+    "base": 25,
+    "count": 1,
+    "example": "Volkswagen Golf 7 (5G) · 2012"
+  },
+  {
+    "key": "[\"coding\",\"Air Care – Einstellung speichern\",19]",
+    "kind": "coding",
+    "name": "Air Care – Einstellung speichern",
+    "group": "Komfort",
+    "base": 19,
+    "count": 28,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Air Care / Klimaeinstellungen anpassen\",19]",
+    "kind": "coding",
+    "name": "Air Care / Klimaeinstellungen anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 10,
+    "example": "Volkswagen Golf 7 (5G) · 2012"
+  },
+  {
+    "key": "[\"coding\",\"Akustische / optische Verriegelungsquittierung\",15]",
+    "kind": "coding",
+    "name": "Akustische / optische Verriegelungsquittierung",
+    "group": "Komfort",
+    "base": 15,
+    "count": 42,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Außenspiegel – Einstellungen anpassen\",19]",
+    "kind": "coding",
+    "name": "Außenspiegel – Einstellungen anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 6,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Außenspiegel automatisch anklappen\",25]",
+    "kind": "coding",
+    "name": "Außenspiegel automatisch anklappen",
+    "group": "Komfort",
+    "base": 25,
+    "count": 65,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Außenspiegel beim Verriegeln anklappen\",25]",
+    "kind": "coding",
+    "name": "Außenspiegel beim Verriegeln anklappen",
+    "group": "Komfort",
+    "base": 25,
+    "count": 8,
+    "example": "Volkswagen T-Roc A11 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Auto-Lock / Auto-Unlock freischalten\",25]",
+    "kind": "coding",
+    "name": "Auto-Lock / Auto-Unlock freischalten",
+    "group": "Komfort",
+    "base": 25,
+    "count": 78,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Automatisch entriegeln bei DSG in P\",19]",
+    "kind": "coding",
+    "name": "Automatisch entriegeln bei DSG in P",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "Volkswagen T-Cross C1 · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Automatisches Verriegeln / Entriegeln anpassen\",19]",
+    "kind": "coding",
+    "name": "Automatisches Verriegeln / Entriegeln anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 17,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Beifahrerspiegel beim Rückwärtsfahren absenken\",25]",
+    "kind": "coding",
+    "name": "Beifahrerspiegel beim Rückwärtsfahren absenken",
+    "group": "Komfort",
+    "base": 25,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Beifahrerspiegelabsenkung aktivieren\",25]",
+    "kind": "coding",
+    "name": "Beifahrerspiegelabsenkung aktivieren",
+    "group": "Komfort",
+    "base": 25,
+    "count": 76,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Climatronic – Gebläseprofile freischalten\",19]",
+    "kind": "coding",
+    "name": "Climatronic – Gebläseprofile freischalten",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "Volkswagen Golf 7 (5G) · 2012"
+  },
+  {
+    "key": "[\"coding\",\"Diebstahlwarnanlage – Einstellungen anpassen\",25]",
+    "kind": "coding",
+    "name": "Diebstahlwarnanlage – Einstellungen anpassen",
+    "group": "Komfort",
+    "base": 25,
+    "count": 34,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Easy Entry / Komforteinstieg aktivieren\",25]",
+    "kind": "coding",
+    "name": "Easy Entry / Komforteinstieg aktivieren",
+    "group": "Komfort",
+    "base": 25,
+    "count": 13,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"Easy Open / Easy Close anpassen\",29]",
+    "kind": "coding",
+    "name": "Easy Open / Easy Close anpassen",
+    "group": "Komfort",
+    "base": 29,
+    "count": 1,
+    "example": "Volkswagen T-Cross C1 · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Einzeltüröffnung / Safe-Lock anpassen\",19]",
+    "kind": "coding",
+    "name": "Einzeltüröffnung / Safe-Lock anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 9,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Elektrische Heckklappe – Funktionen anpassen\",29]",
+    "kind": "coding",
+    "name": "Elektrische Heckklappe – Funktionen anpassen",
+    "group": "Komfort",
+    "base": 29,
+    "count": 33,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Fahrer-Personalisierung aktivieren\",35]",
+    "kind": "coding",
+    "name": "Fahrer-Personalisierung aktivieren",
+    "group": "Komfort",
+    "base": 35,
+    "count": 1,
+    "example": "Volkswagen Golf 7 (5G) · 2012"
+  },
+  {
+    "key": "[\"coding\",\"Fensterbedienung bei Zündung / Türöffnung anpassen\",19]",
+    "kind": "coding",
+    "name": "Fensterbedienung bei Zündung / Türöffnung anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 31,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Heckwischer – Verhalten anpassen\",15]",
+    "kind": "coding",
+    "name": "Heckwischer – Verhalten anpassen",
+    "group": "Komfort",
+    "base": 15,
+    "count": 66,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Heckwischer beim Rückwärtsfahren mit aktiven Frontwischern\",15]",
+    "kind": "coding",
+    "name": "Heckwischer beim Rückwärtsfahren mit aktiven Frontwischern",
+    "group": "Komfort",
+    "base": 15,
+    "count": 6,
+    "example": "Volkswagen Golf 8 (CD) · 2024"
+  },
+  {
+    "key": "[\"coding\",\"KESSY / Keyless – Funktionen anpassen\",25]",
+    "kind": "coding",
+    "name": "KESSY / Keyless – Funktionen anpassen",
+    "group": "Komfort",
+    "base": 25,
+    "count": 25,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Klimaanlage für warme Regionen anpassen\",19]",
+    "kind": "coding",
+    "name": "Klimaanlage für warme Regionen anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Klimaautomatik anpassen\",19]",
+    "kind": "coding",
+    "name": "Klimaautomatik anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 5,
+    "example": "Volkswagen T-Roc A11 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Komfort-Fensterbedienung aktivieren\",15]",
+    "kind": "coding",
+    "name": "Komfort-Fensterbedienung aktivieren",
+    "group": "Komfort",
+    "base": 15,
+    "count": 6,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Komfortaktionen per Fernbedienung bei laufendem Motor\",19]",
+    "kind": "coding",
+    "name": "Komfortaktionen per Fernbedienung bei laufendem Motor",
+    "group": "Komfort",
+    "base": 19,
+    "count": 31,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Komfortblinken anpassen\",15]",
+    "kind": "coding",
+    "name": "Komfortblinken anpassen",
+    "group": "Komfort",
+    "base": 15,
+    "count": 86,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Komfortöffnen und -schließen der Fenster per Schlüssel im Menü\",25]",
+    "kind": "coding",
+    "name": "Komfortöffnen und -schließen der Fenster per Schlüssel im Menü",
+    "group": "Komfort",
+    "base": 25,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Letzte Umlufteinstellung merken\",19]",
+    "kind": "coding",
+    "name": "Letzte Umlufteinstellung merken",
+    "group": "Komfort",
+    "base": 19,
+    "count": 5,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Lüftungsprofile freischalten\",19]",
+    "kind": "coding",
+    "name": "Lüftungsprofile freischalten",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Menü für automatisches Ver- und Entriegeln\",19]",
+    "kind": "coding",
+    "name": "Menü für automatisches Ver- und Entriegeln",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Öffnungsverhalten des Schiebedachs per Schlüssel\",19]",
+    "kind": "coding",
+    "name": "Öffnungsverhalten des Schiebedachs per Schlüssel",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Regenschließen aktivieren\",25]",
+    "kind": "coding",
+    "name": "Regenschließen aktivieren",
+    "group": "Komfort",
+    "base": 25,
+    "count": 63,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Schiebedach – Einstellungen anpassen\",19]",
+    "kind": "coding",
+    "name": "Schiebedach – Einstellungen anpassen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 11,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Schiebedach – Komfortöffnen / Komfortschließen\",19]",
+    "kind": "coding",
+    "name": "Schiebedach – Komfortöffnen / Komfortschließen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 14,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"Sitzheizung – Einstellungen & Speicherfunktion\",19]",
+    "kind": "coding",
+    "name": "Sitzheizung – Einstellungen & Speicherfunktion",
+    "group": "Komfort",
+    "base": 19,
+    "count": 44,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Sitzheizung automatisch zurückstufen\",19]",
+    "kind": "coding",
+    "name": "Sitzheizung automatisch zurückstufen",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Sitzmemory / Schlüsselzuordnung anpassen\",29]",
+    "kind": "coding",
+    "name": "Sitzmemory / Schlüsselzuordnung anpassen",
+    "group": "Komfort",
+    "base": 29,
+    "count": 8,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Tränenwischen Front / Heck aktivieren\",15]",
+    "kind": "coding",
+    "name": "Tränenwischen Front / Heck aktivieren",
+    "group": "Komfort",
+    "base": 15,
+    "count": 73,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Türen in Stellung P automatisch entriegeln\",19]",
+    "kind": "coding",
+    "name": "Türen in Stellung P automatisch entriegeln",
+    "group": "Komfort",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Umluft – Einstellung speichern\",15]",
+    "kind": "coding",
+    "name": "Umluft – Einstellung speichern",
+    "group": "Komfort",
+    "base": 15,
+    "count": 1,
+    "example": "Volkswagen Golf 8 (CD) · 2019"
+  },
+  {
+    "key": "[\"coding\",\"Abbiegelicht über Nebelscheinwerfer aktivieren\",19]",
+    "kind": "coding",
+    "name": "Abbiegelicht über Nebelscheinwerfer aktivieren",
+    "group": "Licht",
+    "base": 19,
+    "count": 32,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Ambientebeleuchtung – Farbe nach Fahrprofil\",19]",
+    "kind": "coding",
+    "name": "Ambientebeleuchtung – Farbe nach Fahrprofil",
+    "group": "Licht",
+    "base": 19,
+    "count": 24,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Ambientebeleuchtung – Farben anpassen\",19]",
+    "kind": "coding",
+    "name": "Ambientebeleuchtung – Farben anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 24,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Ambientebeleuchtung – Farben erweitern bis zu 10\",29]",
+    "kind": "coding",
+    "name": "Ambientebeleuchtung – Farben erweitern bis zu 10",
+    "group": "Licht",
+    "base": 29,
+    "count": 24,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Ambientebeleuchtung – Verhalten anpassen\",19]",
+    "kind": "coding",
+    "name": "Ambientebeleuchtung – Verhalten anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 34,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Ambientebeleuchtung freischalten\",35]",
+    "kind": "coding",
+    "name": "Ambientebeleuchtung freischalten",
+    "group": "Licht",
+    "base": 35,
+    "count": 36,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Anzahl der Komfortblinksignale\",15]",
+    "kind": "coding",
+    "name": "Anzahl der Komfortblinksignale",
+    "group": "Licht",
+    "base": 15,
+    "count": 6,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Blinkbestätigung beim Ver- und Entriegeln\",15]",
+    "kind": "coding",
+    "name": "Blinkbestätigung beim Ver- und Entriegeln",
+    "group": "Licht",
+    "base": 15,
+    "count": 6,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Coming Home / Leaving Home aktivieren\",29]",
+    "kind": "coding",
+    "name": "Coming Home / Leaving Home aktivieren",
+    "group": "Licht",
+    "base": 29,
+    "count": 80,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Coming Home / Leaving Home Einstellungen anpassen\",15]",
+    "kind": "coding",
+    "name": "Coming Home / Leaving Home Einstellungen anpassen",
+    "group": "Licht",
+    "base": 15,
+    "count": 70,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Coming Home und Leaving Home\",19]",
+    "kind": "coding",
+    "name": "Coming Home und Leaving Home",
+    "group": "Licht",
+    "base": 19,
+    "count": 6,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Einstiegsbeleuchtung\",19]",
+    "kind": "coding",
+    "name": "Einstiegsbeleuchtung",
+    "group": "Licht",
+    "base": 19,
+    "count": 6,
+    "example": "Volkswagen T-Roc A11 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Einstiegslicht auf der Beifahrerseite\",19]",
+    "kind": "coding",
+    "name": "Einstiegslicht auf der Beifahrerseite",
+    "group": "Licht",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Einstiegslicht auf der Fahrerseite\",19]",
+    "kind": "coding",
+    "name": "Einstiegslicht auf der Fahrerseite",
+    "group": "Licht",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Fußraumbeleuchtung freischalten / anpassen\",19]",
+    "kind": "coding",
+    "name": "Fußraumbeleuchtung freischalten / anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 66,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Innenbeleuchtung Einstellungen anpassen\",15]",
+    "kind": "coding",
+    "name": "Innenbeleuchtung Einstellungen anpassen",
+    "group": "Licht",
+    "base": 15,
+    "count": 2,
+    "example": "Audi A5 / S5 F5 · 2016"
+  },
+  {
+    "key": "[\"coding\",\"Innenbeleuchtung sanft ein- und ausblenden\",19]",
+    "kind": "coding",
+    "name": "Innenbeleuchtung sanft ein- und ausblenden",
+    "group": "Licht",
+    "base": 19,
+    "count": 1,
+    "example": "SEAT / CUPRA SEAT Leon KL · 2020"
+  },
+  {
+    "key": "[\"coding\",\"Innenlicht bei geöffneter Tür und laufendem Motor\",19]",
+    "kind": "coding",
+    "name": "Innenlicht bei geöffneter Tür und laufendem Motor",
+    "group": "Licht",
+    "base": 19,
+    "count": 6,
+    "example": "Audi A4 / S4 B9 · 2024"
+  },
+  {
+    "key": "[\"coding\",\"Licht-/Regensensor Empfindlichkeit anpassen\",19]",
+    "kind": "coding",
+    "name": "Licht-/Regensensor Empfindlichkeit anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 25,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Lichthupe Einstellungen anpassen\",15]",
+    "kind": "coding",
+    "name": "Lichthupe Einstellungen anpassen",
+    "group": "Licht",
+    "base": 15,
+    "count": 4,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"Nebelscheinwerfer Funktionen / LED anpassen\",19]",
+    "kind": "coding",
+    "name": "Nebelscheinwerfer Funktionen / LED anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 5,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"Rückleuchten / Heckleuchten Funktionen anpassen\",19]",
+    "kind": "coding",
+    "name": "Rückleuchten / Heckleuchten Funktionen anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 4,
+    "example": "Volkswagen Touareg 7L · 2002"
+  },
+  {
+    "key": "[\"coding\",\"Scheinwerfer Einstellungen / Reisemodus anpassen\",19]",
+    "kind": "coding",
+    "name": "Scheinwerfer Einstellungen / Reisemodus anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 8,
+    "example": "Audi A4 / S4 B9 · 2015"
+  },
+  {
+    "key": "[\"coding\",\"Scheinwerferreinigungsanlage / SWRA anpassen\",19]",
+    "kind": "coding",
+    "name": "Scheinwerferreinigungsanlage / SWRA anpassen",
+    "group": "Licht",
+    "base": 19,
+    "count": 7,
+    "example": "Volkswagen Touareg 7P · 2010"
+  },
+  {
+    "key": "[\"coding\",\"Standlicht / Parklicht anpassen\",15]",
+    "kind": "coding",
+    "name": "Standlicht / Parklicht anpassen",
+    "group": "Licht",
+    "base": 15,
+    "count": 27,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"coding\",\"Tagfahrlicht Einstellungen anpassen\",15]",
+    "kind": "coding",
+    "name": "Tagfahrlicht Einstellungen anpassen",
+    "group": "Licht",
+    "base": 15,
+    "count": 88,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Tagfahrlicht mit Heckleuchten aktivieren\",15]",
+    "kind": "coding",
+    "name": "Tagfahrlicht mit Heckleuchten aktivieren",
+    "group": "Licht",
+    "base": 15,
+    "count": 81,
+    "example": "Volkswagen Polo 6R · 2009"
+  },
+  {
+    "key": "[\"coding\",\"Umfeldbeleuchtung als Manövrierlicht\",25]",
+    "kind": "coding",
+    "name": "Umfeldbeleuchtung als Manövrierlicht",
+    "group": "Licht",
+    "base": 25,
+    "count": 4,
+    "example": "Volkswagen Passat B8 (3G) · 2014"
+  },
+  {
+    "key": "[\"coding\",\"US-Standlicht / US-Tagfahrlicht aktivieren\",19]",
+    "kind": "coding",
+    "name": "US-Standlicht / US-Tagfahrlicht aktivieren",
+    "group": "Licht",
+    "base": 19,
+    "count": 25,
+    "example": "Volkswagen Polo AW · 2017"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Anzeigeeinheiten anpassen\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Anzeigeeinheiten anpassen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 2,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Außentemperatur anzeigen\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Außentemperatur anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Beschleunigung anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Beschleunigung anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Design des digitalen Cockpits\",25,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Design des digitalen Cockpits",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 25,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Digitale Geschwindigkeitsanzeige\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Digitale Geschwindigkeitsanzeige",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Drehmoment anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Drehmoment anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"G-Meter anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "G-Meter anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Getriebetemperatur anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Getriebetemperatur anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Hintergrund des Kombiinstruments\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Hintergrund des Kombiinstruments",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Kompassanzeige\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Kompassanzeige",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 2,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Ladedruck anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Ladedruck anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Motorleistung anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Motorleistung anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Nachtankmenge im Bordcomputer\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Nachtankmenge im Bordcomputer",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 2,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Öltemperatur anzeigen\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Öltemperatur anzeigen",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 2,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Position der Kompassanzeige\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Position der Kompassanzeige",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Startlogo im Kombiinstrument\",19,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Startlogo im Kombiinstrument",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 19,
+    "count": 2,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Uhrzeit- und Datumsformat\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Uhrzeit- und Datumsformat",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 2,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Zeigertest beim Start\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Zeigertest beim Start",
+    "group": "MAN · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Blinkbestätigung bei geschlossenen Fenstern\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Blinkbestätigung bei geschlossenen Fenstern",
+    "group": "MAN · Fenster & Heckklappe",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Komfortöffnen per Fernbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortöffnen per Fernbedienung",
+    "group": "MAN · Fenster & Heckklappe",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Komfortschließen per Fernbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortschließen per Fernbedienung",
+    "group": "MAN · Fenster & Heckklappe",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Menü für Fensterkomfortbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Menü für Fensterkomfortbedienung",
+    "group": "MAN · Fenster & Heckklappe",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Coming Home\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Coming Home – Auslöser\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home – Auslöser",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Coming Home – Betriebsart\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home – Betriebsart",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Coming Home – Leuchtdauer\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home – Leuchtdauer",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Heckwischer beim Rückwärtsfahren\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Heckwischer beim Rückwärtsfahren",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Komfortblinken\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Komfortblinken",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Komfortblinken – Anzahl der Blinksignale\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Komfortblinken – Anzahl der Blinksignale",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Laufzeit der Heckscheibenheizung\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Laufzeit der Heckscheibenheizung",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Leaving Home – Leuchtdauer\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Leaving Home – Leuchtdauer",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Leaving Home mit Lichtautomatik\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Leaving Home mit Lichtautomatik",
+    "group": "MAN · Licht & Sicht",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Lichtdauer im Fahrzeugmenü einstellen\",19,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Lichtdauer im Fahrzeugmenü einstellen",
+    "group": "MAN · Licht & Sicht",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Lichtsensor – Einschaltschwelle\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Lichtsensor – Einschaltschwelle",
+    "group": "MAN · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Tagfahrlicht mit Rückleuchten\",25,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Tagfahrlicht mit Rückleuchten",
+    "group": "MAN · Licht & Sicht",
+    "base": 25,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Bluetooth-Audiowiedergabe\",25,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Bluetooth-Audiowiedergabe",
+    "group": "MAN · Multimedia & Navigation",
+    "base": 25,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Startlogo im Infotainment\",19,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Startlogo im Infotainment",
+    "group": "MAN · Multimedia & Navigation",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Bestätigungston der Einparkhilfe\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Bestätigungston der Einparkhilfe",
+    "group": "MAN · Parken & Assistenz",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Lautstärke der Parksensoren vorn und hinten\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Lautstärke der Parksensoren vorn und hinten",
+    "group": "MAN · Parken & Assistenz",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Menü für den ACC-Startabstand\",19,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Menü für den ACC-Startabstand",
+    "group": "MAN · Parken & Assistenz",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Spiegelabsenkung beim Rückwärtsfahren\",25,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Spiegelabsenkung beim Rückwärtsfahren",
+    "group": "MAN · Parken & Assistenz",
+    "base": 25,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Tonhöhe der Parksensoren\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Tonhöhe der Parksensoren",
+    "group": "MAN · Parken & Assistenz",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Automatische Verriegelung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Verriegelung",
+    "group": "MAN · Türen & Schlüssel",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Automatisches Spiegelanklappen\",25,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatisches Spiegelanklappen",
+    "group": "MAN · Türen & Schlüssel",
+    "base": 25,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Entriegeln beim Abziehen des Schlüssels\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Entriegeln beim Abziehen des Schlüssels",
+    "group": "MAN · Türen & Schlüssel",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Entriegeln in Parkstellung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Entriegeln in Parkstellung",
+    "group": "MAN · Türen & Schlüssel",
+    "base": 15,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Menü für synchrone Spiegelverstellung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Menü für synchrone Spiegelverstellung",
+    "group": "MAN · Türen & Schlüssel",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Spiegel beim Entriegeln ausklappen\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Spiegel beim Entriegeln ausklappen",
+    "group": "MAN · Türen & Schlüssel",
+    "base": 19,
+    "count": 1,
+    "example": "MAN TGE 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Komfortöffnen per Fernbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortöffnen per Fernbedienung",
+    "group": "Nissan · Fenster & Heckklappe",
+    "base": 19,
+    "count": 2,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Ausstiegshilfe am Fahrersitz\",19,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Ausstiegshilfe am Fahrersitz",
+    "group": "Nissan · Klima & Sitzkomfort",
+    "base": 19,
+    "count": 6,
+    "example": "Nissan Murano 3. Generation (Z52/HZ52)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Verfahrweg der Ausstiegshilfe\",15,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Verfahrweg der Ausstiegshilfe",
+    "group": "Nissan · Klima & Sitzkomfort",
+    "base": 15,
+    "count": 6,
+    "example": "Nissan Murano 3. Generation (Z52/HZ52)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Batterieschutz für Außenbeleuchtung\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Batterieschutz für Außenbeleuchtung",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 10,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Coming Home\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 6,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Coming Home – Leuchtdauer\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home – Leuchtdauer",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 5,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Geschwindigkeitsabhängige Wischerstufe\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Geschwindigkeitsabhängige Wischerstufe",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 13,
+    "example": "Nissan Juke F15"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Heckwischer beim Rückwärtsfahren\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Heckwischer beim Rückwärtsfahren",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 12,
+    "example": "Nissan Juke F15"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Innenlicht – Ausblenddauer\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenlicht – Ausblenddauer",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 16,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Innenlicht – Einblenddauer\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenlicht – Einblenddauer",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 16,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Innenlicht beim Entriegeln\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenlicht beim Entriegeln",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 5,
+    "example": "Nissan Micra 5. Generation (K14)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Komfortblinken\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Komfortblinken",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 6,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Laufzeit der Heckscheibenheizung\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Laufzeit der Heckscheibenheizung",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 6,
+    "example": "Nissan Micra 4. Generation (K13)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"LED-Begrüßungslicht\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "LED-Begrüßungslicht",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 5,
+    "example": "Nissan Micra 5. Generation (K14)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Lichtsensor – Einschaltschwelle\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Lichtsensor – Einschaltschwelle",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 13,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Nachleuchtzeit im Innenraum\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Nachleuchtzeit im Innenraum",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 18,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Nachwischen nach Scheibenreinigung\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Nachwischen nach Scheibenreinigung",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 9,
+    "example": "Nissan Juke F15"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Regensensor-Automatik\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Regensensor-Automatik",
+    "group": "Nissan · Licht & Sicht",
+    "base": 15,
+    "count": 1,
+    "example": "Nissan Micra 5. Generation (K14)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Automatische Entriegelung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Entriegelung",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 19,
+    "count": 16,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Automatische Verriegelung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Verriegelung",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 19,
+    "count": 15,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Automatische Wiederverriegelung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Wiederverriegelung",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 15,
+    "count": 1,
+    "example": "Nissan Note 1. Generation (E11)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Batteriewarnung für Funkschlüssel\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Batteriewarnung für Funkschlüssel",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 15,
+    "count": 8,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Blinkbestätigung beim Ver- und Entriegeln\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Blinkbestätigung beim Ver- und Entriegeln",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 15,
+    "count": 5,
+    "example": "Nissan Micra 4. Generation (K13)"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Einzeltür- oder Gesamtentriegelung per Funk\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Einzeltür- oder Gesamtentriegelung per Funk",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 15,
+    "count": 20,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Schlüsselloser Zugang per Türgrifftaste\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Schlüsselloser Zugang per Türgrifftaste",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 15,
+    "count": 10,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Wartezeit bis zur Wiederverriegelung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Wartezeit bis zur Wiederverriegelung",
+    "group": "Nissan · Türen & Schlüssel",
+    "base": 15,
+    "count": 6,
+    "example": "Nissan Micra 4. Generation (K13)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Abdimmschwelle der Instrumentenbeleuchtung\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Abdimmschwelle der Instrumentenbeleuchtung",
+    "group": "Toyota · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 24,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Anzeigedauer des Kilometerstands nach Zündung aus\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Anzeigedauer des Kilometerstands nach Zündung aus",
+    "group": "Toyota · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 34,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Aufhellschwelle der Instrumentenbeleuchtung\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Aufhellschwelle der Instrumentenbeleuchtung",
+    "group": "Toyota · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 35,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Sprache des Kombiinstruments\",15,\"Cockpit & Anzeigen\"]",
+    "kind": "coding",
+    "name": "Sprache des Kombiinstruments",
+    "group": "Toyota · Cockpit & Anzeigen",
+    "base": 15,
+    "count": 1,
+    "example": "Toyota Highlander 2. Generation (XU40)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Fensterautomatik Beifahrertür – Öffnen\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Fensterautomatik Beifahrertür – Öffnen",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 14,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Fensterautomatik Fahrertür – Öffnen\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Fensterautomatik Fahrertür – Öffnen",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 19,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Fensterautomatik hinten – Öffnen\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Fensterautomatik hinten – Öffnen",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 13,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Heckklappe per Smart Key öffnen\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Heckklappe per Smart Key öffnen",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 18,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Heckklappentaste im Innenraum\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Heckklappentaste im Innenraum",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 11,
+    "example": "Toyota Alphard 3. Generation (AH30)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Komfortöffnen am Türschloss\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortöffnen am Türschloss",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 23,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Komfortöffnen per Fernbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortöffnen per Fernbedienung",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 19,
+    "count": 13,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Komfortschließen am Türschloss\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortschließen am Türschloss",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 19,
+    "count": 23,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Komfortschließen per Fernbedienung\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Komfortschließen per Fernbedienung",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 19,
+    "count": 5,
+    "example": "Toyota Alphard 3. Generation (AH30)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Lautstärke des Heckklappensignals\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Lautstärke des Heckklappensignals",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 5,
+    "example": "Toyota Highlander 4. Generation (XU70)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Öffnungshöhe der elektrischen Heckklappe\",19,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Öffnungshöhe der elektrischen Heckklappe",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 19,
+    "count": 7,
+    "example": "Toyota Highlander 4. Generation (XU70)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Tastenfunktion der Heckklappen-Fernbedienung\",15,\"Fenster & Heckklappe\"]",
+    "kind": "coding",
+    "name": "Tastenfunktion der Heckklappen-Fernbedienung",
+    "group": "Toyota · Fenster & Heckklappe",
+    "base": 15,
+    "count": 10,
+    "example": "Toyota Alphard 3. Generation (AH30)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Anlaufgeschwindigkeit des Gebläses\",15,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Anlaufgeschwindigkeit des Gebläses",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 15,
+    "count": 20,
+    "example": "Toyota Alphard 3. Generation (AH30)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Ausstiegshilfe am Fahrersitz\",19,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Ausstiegshilfe am Fahrersitz",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 19,
+    "count": 2,
+    "example": "Toyota Alphard 3. Generation (AH30)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Frischluftstellung nach Zündung aus\",15,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Frischluftstellung nach Zündung aus",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 15,
+    "count": 21,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Gebläsestufe bei Frontscheibenentfrostung\",15,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Gebläsestufe bei Frontscheibenentfrostung",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 15,
+    "count": 29,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Geräuschreduzierung am Klimakompressor\",15,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Geräuschreduzierung am Klimakompressor",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 15,
+    "count": 8,
+    "example": "Toyota Auris 2. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Klimakompressor im Automatikbetrieb\",15,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Klimakompressor im Automatikbetrieb",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 15,
+    "count": 20,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"S-Flow-Klimafunktion\",15,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "S-Flow-Klimafunktion",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 15,
+    "count": 4,
+    "example": "Toyota Corolla Cross 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Sitzmemory beim Entriegeln\",19,\"Klima & Sitzkomfort\"]",
+    "kind": "coding",
+    "name": "Sitzmemory beim Entriegeln",
+    "group": "Toyota · Klima & Sitzkomfort",
+    "base": 19,
+    "count": 7,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Blinkerlautstärke\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Blinkerlautstärke",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 24,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Coming Home – Leuchtdauer\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Coming Home – Leuchtdauer",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 33,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Fußraumbeleuchtung bei Türöffnung und Fahrt\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Fußraumbeleuchtung bei Türöffnung und Fahrt",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 23,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Heckwischer beim Rückwärtsfahren\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Heckwischer beim Rückwärtsfahren",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 8,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Innenlicht bei Schlüsselannäherung\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenlicht bei Schlüsselannäherung",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 34,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Innenlicht beim Abstellen des Motors\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenlicht beim Abstellen des Motors",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 41,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Innenlicht beim Entriegeln\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenlicht beim Entriegeln",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 30,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Innenlichtautomatik\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Innenlichtautomatik",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 18,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Komfortblinken – Anzahl der Blinksignale\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Komfortblinken – Anzahl der Blinksignale",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 29,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Lichtautomatik bei Regen\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Lichtautomatik bei Regen",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 4,
+    "example": "Toyota Camry XV70"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Lichtsensor – Einschaltschwelle\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Lichtsensor – Einschaltschwelle",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 39,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Nachleuchtzeit im Innenraum\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Nachleuchtzeit im Innenraum",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 30,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Regensensor-Automatik\",15,\"Licht & Sicht\"]",
+    "kind": "coding",
+    "name": "Regensensor-Automatik",
+    "group": "Toyota · Licht & Sicht",
+    "base": 15,
+    "count": 6,
+    "example": "Toyota Highlander 4. Generation (XU70)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Mikrofonempfindlichkeit\",15,\"Multimedia & Navigation\"]",
+    "kind": "coding",
+    "name": "Mikrofonempfindlichkeit",
+    "group": "Toyota · Multimedia & Navigation",
+    "base": 15,
+    "count": 16,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Helligkeit der Totwinkelanzeige\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Helligkeit der Totwinkelanzeige",
+    "group": "Toyota · Parken & Assistenz",
+    "base": 15,
+    "count": 8,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Lautstärke der Einparkhilfe\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Lautstärke der Einparkhilfe",
+    "group": "Toyota · Parken & Assistenz",
+    "base": 15,
+    "count": 17,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Parksensoren in Neutralstellung\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Parksensoren in Neutralstellung",
+    "group": "Toyota · Parken & Assistenz",
+    "base": 15,
+    "count": 23,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Reichweite der äußeren Parksensoren vorn\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Reichweite der äußeren Parksensoren vorn",
+    "group": "Toyota · Parken & Assistenz",
+    "base": 15,
+    "count": 13,
+    "example": "Toyota Aygo 3. Generation (Aygo X)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Reichweite der mittleren Parksensoren hinten\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Reichweite der mittleren Parksensoren hinten",
+    "group": "Toyota · Parken & Assistenz",
+    "base": 15,
+    "count": 8,
+    "example": "Toyota bZ4X 1. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Reichweite der mittleren Parksensoren vorn\",15,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Reichweite der mittleren Parksensoren vorn",
+    "group": "Toyota · Parken & Assistenz",
+    "base": 15,
+    "count": 11,
+    "example": "Toyota Aygo 3. Generation (Aygo X)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Spiegelabsenkung beim Rückwärtsfahren\",25,\"Parken & Assistenz\"]",
+    "kind": "coding",
+    "name": "Spiegelabsenkung beim Rückwärtsfahren",
+    "group": "Toyota · Parken & Assistenz",
+    "base": 25,
+    "count": 4,
+    "example": "Toyota Alphard 3. Generation (AH30)"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Automatische Entriegelung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Entriegelung",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 19,
+    "count": 8,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Automatische Verriegelung\",19,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Verriegelung",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 19,
+    "count": 20,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Automatische Wiederverriegelung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatische Wiederverriegelung",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 16,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Automatisches Spiegelanklappen\",25,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Automatisches Spiegelanklappen",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 25,
+    "count": 11,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Batteriewarnung für Funkschlüssel\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Batteriewarnung für Funkschlüssel",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 26,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Berührungsdauer am Türgriff\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Berührungsdauer am Türgriff",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 13,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Blinkbestätigung beim Ver- und Entriegeln\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Blinkbestätigung beim Ver- und Entriegeln",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 30,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Einzeltür- oder Gesamtentriegelung per Funk\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Einzeltür- oder Gesamtentriegelung per Funk",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 22,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Entriegelungsumfang am Türgriff\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Entriegelungsumfang am Türgriff",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 17,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Entriegelungsumfang am Türschloss\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Entriegelungsumfang am Türschloss",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 21,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Hinweis bei offenem Fenster\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Hinweis bei offenem Fenster",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 19,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Hinweis bei offenem Schiebedach\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Hinweis bei offenem Schiebedach",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 16,
+    "example": "Toyota 4Runner 5. Generation"
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Wartezeit bis zur Wiederverriegelung\",15,\"Türen & Schlüssel\"]",
+    "kind": "coding",
+    "name": "Wartezeit bis zur Wiederverriegelung",
+    "group": "Toyota · Türen & Schlüssel",
+    "base": 15,
+    "count": 41,
+    "example": "Toyota 4Runner 6. Generation"
+  },
+  {
+    "key": "[\"package\",\"anhaengerkupplung-codieren-leipzig\"]",
+    "kind": "package",
+    "name": "Anhängerkupplung codieren Leipzig",
+    "group": "Pauschalleistungen",
+    "base": 69,
+    "count": 0
+  },
+  {
+    "key": "[\"package\",\"fahrzeugdiagnose-leipzig\"]",
+    "kind": "package",
+    "name": "Fahrzeugdiagnose und Fehlerspeicher",
+    "group": "Pauschalleistungen",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"package\",\"gebrauchtwagen-kaufpruefung-leipzig\"]",
+    "kind": "package",
+    "name": "Gebrauchtwagen-Kaufprüfung Leipzig",
+    "group": "Pauschalleistungen",
+    "base": 69,
+    "count": 0
+  },
+  {
+    "key": "[\"package\",\"mib-radio-software-wiederherstellung\"]",
+    "kind": "package",
+    "name": "MIB-Radio-Software wiederherstellen",
+    "group": "Pauschalleistungen",
+    "base": 69,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-acc\"]",
+    "kind": "retrofit",
+    "name": "Adaptive Geschwindigkeitsregelung (ACC)",
+    "group": "Software-Inbetriebnahme",
+    "base": 85,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-ambient\"]",
+    "kind": "retrofit",
+    "name": "Ambientebeleuchtung einfarbig",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-ambient-rgb\"]",
+    "kind": "retrofit",
+    "name": "Ambientebeleuchtung mehrfarbig",
+    "group": "Software-Inbetriebnahme",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-ahk\"]",
+    "kind": "retrofit",
+    "name": "Anhängerkupplung (AHK)",
+    "group": "Software-Inbetriebnahme",
+    "base": 69,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-hold\"]",
+    "kind": "retrofit",
+    "name": "Auto Hold",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-dimming-mirror\"]",
+    "kind": "retrofit",
+    "name": "Automatisch abblendender Innenspiegel",
+    "group": "Software-Inbetriebnahme",
+    "base": 19,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-windshield\"]",
+    "kind": "retrofit",
+    "name": "Beheizbare Frontscheibe",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-dab\"]",
+    "kind": "retrofit",
+    "name": "DAB+ Digitalradio",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rdk\"]",
+    "kind": "retrofit",
+    "name": "Direktes Reifendruckkontrollsystem",
+    "group": "Software-Inbetriebnahme",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-dynamic-turn\"]",
+    "kind": "retrofit",
+    "name": "Dynamische Blinker",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-pdc\"]",
+    "kind": "retrofit",
+    "name": "Einparkhilfe (PDC)",
+    "group": "Software-Inbetriebnahme",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-mirror\"]",
+    "kind": "retrofit",
+    "name": "Elektrisch anklappbare Außenspiegel",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-tailgate\"]",
+    "kind": "retrofit",
+    "name": "Elektrische Heckklappe",
+    "group": "Software-Inbetriebnahme",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-cargo-cover\"]",
+    "kind": "retrofit",
+    "name": "Elektrische Laderaumabdeckung",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-dcc\"]",
+    "kind": "retrofit",
+    "name": "Elektronische Dämpferregelung (DCC)",
+    "group": "Software-Inbetriebnahme",
+    "base": 85,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-memory\"]",
+    "kind": "retrofit",
+    "name": "Fahrersitz mit Memory",
+    "group": "Software-Inbetriebnahme",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-drive-select\"]",
+    "kind": "retrofit",
+    "name": "Fahrprofilauswahl / Drive Select",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-dual-camera\"]",
+    "kind": "retrofit",
+    "name": "Front- und Rückfahrkamera",
+    "group": "Software-Inbetriebnahme",
+    "base": 79,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-front-camera\"]",
+    "kind": "retrofit",
+    "name": "Frontkamera für Parkansicht",
+    "group": "Software-Inbetriebnahme",
+    "base": 59,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-footwell\"]",
+    "kind": "retrofit",
+    "name": "Fußraumbeleuchtung",
+    "group": "Software-Inbetriebnahme",
+    "base": 19,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-limiter\"]",
+    "kind": "retrofit",
+    "name": "Geschwindigkeitsbegrenzer",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-hud\"]",
+    "kind": "retrofit",
+    "name": "Head-up-Display",
+    "group": "Software-Inbetriebnahme",
+    "base": 59,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-homelink\"]",
+    "kind": "retrofit",
+    "name": "HomeLink Garagentoröffner",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-qi\"]",
+    "kind": "retrofit",
+    "name": "Induktive Ladeschale",
+    "group": "Software-Inbetriebnahme",
+    "base": 19,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rear-kessy\"]",
+    "kind": "retrofit",
+    "name": "KESSY-Erweiterung auf hintere Türen",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-keyless\"]",
+    "kind": "retrofit",
+    "name": "Keyless Entry / KESSY",
+    "group": "Software-Inbetriebnahme",
+    "base": 59,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rear-speakers\"]",
+    "kind": "retrofit",
+    "name": "Lautsprecher hinten",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rear-light\"]",
+    "kind": "retrofit",
+    "name": "LED-Rückleuchten",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-heated-wheel\"]",
+    "kind": "retrofit",
+    "name": "Lenkradheizung",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-mfsw\"]",
+    "kind": "retrofit",
+    "name": "Multifunktionslenkrad",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-fog\"]",
+    "kind": "retrofit",
+    "name": "Nebelscheinwerfer",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-pla\"]",
+    "kind": "retrofit",
+    "name": "Parklenkassistent (PLA)",
+    "group": "Software-Inbetriebnahme",
+    "base": 69,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rain\"]",
+    "kind": "retrofit",
+    "name": "Regen- und Lichtsensor",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rfk\"]",
+    "kind": "retrofit",
+    "name": "Rückfahrkamera",
+    "group": "Software-Inbetriebnahme",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rfk-high\"]",
+    "kind": "retrofit",
+    "name": "Rückfahrkamera High",
+    "group": "Software-Inbetriebnahme",
+    "base": 59,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-rfk-low\"]",
+    "kind": "retrofit",
+    "name": "Rückfahrkamera Low",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-paddles\"]",
+    "kind": "retrofit",
+    "name": "Schaltwippen am Lenkrad",
+    "group": "Software-Inbetriebnahme",
+    "base": 25,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-easy-open\"]",
+    "kind": "retrofit",
+    "name": "Sensorgesteuerte Heckklappenöffnung",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-seat\"]",
+    "kind": "retrofit",
+    "name": "Sitzheizung",
+    "group": "Software-Inbetriebnahme",
+    "base": 29,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-sound\"]",
+    "kind": "retrofit",
+    "name": "Soundsystem / Verstärker",
+    "group": "Software-Inbetriebnahme",
+    "base": 59,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-side\"]",
+    "kind": "retrofit",
+    "name": "Spurwechselassistent / Side Assist",
+    "group": "Software-Inbetriebnahme",
+    "base": 85,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-heater\"]",
+    "kind": "retrofit",
+    "name": "Standheizung",
+    "group": "Software-Inbetriebnahme",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-gra\"]",
+    "kind": "retrofit",
+    "name": "Tempomat / GRA",
+    "group": "Software-Inbetriebnahme",
+    "base": 39,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-trailer\"]",
+    "kind": "retrofit",
+    "name": "Trailer Assist",
+    "group": "Software-Inbetriebnahme",
+    "base": 85,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-entry-light\"]",
+    "kind": "retrofit",
+    "name": "Türwarn- und Einstiegsbeleuchtung",
+    "group": "Software-Inbetriebnahme",
+    "base": 19,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-area\"]",
+    "kind": "retrofit",
+    "name": "Umfeldkamera / 360° Area View",
+    "group": "Software-Inbetriebnahme",
+    "base": 99,
+    "count": 0
+  },
+  {
+    "key": "[\"retrofit\",\"general-usb\"]",
+    "kind": "retrofit",
+    "name": "USB-Schnittstelle",
+    "group": "Software-Inbetriebnahme",
+    "base": 19,
+    "count": 0
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Fahrzeugdiagnose mit Auswertung\",39,\"Diagnose\"]",
+    "kind": "service",
+    "name": "Fahrzeugdiagnose mit Auswertung",
+    "group": "BMW / MINI · Diagnose",
+    "base": 39,
+    "count": 76,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Batterie- und Ladesystemdaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Batterie- und Ladesystemdaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 72,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"DSC-Livedaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "DSC-Livedaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 8,
+    "example": "BMW 5er / M5 F07/F10/F11/F18 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Getriebedaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Getriebedaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 60,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Kilometerstand auslesen und prüfen\",25,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Kilometerstand auslesen und prüfen",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 25,
+    "count": 71,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Klimaanlagen-Livedaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Klimaanlagen-Livedaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 13,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Motor- und OBD-Livedaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Motor- und OBD-Livedaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 74,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Parksensordaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Parksensordaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 18,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Partikelfilterdaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Partikelfilterdaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 52,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Raddrehzahlen\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Raddrehzahlen",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 28,
+    "example": "BMW 3er / M3 E90/E91/E92/E93"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Reifendruck-Livedaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Reifendruck-Livedaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 9,
+    "example": "BMW 6er / M6 E63/E64"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Turbolader-Livedaten\",19,\"Live-Daten\"]",
+    "kind": "service",
+    "name": "Turbolader-Livedaten",
+    "group": "BMW / MINI · Live-Daten",
+    "base": 19,
+    "count": 71,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Batterie anlernen\",35,\"Service\"]",
+    "kind": "service",
+    "name": "Batterie anlernen",
+    "group": "BMW / MINI · Service",
+    "base": 35,
+    "count": 76,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Beschleunigungsmessung\",25,\"Service\"]",
+    "kind": "service",
+    "name": "Beschleunigungsmessung",
+    "group": "BMW / MINI · Service",
+    "base": 25,
+    "count": 76,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Digitale Leistungsschätzung\",25,\"Service\"]",
+    "kind": "service",
+    "name": "Digitale Leistungsschätzung",
+    "group": "BMW / MINI · Service",
+    "base": 25,
+    "count": 61,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"DPF-Regeneration prüfen\",29,\"Service\"]",
+    "kind": "service",
+    "name": "DPF-Regeneration prüfen",
+    "group": "BMW / MINI · Service",
+    "base": 29,
+    "count": 52,
+    "example": "BMW 1er / 1er M Coupé F52"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Elektrische Parkbremse in Servicestellung\",29,\"Service\"]",
+    "kind": "service",
+    "name": "Elektrische Parkbremse in Servicestellung",
+    "group": "BMW / MINI · Service",
+    "base": 29,
+    "count": 33,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Konfiguration des Kombiinstruments prüfen\",19,\"Service\"]",
+    "kind": "service",
+    "name": "Konfiguration des Kombiinstruments prüfen",
+    "group": "BMW / MINI · Service",
+    "base": 19,
+    "count": 9,
+    "example": "BMW 1er / 1er M Coupé E81/E82/E87/E88"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Luftfederung prüfen\",29,\"Service\"]",
+    "kind": "service",
+    "name": "Luftfederung prüfen",
+    "group": "BMW / MINI · Service",
+    "base": 29,
+    "count": 4,
+    "example": "BMW 7er F01/F02/F03/F04 · NBT"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"OBD-Abgasbereitschaft prüfen\",19,\"Service\"]",
+    "kind": "service",
+    "name": "OBD-Abgasbereitschaft prüfen",
+    "group": "BMW / MINI · Service",
+    "base": 19,
+    "count": 73,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Serviceanzeige zurücksetzen\",15,\"Service\"]",
+    "kind": "service",
+    "name": "Serviceanzeige zurücksetzen",
+    "group": "BMW / MINI · Service",
+    "base": 15,
+    "count": 73,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"BMW / MINI\",\"Steuergeräteinformationen\",15,\"Service\"]",
+    "kind": "service",
+    "name": "Steuergeräteinformationen",
+    "group": "BMW / MINI · Service",
+    "base": 15,
+    "count": 76,
+    "example": "BMW 1er / 1er M Coupé F40"
+  },
+  {
+    "key": "[\"brand\",\"Ford\",\"Batterie anlernen\",35,\"Service\"]",
+    "kind": "service",
+    "name": "Batterie anlernen",
+    "group": "Ford · Service",
+    "base": 35,
+    "count": 31,
+    "example": "Ford Bronco 6. Generation"
+  },
+  {
+    "key": "[\"brand\",\"MAN\",\"Batterie anlernen\",35,\"Service\"]",
+    "kind": "service",
+    "name": "Batterie anlernen",
+    "group": "MAN · Service",
+    "base": 35,
+    "count": 2,
+    "example": "MAN TGE 1. Generation Facelift"
+  },
+  {
+    "key": "[\"brand\",\"Nissan\",\"Batterie anlernen\",35,\"Service\"]",
+    "kind": "service",
+    "name": "Batterie anlernen",
+    "group": "Nissan · Service",
+    "base": 35,
+    "count": 22,
+    "example": "Nissan 370Z Z34"
+  },
+  {
+    "key": "[\"manual-service\",\"manual-polo9n-pin\"]",
+    "kind": "service",
+    "name": "PIN/Login auslesen – VW Polo 9N",
+    "group": "Schlüssel / Wegfahrsperre",
+    "base": 19,
+    "count": 0,
+    "example": "Volkswagen Polo 9N"
+  },
+  {
+    "key": "[\"manual-service\",\"manual-polo9n-key\"]",
+    "kind": "service",
+    "name": "Schlüssel anlernen – VW Polo 9N",
+    "group": "Schlüssel / Wegfahrsperre",
+    "base": 29,
+    "count": 0,
+    "example": "Volkswagen Polo 9N"
+  },
+  {
+    "key": "[\"service\",\"service-obd\"]",
+    "kind": "service",
+    "name": "Abgasbereitschaft prüfen (OBD)",
+    "group": "Service & Diagnose",
+    "base": 19,
+    "count": 0
+  },
+  {
+    "key": "[\"service\",\"service-battery\"]",
+    "kind": "service",
+    "name": "Batterie anlernen",
+    "group": "Service & Diagnose",
+    "base": 35,
+    "count": 0
+  },
+  {
+    "key": "[\"service\",\"service-acceleration\"]",
+    "kind": "service",
+    "name": "Beschleunigung messen",
+    "group": "Service & Diagnose",
+    "base": 25,
+    "count": 0
+  },
+  {
+    "key": "[\"service\",\"service-dyno\"]",
+    "kind": "service",
+    "name": "Digitale Leistungsmessung (Dyno)",
+    "group": "Service & Diagnose",
+    "base": 25,
+    "count": 0
+  },
+  {
+    "key": "[\"service\",\"service-fault\"]",
+    "kind": "service",
+    "name": "Fehlerspeicher auslesen und löschen",
+    "group": "Service & Diagnose",
+    "base": 25,
+    "count": 0
+  },
+  {
+    "key": "[\"service\",\"service-reset\"]",
+    "kind": "service",
+    "name": "Service- und Ölwechselanzeige zurücksetzen",
+    "group": "Service & Diagnose",
+    "base": 15,
+    "count": 0
+  },
+  {
+    "key": "[\"service\",\"service-ecu\"]",
+    "kind": "service",
+    "name": "Steuergeräteinformationen auslesen",
+    "group": "Service & Diagnose",
+    "base": 15,
+    "count": 0
+  },
+  {
+    "key": "[\"service\",\"service-vim\"]",
+    "kind": "service",
+    "name": "Video in Motion (VIM)",
+    "group": "Service & Diagnose",
+    "base": 49,
+    "count": 0
+  },
+  {
+    "key": "[\"brand\",\"Toyota\",\"Batterie anlernen\",35,\"Service\"]",
+    "kind": "service",
+    "name": "Batterie anlernen",
+    "group": "Toyota · Service",
+    "base": 35,
+    "count": 43,
+    "example": "Toyota 4Runner 6. Generation"
+  }
+]
