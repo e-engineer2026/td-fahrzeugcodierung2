@@ -23,7 +23,7 @@ export default function Page() {
     relatedLinks={[
       { href: "/vcp-codierung-leipzig", label: "VCP Codierung Leipzig", description: "VCP für geeignete Codierungs-, Parametrierungs-, Diagnose- und Flash-Aufgaben." },
       { href: "/steuergeraete-flash", label: "Steuergeräte-Flash", description: "Softwarestände und Flash-Anfragen fahrzeugbezogen prüfen lassen." },
-      { href: "/remote-fahrzeugcodierung", label: "Remote Fahrzeugcodierung", description: "Geeignete Aufgaben nach Vorprüfung deutschlandweit per Remote." },
+      { href: "/remote-fahrzeugcodierung", label: "Remote Fahrzeugcodierung", description: "Geeignete Aufgaben deutschlandweit per Remote." },
     ]}
     faq={[
       { question: "Welche Marken werden mit VCDS unterstützt?", answer: "Der Schwerpunkt liegt auf Fahrzeugen des Volkswagen-Konzerns, insbesondere VW, Audi, Škoda, SEAT und CUPRA." },

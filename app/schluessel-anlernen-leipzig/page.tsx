@@ -32,7 +32,7 @@ export default async function Page() {
         "Bei geeigneten älteren VAG-Fahrzeugen kann zunächst der PIN/Login der Wegfahrsperre ausgelesen und anschließend ein kompatibler Transponderschlüssel angelernt werden. Die Möglichkeiten hängen von Modell, Baujahr und Wegfahrsperren-Generation ab; bei späteren oder geschützten Systemen ist das Auslesen nicht immer möglich.",
         prices?`Als Preisbeispiel für einen VW Polo 9N: PIN/Login auslesen ${pin} €, Schlüssel anlernen ${key} €. Wenn beides erforderlich ist, beträgt der Gesamtpreis ${pin+key} €. Für andere Fahrzeuge klären wir den Aufwand vorab anhand der Fahrzeugdaten.`:"Aktuelle Preise bitte anhand der Fahrzeugdaten anfragen.",
         "Bitte bring alle vorhandenen Fahrzeugschlüssel und den anzulernenden, zum Fahrzeug passenden Schlüssel mit. Je nach Wegfahrsperren-System müssen vorhandene Schlüssel beim Anlernvorgang erneut berücksichtigt werden. Die Funkfernbedienung für die Zentralverriegelung ist eine separate Funktion und nicht automatisch im Wegfahrsperren-Anlernen enthalten.",
-        "Für eine Vorprüfung benötigen wir Marke, Modell, Baujahr und – wenn bekannt – die Wegfahrsperren-Generation. Eine FIN kannst du zur genaueren Zuordnung ebenfalls mitsenden. Der Termin findet nach Vereinbarung in Leipzig-Süd statt."
+        "Für dein Angebot benötigen wir Marke, Modell, Baujahr und – wenn bekannt – die Wegfahrsperren-Generation. Eine FIN kannst du zur genaueren Zuordnung ebenfalls mitsenden. Der Termin findet nach Vereinbarung in Leipzig-Süd statt."
       ]}
       relatedLinks={[
         { href: "/steuergeraete-diagnose-leipzig", label: "Steuergeräte-Diagnose Leipzig", description: "Fehlerspeicher und elektronische Fehlerbilder an VAG-Fahrzeugen prüfen lassen." },
@@ -57,7 +57,7 @@ export default async function Page() {
           answer: "Das Anlernen des Transponders an die Wegfahrsperre und das Anlernen der Funkfernbedienung sind unterschiedliche Vorgänge. Bitte nenne bei der Anfrage, was genau benötigt wird.",
         },
         {
-          question: "Welche Angaben braucht ihr für die Vorprüfung?",
+          question: "Welche Angaben braucht ihr für mein Angebot?",
           answer: "Marke, Modell und Baujahr helfen bei der ersten Einschätzung. Wenn bekannt, nenne außerdem die Wegfahrsperren-Generation und ob ein passender Schlüssel vorhanden ist.",
         },
       ]}

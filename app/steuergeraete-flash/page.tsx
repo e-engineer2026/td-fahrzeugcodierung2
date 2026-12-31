@@ -6,7 +6,7 @@ import FlashInquiryForm from "../components/FlashInquiryForm";
 
 export const metadata: Metadata = {
   title: "Steuergeräte-Flash & Softwareupdates",
-  description: "Vorprüfung für Steuergeräte-Flash und Softwareupdates bei Volkswagen, Audi, Škoda, SEAT und CUPRA.",
+  description: "Kompatibilität für Steuergeräte-Flash und Softwareupdates bei Volkswagen, Audi, Škoda, SEAT und CUPRA.",
   alternates: { canonical: "/steuergeraete-flash" },
 };
 
@@ -72,7 +72,7 @@ export default function SteuergeraeteFlashPage() {
               </div>
 
               <div className="card mt-4 p-4">
-                <div className="flex items-center gap-3"><FileSearch className="h-5 w-5 text-blue-600" /><h2 className="text-xl font-black">So läuft die Vorprüfung ab</h2></div>
+                <div className="flex items-center gap-3"><FileSearch className="h-5 w-5 text-blue-600" /><h2 className="text-xl font-black">So prüfen wir dein Steuergerät</h2></div>
                 <ol className="mt-4 grid gap-3">
                   {[
                     ["1", "Daten senden", "Fahrzeug, Steuergerät und Softwarestand übermitteln."],
@@ -102,7 +102,7 @@ export default function SteuergeraeteFlashPage() {
 
       <footer className="border-t border-blue-100 bg-white">
         <div className="container-x flex flex-col gap-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2"><Wrench className="h-4 w-4 text-blue-600" /> Technische Vorprüfung</div>
+          <div className="flex items-center gap-2"><Wrench className="h-4 w-4 text-blue-600" /> Technische Prüfung</div>
           <div className="flex gap-5"><Link href="/datenschutz">Datenschutz</Link><Link href="/impressum">Impressum</Link></div>
         </div>
       </footer>

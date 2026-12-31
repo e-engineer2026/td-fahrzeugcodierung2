@@ -28,7 +28,7 @@ export default async function Page() {
       { label: "VW Golf 7", href: "/fahrzeuge/vw/golf-7-5g-codierung" },
       { label: "VW Golf 8", href: "/fahrzeuge/vw/golf-8-cd-codierung" },
     ]}
-    benefits={["Vor Ort in Leipzig-Süd", "VW · Audi · Škoda · SEAT · CUPRA", "VCDS · VCP · ODIS je nach Aufgabe", "Transparente Preise und technische Vorprüfung"]}
+    benefits={["Vor Ort in Leipzig-Süd", "VW · Audi · Škoda · SEAT · CUPRA", "VCDS · VCP · ODIS je nach Aufgabe", "Einzelpreise und Gesamtsumme im Warenkorb"]}
     models={["VW Golf 7 / Golf 8", "VW Passat", "VW Tiguan", "Audi A3", "Audi A4 / A5", "Audi A6", "Škoda Octavia 3 / 4", "Škoda Superb", "SEAT Leon", "CUPRA Formentor"]}
     detailsTitle="Codierung, Diagnose und Anpassungen vor Ort"
     details={[
@@ -48,7 +48,7 @@ export default async function Page() {
       { href: "/audi-codierung-leipzig", label: "Audi Codierung Leipzig", description: "Audi-spezifische Codierungen, Anpassungen und Diagnose für A1, A3, A4, A5, A6, A7 und Q-Modelle." },
       { href: "/skoda-codierung-leipzig", label: "Škoda Codierung Leipzig", description: "Codierungen für Octavia 3 und 4, Superb, Fabia, Kodiaq, Karoq, Enyaq und weitere Baureihen." },
       { href: "/assistenzsysteme-codieren-leipzig", label: "Assistenzsysteme codieren", description: "Informationen zu VZE, Lane Assist, Fernlichtassistent und weiteren unterstützten Funktionen." },
-      { href: "/vcds-codierung-leipzig", label: "VCDS Codierung Leipzig", description: "VCDS-basierte Anpassungen, Diagnose und technische Vorprüfung für viele VAG-Fahrzeuge." },
+      { href: "/vcds-codierung-leipzig", label: "VCDS Codierung Leipzig", description: "VCDS-basierte Anpassungen, Diagnose und technische Prüfung für viele VAG-Fahrzeuge." },
       { href: "/vcp-codierung-leipzig", label: "VCP Codierung Leipzig", description: "VCP für Codierung, Diagnose sowie geeignete Parametrierungs- und Flash-Aufgaben." },
       { href: "/schluessel-anlernen-leipzig", label: "Schlüssel anlernen Leipzig", description: "PIN/Login auslesen und passende Schlüssel an die Wegfahrsperre anlernen lassen." },
       { href: "/remote-fahrzeugcodierung", label: "Remote Fahrzeugcodierung", description: "Geeignete Codierungen deutschlandweit per Remote durchführen lassen." }

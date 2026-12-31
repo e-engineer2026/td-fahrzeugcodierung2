@@ -38,7 +38,7 @@ export default function Page() {
       { href: "/vcds-codierung-leipzig", label: "VCDS Codierung Leipzig", description: "Klassische Codierungen, Anpassungen, Diagnose und Grundeinstellungen mit VCDS." },
       { href: "/steuergeraete-flash", label: "Steuergeräte-Flash", description: "Softwarestände und Flash-Anfragen fahrzeugbezogen vorab prüfen lassen." },
       { href: "/fahrzeugcodierung-leipzig", label: "Fahrzeugcodierung Leipzig", description: "Übersicht zu VAG-Codierung, Diagnose und Anpassungen vor Ort." },
-      { href: "/remote-fahrzeugcodierung", label: "Remote Fahrzeugcodierung", description: "Geeignete VAG-Codierungen nach technischer Vorprüfung deutschlandweit per Remote." },
+      { href: "/remote-fahrzeugcodierung", label: "Remote Fahrzeugcodierung", description: "Geeignete VAG-Codierungen bei geeigneter Ausstattung deutschlandweit per Remote." },
     ]}
     faq={[
       { question: "Was ist VCP?", answer: "VCP steht für VAG CAN Professional. Es ist ein Diagnose- und Programmierwerkzeug für Fahrzeuge des Volkswagen-Konzerns und kann je nach Steuergerät unter anderem für Diagnose, Codierung, Anpassung, Parametrierung und Flash-Funktionen eingesetzt werden." },
