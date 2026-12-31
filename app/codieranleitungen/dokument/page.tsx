@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: {
   const product = typeof produkt === "string" ? catalogGuideProduct(produkt) : null;
   if (!product) return { robots: { index: false } };
   return {
-    title: `${product.name} ${product.model} | PDF-Codieranleitung`,
+    title: { absolute: `${product.name} · ${product.model} | PDF` },
     description: `Professionelle PDF-Codieranleitung für ${product.name} am ${product.model}.`,
     alternates: { canonical: catalogDocumentHref(product.slug) },
     robots: { index: true, follow: true },

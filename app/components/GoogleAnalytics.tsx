@@ -184,16 +184,16 @@ export default function GoogleAnalytics() {
         <div role="region" aria-label="Analyse-Einstellungen" className="td-analytics-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-5">
           <div className="text-base font-black text-slate-900">Analyse-Einstellungen</div>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Google Consent Mode startet mit verweigerter Analyse- und Werbespeicherung. Mit deiner Zustimmung erlaubst du Google Analytics, Seitenaufrufe und wichtige Aktionen wie Termin-, WhatsApp- und Kontaktklicks auszuwerten.
+            Mit deiner Zustimmung misst Google Analytics Seitenaufrufe und Klicks auf Termin und Kontakt. Analyse- und Werbespeicherung sind standardmäßig aus.
           </p>
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-row">
             <button type="button" onClick={() => saveChoice("granted")} className="btn-primary w-full sm:w-auto">
               Analyse erlauben
             </button>
             <button type="button" onClick={() => saveChoice("denied")} className="btn-secondary w-full sm:w-auto">
               Nur notwendige
             </button>
-            <a href="/datenschutz" className="inline-flex items-center justify-center px-3 py-2 text-sm font-semibold text-blue-700 hover:underline">
+            <a href="/datenschutz" className="col-span-2 inline-flex items-center justify-center px-3 py-2 text-sm font-semibold text-blue-700 hover:underline">
               Datenschutz
             </a>
           </div>

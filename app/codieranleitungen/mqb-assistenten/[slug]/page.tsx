@@ -16,8 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = findMqbGuideProduct(slug);
   if (!product) return { robots: { index: false } };
   return {
-    title: `${product.name} | PDF-Codieranleitung`,
-    description: product.description,
+    title: { absolute: product.name
+      .replace("Anhängerrangierassistent (Trailer Assist)", "Trailer Assist")
+      .replace("Fernlichtassistent (FLA/DLA)", "FLA/DLA")
+      .replace("Spurhalteassistent (Lane Assist)", "Lane Assist")
+      .replace("Stauassistent (TJA) & Emergency Assist", "TJA & Emergency Assist") + " | PDF" },
+    description: `${product.name}. ${product.description.replace("Hardwarepruefung", "Hardwareprüfung")}`,
     alternates: { canonical: `/codieranleitungen/mqb-assistenten/${encodeURIComponent(product.slug)}` },
     robots: { index: true, follow: true },
   };

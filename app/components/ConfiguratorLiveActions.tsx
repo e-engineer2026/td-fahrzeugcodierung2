@@ -75,9 +75,16 @@ export default function ConfiguratorLiveActions({ snapshot, onBook, onPayment, m
           <>
 
             {modePicker}
+            {snapshot.review && <p className="mt-2 text-sm leading-5">Wir bestätigen die technische Machbarkeit und den Preis vor der Zahlung.</p>}
+            {snapshot.mode === "remote" && <p className="mt-2 text-sm leading-5">
+              {snapshot.review
+                ? "Remote per PayPal: 70 % des bestätigten Preises vor dem Termin, 30 % nach Durchführung."
+                : <>Remote per PayPal: 70 % vor dem Termin ({snapshot.prepay.toFixed(2).replace(".", ",")} €) und 30 % nach Durchführung ({snapshot.finalpay.toFixed(2).replace(".", ",")} €).</>}
+              {" "}Dein Termin ist nach Eingang der Anzahlung verbindlich.
+            </p>}
             <BookingEmbed totalLabel={`${snapshot.hasRetrofits ? "Richtpreis" : snapshot.review ? "Angebot" : "Gesamt"} · ${snapshot.total} €`} key={JSON.stringify([snapshot.mode,snapshot.review,snapshot.total,snapshot.codings,snapshot.vehicle])} prepayment={snapshot.mode==="onsite" && !snapshot.review ? <a href={`https://paypal.me/TiDrechsler/${snapshot.total.replace(/\./g, "").replace(",", ".")}EUR`} onClick={onPayment} target="_blank" rel="noreferrer" aria-label={`Gesamtbetrag ${snapshot.total} € im Voraus per PayPal zahlen`} className="btn-primary mt-3 w-full text-center">Mit PayPal vorauszahlen · {snapshot.total} €</a> : undefined} url={snapshot.calUrl} mode={snapshot.mode} service="configurator" onBook={() => { onBook(); if (snapshot.mode === "onsite") setShowArrival(true); }} />
-            {!snapshot.review && snapshot.mode==="remote" && <p className="mt-2 text-xs text-slate-600">Remote: 70 % vor Beginn nach Bestätigung, 30 % nach Durchführung.</p>}
-            {(snapshot.review || snapshot.mode==="remote") && <><details className="mt-4 rounded-xl border border-blue-200 bg-white p-4"><summary className="cursor-pointer font-bold text-blue-700">Auswahl speichern & persönliches Angebot anfragen</summary><RequestComposer key={snapshot.vehicle+snapshot.mode+snapshot.codings.join("|")} selection={{vehicle:snapshot.requestVehicle??snapshot.vehicle,year:snapshot.requestYear??"",mode:snapshot.mode,services:snapshot.codings,estimateCents:Math.round(Number(snapshot.total.replace(/\./g,"").replace(",","."))*100)}}/></details>
+            
+            {(snapshot.review || snapshot.mode==="remote") && <><details className="mt-4 rounded-xl border border-blue-200 bg-white p-4"><summary className="cursor-pointer font-bold text-blue-700">Auswahl speichern und Rückfrage stellen</summary><RequestComposer key={snapshot.vehicle+snapshot.mode+snapshot.codings.join("|")} selection={{vehicle:snapshot.requestVehicle??snapshot.vehicle,year:snapshot.requestYear??"",mode:snapshot.mode,services:snapshot.codings,estimateCents:Math.round(Number(snapshot.total.replace(/\./g,"").replace(",","."))*100)}}/></details>
             <a href={whatsappUrl} onClick={() => { if (snapshot.mode === "onsite") setShowArrival(true); }} target="_blank" rel="noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-3 font-semibold text-emerald-800 hover:bg-emerald-50 sm:w-auto">
               <MessageCircle className="h-5 w-5" /> Auswahl per WhatsApp anfragen
             </a></>}
