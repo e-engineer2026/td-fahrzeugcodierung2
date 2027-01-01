@@ -55,7 +55,7 @@ export default async function ModelVzePage({ params }: { params: Promise<{ slug:
           <strong>Du suchst die Codierungsliste für {draft.name}?</strong>
           <p className="my-2 text-sm">Die kostenlose Übersicht zeigt Funktionen und Einzelpreise. Die kostenpflichtige Anleitung auf dieser Seite behandelt die Verkehrszeichenerkennung.</p>
           <Link className="font-bold text-blue-800 underline" href={lists[draft.slug]}>Zur kostenlosen Modellübersicht →</Link>
-        </aside>
+        </aside>}
         <p className="mt-3 text-sm leading-6 text-slate-700">
           Modellbezogene VZE-Prüfanleitung. Freigabe und Verkauf erfolgen erst nach ausdrücklicher Veröffentlichung durch TD Fahrzeugcodierung.
           Die Freigabe gilt für das beschriebene Prüfverfahren, nicht pauschal für jede Motorisierung,
