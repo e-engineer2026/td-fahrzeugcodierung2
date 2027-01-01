@@ -38,7 +38,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "vw/passat-b8-3g-codierung": {
     label: "VW Passat B8 (3G)",
-    title: "VW Passat B8 (3G) Codierung Leipzig | VCDS, VCP & Diagnose | TD",
+    title: "VW Passat B8 Codierungsliste | PDF & Preise Leipzig",
     description: "VW Passat B8 Codierung in Leipzig-Süd oder Remote: Komfort, Licht, Assistenzsysteme und Diagnose. Preise und technische Voraussetzungen direkt prüfen.",
     intro: "Der VW Passat B8 (3G) bietet je nach Ausstattung viele codierbare Komfort-, Licht- und Assistenzfunktionen. Vor Änderungen werden Steuergeräte, Softwarestand und vorhandene Sensorik geprüft.",
     focus: ["Komfort- und Verriegelungsfunktionen", "Licht- und Tagfahrlicht-Anpassungen", "Assistenzsysteme bei geeigneter Hardware", "Diagnose, Grundeinstellungen und Codierprüfung"],
@@ -52,7 +52,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "skoda/octavia-3-5e-facelift-codierung": {
     label: "Škoda Octavia 3 Facelift (5E)",
-    title: "Škoda Octavia 3 5E Facelift | Codierliste & Preise",
+    title: "Škoda Octavia 3 Facelift (5E) | Codierliste & PDF",
     description: "Codierungen für den Octavia 5E Facelift (2017–2020) mit Preisen und Voraussetzungen. Licht, Spiegel und Anzeigen auswählen und Termin in Leipzig anfragen.",
     intro: "Soll dein Licht nach dem Aussteigen noch den Weg beleuchten? Beim Octavia 5E Facelift (2017–2020) prüfen wir für Coming Home das Bordnetzsteuergerät und für die Automatik auch den Lichtsensor.",
     priceExample: "Coming Home / Leaving Home aktivieren",
@@ -67,7 +67,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   },
   "skoda/karoq-nu-codierung": {
     label: "Škoda Karoq (NU)",
-    title: "Škoda Karoq Codierung Leipzig | VCDS, Komfort & Diagnose | TD",
+    title: "Škoda Karoq Codierliste | Funktionen & Preise Leipzig",
     description: "Škoda Karoq (NU) in Leipzig codieren lassen. Wähle dein Baujahr, sieh die Einzelpreise und buche die passenden Funktionen direkt online.",
     intro: "Beim Karoq hängen die verfügbaren Komfort-, Licht- und Anzeigefunktionen von Baujahr und Ausstattung ab. Die Einzelpreise findest du in der Codierliste.",
     focus: ["Komfort- und Spiegelanpassungen", "Licht- und Tagfahrlicht-Funktionen", "Assistenzsysteme bei kompatibler Serienhardware", "Diagnose und Grundeinstellungen"],
@@ -82,7 +82,7 @@ export const priorityVehicleSeoByPath: Record<string, PriorityVehicleSeo> = {
   "audi/a4-s4-b9-codierung": {
     label: "Audi A4 / S4 B9",
     title: "Audi A4 B9 Codierungsliste | VCDS & Preise Leipzig",
-    description: "Audi A4 und S4 B9 codieren lassen. Prüfe Komfortfunktionen wie anklappbare Spiegel, vergleiche Preise und wähle einen Termin in Leipzig.",
+    description: "Audi A4 und S4 B9 – Codierungsliste kostenlos als PDF speichern, Einzelpreise vergleichen und Termin in Leipzig wählen. Ausstattung vorab prüfen.",
     intro: "Sollen sich die Außenspiegel beim Verriegeln automatisch anklappen? Dafür braucht dein A4 oder S4 B9 elektrisch anklappbare Spiegel und passende Türsteuergeräte. Wähle dein Baujahr für die zugehörige Funktionsliste.",
     priceExample: "Außenspiegel automatisch anklappen",
     focus: ["Komfort- und Zentralverriegelungsfunktionen", "Licht- und Anzeigeanpassungen", "Assistenzfunktionen bei kompatibler Hardware", "Diagnose und Prüfung nach Nachrüstung oder Steuergerätetausch"],

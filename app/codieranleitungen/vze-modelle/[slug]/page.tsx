@@ -8,6 +8,15 @@ import { ensureGuideShopSchema } from "../../../lib/guideShopDb";
 import { readGuidePdf } from "../../../lib/guideDocuments";
 import ModelVzeCheckout from "../../../components/ModelVzeCheckout";
 
+const lists:Record<string,string>={
+  "audi-a4-b9-8w": "/fahrzeuge/audi/a4-s4-b9-codierung#codierliste",
+  "audi-a6-c8-4a": "/fahrzeuge/audi/a6-s6-c8-codierung#codierliste",
+  "skoda-karoq-nu": "/fahrzeuge/skoda/karoq-nu-codierung#codierliste",
+  "skoda-octavia-iii-5e": "/fahrzeuge/skoda/octavia-3-5e-codierung#codierliste",
+  "skoda-octavia-iii-5e-facelift": "/fahrzeuge/skoda/octavia-3-5e-facelift-codierung#codierliste",
+  "vw-passat-b8-3g": "/fahrzeuge/vw/passat-b8-3g-codierung#codierliste",
+  "vw-tiguan-ii-ad1": "/fahrzeuge/vw/tiguan-ii-ad-bw-codierung#codierliste"
+};
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -42,6 +51,11 @@ export default async function ModelVzePage({ params }: { params: Promise<{ slug:
       <article className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[.14em] text-blue-700">{draft.sku} · {draft.platform ?? "MQB"}-VZE</p>
         <h1 className="mt-2 text-2xl font-black sm:text-3xl">Verkehrszeichenerkennung (VZE) · {draft.name}</h1>
+        {lists[draft.slug] && <aside className="my-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-slate-900">
+          <strong>Du suchst die Codierungsliste für {draft.name}?</strong>
+          <p className="my-2 text-sm">Die kostenlose Übersicht zeigt Funktionen und Einzelpreise. Die kostenpflichtige Anleitung auf dieser Seite behandelt die Verkehrszeichenerkennung.</p>
+          <Link className="font-bold text-blue-800 underline" href={lists[draft.slug]}>Zur kostenlosen Modellübersicht →</Link>
+        </aside>
         <p className="mt-3 text-sm leading-6 text-slate-700">
           Modellbezogene VZE-Prüfanleitung. Freigabe und Verkauf erfolgen erst nach ausdrücklicher Veröffentlichung durch TD Fahrzeugcodierung.
           Die Freigabe gilt für das beschriebene Prüfverfahren, nicht pauschal für jede Motorisierung,

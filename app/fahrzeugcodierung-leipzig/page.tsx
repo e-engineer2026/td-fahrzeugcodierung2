@@ -7,10 +7,10 @@ import {pricePackages} from "../lib/livePriceKeys";
 export const dynamic="force-dynamic";
 
 export const metadata: Metadata = {
-  title: { absolute: "Fahrzeugcodierung Leipzig – Funktionen, Preise & Termine" },
-  description: "VW, Audi, Škoda, SEAT oder CUPRA in Leipzig-Süd codieren lassen. Wähle dein Modell, sieh die Einzelpreise und frage deinen Wunschtermin an.",
+  title: { absolute: "Fahrzeugcodierung Leipzig | Preise & Online-Termin | TD" },
+  description: "VW, Audi, Škoda, SEAT und CUPRA in Leipzig-Süd codieren lassen. Einzelpreise vergleichen und online buchen. BMW und MINI separat anfragen.",
   alternates: { canonical: "/fahrzeugcodierung-leipzig" },
-  openGraph: { type:"website", locale:"de_DE", siteName:"TD Fahrzeugcodierung", url:"/fahrzeugcodierung-leipzig", title:"Fahrzeugcodierung Leipzig – Funktionen, Preise & Termine", description:"VW, Audi, Škoda, SEAT oder CUPRA in Leipzig-Süd codieren lassen. Wähle dein Modell, sieh die Einzelpreise und frage deinen Wunschtermin an.", images:[{url:"/td-hero-chrome-v2.webp"}] },
+  openGraph: { type:"website", locale:"de_DE", siteName:"TD Fahrzeugcodierung", url:"/fahrzeugcodierung-leipzig", title:"Fahrzeugcodierung Leipzig | Preise & Online-Termin | TD", description:"VW, Audi, Škoda, SEAT und CUPRA in Leipzig-Süd codieren lassen. Einzelpreise vergleichen und online buchen. BMW und MINI separat anfragen.", images:[{url:"/td-hero-chrome-v2.webp"}] },
 };
 
 export default async function Page() {
@@ -23,6 +23,9 @@ export default async function Page() {
     title="Fahrzeugcodierung in Leipzig"
     intro="Spiegel beim Abschließen anklappen oder den Weg zur Haustür beleuchten? Wähle dein Fahrzeug für die Einzelpreise. Vor dem Termin prüfen wir, was mit deiner Ausstattung möglich ist."
     modelLinks={[
+      {label:"BMW & MINI",href:"/bmw-mini"},
+      {label:"VW Passat B8",href:"/fahrzeuge/vw/passat-b8-3g-codierung"},
+      {label:"Škoda Karoq",href:"/fahrzeuge/skoda/karoq-nu-codierung"},
       { label: "Audi A4 B9", href: "/fahrzeuge/audi/a4-s4-b9-codierung" },
       { label: "Octavia 3 Facelift", href: "/fahrzeuge/skoda/octavia-3-5e-facelift-codierung" },
       { label: "VW Golf 7", href: "/fahrzeuge/vw/golf-7-5g-codierung" },

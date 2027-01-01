@@ -1,3 +1,4 @@
+import PrintCodingList from "../../../components/PrintCodingList";
 import {remoteKey,searchServices} from "../../../lib/searchServices";
 import CodingHint from "../../../components/CodingHint";
 import { publishedGuideCatalog } from "../../../lib/publishedGuideCatalog";
@@ -87,7 +88,7 @@ export async function generateMetadata(props: { params: Promise<PageParams> }): 
   const photo = vehicleHeroImage({brand:vehicle.brand,model:vehicle.model,year:vehicle.startYear});
   const url = `${BASE}/fahrzeuge/${params.brand}/${params.model}`;
   const priority = prioritySeoByPath[`${params.brand}/${params.model}`];
-  const fullTitle = priority?.title ?? (vehicle.diagnosticsOnly ? `${name} Diagnose Leipzig | TD Fahrzeugcodierung` : `${name} Codierung Leipzig | TD`);
+  const fullTitle = params.brand==="audi"&&params.model==="a6-s6-c8-codierung" ? "Audi A6 C8 Codierungsliste | Preise & PDF-Übersicht" : priority?.title ?? (vehicle.diagnosticsOnly ? `${name} Diagnose Leipzig | TD Fahrzeugcodierung` : `${name} Codierung Leipzig | TD`);
   const description = priority?.description ?? (vehicle.diagnosticsOnly
     ? `Fahrzeugdiagnose für ${name} in Leipzig. Für diese neue PPE-Plattform sind Codierfunktionen derzeit noch nicht im Baukasten hinterlegt.`
     : `Codierung und Diagnose für ${name} in Leipzig oder per Remote. Funktionen auswählen, Preise ansehen und Termin buchen.`);
@@ -133,6 +134,10 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
     }] : []),
     {label: profile ? "Beispiele bis Baujahr " + exampleYear : "", entries: serviceCodings},
   ].filter(catalog => catalog.entries.length);
+  const printGroups=catalogs.flatMap(({label,entries})=>codingGroups.map(group=>({
+    title:[label,group].filter(Boolean).join(" · "),
+    rows:entries.filter(c=>c.uiGroup===group).map(c=>({name:c.name,price:Number(c.price)}))
+  })).filter(group=>group.rows.length>0));
   const example = priority?.priceExample
     ? serviceCodings.find(item => item.name === priority.priceExample)
     : undefined;
@@ -250,7 +255,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
           <div>
             <div className="max-w-3xl">
               <div className="text-xs font-bold uppercase tracking-[.16em] text-blue-600">{vehicle.diagnosticsOnly || reviewFirst ? "Verfügbare Leistungen" : "Codiermöglichkeiten"}</div>
-              <h2 className="mt-2 text-3xl font-black">{reviewFirst ? "Diagnose und technische Prüfung" : vehicle.diagnosticsOnly ? `Diagnose für ${name}` : `Funktionen für ${name}`}</h2>
+              <h2 className="mt-2 text-3xl font-black">{reviewFirst ? "Diagnose und technische Prüfung" : vehicle.diagnosticsOnly ? `Diagnose für ${name}` : `Codierungsliste für ${name}`}</h2>
               <p className="mt-3 leading-7 text-slate-600">{vehicle.diagnosticsOnly
                 ? "Für diese Baureihe ist derzeit die Fehlerdiagnose hinterlegt. Codierungen werden erst ergänzt, wenn passende Funktionen für Plattform und Steuergeräte verifiziert sind."
                 : reviewFirst
@@ -260,6 +265,7 @@ export default async function VehicleSeoPage(props: { params: Promise<PageParams
                     : "Die Beispiele gelten für unterstützte Ausstattungen bis Baujahr 2023. Wähle dein genaues Baujahr im Konfigurator. Die angezeigten Hardwarevoraussetzungen sind zu beachten. Preise gelten je ausgewählter Funktion. Mehrere Codierungen werden auf der Hauptseite automatisch nach der aktuellen Rabattstaffel zusammengefasst."}</p>
             </div>
             {vehicle.diagnosticsOnly && <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 leading-7 text-slate-700">Fehlerspeicher auslesen und Steuergeräte prüfen{diagnosisPrice!==undefined?<>: <strong>{diagnosisPrice} €</strong></>:" – Preis derzeit nicht verfügbar"}. Für den Audi Q6 e-tron (PPE) sind noch keine Codierungen zur Auswahl freigegeben.</div>}
+            {printGroups.length>0 && printGroups.every(g=>g.rows.every(r=>Number.isFinite(r.price)&&r.price>0)) && !reviewFirst && !vehicle.diagnosticsOnly && <PrintCodingList name={name} groups={printGroups}/>}
             {catalogs.map(({label, entries}) => <div key={label} className="mt-8 space-y-9">
               {label && <h3 className="text-2xl font-black">{label}</h3>}
               {codingGroups.map((group) => {
